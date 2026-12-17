@@ -1253,3 +1253,9 @@ body{animation:pageIn .4s ease both}
 [data-theme="light"] .pricebox .muted,[data-theme="light"] .summary .muted,[data-theme="light"] .pricebox .tiny{color:#55606F}
 .footer__bottom{color:#8494AA}
 [data-theme="light"] .footer__bottom{color:#55606F}
+/* contrast pass 3: anything sitting on the teal hero band stays light in both themes */
+.v2hero .accent{color:#FFB7A1}
+.v2hero__foot a{color:#FFB7A1}
+[data-theme="light"] .v2hero .accent{color:#FFB7A1}
+[data-theme="light"] .v2hero__foot a{color:#FFB7A1}
+[data-theme="light"] .v2hero .kicker{color:rgba(255,255,255,.82)}
