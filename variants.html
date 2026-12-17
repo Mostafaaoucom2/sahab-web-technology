@@ -29,10 +29,11 @@ a{color:inherit}
 .tag{position:absolute;inset-block-start:14px;inset-inline-end:14px;z-index:5;font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:rgba(11,24,41,.55);border:1px solid rgba(255,255,255,.18);color:#CBD6E4;backdrop-filter:blur(6px)}
 
 /* ---------- 1: full-bleed work image ---------- */
-.v1{background:#07080B center 26%/cover no-repeat;padding:clamp(26px,4vw,54px)}
+.v1{background:#07080B;padding:clamp(26px,4vw,54px)}
+.v1__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;z-index:-2;filter:brightness(1.75) saturate(1.12) contrast(1.02)}
 .v1::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  linear-gradient(180deg,rgba(6,8,11,.88) 0%,rgba(6,8,11,.55) 30%,rgba(6,8,11,.80) 70%,rgba(6,8,11,.95) 100%),
-  linear-gradient(270deg,rgba(6,8,11,.97) 0%,rgba(6,8,11,.88) 40%,rgba(6,8,11,.34) 100%)}
+  linear-gradient(180deg,rgba(6,8,11,.72) 0%,rgba(6,8,11,.30) 34%,rgba(6,8,11,.62) 74%,rgba(6,8,11,.92) 100%),
+  linear-gradient(270deg,rgba(6,8,11,.95) 0%,rgba(6,8,11,.72) 42%,rgba(6,8,11,.10) 100%)}
 .v1__in{display:grid;grid-template-rows:auto 1fr auto;gap:20px;width:100%;position:relative;z-index:2}
 .v1__top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .v1__head{display:grid;align-content:end;gap:18px;max-width:min(680px,58%);overflow:hidden}
@@ -89,7 +90,8 @@ a{color:inherit}
 <body>
 
 <!-- 1 -->
-<section class="hero v1" id="v1" style="background-image:url(assets/img/work/lavon-desktop.webp)">
+<section class="hero v1" id="v1">
+  <img class="v1__bg" src="assets/img/work/lavon-desktop.webp" alt="" aria-hidden="true" width="1600" height="1000">
   <span class="tag">١ — صورة شغل كاملة</span>
   <div class="v1__in">
     <div class="v1__top">
