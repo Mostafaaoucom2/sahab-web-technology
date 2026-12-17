@@ -86,6 +86,7 @@ const WAICON = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 const ARROW = `<svg class="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>`;
 const TICK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>`;
 const MENU = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width:20px;height:20px"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`;
+const MENUX = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width:20px;height:20px"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
 const CARTICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>`;
 const THEME_ICONS = `<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>`;
 const ICONS = {
@@ -170,8 +171,8 @@ ld.classList.add('on');setTimeout(function(){ld.classList.add('off')},540);setTi
 <a class="cart-btn" id="cartBtn" href="${c.p("cart.html")}" aria-label="${T.header.cart}">${CARTICON}<span class="cart-btn__n" id="cartCount">0</span></a>
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="${T.header.themeAria}" title="${T.header.themeTitle}">${THEME_ICONS}</button>
 <a class="btn btn--coral btn--sm header__cta" href="${c.plain}" target="_blank" rel="noopener">${T.header.cta}</a>
-<details class="header__menu"><summary aria-label="${T.header.menu}">${MENU}</summary>
-<div class="panel">${navPanel}<button class="theme-toggle theme-toggle--panel" id="themeTogglePanel" type="button">${THEME_ICONS}<span>${T.header.themeTitle}</span></button><a class="lang-btn lang-btn--panel" href="${c.switchHref}" hreflang="${c.switchLang}" lang="${c.switchLang}">${T.header.langSwitch}</a><a class="panel-wa" href="${c.plain}" target="_blank" rel="noopener">${T.footer.wa} <bdi>${BRAND.waUser}</bdi></a></div></details>
+<details class="header__menu"><summary aria-label="${T.header.menu}"><span class="menu-i">${MENU}</span><span class="menu-x">${MENUX}</span></summary>
+<div class="panel"><div class="panel__links">${navPanel}</div><a class="panel-wa" href="${c.plain}" target="_blank" rel="noopener">${T.footer.wa} <bdi>${BRAND.waUser}</bdi></a><div class="panel__tools"><button class="theme-toggle theme-toggle--panel" id="themeTogglePanel" type="button">${THEME_ICONS}<span>${T.header.themeTitle}</span></button><a class="lang-btn lang-btn--panel" href="${c.switchHref}" hreflang="${c.switchLang}" lang="${c.switchLang}">${T.header.langSwitch}</a></div></div></details>
 </div>
 </div></header>
 <main id="main">`;
