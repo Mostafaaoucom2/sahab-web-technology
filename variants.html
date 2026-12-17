@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ثلاث معالجات للواجهة — سحاب ويب تكنولوجي</title>
+<meta name="description" content="صفحة نموذج داخلية: ثلاث معالجات مختلفة للواجهة الأولى.">
+<link rel="preload" href="assets/fonts/almarai-ar-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/almarai.css">
+<style>
+@font-face{font-family:'Tajawal';font-weight:400;font-display:swap;src:url(assets/fonts/tajawal-arabic-400.woff2) format('woff2')}
+@font-face{font-family:'Tajawal';font-weight:700;font-display:swap;src:url(assets/fonts/tajawal-arabic-700.woff2) format('woff2')}
+:root{--navy:#0B1829;--coral:#FF6B4A;--coral-2:#FF8A6B;--cream:#FAF4E9;--teal:#0A3B3D;--teal-2:#07292E;
+  --huge:clamp(2.6rem,8.6vw,6.6rem);--h2:clamp(1.6rem,3.6vw,2.6rem)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--navy);color:#fff}
+body{font-family:'Tajawal',system-ui,sans-serif;font-size:17px;line-height:1.76;overflow-x:hidden}
+h1,h2{font-family:'Almarai','Tajawal',sans-serif;font-weight:800;margin:0}
+a{color:inherit}
+.hero{position:relative;min-height:100svh;display:grid;overflow:hidden;isolation:isolate}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:none}
+.meta{font-size:12.5px;color:rgba(255,255,255,.72)}
+.ln{display:block;overflow:hidden;padding-block:.03em}
+.ln>span{display:block;translate:0 110%;animation:lineUp 1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i,0) * 95ms)}
+@keyframes lineUp{to{translate:0 0}}
+.huge{font-size:var(--huge);line-height:.98;letter-spacing:-2.4px}
+.accent{color:var(--coral)}
+.tag{position:absolute;z-index:5;font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:rgba(11,24,41,.55);border:1px solid rgba(255,255,255,.18);color:#CBD6E4;backdrop-filter:blur(6px)}
+
+/* ---------- 1: full-bleed work image ---------- */
+.v1{background:#07080B center/cover no-repeat;padding:clamp(26px,4vw,54px)}
+.v1::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(6,8,11,.82) 0%,rgba(6,8,11,.42) 34%,rgba(6,8,11,.72) 72%,rgba(6,8,11,.92) 100%)}
+.v1__in{display:grid;grid-template-rows:auto 1fr auto;gap:20px;width:100%;position:relative;z-index:2}
+.v1__top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.v1__head{display:grid;align-content:end;gap:18px;max-width:20ch}
+.v1__bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.v1 .cta{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:14px;padding:13px 22px;border-radius:999px;background:var(--coral);color:#180D09}
+
+/* ---------- 2: pure typography ---------- */
+.v2{background:radial-gradient(120% 90% at 80% 0%,#0F5254 0%,var(--teal) 42%,var(--teal-2) 100%);padding:clamp(26px,4vw,54px)}
+.v2__in{display:grid;grid-template-rows:auto 1fr auto;width:100%}
+.v2__mid{display:grid;align-content:center;gap:22px}
+.v2__mid .huge{max-width:18ch}
+.v2__mid p{margin:0;color:rgba(255,255,255,.66);font-size:14.5px;max-width:40ch}
+.v2__foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-end}
+
+/* ---------- 3: type + offset browser window ---------- */
+.v3{background:linear-gradient(180deg,#0B1829,#0E2038);padding:clamp(26px,4vw,54px)}
+.v3__in{position:relative;display:grid;align-content:center;width:100%;min-height:100svh;padding-block:clamp(40px,7vw,90px)}
+.v3__win{position:relative;width:min(74%,900px);margin-inline-start:auto;border-radius:14px;overflow:hidden;background:#0A0D12;border:1px solid rgba(255,255,255,.16);box-shadow:0 60px 120px -60px rgba(0,0,0,.9);clip-path:inset(0 0 100% 0);animation:clipIn 1.15s cubic-bezier(.16,1,.3,1) .2s forwards;rotate:-1.4deg}
+.v3__win img{display:block;width:100%;height:auto;scale:1.08;animation:settle 1.6s cubic-bezier(.16,1,.3,1) .2s forwards}
+@keyframes clipIn{to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{to{scale:1}}
+.v3__bar{display:flex;align-items:center;gap:7px;padding:9px 12px;background:#141B26;border-bottom:1px solid rgba(255,255,255,.08)}
+.v3__bar i{width:9px;height:9px;border-radius:50%;background:#3A4757;display:block}
+.v3__bar span{margin-inline-start:10px;font-size:11px;color:#7E8CA0;direction:ltr;font-family:system-ui,sans-serif}
+.v3__head{position:absolute;inset-inline-start:clamp(26px,4vw,54px);inset-block-end:clamp(40px,8vw,110px);z-index:3;max-width:19ch;pointer-events:none}
+.v3__head .huge{text-shadow:0 18px 60px rgba(0,0,0,.55)}
+.v3__top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:auto;padding-bottom:26px}
+
+@media(max-width:760px){
+  .v1__head,.v2__mid .huge,.v3__head{max-width:none}
+  .v3__win{width:100%;rotate:0deg;margin-inline-start:0}
+  .v3__head{position:static;margin-top:24px;padding:0}
+  .v3__in{padding-block:0;align-content:start;gap:10px}
+  .huge{letter-spacing:-1.4px}
+}
+
+/* pointer ring */
+.cursor{position:fixed;top:0;left:0;width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);pointer-events:none;z-index:9998;translate:-50% -50%;transition:width .22s,height .22s,background-color .22s;mix-blend-mode:difference}
+.cursor.hot{width:56px;height:56px;background-color:rgba(255,255,255,.2)}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .ln>span{translate:0 0;animation:none}
+  .v3__win{clip-path:none;animation:none}
+  .v3__win img{scale:1;animation:none}
+  .cursor{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="hero v1" id="v1" style="background-image:url(assets/img/work/lavon-desktop.webp)">
+  <span class="tag">١ — صورة شغل كاملة</span>
+  <div class="v1__in">
+    <div class="v1__top">
+      <span class="kicker">سحاب ويب تكنولوجي</span>
+      <span class="meta">متاجر ومواقع بالعربي</span>
+    </div>
+    <div class="v1__head">
+      <h1 class="huge">
+        <span class="ln"><span style="--i:0">بيني متجرك</span></span>
+        <span class="ln"><span style="--i:1">أو موقعك</span></span>
+        <span class="ln"><span style="--i:2"><span class="accent">من غير مفاجآت</span> في السعر.</span></span>
+      </h1>
+    </div>
+    <div class="v1__bottom">
+      <a class="cta" href="https://lavon-19bfd.containers.snapdeploy.app" target="_blank" rel="noopener">شوف متجر LAVON</a>
+      <span class="meta">LAVON — متجر فضة شغال دلوقتي</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="hero v2" id="v2">
+  <span class="tag">٢ — تايبوجرافي بس</span>
+  <div class="v2__in">
+    <div class="v1__top">
+      <span class="kicker">سحاب ويب تكنولوجي</span>
+      <span class="meta">١٨ خدمة بسعر معلن</span>
+    </div>
+    <div class="v2__mid">
+      <h2 class="huge">
+        <span class="ln"><span style="--i:0">سعر معلن</span></span>
+        <span class="ln"><span style="--i:1">من الأول،</span></span>
+        <span class="ln"><span style="--i:2"><span class="accent">وتسليم في معاده.</span></span></span>
+      </h2>
+      <p>اتفاقية قبل ما نبدأ، والملفات والكود ملكك بعد آخر دفعة.</p>
+    </div>
+    <div class="v2__foot">
+      <span class="meta">رد في نفس اليوم</span>
+      <span class="meta">فودافون كاش · إنستاباي · اتصالات كاش</span>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="hero v3" id="v3">
+  <span class="tag">٣ — تايبوجرافي + صورة مائلة</span>
+  <div class="v3__in">
+    <div class="v3__top"><span class="kicker">سحاب ويب تكنولوجي</span><span class="meta">شغل حقيقي — LAVON</span></div>
+    <div class="v3__win">
+      <div class="v3__bar"><i></i><i></i><i></i><span>lavon-19bfd.containers.snapdeploy.app</span></div>
+      <img src="assets/img/work/lavon-desktop.webp" alt="متجر LAVON على الشاشة الكبيرة" width="1600" height="1000">
+    </div>
+    <div class="v3__head">
+      <h2 class="huge">
+        <span class="ln"><span style="--i:0">موقع بيشتغل</span></span>
+        <span class="ln"><span style="--i:1">وهو <span class="accent">واقف</span>.</span></span>
+      </h2>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if(!fine||reduce) return;
+  var ring=document.createElement('div');ring.className='cursor';document.body.appendChild(ring);
+  var x=innerWidth/2,y=innerHeight/2,tx=x,ty=y;
+  addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;},{passive:true});
+  document.addEventListener('pointerover',function(e){ring.classList.toggle('hot',!!e.target.closest('a,button,.v3__win'));},{passive:true});
+  (function loop(){x+=(tx-x)*0.2;y+=(ty-y)*0.2;ring.style.transform='translate3d('+x+'px,'+y+'px,0)';requestAnimationFrame(loop);})();
+})();
+</script>
+</body>
+</html>
