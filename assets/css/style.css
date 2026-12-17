@@ -1259,3 +1259,13 @@ body{animation:pageIn .4s ease both}
 [data-theme="light"] .v2hero .accent{color:#FFB7A1}
 [data-theme="light"] .v2hero__foot a{color:#FFB7A1}
 [data-theme="light"] .v2hero .kicker{color:rgba(255,255,255,.82)}
+/* contrast pass 4: light-mode leftovers measured after pass 3 */
+[data-theme="light"] .card__go{color:#A8381F!important}
+[data-theme="light"] .bento>.card:first-child .card__go{color:#A8381F!important}
+[data-theme="light"] .section--teal{color:#EAF0F7}
+[data-theme="light"] .section--teal .kicker{color:#FF8A6B!important}
+[data-theme="light"] .section--teal .accent{color:#FF8A6B!important}
+[data-theme="light"] .stats b{color:#0E1E36!important}
+[data-theme="light"] .summary__row span{color:#55606F}
+[data-theme="light"] .pricebox .summary__row span{color:#55606F}
+[data-theme="light"] .bento__all .chip b{color:#A8381F!important}
