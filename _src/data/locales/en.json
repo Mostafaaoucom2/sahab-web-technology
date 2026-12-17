@@ -120,7 +120,7 @@
     "title1": "Get your store or site online",
     "titleAccent": "with no surprises",
     "title2": "in the price.",
-    "lead": "18 services with published prices, a written agreement before we start, and the files and code are yours after the final payment.",
+    "lead": "32 services with published prices, a written agreement before we start, and the files and code are yours after the final payment.",
     "cta1": "Order your service",
     "cta2": "See services and prices",
     "reelBrand": "Sahab",
@@ -169,7 +169,7 @@
     "faqKicker": "Questions",
     "faqTitle": "What people ask most",
     "metaTitle": "Sahab Web Technology — websites, stores and visual identities",
-    "metaDesc": "Sahab Web Technology: websites, online stores and visual identities in Arabic. 18 services at a published price, ordered over WhatsApp.",
+    "metaDesc": "Sahab Web Technology: websites, online stores and visual identities in Arabic. 32 services at a published price, ordered over WhatsApp.",
     "ldDesc": "Sahab Web Technology: websites, online stores, visual identities and technical support in Arabic.",
     "trustLine": "Vodafone Cash · InstaPay · Etisalat Cash — prices in Egyptian pounds, and no online payment on the site.",
     "tileDelivery": "Delivery",
@@ -199,7 +199,7 @@
     "trustCurrency": "Prices in Egyptian pounds",
     "trustNoOnline": "No online payment",
     "bandNotes": [
-      "18 services at a published price",
+      "32 services at a published price",
       "Same-day reply",
       "The code and files are yours"
     ],
@@ -235,7 +235,7 @@
     "faqKicker": "Before you order",
     "faqTitle": "Questions that come up",
     "metaTitle": "Services and prices — Sahab Web Technology",
-    "metaDesc": "18 services: websites, stores, hosting and maintenance, visual identity, social designs and reels. Search, pick, and every service shows its price and timing."
+    "metaDesc": "32 services: websites, stores, hosting and maintenance, visual identity, social designs and reels. Search, pick, and every service shows its price and timing."
   },
   "servicePage": {
     "crumbHome": "Home",
