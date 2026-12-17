@@ -1284,3 +1284,7 @@ body{animation:pageIn .4s ease both}
   background:rgba(30,143,94,.12);border:1px solid rgba(30,143,94,.32);color:#BFE8D3}
 /* bento cream cards: dark coral link in both themes (pixel-verified 5.9:1) */
 .bento>.card:not(:first-child) .card__go{color:#A8381F!important}
+/* price ranges: never widen the layout on small screens */
+.pricebox{min-width:0}
+.pricebox__num{overflow-wrap:anywhere;word-break:break-word;max-width:100%}
+@media(max-width:560px){.pricebox__num{font-size:clamp(1.75rem,7vw,2.15rem);letter-spacing:-.5px}}
