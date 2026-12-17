@@ -356,7 +356,7 @@
       var it = catOf(k), q = c[k], line = it.price * q;
       total += line; if (it.from) anyFrom = true;
       if (it.delivery && times.indexOf(it.delivery) < 0) times.push(it.delivery);
-      rows += "<tr><td>" + it.name + "</td><td>" + q + "</td><td>" + it.price.toLocaleString("en-US") + " ج.م" + (it.unit ? " " + it.unit : "") + "</td><td>" + (it.from ? "من " : "") + line.toLocaleString("en-US") + " ج.م</td></tr>";
+      rows += "<tr><td>" + it.name + "</td><td>" + q + "</td><td>" + it.price.toLocaleString("en-US") + " ج.م" + (it.unit ? " " + it.unit : "") + "</td><td>" + (it.from ? "من " : "") + line.toLocaleString("en-US") + " ج.م</td><td>" + (it.delivery || "—") + "</td></tr>";
     });
     var deposit = Math.round(total / 2), balance = total - deposit;
     var nm = (document.getElementById("clientName") || {}).value || "";
@@ -365,19 +365,19 @@
       '<div class="doc__title">اتفاقية تنفيذ خدمات</div>' +
       '<p class="doc__meta">التاريخ: ' + today + ' — رقم مرجعي: SAHAB-' + Date.now().toString().slice(-6) + '</p>' +
       '<h2>الأطراف</h2>' +
-      '<p><b>مقدم الخدمة:</b> سحاب ويب تكنولوجي — التواصل على واتساب: +20 101 329 3027.</p>' +
+      '<p><b>مقدم الخدمة:</b> سحاب ويب تكنولوجي — التواصل على واتساب: <bdi dir="ltr">+20 101 329 3027</bdi>.</p>' +
       '<p><b>العميل:</b> ' + (nm ? nm : "____________________") + '</p>' +
       '<p><b>الرقم القومي / السجل التجاري للعميل:</b> ____________________ (يتكتب عند التوقيع)</p>' +
       '<p><b>عنوان العميل:</b> ____________________ (يتكتب عند التوقيع)</p>' +
       '<h2>الخدمات المتفق عليها</h2>' +
-      '<table class="doc__table"><thead><tr><th>الخدمة</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<table class="doc__table"><thead><tr><th>الخدمة</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th>مدة التسليم</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<h2>الحساب</h2>' +
       '<table class="doc__table doc__table--sum"><tbody>' +
       '<tr><td>الإجمالي</td><td>' + (anyFrom ? "من " : "") + total.toLocaleString("en-US") + ' ج.م</td></tr>' +
       '<tr><td>المقدم (50%) قبل بدء الشغل</td><td>' + (anyFrom ? "من " : "") + deposit.toLocaleString("en-US") + ' ج.م</td></tr>' +
       '<tr><td>الباقي (50%) عند التسليم</td><td>' + (anyFrom ? "من " : "") + balance.toLocaleString("en-US") + ' ج.م</td></tr>' +
       '</tbody></table>' +
-      '<h2>مدة التسليم</h2><p>' + (times.length ? times.join(" — ") : "تتفق على واتساب") + '. المدة بتبدأ من استلام المحتوى المطلوب من العميل (نصوص، صور، بيانات).</p>' +
+      '<h2>مدة التسليم</h2><p>المدد المكتوبة في الجدول فوق هي المدد المتفق عليها لكل خدمة، وتبدأ من استلام المحتوى المطلوب من العميل (نصوص، صور، بيانات).</p>' +
       '<h2>التعديلات</h2><p>تعديل واحد مجاني لكل خدمة بعد أول نسخة. أي تعديلات إضافية أو تغيير في الاتجاه بعد الاتفاق بيتكلف، والسعر بيتقال قبل التنفيذ.</p>' +
       '<h2>الدفع</h2><p>فودافون كاش · إنستاباي · اتصالات كاش. الأسعار بالجنيه المصري. مفيش دفع أونلاين على الموقع.</p>' +
       '<h2>الإلغاء</h2><p>لو ألغى العميل بعد بدء الشغل، بيتحسب الشغل اللي اتعمل لحد وقت الإلغاء، والمقدم بيتخصم منه.</p>' +
