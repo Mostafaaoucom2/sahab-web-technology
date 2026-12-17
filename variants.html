@@ -42,7 +42,24 @@ a{color:inherit}
 .v1 .cta{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:14px;padding:13px 22px;border-radius:999px;background:var(--coral);color:#180D09}
 
 /* ---------- 2: pure typography ---------- */
-.v2{background:radial-gradient(120% 90% at 80% 0%,#0F5254 0%,var(--teal) 42%,var(--teal-2) 100%);padding:clamp(26px,4vw,54px)}
+.v2{background:var(--teal);padding:clamp(26px,4vw,54px)}
+.v2__fx{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.v2__fx i{position:absolute;display:block;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform}
+.v2__fx .b1{width:52vw;height:52vw;inset-block-start:-14vw;inset-inline-end:-10vw;background:#0F6E6A}
+.v2__fx .b2{width:38vw;height:38vw;inset-block-end:-12vw;inset-inline-start:-8vw;background:#12585A}
+.v2__in{position:relative;z-index:2}
+/* entrance: 36-cell curtain dissolving from the centre outward, opacity only */
+.v2__veil{position:absolute;inset:0;z-index:4;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);pointer-events:none}
+.v2__veil i{display:block;background:var(--teal);opacity:1;animation:veilOut .44s ease forwards;animation-delay:calc(var(--d) * 1ms)}
+@keyframes veilOut{to{opacity:0}}
+.v2__cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.v2c{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px;
+  transition:transform .2s ease-out,box-shadow .2s ease-out,background-color .2s ease-out;will-change:transform}
+.v2c b{display:block;font-family:'Almarai',sans-serif;font-weight:800;font-size:1.02rem;margin-bottom:2px}
+.v2c span{font-size:12.5px;color:rgba(255,255,255,.62)}
+.v2c:active{transform:translateY(-4px) scale(1.02)}
+@media(hover:hover) and (pointer:fine){.v2c:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 26px 50px -26px rgba(0,0,0,.75);background-color:rgba(255,255,255,.11)}}
+@media(max-width:760px){.v2__cards{grid-template-columns:1fr;gap:9px;margin-top:22px}}
 .v2__in{display:grid;grid-template-rows:auto 1fr auto;width:100%}
 .v2__mid{display:grid;align-content:center;gap:22px}
 .v2__mid .huge{max-width:18ch}
@@ -80,6 +97,9 @@ a{color:inherit}
 .cursor.hot{width:56px;height:56px;background-color:rgba(255,255,255,.2)}
 @media (hover:none),(pointer:coarse){.cursor{display:none}}
 @media (prefers-reduced-motion:reduce){
+  .v2__veil{display:none}
+  .v2c,.v2c:hover,.v2c:active{transform:none;box-shadow:none}
+  .v2__fx i{transform:none!important}
   .ln>span{translate:0 0;animation:none}
   .v3__win{clip-path:none;animation:none}
   .v3__win img{scale:1;animation:none}
@@ -114,6 +134,8 @@ a{color:inherit}
 
 <!-- 2 -->
 <section class="hero v2" id="v2">
+  <div class="v2__fx" aria-hidden="true"><i class="b1" data-speed="0.07"></i><i class="b2" data-speed="0.13"></i></div>
+  <div class="v2__veil" aria-hidden="true"><i style="--d:336"></i><i style="--d:277"></i><i style="--d:242"></i><i style="--d:242"></i><i style="--d:277"></i><i style="--d:336"></i><i style="--d:277"></i><i style="--d:202"></i><i style="--d:150"></i><i style="--d:150"></i><i style="--d:202"></i><i style="--d:277"></i><i style="--d:242"></i><i style="--d:150"></i><i style="--d:67"></i><i style="--d:67"></i><i style="--d:150"></i><i style="--d:242"></i><i style="--d:242"></i><i style="--d:150"></i><i style="--d:67"></i><i style="--d:67"></i><i style="--d:150"></i><i style="--d:242"></i><i style="--d:277"></i><i style="--d:202"></i><i style="--d:150"></i><i style="--d:150"></i><i style="--d:202"></i><i style="--d:277"></i><i style="--d:336"></i><i style="--d:277"></i><i style="--d:242"></i><i style="--d:242"></i><i style="--d:277"></i><i style="--d:336"></i></div>
   <span class="tag">٢ — تايبوجرافي بس</span>
   <div class="v2__in">
     <div class="v1__top">
@@ -127,6 +149,11 @@ a{color:inherit}
         <span class="ln"><span style="--i:2"><span class="accent">وتسليم في معاده.</span></span></span>
       </h2>
       <p>اتفاقية قبل ما نبدأ، والملفات والكود ملكك بعد آخر دفعة.</p>
+      <div class="v2__cards">
+        <article class="v2c"><b>متجر كامل</b><span>منتجات وسلة ولوحة إدارة</span></article>
+        <article class="v2c"><b>موقع تعريفي</b><span>٥ صفحات بتوصل للطلب</span></article>
+        <article class="v2c"><b>هوية بصرية</b><span>لوجو وألوان وخطوط</span></article>
+      </div>
     </div>
     <div class="v2__foot">
       <span class="meta">رد في نفس اليوم</span>
@@ -158,7 +185,29 @@ a{color:inherit}
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  /* light parallax: two blur layers + the type, one rAF, throttled */
+  var fx=[].slice.call(document.querySelectorAll('.v2__fx i'));
+  var v2=document.getElementById('v2'), huge=v2?v2.querySelector('.huge'):null;
+  var ticking=false;
+  function parallax(){
+    ticking=false;
+    if(!v2) return;
+    var r=v2.getBoundingClientRect();
+    if(r.bottom<-200||r.top>innerHeight+200) return;
+    var p=-r.top;
+    fx.forEach(function(el){
+      var sp=parseFloat(el.getAttribute('data-speed'))||0.1;
+      el.style.transform='translate3d(0,'+(p*sp).toFixed(1)+'px,0)';
+    });
+    if(huge) huge.style.transform='translate3d(0,'+(p*0.035).toFixed(1)+'px,0)';
+  }
+  if(!reduce){
+    addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(parallax); } },{passive:true});
+    parallax();
+  }
+
   if(!fine||reduce) return;
+
   var ring=document.createElement('div');ring.className='cursor';document.body.appendChild(ring);
   var x=innerWidth/2,y=innerHeight/2,tx=x,ty=y;
   addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;},{passive:true});
