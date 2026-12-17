@@ -1,5 +1,4 @@
 /* ===== Sahab Web Technology — concept 02 "اللوح الكحلي" ===== */
-@import url("../fonts/tajawal.css");
 
 :root{
   --bg:#0B1829;
@@ -1114,9 +1113,9 @@ body{animation:pageIn .4s ease both}
 .reveal{opacity:1;transform:none}
 .lines .ln{display:block;overflow:hidden;padding-block:.04em}
 .lines .ln>span{display:block}
-.js .lines .ln>span{opacity:0;transform:translate3d(0,110%,0);filter:blur(6px)}
+.js .lines .ln>span{transform:translate3d(0,110%,0);filter:blur(4px)}
 .js.v2play .lines .ln>span{animation:lineUp2 .9s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i,0) * 70ms)}
-@keyframes lineUp2{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes lineUp2{to{transform:none;filter:blur(0)}}
 @keyframes lineUp{to{translate:0 0}}
 .h1{font-size:clamp(2.25rem,6.2vw,4.25rem);line-height:1.12;letter-spacing:-1.6px}
 .h2{font-size:clamp(1.85rem,4.2vw,2.9rem);line-height:1.22;letter-spacing:-1.1px}
