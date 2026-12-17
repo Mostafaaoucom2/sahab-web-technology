@@ -216,7 +216,8 @@
       "or site online",
       "*with no surprises*",
       "in the price."
-    ]
+    ],
+    "heroLead": "{n} services with published prices, a written agreement before we start, and the files and code are yours after the final payment."
   },
   "services": {
     "kicker": "Services",
