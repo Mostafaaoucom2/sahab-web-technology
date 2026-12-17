@@ -806,14 +806,28 @@ a.header__cta{margin-inline-start:0}
   a.header__cta{display:none}
   .header__menu{display:block}
 }
-@media (max-width:699px){
-  .header .theme-toggle{display:none}
-}
-@media (max-width:559px){
-  .header .lang-btn{display:none}
-  .header__in{gap:10px}
-  .brand{gap:11px}
+/* both header controls stay visible at every width (phone first) */
+.lang-btn__short{display:none}
+@media (max-width:700px){
+  .header__in{gap:8px}
+  .header__acts{gap:6px}
+  .brand{gap:10px}
+  .brand__mark{width:36px;height:36px}
   .brand__sub{font-size:9px}
+  .cart-btn,.header .theme-toggle{width:36px;height:36px}
+  .header .theme-toggle svg{width:16px;height:16px}
+  .header__menu summary{width:36px;height:36px}
+  .header .lang-btn{height:36px;min-width:38px;padding:0 8px;font-size:12px}
+  .lang-btn__full{display:none}
+  .lang-btn__short{display:inline}
+}
+@media (max-width:360px){
+  .brand__sub{display:none}
+  .header__in{gap:6px}
+  .header__acts{gap:5px}
+  .brand__mark{width:32px;height:32px}
+  .cart-btn,.header .theme-toggle,.header__menu summary{width:32px;height:32px}
+  .header .lang-btn{height:32px;min-width:34px;padding:0 6px}
 }
 @media (min-width:1180px){
   .nav{display:flex;margin-inline:auto}
