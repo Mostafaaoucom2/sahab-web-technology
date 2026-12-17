@@ -9,6 +9,7 @@ const CATS = DATA.categories;
 const SERVICES = DATA.services;
 const EN_SVC = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "services.en.json"), "utf8")).en;
 const LANGS = ["ar", "en"];
+const ASSET_V = (() => { try { const s = fs.statSync(path.join(ROOT, "assets", "css", "style.css")); return String(Math.floor(s.mtimeMs / 1000)); } catch (e) { return "1"; } })();
 const T_ = {};
 for (const l of LANGS) T_[l] = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "locales", l + ".json"), "utf8"));
 
@@ -145,7 +146,7 @@ function head(c, o) {
 <link rel="preload" href="${c.a("assets/fonts/tajawal-arabic-400.woff2")}" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="stylesheet" href="${c.a("assets/fonts/almarai.css")}">
 <link rel="stylesheet" href="${c.a("assets/fonts/tajawal.css")}">
-<link rel="stylesheet" href="${c.a("assets/css/style.css")}">
+<link rel="stylesheet" href="${c.a("assets/css/style.css")}?v=${ASSET_V}">
 <script data-goatcounter="https://sahab-web.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 ${o.jsonld ? `<script type="application/ld+json">${JSON.stringify({ ...o.jsonld, inLanguage: c.htmlLang })}</script>` : ""}
 </head><body>
@@ -199,8 +200,8 @@ ${priceInfo
   ? `<div class="actionbar actionbar--price"><div class="actionbar__price"><b>${priceInfo.price}</b><span>${T.actionbar.deliveryPrefix} ${priceInfo.delivery}</span></div><a class="btn btn--wa" href="${href}" target="_blank" rel="noopener">${WAICON} ${label}</a></div>`
   : `<div class="actionbar actionbar--home"><a class="btn btn--wa" href="${href}" target="_blank" rel="noopener">${WAICON} ${label}</a><a class="btn btn--ghost" href="${c.p("services.html")}">${T.actionbar.services}</a></div>`}
 <script>window.SAHAB_LANG=${JSON.stringify(c.lang)};window.SAHAB_I18N=${JSON.stringify(T.js)};window.SAHAB_WA=${JSON.stringify(BRAND.wa)};</script>
-<script src="${c.a("assets/js/catalog.js")}" defer></script>
-<script src="${c.a("assets/js/site.js")}" defer></script>
+<script src="${c.a("assets/js/catalog.js")}?v=${ASSET_V}" defer></script>
+<script src="${c.a("assets/js/site.js")}?v=${ASSET_V}" defer></script>
 </body></html>`;
 }
 
