@@ -70,7 +70,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* ---------- header ---------- */
 .header{
   position:sticky;top:0;z-index:60;
-  background:rgba(11,24,41,.82);
+  background:rgba(11,24,41,.97);
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border-bottom:1px solid var(--line-2);
 }
@@ -567,7 +567,7 @@ a.card{display:block;color:inherit}
 [data-theme="light"] .lead{color:#4A5670}
 [data-theme="light"] .muted{color:#6B7789}
 [data-theme="light"] .accent,[data-theme="light"] .kicker{color:#D6533A}
-[data-theme="light"] .header{background:rgba(247,243,236,.9);border-bottom:1px solid rgba(14,30,54,.1)}
+[data-theme="light"] .header{background:rgba(247,243,236,.97);border-bottom:1px solid rgba(14,30,54,.1)}
 [data-theme="light"] .brand__name{color:#0E1E36}
 [data-theme="light"] .nav a{color:#3B4860}
 [data-theme="light"] .nav a:hover,[data-theme="light"] .nav a[aria-current="page"]{background:rgba(14,30,54,.08);color:#0E1E36}
