@@ -1422,3 +1422,6 @@ body{animation:pageIn .4s ease both}
 .header__menu[open] .menu-x{display:inline-flex}
 .header__menu[open] .menu-i{display:none}
 .header__menu summary{display:inline-flex;align-items:center;justify-content:center}
+@media (min-width:600px) and (max-width:1179px){
+  .header__menu[open] > .panel{padding-left:max(18px,calc((100% - 560px)/2));padding-right:max(18px,calc((100% - 560px)/2))}
+}

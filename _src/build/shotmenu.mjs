@@ -1,7 +1,10 @@
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 const SITE="/downloads/sahab-site", OUT="/downloads/hero-lab", PORT=9371;
-const views=[{tag:"360",width:360,height:640,dsf:2,mobile:true},{tag:"390",width:390,height:844,dsf:2,mobile:true},{tag:"430",width:430,height:932,dsf:2,mobile:true}];
+const V=(process.env.VIEWS||"360x640,390x844,430x932").split(",").map(x=>{const [w,h]=x.split("x").map(Number);return {tag:String(w),width:w,height:h,dsf:2,mobile:w<800};});
+const views=V;
+const LANG=process.env.LANGX||"";
+const SUF=process.env.THEME2||"";
 const theme=process.env.THEME||"dark";
 const chrome=spawn("/usr/bin/google-chrome",["--headless=new","--no-sandbox","--hide-scrollbars","--disable-dev-shm-usage",
  "--enable-unsafe-swiftshader","--use-gl=angle","--use-angle=swiftshader",
@@ -38,13 +41,13 @@ for(const v of views){
  await sess.send("Network.enable");
  await sess.send("Network.setCacheDisabled",{cacheDisabled:true});
  await sess.send("Emulation.setDeviceMetricsOverride",{width:v.width,height:v.height,deviceScaleFactor:v.dsf,mobile:v.mobile});
- await sess.send("Page.navigate",{url:(process.env.BASE?process.env.BASE+"/index.html":"file://"+SITE+"/index.html")});
+ await sess.send("Page.navigate",{url:(process.env.BASE?process.env.BASE+"/"+(LANG?LANG+"/":"")+"index.html":"file://"+SITE+"/"+(LANG?LANG+"/":"")+"index.html")});
  for(let i=0;i<80;i++){const r=await sess.send("Runtime.evaluate",{expression:"document.readyState",returnByValue:true});if(r.result.value==="complete")break;await sleep(100);}
  await sess.send("Runtime.evaluate",{expression:`(async()=>{await document.fonts.ready;${theme==="light"?"document.documentElement.setAttribute('data-theme','light');":""}
    document.querySelector('.header__menu').open=true;await new Promise(r=>setTimeout(r,1200));return 1})()`,awaitPromise:true,returnByValue:true});
  const diag=await sess.send("Runtime.evaluate",{expression:DIAG,returnByValue:true});
  const res=await sess.send("Page.captureScreenshot",{format:"png",fromSurface:true,captureBeyondViewport:false});
- const f=`${OUT}/menu-${theme}-${v.tag}.png`;
+ const f=`${OUT}/menu-${theme}-${v.tag}${SUF}.png`;
  fs.writeFileSync(f,Buffer.from(res.data,"base64"));
  console.log("==",v.tag,theme,diag.result.value);
  await sess.send("Page.close").catch(()=>{});
