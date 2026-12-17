@@ -6,7 +6,7 @@ import base64, json, os, shutil, sys, urllib.request, urllib.error
 OWNER, REPO = 'Mostafaaoucom2', 'sahab-web-technology'
 SRC = '/downloads/sahab-site'
 STAGE = '/downloads/sahab-deploy'
-SKIP_TOP = {'build', 'concepts', 'node_modules', '.git', 'data'}
+SKIP_TOP = {'build', 'concepts', 'node_modules', '.git', 'data', 'db'}
 TOK = open('/tmp/ghtok').read().strip()
 API = f'https://api.github.com/repos/{OWNER}/{REPO}'
 H = {'Authorization': 'Bearer ' + TOK, 'Accept': 'application/vnd.github+json',

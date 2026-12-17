@@ -1,8 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { BRAND, WORK, HOME_SERVICES, VIDEOS, CATS_EN, WORK_EN, VIDEOS_EN, UNITS_EN } from "./data.mjs";
+import { authPages } from "./auth.mjs";
 
-const ROOT = "/downloads/sahab-site";
+const ROOT = process.env.SAHAB_ROOT || "/downloads/sahab-site";
 const SITE = "https://mostafaaoucom2.github.io/sahab-web-technology/";
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "services.json"), "utf8"));
 const CATS = DATA.categories;
@@ -118,11 +119,12 @@ function head(c, o) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'">
 <script>try{if(localStorage.getItem("sahab-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <title>${o.title}</title>
 <meta name="description" content="${o.desc}">
 <meta name="theme-color" content="#FAF4E9">
+${o.noindex ? '<meta name="robots" content="noindex,follow">' : ""}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${o.title}">
 <meta property="og:description" content="${o.desc}">
@@ -186,7 +188,7 @@ function foot(c, waHref, ctaLabel, priceInfo) {
 <div class="footer__brand">${MARK.replace('class="brand__mark"', 'class="brand__mark" style="width:44px;height:44px"')}
 <div class="brand__name" style="margin-top:10px">${c.brand}</div>
 <p>${T.footer.about}</p></div>
-<div><h4>${T.footer.site}</h4><div class="footer__links">${T.nav.map((n) => `<a href="${c.p(n.href)}">${n.label}</a>`).join("")}<a href="${c.p("work.html")}">${T.footer.workLink}</a><a href="${c.p("faq.html")}">${T.footer.faqLink}</a><a href="${c.p("terms.html")}">${T.terms.title}</a></div></div>
+<div><h4>${T.footer.site}</h4><div class="footer__links">${T.nav.map((n) => `<a href="${c.p(n.href)}">${n.label}</a>`).join("")}<a href="${c.p("work.html")}">${T.footer.workLink}</a><a href="${c.p("faq.html")}">${T.footer.faqLink}</a><a href="${c.p("terms.html")}">${T.terms.title}</a><a href="${c.p("login.html")}">${T.auth.footLogin}</a></div></div>
 <div><h4>${T.footer.contact}</h4><div class="footer__links">
 <a href="${c.plain}" target="_blank" rel="noopener">${T.footer.wa} <bdi>${BRAND.waUser}</bdi></a>
 <a href="${c.plain}" target="_blank" rel="noopener">${T.footer.orderLink}</a>
@@ -543,6 +545,7 @@ ${band2(c, `<span class="kicker">${T.order.kicker}</span><h1 class="huge lines">
 <div class="field"><label for="svc">${T.order.svcLabel} <span>${T.order.required}</span></label><select id="svc" required>${opts}</select></div>
 <div class="field" style="margin-top:16px"><label for="need">${T.order.needLabel} <span>${T.order.required}</span></label><textarea id="need" required placeholder="${T.order.needPlaceholder}"></textarea></div>
 <div class="field" style="margin-top:16px"><label for="name">${T.order.nameLabel} <span>${T.order.optional}</span></label><input id="name" type="text" placeholder="${T.order.namePlaceholder}" autocomplete="name"></div>
+<div class="field" style="margin-top:16px"><label for="phone">${T.order.phoneLabel} <span>${T.order.required}</span></label><input id="phone" type="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel" inputmode="tel" required></div>
 <div class="field" style="margin-top:16px"><label for="when">${T.order.whenLabel} <span>${T.order.optional}</span></label><input id="when" type="text" placeholder="${T.order.whenPlaceholder}"></div>
 <p class="wa-note">${T.order.waNote}</p>
 <button class="btn btn--wa btn--block" type="submit" style="margin-top:20px" data-gate="accept" disabled>${WAICON} ${T.order.submit}</button>
@@ -551,6 +554,9 @@ ${band2(c, `<span class="kicker">${T.order.kicker}</span><h1 class="huge lines">
 <p class="tiny muted" style="margin-top:10px;text-align:center">${fill(T.order.fallback, { wa: `<bdi dir="ltr">${BRAND.waUser}</bdi>` })}</p>
 <p class="tiny muted" style="margin-top:6px;text-align:center">${T.order.emailNote} <a href="mailto:${T.order.email}" style="font-weight:700"><bdi dir="ltr">${T.order.email}</bdi></a></p>
 </form>
+<script>window.SAHAB_SUPABASE=${JSON.stringify({url:"https://toqxoobcldvwksmjotus.supabase.co",key:"sb_publishable_GE58Hh7bO_fU0qb2gfAHrw__u0EPD5e"})};</script>
+<script src="${c.a("assets/js/vendor/supabase.js")}" defer></script>
+<script src="${c.a("assets/js/order-save.js")}" defer></script>
 <div class="reveal">
 <div class="summary">
 <div class="summary__row"><span class="muted small">${T.order.sumService}</span><b id="sumName">—</b></div>
@@ -753,6 +759,8 @@ ${band2(c, `<span class="kicker">${C.name}</span><h1 class="huge lines"><span cl
 const ARD = "٠١٢٣٤٥٦٧٨٩";
 const fixDigits = (html) => html.replace(/[٠-٩]/g, (d) => String(ARD.indexOf(d)));
 
+const AUTH = authPages({ head, foot, band2 });
+const NOINDEX_PAGES = new Set(["login.html", "account.html", "admin.html"]);
 const PAGES = [
   ["index.html", homePage],
   ["services.html", servicesPage],
@@ -768,6 +776,9 @@ const PAGES = [
   ["cairo.html", (c) => cityPage(c, "cairo")],
   ["giza.html", (c) => cityPage(c, "giza")],
   ["qalyubia.html", (c) => cityPage(c, "qalyubia")],
+  ["login.html", AUTH.loginPage],
+  ["account.html", AUTH.accountPage],
+  ["admin.html", AUTH.adminPage],
 ];
 
 const written = [];
@@ -799,7 +810,7 @@ fs.writeFileSync(path.join(ROOT, "assets", "js", "catalog.js"),
 const urls = [];
 for (const lang of LANGS) {
   const base = SITE + (lang === "ar" ? "" : "en/");
-  for (const [file] of PAGES) urls.push({ u: base + (file === "index.html" ? "" : file), lang });
+  for (const [file] of PAGES) { if (NOINDEX_PAGES.has(file)) continue; urls.push({ u: base + (file === "index.html" ? "" : file), lang }); }
   for (const s of SERVICES) urls.push({ u: base + "services/" + s.slug + ".html", lang });
 }
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),

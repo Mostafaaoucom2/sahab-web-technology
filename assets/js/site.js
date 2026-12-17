@@ -96,6 +96,7 @@
   var need = document.getElementById("need");
   var name = document.getElementById("name");
   var when = document.getElementById("when");
+  var phone = document.getElementById("phone");
   var sumName = document.getElementById("sumName");
   var sumPrice = document.getElementById("sumPrice");
   var sumTime = document.getElementById("sumTime");
@@ -123,6 +124,7 @@
     var p = picked();
     var lines = [L.waGreeting, L.orderWaIntro + " " + p.label + " — " + p.price, L.orderWaTime + " " + p.time];
     if (name.value.trim()) lines.push(L.orderWaName + " " + name.value.trim());
+    if (phone && phone.value.trim()) lines.push(L.orderWaPhone + " " + phone.value.trim());
     if (when.value.trim()) lines.push(L.orderWaWhen + " " + when.value.trim());
     lines.push("");
     lines.push(L.orderWaDetails);
@@ -161,6 +163,12 @@
       need.focus();
       need.style.borderColor = "#D6533A";
       need.setAttribute("placeholder", L.needError);
+      return;
+    }
+    if (phone && !/^[0-9+\s()-]{8,20}$/.test(phone.value.trim())) {
+      phone.focus();
+      phone.style.borderColor = "#D6533A";
+      phone.setAttribute("placeholder", L.phoneError);
       return;
     }
     var acc = document.getElementById("acceptTerms");

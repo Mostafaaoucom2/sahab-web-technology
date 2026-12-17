@@ -1,0 +1,99 @@
+/* Sahab — shared client for the account pages.
+   The publishable key is public by design: every table is protected by RLS. */
+(function () {
+  var cfg = window.SAHAB_SUPABASE || {};
+  var sb = window.supabase.createClient(cfg.url, cfg.key, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
+  });
+  var L = window.SAHAB_LANG || "ar";
+
+  var STATUS = {
+    new: { ar: "جديد", en: "New" },
+    contacted: { ar: "اتكلمنا", en: "Contacted" },
+    in_progress: { ar: "شغال", en: "In progress" },
+    done: { ar: "خلص", en: "Done" },
+    cancelled: { ar: "ملغي", en: "Cancelled" },
+  };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  function catalog() {
+    var c = window.SAHAB_CATALOG || {};
+    return c[L] || c.ar || {};
+  }
+
+  function serviceName(slug, fallback) {
+    var s = catalog()[slug];
+    return s ? s.name : (fallback || slug || "");
+  }
+
+  function servicePrice(slug) {
+    var s = catalog()[slug];
+    if (!s) return "";
+    var n = Number(s.price || 0).toLocaleString(L === "ar" ? "ar-EG" : "en-US");
+    return (s.from ? (L === "ar" ? "من " : "from ") : "") + n + " " + (L === "ar" ? "ج.م" : "EGP") + (s.unit || "");
+  }
+
+  function statusLabel(s) {
+    var o = STATUS[s] || STATUS.new;
+    return o[L] || o.ar;
+  }
+
+  function fmtDate(iso) {
+    try {
+      var d = new Date(iso);
+      return d.toLocaleString(L === "ar" ? "ar-EG" : "en-GB", {
+        day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
+      });
+    } catch (e) { return iso || ""; }
+  }
+
+  function say(el, text, kind) {
+    if (!el) return;
+    el.textContent = text || "";
+    el.className = "authmsg" + (kind ? " authmsg--" + kind : "");
+  }
+
+  // Human-readable message for the errors Supabase returns.
+  function errorText(err) {
+    var m = (err && (err.message || err.error_description || err.msg)) || "";
+    var map = {
+      "Invalid login credentials": L === "ar" ? "الإيميل أو الباسورد غلط." : "Wrong email or password.",
+      "Email not confirmed": L === "ar" ? "الإيميل مش متفعل." : "Email not confirmed.",
+      "User already registered": L === "ar" ? "الإيميل ده متسجل بالفعل. جرّب تسجيل الدخول." : "This email is already registered.",
+      "Password should be at least 6 characters": L === "ar" ? "الباسورد لازم ٨ حروف على الأقل." : "Password must be at least 8 characters.",
+      "Unable to validate email address: invalid format": L === "ar" ? "صيغة الإيميل غلط." : "That email address is not valid.",
+      "Email rate limit exceeded": L === "ar" ? "محاولات كتير، استنى شوية." : "Too many attempts, wait a bit.",
+    };
+    if (map[m]) return map[m];
+    if (/rate limit/i.test(m)) return L === "ar" ? "محاولات كتير، استنى شوية." : "Too many attempts, wait a bit.";
+    if (/duplicate key|already exists/i.test(m)) return L === "ar" ? "الإيميل ده متسجل بالفعل." : "This email is already registered.";
+    return m || (L === "ar" ? "حصلت مشكلة، جرّب تاني." : "Something went wrong, try again.");
+  }
+
+  window.Sahab = {
+    sb: sb, cfg: cfg, lang: L,
+    esc: esc, serviceName: serviceName, servicePrice: servicePrice,
+    statusLabel: statusLabel, fmtDate: fmtDate, say: say, errorText: errorText,
+    STATUS: STATUS,
+    async session() {
+      var r = await sb.auth.getSession();
+      return r.data ? r.data.session : null;
+    },
+    async profile(id) {
+      var uid = id;
+      if (!uid) { var s = await sb.auth.getSession(); uid = s && s.data && s.data.session && s.data.session.user.id; }
+      if (!uid) return null;
+      var r = await sb.from("profiles").select("id,email,full_name,phone,role").eq("id", uid).maybeSingle();
+      return r.data || null;
+    },
+    async signOut(redirect) {
+      await sb.auth.signOut();
+      location.href = redirect || "index.html";
+    },
+  };
+})();

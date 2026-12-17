@@ -1,0 +1,233 @@
+/* Admin dashboard: every order + live alert + traffic from GoatCounter.
+   Admin-only: the database checks the role, so a normal account sees an empty page. */
+(function () {
+  var S = window.Sahab, sb = S.sb;
+  var guard = document.getElementById("authGuard");
+  var body = document.getElementById("adminBody");
+  var wrap = document.getElementById("adminOrders");
+  var note = document.getElementById("adminNote");
+  var statGrid = document.getElementById("statGrid");
+  var analytics = document.getElementById("analytics");
+  var gcStatus = document.getElementById("gcStatus");
+  var AR = S.lang === "ar";
+
+  var T = AR
+    ? {
+      loading: "بنجيب الطلبات…", empty: "مفيش طلبات بالفلتر ده.", all: "كل الطلبات",
+      total: "كل الطلبات", fresh: "طلبات جديدة", today: "النهاردة", clients: "عملاء مسجلين",
+      client: "العميل", service: "الخدمة", details: "الرسالة", when: "التاريخ", status: "الحالة",
+      phone: "تليفون", email: "إيميل", noName: "بدون اسم", saved: "اتحدثت الحالة.",
+      err: "مش عارف أحفظ، جرّب تاني.", newAlert: "طلب جديد من ",
+      visits: "زيارة", visitors: "زائر", todayV: "زيارات النهاردة", weekV: "آخر ٧ أيام",
+      allV: "إجمالي الزيارات", conv: "الزيارات اللي بقت طلبات", topPages: "أكتر الصفحات زيارة",
+      countries: "الزوار منين", devices: "الأجهزة", noStats: "مفيش بيانات كفاية لسه.",
+      gcOff: "محتاج مفتاح GoatCounter — هيتظبط من الإعدادات.", gcErr: "مش عارف أقرأ إحصائيات GoatCounter.",
+      ratio: "من كل {v} زيارة، {o} طلب",
+    }
+    : {
+      loading: "Loading orders…", empty: "No orders match this filter.", all: "All orders",
+      total: "All orders", fresh: "New orders", today: "Today", clients: "Registered clients",
+      client: "Client", service: "Service", details: "Message", when: "Date", status: "Status",
+      phone: "Phone", email: "Email", noName: "No name", saved: "Status updated.",
+      err: "Could not save, try again.", newAlert: "New order from ",
+      visits: "pageviews", visitors: "visitors", todayV: "Views today", weekV: "Last 7 days",
+      allV: "All-time views", conv: "Visits that became orders", topPages: "Most visited pages",
+      countries: "Where visitors are", devices: "Devices", noStats: "Not enough data yet.",
+      gcOff: "Needs a GoatCounter key in settings.", gcErr: "Could not read GoatCounter stats.",
+      ratio: "{o} orders out of {v} visits",
+    };
+
+  var all = [];
+  var filter = "all";
+  var query = "";
+
+  function card(o) {
+    var p = o.profiles || {};
+    var name = p.full_name || T.noName;
+    return '<article class="ordercard ordercard--admin" data-id="' + S.esc(o.id) + '" data-status="' + S.esc(o.status) + '">' +
+      '<div class="ordercard__top"><b>' + S.esc(S.serviceName(o.service_slug, o.service_name)) + '</b>' +
+      '<span class="badge badge--' + S.esc(o.status) + '">' + S.esc(S.statusLabel(o.status)) + '</span></div>' +
+      '<div class="orderclient">' +
+        '<span><i>' + T.client + '</i><b>' + S.esc(name) + '</b></span>' +
+        '<span><i>' + T.email + '</i><b dir="ltr">' + S.esc(p.email || "—") + '</b></span>' +
+        '<span><i>' + T.phone + '</i><b dir="ltr">' + S.esc(o.phone || p.phone || "—") + '</b></span>' +
+        '<span><i>' + T.when + '</i><b>' + S.esc(S.fmtDate(o.created_at)) + '</b></span>' +
+      '</div>' +
+      '<p class="ordercard__details">' + S.esc(o.details) + '</p>' +
+      (o.deadline ? '<p class="ordercard__meta">' + S.esc(o.deadline) + '</p>' : '') +
+      '<div class="orderacts">' +
+        '<a class="btn btn--wa btn--sm" href="https://wa.me/' + S.esc((o.phone || p.phone || "").replace(/[^0-9]/g, "").replace(/^0/, "20")) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+        '<a class="btn btn--ghost btn--sm" href="mailto:' + S.esc(p.email || "") + '">' + T.email + '</a>' +
+        '<select class="admselect statusSel" data-id="' + S.esc(o.id) + '">' +
+          ["new", "contacted", "in_progress", "done", "cancelled"].map(function (s) {
+            return '<option value="' + s + '"' + (o.status === s ? " selected" : "") + '>' + S.esc(S.statusLabel(s)) + '</option>';
+          }).join("") +
+        '</select>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function render() {
+    var rows = all.filter(function (o) {
+      if (filter !== "all" && o.status !== filter) return false;
+      if (!query) return true;
+      var p = o.profiles || {};
+      var hay = [p.full_name, p.email, o.phone, o.details, S.serviceName(o.service_slug, o.service_name), o.service_slug]
+        .join(" ").toLowerCase();
+      return hay.indexOf(query) !== -1;
+    });
+    wrap.innerHTML = rows.length ? rows.map(card).join("") : '<div class="panel"><p>' + T.empty + '</p></div>';
+    note.textContent = rows.length + " / " + all.length;
+  }
+
+  function stats() {
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var t = all.filter(function (o) { return new Date(o.created_at) >= today; }).length;
+    var fresh = all.filter(function (o) { return o.status === "new"; }).length;
+    var clients = {};
+    all.forEach(function (o) { clients[o.user_id] = 1; });
+    var items = [
+      [T.total, all.length], [T.fresh, fresh], [T.today, t], [T.clients, Object.keys(clients).length],
+    ];
+    statGrid.innerHTML = items.map(function (x) {
+      return '<div class="statcard"><b>' + x[1] + '</b><span>' + x[0] + '</span></div>';
+    }).join("");
+  }
+
+  async function load() {
+    note.textContent = T.loading;
+    var r = await sb.from("orders")
+      .select("id,user_id,service_slug,service_name,details,phone,deadline,status,created_at,profiles(full_name,email,phone)")
+      .order("created_at", { ascending: false })
+      .limit(300);
+    if (r.error) { note.textContent = S.errorText(r.error); return; }
+    all = r.data || [];
+    stats();
+    render();
+  }
+
+  wrap.addEventListener("change", async function (e) {
+    var sel = e.target.closest(".statusSel");
+    if (!sel) return;
+    var id = sel.getAttribute("data-id");
+    var val = sel.value;
+    var r = await sb.from("orders").update({ status: val }).eq("id", id).select("id,status");
+    if (r.error) { note.textContent = T.err; return; }
+    all = all.map(function (o) { return o.id === id ? Object.assign({}, o, { status: val }) : o; });
+    stats(); render();
+    note.textContent = T.saved;
+  });
+
+  document.getElementById("statusFilter").addEventListener("change", function (e) {
+    filter = e.target.value; render();
+  });
+  document.getElementById("orderSearch").addEventListener("input", function (e) {
+    query = e.target.value.trim().toLowerCase(); render();
+  });
+  document.getElementById("refreshBtn").addEventListener("click", function () { load(); analyticsLoad(true); });
+
+  // ---- traffic (GoatCounter) ----
+  function gcGet(token, path, params) {
+    var q = Object.keys(params).map(function (k) { return k + "=" + encodeURIComponent(params[k]); }).join("&");
+    return fetch(S.cfg.gc + "/api/v0/" + path + (q ? "?" + q : ""), {
+      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+    }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); });
+  }
+
+  function dayStr(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function listBlock(title, rows, keyName) {
+    if (!rows || !rows.length) return "";
+    var max = Math.max.apply(null, rows.map(function (r) { return r.count || 0; })) || 1;
+    return '<div class="anblock"><h3>' + title + '</h3><ul>' + rows.slice(0, 8).map(function (r) {
+      var label = r.name || r.title || r.path || r[keyName] || r.id || "—";
+      var pct = Math.round(((r.count || 0) / max) * 100);
+      return '<li><span class="anbar" style="--w:' + pct + '%"></span><b>' + S.esc(label) + '</b><i>' + (r.count || 0) + '</i></li>';
+    }).join("") + "</ul></div>";
+  }
+
+  async function analyticsLoad(force) {
+    gcStatus.textContent = "GoatCounter";
+    analytics.innerHTML = '<p class="tiny muted">' + T.loading + "</p>";
+    var tok = await sb.from("site_secrets").select("key,value").eq("key", "goatcounter_token").maybeSingle();
+    var token = tok.data && tok.data.value;
+    if (!token) {
+      analytics.innerHTML = '<p class="tiny muted">' + T.gcOff + "</p>";
+      gcStatus.textContent = "—";
+      return;
+    }
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var week = new Date(today.getTime() - 6 * 86400000);
+    try {
+      // GoatCounter allows 4 requests/second: ask one at a time.
+      var urls = [
+        ["total", { start: dayStr(today) + "T00:00:00Z", end: dayStr(now) + "T23:59:59Z" }],
+        ["total", { start: dayStr(week) + "T00:00:00Z", end: dayStr(now) + "T23:59:59Z" }],
+        ["total", { start: "2026-01-01T00:00:00Z", end: dayStr(now) + "T23:59:59Z" }],
+        ["hits", { start: dayStr(week) + "T00:00:00Z", end: dayStr(now) + "T23:59:59Z", limit: 10 }],
+        ["locations", { start: dayStr(week) + "T00:00:00Z", end: dayStr(now) + "T23:59:59Z", limit: 8 }],
+        ["browsers", { start: dayStr(week) + "T00:00:00Z", end: dayStr(now) + "T23:59:59Z", limit: 8 }],
+      ];
+      var res = [];
+      for (var i = 0; i < urls.length; i++) {
+        if (i) await new Promise(function (r) { setTimeout(r, 400); });
+        res.push(await gcGet(token, "stats/" + urls[i][0], urls[i][1]));
+      }
+      var n = function (r) { return (r && typeof r.total === "number") ? r.total : 0; };
+      var todayN = n(res[0]), weekN = n(res[1]), allN = n(res[2]);
+      var orderWeek = all.filter(function (o) { return new Date(o.created_at) >= week; }).length;
+      var conv = weekN ? Math.round((orderWeek / weekN) * 100) : 0;
+      var hits = (res[3] && res[3].hits) || [];
+      var locs = (res[4] && res[4].stats) || [];
+      var browsers = (res[5] && res[5].stats) || [];
+
+      analytics.innerHTML =
+        '<div class="statgrid">' +
+          '<div class="statcard"><b>' + todayN + '</b><span>' + T.todayV + '</span></div>' +
+          '<div class="statcard"><b>' + weekN + '</b><span>' + T.weekV + '</span></div>' +
+          '<div class="statcard"><b>' + allN + '</b><span>' + T.allV + '</span></div>' +
+          '<div class="statcard"><b>' + conv + '%</b><span>' + T.conv + '</span></div>' +
+        '</div>' +
+        '<p class="tiny muted">' + T.ratio.replace("{v}", weekN).replace("{o}", orderWeek) + '</p>' +
+        '<div class="angrid">' +
+          listBlock(T.topPages, hits, "path") +
+          listBlock(T.countries, locs, "id") +
+          listBlock(T.devices, browsers, "id") +
+        '</div>' +
+        (todayN + weekN + allN === 0 ? '<p class="tiny muted">' + T.noStats + '</p>' : "");
+      gcStatus.textContent = "GoatCounter ✓";
+    } catch (err) {
+      analytics.innerHTML = '<p class="tiny muted">' + T.gcErr + '</p>';
+      gcStatus.textContent = "—";
+    }
+  }
+
+  (async function () {
+    var session = await S.session();
+    if (!session) { guard.hidden = false; return; }
+    var prof = await S.profile();
+    if (!prof || prof.role !== "admin") { guard.hidden = false; return; }
+    body.hidden = false;
+    await load();
+    analyticsLoad();
+
+    // live alert on a new order (RLS still filters what this user may receive)
+    try {
+      sb.channel("orders-admin")
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "orders" }, function (payload) {
+          var o = payload.new || {};
+          var msg = document.getElementById("liveAlert");
+          if (msg) {
+            msg.textContent = T.newAlert + (o.service_name || o.service_slug || "");
+            msg.hidden = false;
+            setTimeout(function () { msg.hidden = true; }, 12000);
+          }
+          load();
+        })
+        .subscribe();
+    } catch (e) { /* realtime is a bonus; the refresh button still works */ }
+  })();
+})();

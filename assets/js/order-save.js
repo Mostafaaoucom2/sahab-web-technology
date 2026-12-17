@@ -1,0 +1,83 @@
+/* Order page: when the visitor is signed in, the same order is also saved
+   to their account (the WhatsApp button keeps working exactly as before). */
+(function () {
+  var form = document.getElementById("orderForm");
+  if (!form) return;
+  var cfg = window.SAHAB_SUPABASE || {};
+  if (!cfg.url || !window.supabase) return;
+  var sb = window.supabase.createClient(cfg.url, cfg.key, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
+  });
+  var AR = (window.SAHAB_LANG || "ar") === "ar";
+  var T = AR
+    ? { saved: "طلبك اتحفظ في حسابك ✓ هتلاقيه في «طلباتي».", saving: "بنحفظ طلبك في حسابك…",
+        fail: "الطلب مش اتحفظ في حسابك (واتساب شغال عادي).", inAcc: "الطلب ده هيتحفظ في حسابك كمان، وتقدر تتابعه من «طلباتي».",
+        guest: "عندك حساب؟ ", signin: "سجّل دخول", guest2: "عشان طلبك يتحفظ وتتابعه." }
+    : { saved: "Saved to your account ✓ — see it in “My orders”.", saving: "Saving to your account…",
+        fail: "Could not save to your account (WhatsApp still works).", inAcc: "This order is also saved to your account, so you can follow it.",
+        guest: "Have an account? ", signin: "Sign in", guest2: "so your order is saved and you can follow it." };
+
+  var bar = document.createElement("p");
+  bar.className = "wa-note orderbar";
+  form.insertBefore(bar, form.firstChild.nextSibling);
+
+  var session = null;
+  function note(text) { bar.textContent = text || ""; }
+
+  function serviceName(slug) {
+    var c = window.SAHAB_CATALOG || {};
+    var l = c[window.SAHAB_LANG] || c.ar || {};
+    return (l[slug] && l[slug].name) || slug;
+  }
+
+  function nameField() { return document.getElementById("name"); }
+  function phoneField() { return document.getElementById("phone"); }
+  function needField() { return document.getElementById("need"); }
+
+  (async function init() {
+    var r = await sb.auth.getSession();
+    session = r.data ? r.data.session : null;
+    if (!session) {
+      bar.innerHTML = T.guest + '<a href="login.html" style="font-weight:700;text-decoration:underline">' + T.signin + "</a> " + T.guest2;
+      return;
+    }
+    note(T.inAcc);
+    var p = await sb.from("profiles").select("full_name,phone").maybeSingle();
+    if (p.data && p.data.full_name && nameField() && !nameField().value) {
+      nameField().value = p.data.full_name;
+      nameField().dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    if (p.data && p.data.phone && phoneField() && !phoneField().value) {
+      phoneField().value = p.data.phone;
+      phoneField().dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  })();
+
+  var sending = false;
+  form.addEventListener("submit", async function () {
+    if (!session || sending) return;
+    var need = needField();
+    var acc = document.getElementById("acceptTerms");
+    var honey = form.querySelector('input[name="_honey"]');
+    if (!need || !need.value.trim()) return;
+    if (acc && !acc.checked) return;
+    if (honey && honey.value) return;
+
+    var svc = document.getElementById("svc");
+    var slug = svc ? svc.value : "";
+    var phone = (phoneField() && phoneField().value.trim()) || "";
+    if (!phone) return;
+    sending = true;
+    note(T.saving);
+    var res = await sb.from("orders").insert({
+      service_slug: slug,
+      service_name: serviceName(slug),
+      details: need.value.trim(),
+      phone: phone,
+      deadline: (document.getElementById("when") || {}).value || null,
+    }).select("id");
+    sending = false;
+    if (res.error) { note(T.fail); return; }
+    note(T.saved);
+  });
+})();

@@ -348,7 +348,8 @@
     "metaDesc": "Pick the service and describe what you need; the order opens WhatsApp with a ready message carrying the service and the price.",
     "waNote": "Your order goes out on WhatsApp straight away — press send and WhatsApp opens with your message ready. If you close WhatsApp without sending, the form stays as it is and you can try again.",
     "emailNote": "Cannot use WhatsApp? Email us:",
-    "email": "mustafaamer686@gmail.com"
+    "email": "mustafaamer686@gmail.com",
+    "phoneLabel": "Mobile (WhatsApp)"
   },
   "cart": {
     "kicker": "Cart",
@@ -505,7 +506,9 @@
     "docSignDate": "Date: ____ / ____ / ______",
     "docHint": "If a service is priced from a starting figure, the final total is confirmed on WhatsApp before signing.",
     "waIntroPlain": "I would like to ask about your services.",
-    "langOther": "ar"
+    "langOther": "ar",
+    "orderWaPhone": "Phone:",
+    "phoneError": "Enter a valid mobile number (WhatsApp)"
   },
   "faqPage": {
     "kicker": "FAQ",
@@ -515,5 +518,60 @@
     "ctaText": "Send it on WhatsApp, with a same-day reply.",
     "metaTitle": "FAQ — Sahab Web Technology",
     "metaDesc": "Customer questions before ordering: 50% deposit and the rest on delivery, delivery times, free revisions, file ownership, domain and hosting."
+  },
+  "auth": {
+    "kicker": "Your account",
+    "title": "Sign in and follow your orders.",
+    "lead": "One account shows every order you sent, and puts your name and email on each one. Your data stays yours.",
+    "tabsAria": "Sign in or create an account",
+    "tabSignin": "Sign in",
+    "tabSignup": "Create account",
+    "emailLabel": "Email",
+    "passLabel": "Password",
+    "btnSignin": "Sign in",
+    "nameLabel": "Your name",
+    "phoneLabel": "Mobile (WhatsApp)",
+    "passNewLabel": "Choose a password (8+ characters)",
+    "btnSignup": "Create my account",
+    "signupNote": "No email confirmation right now — the account works straight away. Use a real email so we can reply.",
+    "alreadyIn": "You are already signed in.",
+    "goAccount": "My orders",
+    "signOut": "Sign out",
+    "whyTitle": "Why an account?",
+    "why": [
+      "See every order you sent and where it stands.",
+      "Your order reaches us with your name and email.",
+      "Your data is protected: each account sees only its own orders."
+    ],
+    "metaTitle": "Sign in | Sahab Web Technology",
+    "metaDesc": "Sign in to your Sahab Web Technology account and follow your orders.",
+    "accKicker": "My account",
+    "accTitle": "My orders and details.",
+    "accLead": "Every order you sent from the site is here with its status and date. You can also update your name or phone.",
+    "guardText": "Sign in first to see your orders.",
+    "guardBtn": "Sign in",
+    "profileTitle": "My details",
+    "saveProfile": "Save details",
+    "ordersTitle": "My orders",
+    "newOrder": "Order a service",
+    "accMetaTitle": "My account | Sahab Web Technology",
+    "accMetaDesc": "Your orders and details at Sahab Web Technology.",
+    "admKicker": "Admin",
+    "admTitle": "The orders board.",
+    "admLead": "Every order from the site lands here with the client's name, email, phone, service, message and date — plus a live alert when a new one arrives.",
+    "admGuard": "This page is for the admin only. Sign in with the admin account.",
+    "allStatuses": "All statuses",
+    "stNew": "New",
+    "stContacted": "Contacted",
+    "stProgress": "In progress",
+    "stDone": "Done",
+    "stCancelled": "Cancelled",
+    "searchPlaceholder": "Search name, email or service…",
+    "refresh": "Refresh",
+    "analyticsTitle": "Site visitors",
+    "analyticsLoading": "Loading stats…",
+    "admMetaTitle": "Orders board | Sahab",
+    "admMetaDesc": "Manage Sahab orders.",
+    "footLogin": "My account"
   }
 }
