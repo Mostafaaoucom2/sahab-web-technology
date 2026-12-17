@@ -391,4 +391,18 @@
   var printBtn = document.getElementById("printDoc");
   if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
   renderAgreement();
+
+  // ---- video cards: tap to play, muted first ----
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest("[data-play]") : null;
+    if (!b) return;
+    var v = document.getElementById(b.getAttribute("data-play"));
+    if (!v) return;
+    if (!v.getAttribute("src")) v.setAttribute("src", v.getAttribute("data-src"));
+    v.muted = true;
+    v.controls = true;
+    var p = v.play();
+    if (p && p.then) p.then(function () { b.classList.add("is-hidden"); }).catch(function () { b.classList.remove("is-hidden"); });
+    else b.classList.add("is-hidden");
+  });
 })();
