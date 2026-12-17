@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>نموذج الحركة — سحاب ويب تكنولوجي</title>
+<meta name="description" content="صفحة نموذج داخلية بتوضح لغة الحركة على الموقع. مش جزء من الموقع المنشور.">
+<link rel="preload" href="assets/fonts/almarai-ar-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/almarai.css">
+<style>
+@font-face{font-family:'Tajawal';font-weight:400;font-display:swap;src:url(assets/fonts/tajawal-arabic-400.woff2) format('woff2')}
+@font-face{font-family:'Tajawal';font-weight:700;font-display:swap;src:url(assets/fonts/tajawal-arabic-700.woff2) format('woff2')}
+:root{
+  --navy:#0B1829; --navy-2:#122A45; --coral:#FF6B4A; --coral-2:#FF8A6B;
+  --cream:#FAF4E9; --sand:#F1E6D2; --teal-1:#07292E; --teal-2:#0B3F41;
+  --text:#E7EDF6; --text-2:#A9B8CC;
+  --fs-hero:clamp(2.25rem,6.2vw,4.25rem);
+  --fs-huge:clamp(2.6rem,9vw,7rem);
+  --fs-h2:clamp(1.85rem,4.2vw,2.9rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--navy);color:var(--text);font-family:'Tajawal',system-ui,sans-serif;font-size:17px;line-height:1.76;overflow-x:hidden}
+h1,h2,h3{font-family:'Almarai','Tajawal',sans-serif;font-weight:800;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.kicker{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--coral-2);margin-bottom:14px}
+
+/* --- hero --- */
+.hero{min-height:100svh;display:grid;align-items:center;padding-block:90px 60px;background:
+  radial-gradient(60% 55% at 78% 18%,rgba(255,107,74,.20),transparent 60%),
+  radial-gradient(50% 45% at 15% 80%,rgba(11,63,65,.65),transparent 62%),var(--navy)}
+.hero__in{display:grid;gap:44px;align-items:center}
+@media(min-width:960px){.hero__in{grid-template-columns:minmax(0,1fr) 300px;gap:64px}}
+.h1{font-size:var(--fs-hero);line-height:1.12;letter-spacing:-1.6px}
+.accent{color:var(--coral)}
+.lead{color:var(--text-2);margin:22px 0 0;max-width:46ch}
+.hero__cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;will-change:transform}
+.btn--coral{background:var(--coral);color:#1A0F0B;box-shadow:0 18px 40px -18px rgba(255,107,74,.8)}
+.btn--ghost{border-color:rgba(255,255,255,.22);color:#fff}
+
+/* masked lines */
+.ln{display:block;overflow:hidden;padding-block:.04em}
+.ln>span{display:block;translate:0 110%;animation:lineUp .95s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i,0) * 95ms)}
+@keyframes lineUp{to{translate:0 0}}
+
+/* clip reveal for the image */
+.shot{margin:0;position:relative}
+.shot__frame{position:relative;overflow:hidden;border-radius:30px;background:linear-gradient(160deg,#2A3B57,#131C2B);border:1px solid rgba(255,255,255,.14);padding:8px;clip-path:inset(0 0 100% 0);animation:clipIn 1.1s cubic-bezier(.16,1,.3,1) .35s forwards}
+.shot__frame img{display:block;width:100%;height:auto;border-radius:23px;scale:1.1;animation:settle 1.5s cubic-bezier(.16,1,.3,1) .35s forwards}
+@keyframes clipIn{to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{to{scale:1}}
+.shot figcaption{margin-top:12px;font-size:13px;color:var(--text-2);text-align:center}
+
+/* --- oversized line --- */
+.huge{background:var(--teal-1);padding-block:clamp(70px,11vw,140px);border-block:1px solid rgba(255,255,255,.08)}
+.huge p{font-family:'Almarai',sans-serif;font-weight:800;font-size:var(--fs-huge);line-height:.98;letter-spacing:-3px;margin:0;color:#fff;max-width:15ch}
+.huge p em{font-style:normal;color:#5CE0AE}
+.huge small{display:block;margin-top:26px;font-size:14px;color:#9FB3C6;max-width:44ch}
+
+/* --- pinned --- */
+.pin{background:var(--sand);color:#0E1E36;padding-block:0}
+.pin__in{display:grid;gap:0}
+@media(min-width:900px){.pin__in{grid-template-columns:1fr 1fr;gap:70px;align-items:start;padding-block:0}}
+.pin__media{position:relative;will-change:transform;padding-top:14vh}
+.pin__media .phone{width:100%;max-width:300px;margin-inline:auto;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(14,30,54,.6);border:1px solid rgba(14,30,54,.12)}
+.pin__media img{display:block;width:100%;height:auto}
+.pin__steps{padding-block:14vh}
+.pin__step{min-height:64vh;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.pin__step b{font-size:12.5px;letter-spacing:.1em;color:#B4442B}
+.pin__step h3{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.25;color:#0E1E36}
+.pin__step p{margin:0;color:#4A5A72;max-width:42ch}
+
+/* --- cards with clip reveal --- */
+.cards{background:var(--navy-2);padding-block:clamp(70px,10vw,120px)}
+.cards__grid{display:grid;gap:18px;margin-top:34px}
+@media(min-width:760px){.cards__grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:26px;transition:transform .35s cubic-bezier(.2,.7,.3,1),background-color .3s}
+.card:hover{transform:translateY(-6px);background:rgba(255,255,255,.08)}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{margin:0;font-size:14px;color:var(--text-2)}
+
+.reveal{opacity:0;translate:0 22px;transition:opacity .6s ease,translate .8s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;translate:0 0}
+.reveal.d1{transition-delay:.09s}.reveal.d2{transition-delay:.18s}.reveal.d3{transition-delay:.27s}
+
+.cursor{position:fixed;top:0;left:0;width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(255,255,255,.65);pointer-events:none;z-index:9998;translate:-50% -50%;transition:width .22s,height .22s,background-color .22s;mix-blend-mode:difference}
+.cursor.hot{width:56px;height:56px;background-color:rgba(255,255,255,.2)}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+.note{position:fixed;inset-block-end:16px;inset-inline-start:16px;z-index:9997;background:rgba(11,24,41,.9);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;font-size:11.5px;color:#9FB3C6}
+@media (prefers-reduced-motion:reduce){
+  .ln>span{translate:0 0;animation:none}
+  .shot__frame{clip-path:none;animation:none}
+  .shot__frame img{scale:1;animation:none}
+  .reveal{opacity:1;translate:0 0}
+  .cursor,.note{display:none}
+  .card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<main id="smooth">
+  <section class="hero"><div class="wrap"><div class="hero__in">
+    <div>
+      <span class="kicker">سحاب ويب تكنولوجي — نموذج الحركة</span>
+      <h1 class="h1">
+        <span class="ln"><span style="--i:0">بيني متجرك</span></span>
+        <span class="ln"><span style="--i:1">أو موقعك</span></span>
+        <span class="ln"><span style="--i:2"><span class="accent">من غير مفاجآت</span> في السعر.</span></span>
+      </h1>
+      <p class="lead">١٨ خدمة بسعر معلن، اتفاقية قبل ما نبدأ، والملفات والكود ملكك بعد آخر دفعة.</p>
+      <div class="hero__cta">
+        <a class="btn btn--coral magnet" href="#pin">شوف الحركة</a>
+        <a class="btn btn--ghost magnet" href="#cards">الخدمات</a>
+      </div>
+    </div>
+    <figure class="shot">
+      <div class="shot__frame"><img src="assets/img/work/lavon-phone.webp" alt="صفحة متجر LAVON على الموبايل" width="720" height="1558"></div>
+      <figcaption>LAVON — متجر فضة شغال على النت دلوقتي</figcaption>
+    </figure>
+  </div></div></section>
+
+  <section class="huge"><div class="wrap">
+    <p class="reveal">سعر معلن <em>من الأول</em>، وتسليم في معاده.</p>
+    <small class="reveal d1">مفيش رقم بيتغير بعد ما تدفع، ومفيش بند بيظهر في الآخر.</small>
+  </div></section>
+
+  <section class="pin" id="pin"><div class="wrap"><div class="pin__in">
+    <div class="pin__media"><div class="phone"><img src="assets/img/work/lavon-phone.webp" alt="متجر LAVON" width="720" height="1558"></div></div>
+    <div class="pin__steps">
+      <div class="pin__step"><b>٠١ — البداية</b><h3>بنكتب السعر والاتفاقية قبل أي شغل.</h3><p>الخدمة، اللي داخل واللي مش داخل، وعدد المراجعات، كله مكتوب قبل ما نبدأ.</p></div>
+      <div class="pin__step"><b>٠٢ — التنفيذ</b><h3>بتشوف الشغل وهو بيتعمل، مش بعد ما يخلص.</h3><p>نسخة تجريبية على لينك تشوفها من موبايلك في أي وقت.</p></div>
+      <div class="pin__step"><b>٠٣ — التسليم</b><h3>الملفات والكود ملكك بعد آخر دفعة.</h3><p>مش بنحتفظ بحاجة، ومفيش اشتراك شهري مخفي.</p></div>
+    </div>
+  </div></div></section>
+
+  <section class="cards" id="cards"><div class="wrap">
+    <h2 style="font-size:var(--fs-h2);letter-spacing:-1.1px" class="reveal">الشغل اللي بنعمله</h2>
+    <div class="cards__grid">
+      <article class="card reveal d1"><h3>متجر كامل</h3><p>منتجات وأقسام وسلة ولوحة إدارة للطلبات.</p></article>
+      <article class="card reveal d2"><h3>موقع تعريفي</h3><p>خمس صفحات بتشرح الخدمة وتوصل للطلب.</p></article>
+      <article class="card reveal d3"><h3>هوية بصرية</h3><p>لوجو وألوان وخطوط وملفات جاهزة للطباعة.</p></article>
+    </div>
+  </div></section>
+</main>
+<div class="note" id="note">نموذج حركة — noindex</div>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var wrap=document.getElementById('smooth');
+  var pin=document.querySelector('.pin'), media=document.querySelector('.pin__media');
+
+  /* reveal */
+  var items=document.querySelectorAll('.reveal');
+  if(reduce||!('IntersectionObserver' in window)){ for(var i=0;i<items.length;i++) items[i].classList.add('in'); }
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.14});
+    for(var j=0;j<items.length;j++) io.observe(items[j]);
+  }
+
+  /* pointer ring + magnetic buttons */
+  if(fine&&!reduce){
+    var ring=document.createElement('div');ring.className='cursor';document.body.appendChild(ring);
+    var x=innerWidth/2,y=innerHeight/2,tx=x,ty=y;
+    addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;},{passive:true});
+    document.addEventListener('pointerover',function(e){ring.classList.toggle('hot',!!e.target.closest('a,button,.card'));},{passive:true});
+    (function loop(){x+=(tx-x)*0.2;y+=(ty-y)*0.2;ring.style.transform='translate3d('+x+'px,'+y+'px,0)';requestAnimationFrame(loop);})();
+    document.querySelectorAll('.magnet').forEach(function(b){
+      b.addEventListener('pointermove',function(e){
+        var r=b.getBoundingClientRect();
+        var dx=(e.clientX-(r.left+r.width/2))/r.width, dy=(e.clientY-(r.top+r.height/2))/r.height;
+        b.style.transform='translate3d('+(dx*10).toFixed(2)+'px,'+(dy*8).toFixed(2)+'px,0) scale(1.02)';
+      });
+      b.addEventListener('pointerleave',function(){b.style.transform='';});
+    });
+  }
+
+  /* inertia scroll (fine pointer only) + pinned media */
+  var inertia=fine&&!reduce;
+  if(inertia){
+    wrap.style.position='fixed';wrap.style.insetBlockStart='0';wrap.style.insetInlineStart='0';wrap.style.width='100%';
+    var setH=function(){document.body.style.height=wrap.scrollHeight+'px';};
+    setH(); addEventListener('resize',setH,{passive:true}); addEventListener('load',setH);
+  }
+  var cur=0;
+  function frame(){
+    var target=window.scrollY||window.pageYOffset||0;
+    if(inertia){ cur+=(target-cur)*0.12; if(Math.abs(target-cur)<0.2)cur=target; wrap.style.transform='translate3d(0,'+(-cur).toFixed(2)+'px,0)'; }
+    if(pin&&media&&window.innerWidth>=900){
+      var r=pin.getBoundingClientRect();
+      var span=pin.offsetHeight-window.innerHeight;
+      var prog=Math.min(Math.max(-r.top,0),Math.max(span,0));
+      media.style.transform='translate3d(0,'+prog.toFixed(1)+'px,0)';
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
