@@ -842,3 +842,8 @@ a.header__cta{margin-inline-start:0}
 .dcard--stat{text-align:center;display:flex;flex-direction:column;justify-content:center}
 .dcard--stat .dl{justify-content:center;margin-top:10px}
 .dcard--stat small{opacity:.6}
+@media (max-width:759px){
+  .dcard--stat{order:3;grid-column:1 / -1;min-height:auto;padding:16px 18px}
+  .dcard--stat b{font-size:34px;margin-top:4px}
+  .dcard--stat .dl{margin-top:4px}
+}
