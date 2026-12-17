@@ -292,4 +292,15 @@
     });
     renderCart();
   }
+
+  // ---- GoatCounter events: orders and cart adds ----
+  function gcEvent(path, title) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title, event: true }); } catch (e) {}
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href^="https://wa.me"]') : null;
+    if (a) gcEvent("order-click", "ضغط زرار الطلب على واتساب");
+    var add = ev.target.closest ? ev.target.closest("[data-add]") : null;
+    if (add) gcEvent("add-to-cart", "أضاف خدمة للسلة");
+  }, true);
 })();
