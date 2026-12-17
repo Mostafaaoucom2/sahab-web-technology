@@ -773,3 +773,18 @@ a.card{display:block;color:inherit}
 [data-theme="light"] .vid{background:#fff;border-color:rgba(14,30,54,.1)}
 [data-theme="light"] .vid figcaption b{color:#0E1E36}
 [data-theme="light"] .vid figcaption span{color:#5B6A81}
+
+/* ---- language switch ---- */
+.lang-btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 13px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:13px;font-weight:800;letter-spacing:.2px;text-decoration:none;flex:0 0 auto;transition:background .15s,color .15s,border-color .15s}
+.lang-btn:hover{background:rgba(255,255,255,.13);color:#fff}
+[data-theme="light"] .lang-btn{background:#fff;border-color:rgba(14,30,54,.18);color:#0E1E36}
+[data-theme="light"] .lang-btn:hover{background:#F1EADF}
+.lang-btn--panel{display:flex;justify-content:center;width:100%;margin-top:2px}
+/* ---- LTR (English) adjustments ---- */
+[dir="ltr"] .i-arrow{transform:scaleX(-1)}
+
+/* breadcrumb: current page must stay readable on the dark hero */
+.crumb__now{color:var(--cream)}
+[data-theme="light"] .crumb__now{color:#0E1E36}
+[dir="ltr"] .doc__table th,[dir="ltr"] .doc__table td{text-align:left}
+[dir="ltr"] .doc__table--sum td:last-child{text-align:right}

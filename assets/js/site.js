@@ -1,4 +1,12 @@
 (function () {
+  var L = window.SAHAB_I18N || {};
+  var LANG = window.SAHAB_LANG || "ar";
+  function T(k, vars) {
+    var str = L[k] === undefined ? "" : String(L[k]);
+    if (vars) str = str.replace(/\{(\w+)\}/g, function (m, x) { return vars[x] === undefined ? m : vars[x]; });
+    return str;
+  }
+  function numFmt(n) { return LANG === "ar" ? String(n) : Number(n).toLocaleString("en-US"); }
   // reveal on scroll
   var els = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
@@ -54,7 +62,7 @@
         r.hidden = !ok;
         if (ok) shown++;
       });
-      countEl.textContent = shown ? shown + " خدمة" : "مفيش نتايج";
+      countEl.textContent = shown ? T("countOne", { n: shown }) : L.noResults;
       empty.hidden = shown > 0;
       clearBtn.hidden = !input.value;
     }
@@ -93,8 +101,8 @@
     var from = o.getAttribute("data-from") === "1";
     return {
       label: o.getAttribute("data-name") || o.textContent.split(" \u2014 ")[0],
-      price: (from ? "من " : "") + num + " ج.م" + unit,
-      priceAr: (from ? "من " : "") + num + " ج.م" + unit,
+      price: (from ? L.from : "") + numFmt(num) + " " + L.currency + unit,
+      priceAr: (from ? L.from : "") + numFmt(num) + " " + L.currency + unit,
       num: num,
       time: o.getAttribute("data-time") || ""
     };
@@ -102,11 +110,11 @@
 
   function message() {
     var p = picked();
-    var lines = ["السلام عليكم سحاب", "عايز أطلب: " + p.label + " — " + p.price, "المدة المعلنة: " + p.time];
-    if (name.value.trim()) lines.push("الاسم: " + name.value.trim());
-    if (when.value.trim()) lines.push("محتاج يخلص: " + when.value.trim());
+    var lines = [L.waGreeting, L.orderWaIntro + " " + p.label + " — " + p.price, L.orderWaTime + " " + p.time];
+    if (name.value.trim()) lines.push(L.orderWaName + " " + name.value.trim());
+    if (when.value.trim()) lines.push(L.orderWaWhen + " " + when.value.trim());
     lines.push("");
-    lines.push("التفاصيل:");
+    lines.push(L.orderWaDetails);
     lines.push(need.value.trim() || "…");
     return lines.join("\n");
   }
@@ -114,10 +122,10 @@
   function acceptLine() {
     var a = document.getElementById("acceptTerms");
     if (!a || !a.checked) return "";
-    var nm = (name && name.value.trim()) ? name.value.trim() : "بدون اسم";
+    var nm = (name && name.value.trim()) ? name.value.trim() : L.noName;
     var d = new Date();
     var stamp = d.toLocaleDateString("en-GB") + " " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-    return "\nالموافقة على شروط الخدمة: تمت — " + nm + " — " + stamp;
+    return "\n" + T("acceptLine", { name: nm, stamp: stamp });
   }
 
   function render() {
@@ -141,7 +149,7 @@
     if (!need.value.trim()) {
       need.focus();
       need.style.borderColor = "#D6533A";
-      need.setAttribute("placeholder", "اكتب احتياجك الأول عشان الطلب يبقى واضح");
+      need.setAttribute("placeholder", L.needError);
       return;
     }
     var acc = document.getElementById("acceptTerms");
@@ -173,9 +181,9 @@
         }).catch(function () {});
       } catch (err) {}
     }
-    btn.textContent = "اتفتح واتساب — ابعت الرسالة هناك";
+    btn.textContent = L.btnOpened;
     setTimeout(function () {
-      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.4 1.3-1.94 1.35-.54.05-1.03.24-3.5-.73-2.98-1.17-4.85-4.25-5-4.45-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.14 1.02-2.43.27-.29.58-.37.78-.37.2 0 .39.002.56.01.18.008.42-.068.66.5.24.57.83 2.02.9 2.17.07.15.12.32.02.51-.1.2-.34.5-.5.68-.16.18-.24.26-.11.5.13.24.6 1.03 1.29 1.66.88.82 1.62 1.07 1.86 1.19.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.6-.18 1.28Z"/></svg> افتح واتساب وابعت الطلب';
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.4 1.3-1.94 1.35-.54.05-1.03.24-3.5-.73-2.98-1.17-4.85-4.25-5-4.45-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.14 1.02-2.43.27-.29.58-.37.78-.37.2 0 .39.002.56.01.18.008.42-.068.66.5.24.57.83 2.02.9 2.17.07.15.12.32.02.51-.1.2-.34.5-.5.68-.16.18-.24.26-.11.5.13.24.6 1.03 1.29 1.66.88.82 1.62 1.07 1.86 1.19.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.6-.18 1.28Z"/></svg> ' + L.btnDefault;
     }, 4000);
   });
   }
@@ -229,8 +237,9 @@
   });
 
   // ---- cart (localStorage, no backend) ----
-  var CAT = window.SAHAB_CATALOG || [];
-  function catOf(slug) { for (var i = 0; i < CAT.length; i++) if (CAT[i].slug === slug) return CAT[i]; return null; }
+  var ALLCAT = window.SAHAB_CATALOG || {};
+  var CAT = ALLCAT[LANG] || ALLCAT.ar || {};
+  function catOf(slug) { return CAT[slug] || null; }
   function readCart() { try { var c = JSON.parse(localStorage.getItem("sahab-cart") || "{}"); return (c && typeof c === "object") ? c : {}; } catch (e) { return {}; } }
   function writeCart(c) { try { localStorage.setItem("sahab-cart", JSON.stringify(c)); } catch (e) {} paintBadge(); }
   function cartQty(c) { var n = 0; for (var k in c) n += c[k]; return n; }
@@ -239,7 +248,7 @@
     var b = document.getElementById("cartCount");
     if (b) { b.textContent = n; b.setAttribute("data-n", n); b.style.display = n ? "grid" : "none"; }
   }
-  function money(n) { return n.toLocaleString("en-US") + " ج.م"; }
+  function money(n) { return numFmt(n) + " " + L.currency; }
   document.addEventListener("click", function (ev) {
     var t = ev.target.closest ? ev.target.closest("[data-add]") : null;
     if (!t) return;
@@ -251,7 +260,7 @@
     c[slug] = it.from ? 1 : (c[slug] || 0) + 1;
     writeCart(c);
     var lbl = t.querySelector("span");
-    if (lbl) { var old = lbl.textContent; lbl.textContent = "اتضافت ✓"; setTimeout(function () { lbl.textContent = old; }, 1400); }
+    if (lbl) { var old = lbl.textContent; lbl.textContent = T("added"); setTimeout(function () { lbl.textContent = old; }, 1400); }
     else { t.classList.add("is-added"); setTimeout(function () { t.classList.remove("is-added"); }, 1200); }
   });
   paintBadge();
@@ -279,16 +288,16 @@
         var row = document.createElement("div");
         row.className = "cart-row";
         row.innerHTML =
-          '<div class="cart-row__main"><b>' + it.name + '</b><span class="tiny muted">' + (it.from ? "من " : "") + it.price.toLocaleString("en-US") + " ج.م" + (it.unit ? " " + it.unit : "") + '</span></div>' +
-          '<div class="cart-qty"><button type="button" data-q="-1" data-s="' + k + '" aria-label="قلل">−</button><span>' + q + '</span><button type="button" data-q="1" data-s="' + k + '" aria-label="زوّد">+</button></div>' +
-          '<div class="cart-row__line">' + (it.from ? "من " : "") + line.toLocaleString("en-US") + " ج.م</div>" +
-          '<button class="cart-row__del" type="button" data-del="' + k + '" aria-label="شيل من السلة">×</button>';
+          '<div class="cart-row__main"><b>' + it.name + '</b><span class="tiny muted">' + (it.from ? L.from : "") + numFmt(it.price) + " " + L.currency + (it.unit ? " " + it.unit : "") + '</span></div>' +
+          '<div class="cart-qty"><button type="button" data-q="-1" data-s="' + k + '" aria-label="' + L.decrease + '">−</button><span>' + q + '</span><button type="button" data-q="1" data-s="' + k + '" aria-label="' + L.increase + '">+</button></div>' +
+          '<div class="cart-row__line">' + (it.from ? L.from : "") + numFmt(line) + " " + L.currency + '</div>' +
+          '<button class="cart-row__del" type="button" data-del="' + k + '" aria-label="' + L.remove + '">×</button>';
         cartList.appendChild(row);
-        lines.push(q + "× " + it.name + " — " + (it.from ? "من " : "") + line.toLocaleString("en-US") + " ج.م");
+        lines.push(q + "× " + it.name + " — " + (it.from ? L.from : "") + numFmt(line) + " " + L.currency);
       });
-      cartTotal.textContent = (anyFrom ? "من " : "") + total.toLocaleString("en-US") + " ج.م";
-      cartNote.textContent = anyFrom ? "في خدمة سعرها بيبدأ من رقم، فالإجمالي النهائي بيتأكد على واتساب." : "السعر النهائي بيتثبت على واتساب قبل بدء الشغل.";
-      var msg = "السلام عليكم سحاب\nعايز أطلب:\n" + lines.join("\n") + "\nالإجمالي: " + (anyFrom ? "من " : "") + total.toLocaleString("en-US") + " ج.م";
+      cartTotal.textContent = (anyFrom ? L.from : "") + numFmt(total) + " " + L.currency;
+      cartNote.textContent = anyFrom ? L.cartNoteFrom : L.cartNoteFixed;
+      var msg = L.waGreeting + "\n" + L.cartWaIntro + "\n" + lines.join("\n") + "\n" + L.cartWaTotal + " " + (anyFrom ? L.from : "") + numFmt(total) + " " + L.currency;
       cartOrder.href = "https://wa.me/201101329027?text=" + encodeURIComponent(msg);
     }
     cartList.addEventListener("click", function (ev) {
@@ -312,9 +321,9 @@
   }
   document.addEventListener("click", function (ev) {
     var a = ev.target.closest ? ev.target.closest('a[href^="https://wa.me"]') : null;
-    if (a) gcEvent("order-click", "ضغط زرار الطلب على واتساب");
+    if (a) gcEvent("order-click", L.gcOrder || "order");
     var add = ev.target.closest ? ev.target.closest("[data-add]") : null;
-    if (add) gcEvent("add-to-cart", "أضاف خدمة للسلة");
+    if (add) gcEvent("add-to-cart", L.gcAdd || "add");
   }, true);
 
   // ---- terms acceptance gating (order page + cart) ----
@@ -347,7 +356,7 @@
     var keys = Object.keys(c).filter(function (k) { return catOf(k) && c[k] > 0; });
     var hint = document.getElementById("docHint");
     if (!keys.length) {
-      docEl.innerHTML = '<p class="doc__loading">السلة فاضية، فمفيش حاجة نعمل منها اتفاقية. اختار الخدمات الأول.</p>';
+      docEl.innerHTML = '<p class="doc__loading">' + L.cartEmptyDoc + '</p>';
       if (hint) hint.textContent = "";
       return;
     }
@@ -356,35 +365,35 @@
       var it = catOf(k), q = c[k], line = it.price * q;
       total += line; if (it.from) anyFrom = true;
       if (it.delivery && times.indexOf(it.delivery) < 0) times.push(it.delivery);
-      rows += "<tr><td>" + it.name + "</td><td>" + q + "</td><td>" + it.price.toLocaleString("en-US") + " ج.م" + (it.unit ? " " + it.unit : "") + "</td><td>" + (it.from ? "من " : "") + line.toLocaleString("en-US") + " ج.م</td><td>" + (it.delivery || "—") + "</td></tr>";
+      rows += "<tr><td>" + it.name + "</td><td>" + q + "</td><td>" + numFmt(it.price) + " " + L.currency + (it.unit ? " " + it.unit : "") + "</td><td>" + (it.from ? L.from : "") + numFmt(line) + " " + L.currency + "</td><td>" + (it.delivery || "—") + "</td></tr>";
     });
     var deposit = Math.round(total / 2), balance = total - deposit;
     var nm = (document.getElementById("clientName") || {}).value || "";
     var today = new Date().toLocaleDateString("en-GB");
     docEl.innerHTML =
-      '<div class="doc__title">اتفاقية تنفيذ خدمات</div>' +
-      '<p class="doc__meta">التاريخ: ' + today + ' — رقم مرجعي: SAHAB-' + Date.now().toString().slice(-6) + '</p>' +
-      '<h2>الأطراف</h2>' +
-      '<p><b>مقدم الخدمة:</b> سحاب ويب تكنولوجي — التواصل على واتساب: <bdi dir="ltr">+20 101 329 3027</bdi>.</p>' +
-      '<p><b>العميل:</b> ' + (nm ? nm : "____________________") + '</p>' +
-      '<p><b>الرقم القومي / السجل التجاري للعميل:</b> ____________________ (يتكتب عند التوقيع)</p>' +
-      '<p><b>عنوان العميل:</b> ____________________ (يتكتب عند التوقيع)</p>' +
-      '<h2>الخدمات المتفق عليها</h2>' +
-      '<table class="doc__table"><thead><tr><th>الخدمة</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th>مدة التسليم</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<h2>الحساب</h2>' +
+      '<div class="doc__title">' + L.docTitle + '</div>' +
+      '<p class="doc__meta">' + T("docDate", { date: today, ref: "SAHAB-" + Date.now().toString().slice(-6) }) + '</p>' +
+      '<h2>' + L.docParties + '</h2>' +
+      '<p><b>' + L.docProvider + '</b> ' + L.docProviderVal + ' <bdi dir="ltr">+20 101 329 3027</bdi>.</p>' +
+      '<p><b>' + L.docClient + '</b> ' + (nm ? nm : "____________________") + '</p>' +
+      '<p><b>' + L.docClientId + '</b> ____________________ ' + L.docWriteOnSign + '</p>' +
+      '<p><b>' + L.docClientAddr + '</b> ____________________ ' + L.docWriteOnSign + '</p>' +
+      '<h2>' + L.docServices + '</h2>' +
+      '<table class="doc__table"><thead><tr><th>' + L.docColService + '</th><th>' + L.docColQty + '</th><th>' + L.docColUnit + '</th><th>' + L.docColTotal + '</th><th>' + L.docColDelivery + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<h2>' + L.docAccount + '</h2>' +
       '<table class="doc__table doc__table--sum"><tbody>' +
-      '<tr><td>الإجمالي</td><td>' + (anyFrom ? "من " : "") + total.toLocaleString("en-US") + ' ج.م</td></tr>' +
-      '<tr><td>المقدم (50%) قبل بدء الشغل</td><td>' + (anyFrom ? "من " : "") + deposit.toLocaleString("en-US") + ' ج.م</td></tr>' +
-      '<tr><td>الباقي (50%) عند التسليم</td><td>' + (anyFrom ? "من " : "") + balance.toLocaleString("en-US") + ' ج.م</td></tr>' +
+      '<tr><td>' + L.docTotal + '</td><td>' + (anyFrom ? L.from : "") + numFmt(total) + ' ' + L.currency + '</td></tr>' +
+      '<tr><td>' + L.docDeposit + '</td><td>' + (anyFrom ? L.from : "") + numFmt(deposit) + ' ' + L.currency + '</td></tr>' +
+      '<tr><td>' + L.docBalance + '</td><td>' + (anyFrom ? L.from : "") + numFmt(balance) + ' ' + L.currency + '</td></tr>' +
       '</tbody></table>' +
-      '<h2>مدة التسليم</h2><p>المدد المكتوبة في الجدول فوق هي المدد المتفق عليها لكل خدمة، وتبدأ من استلام المحتوى المطلوب من العميل (نصوص، صور، بيانات).</p>' +
-      '<h2>التعديلات</h2><p>تعديل واحد مجاني لكل خدمة بعد أول نسخة. أي تعديلات إضافية أو تغيير في الاتجاه بعد الاتفاق بيتكلف، والسعر بيتقال قبل التنفيذ.</p>' +
-      '<h2>الدفع</h2><p>فودافون كاش · إنستاباي · اتصالات كاش. الأسعار بالجنيه المصري. مفيش دفع أونلاين على الموقع.</p>' +
-      '<h2>الإلغاء</h2><p>لو ألغى العميل بعد بدء الشغل، بيتحسب الشغل اللي اتعمل لحد وقت الإلغاء، والمقدم بيتخصم منه.</p>' +
-      '<h2>الملكية</h2><p>الملفات والكود بيبقوا ملك العميل بعد سداد كامل المبلغ.</p>' +
-      '<h2>الشروط الكاملة</h2><p>الشروط المنشورة على صفحة «شروط الخدمة» في الموقع جزء من الاتفاقية دي.</p>' +
-      '<div class="doc__sign"><div><span>توقيع العميل</span><i></i><span>التاريخ: ____ / ____ / ______</span></div><div><span>عن سحاب ويب تكنولوجي</span><i></i><span>التاريخ: ____ / ____ / ______</span></div></div>';
-    if (hint) hint.textContent = "لو الخدمة سعرها «من»، الإجمالي النهائي بيتأكد على واتساب قبل التوقيع.";
+      '<h2>' + L.docDeliveryTitle + '</h2><p>' + L.docDeliveryBody + '</p>' +
+      '<h2>' + L.docEditsTitle + '</h2><p>' + L.docEditsBody + '</p>' +
+      '<h2>' + L.docPayTitle + '</h2><p>' + L.docPayBody + '</p>' +
+      '<h2>' + L.docCancelTitle + '</h2><p>' + L.docCancelBody + '</p>' +
+      '<h2>' + L.docOwnTitle + '</h2><p>' + L.docOwnBody + '</p>' +
+      '<h2>' + L.docFullTitle + '</h2><p>' + L.docFullBody + '</p>' +
+      '<div class="doc__sign"><div><span>' + L.docSignClient + '</span><i></i><span>' + L.docSignDate + '</span></div><div><span>' + L.docSignUs + '</span><i></i><span>' + L.docSignDate + '</span></div></div>';
+    if (hint) hint.textContent = L.docHint;
   }
   var clientInput = document.getElementById("clientName");
   if (clientInput) clientInput.addEventListener("input", renderAgreement);
