@@ -111,18 +111,29 @@
     return lines.join("\n");
   }
 
+  function acceptLine() {
+    var a = document.getElementById("acceptTerms");
+    if (!a || !a.checked) return "";
+    var nm = (name && name.value.trim()) ? name.value.trim() : "بدون اسم";
+    var d = new Date();
+    var stamp = d.toLocaleDateString("en-GB") + " " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    return "\nالموافقة على شروط الخدمة: تمت — " + nm + " — " + stamp;
+  }
+
   function render() {
     var p = picked();
     sumName.textContent = p.label;
     sumPrice.textContent = p.priceAr;
     sumTime.textContent = p.time;
-    preview.textContent = message();
+    preview.textContent = message() + acceptLine();
   }
 
   [svc, need, name, when].forEach(function (el) {
     el.addEventListener("input", render);
     el.addEventListener("change", render);
   });
+  var accEl = document.getElementById("acceptTerms");
+  if (accEl) accEl.addEventListener("change", render);
   render();
 
   form.addEventListener("submit", function (e) {
@@ -133,7 +144,9 @@
       need.setAttribute("placeholder", "اكتب احتياجك الأول عشان الطلب يبقى واضح");
       return;
     }
-    window.open(WA + encodeURIComponent(message()), "_blank", "noopener");
+    var acc = document.getElementById("acceptTerms");
+    if (acc && !acc.checked) return;
+    window.open(WA + encodeURIComponent(message() + acceptLine()), "_blank", "noopener");
 
     // نسخة على الإيميل (بتبعت في الخلفية — لو الخدمة مش متفعلة، الواتساب بيفضل شغال)
     var endpoint = form.getAttribute("data-endpoint");
@@ -303,4 +316,79 @@
     var add = ev.target.closest ? ev.target.closest("[data-add]") : null;
     if (add) gcEvent("add-to-cart", "أضاف خدمة للسلة");
   }, true);
+
+  // ---- terms acceptance gating (order page + cart) ----
+  var acceptBox = document.getElementById("acceptTerms");
+  if (acceptBox) {
+    var gated = [].slice.call(document.querySelectorAll('[data-gate="accept"]'));
+    function gate() {
+      var ok = acceptBox.checked;
+      gated.forEach(function (el) {
+        if (el.tagName === "A") {
+          if (!el.getAttribute("data-href")) el.setAttribute("data-href", el.getAttribute("href") || "");
+          if (ok) el.setAttribute("href", el.getAttribute("data-href"));
+          else el.removeAttribute("href");
+        } else { el.disabled = !ok; }
+        el.classList.toggle("is-gated", !ok);
+      });
+      var ca = document.getElementById("cartAccept");
+      if (ca) ca.hidden = false;
+      renderAgreement();
+    }
+    acceptBox.addEventListener("change", gate);
+    gate();
+  }
+
+  // ---- agreement from the cart ----
+  var docEl = document.getElementById("doc");
+  function renderAgreement() {
+    if (!docEl) return;
+    var c = readCart();
+    var keys = Object.keys(c).filter(function (k) { return catOf(k) && c[k] > 0; });
+    var hint = document.getElementById("docHint");
+    if (!keys.length) {
+      docEl.innerHTML = '<p class="doc__loading">السلة فاضية، فمفيش حاجة نعمل منها اتفاقية. اختار الخدمات الأول.</p>';
+      if (hint) hint.textContent = "";
+      return;
+    }
+    var rows = "", total = 0, anyFrom = false, times = [];
+    keys.forEach(function (k) {
+      var it = catOf(k), q = c[k], line = it.price * q;
+      total += line; if (it.from) anyFrom = true;
+      if (it.delivery && times.indexOf(it.delivery) < 0) times.push(it.delivery);
+      rows += "<tr><td>" + it.name + "</td><td>" + q + "</td><td>" + it.price.toLocaleString("en-US") + " ج.م" + (it.unit ? " " + it.unit : "") + "</td><td>" + (it.from ? "من " : "") + line.toLocaleString("en-US") + " ج.م</td></tr>";
+    });
+    var deposit = Math.round(total / 2), balance = total - deposit;
+    var nm = (document.getElementById("clientName") || {}).value || "";
+    var today = new Date().toLocaleDateString("en-GB");
+    docEl.innerHTML =
+      '<div class="doc__title">اتفاقية تنفيذ خدمات</div>' +
+      '<p class="doc__meta">التاريخ: ' + today + ' — رقم مرجعي: SAHAB-' + Date.now().toString().slice(-6) + '</p>' +
+      '<h2>الأطراف</h2>' +
+      '<p><b>مقدم الخدمة:</b> سحاب ويب تكنولوجي — التواصل على واتساب: +20 101 329 3027.</p>' +
+      '<p><b>العميل:</b> ' + (nm ? nm : "____________________") + '</p>' +
+      '<p><b>الرقم القومي / السجل التجاري للعميل:</b> ____________________ (يتكتب عند التوقيع)</p>' +
+      '<p><b>عنوان العميل:</b> ____________________ (يتكتب عند التوقيع)</p>' +
+      '<h2>الخدمات المتفق عليها</h2>' +
+      '<table class="doc__table"><thead><tr><th>الخدمة</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<h2>الحساب</h2>' +
+      '<table class="doc__table doc__table--sum"><tbody>' +
+      '<tr><td>الإجمالي</td><td>' + (anyFrom ? "من " : "") + total.toLocaleString("en-US") + ' ج.م</td></tr>' +
+      '<tr><td>المقدم (50%) قبل بدء الشغل</td><td>' + (anyFrom ? "من " : "") + deposit.toLocaleString("en-US") + ' ج.م</td></tr>' +
+      '<tr><td>الباقي (50%) عند التسليم</td><td>' + (anyFrom ? "من " : "") + balance.toLocaleString("en-US") + ' ج.م</td></tr>' +
+      '</tbody></table>' +
+      '<h2>مدة التسليم</h2><p>' + (times.length ? times.join(" — ") : "تتفق على واتساب") + '. المدة بتبدأ من استلام المحتوى المطلوب من العميل (نصوص، صور، بيانات).</p>' +
+      '<h2>التعديلات</h2><p>تعديل واحد مجاني لكل خدمة بعد أول نسخة. أي تعديلات إضافية أو تغيير في الاتجاه بعد الاتفاق بيتكلف، والسعر بيتقال قبل التنفيذ.</p>' +
+      '<h2>الدفع</h2><p>فودافون كاش · إنستاباي · اتصالات كاش. الأسعار بالجنيه المصري. مفيش دفع أونلاين على الموقع.</p>' +
+      '<h2>الإلغاء</h2><p>لو ألغى العميل بعد بدء الشغل، بيتحسب الشغل اللي اتعمل لحد وقت الإلغاء، والمقدم بيتخصم منه.</p>' +
+      '<h2>الملكية</h2><p>الملفات والكود بيبقوا ملك العميل بعد سداد كامل المبلغ.</p>' +
+      '<h2>الشروط الكاملة</h2><p>الشروط المنشورة على صفحة «شروط الخدمة» في الموقع جزء من الاتفاقية دي.</p>' +
+      '<div class="doc__sign"><div><span>توقيع العميل</span><i></i><span>التاريخ: ____ / ____ / ______</span></div><div><span>عن سحاب ويب تكنولوجي</span><i></i><span>التاريخ: ____ / ____ / ______</span></div></div>';
+    if (hint) hint.textContent = "لو الخدمة سعرها «من»، الإجمالي النهائي بيتأكد على واتساب قبل التوقيع.";
+  }
+  var clientInput = document.getElementById("clientName");
+  if (clientInput) clientInput.addEventListener("input", renderAgreement);
+  var printBtn = document.getElementById("printDoc");
+  if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+  renderAgreement();
 })();
