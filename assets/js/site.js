@@ -167,31 +167,6 @@
     if (acc && !acc.checked) return;
     window.open(WA + encodeURIComponent(message() + acceptLine()), "_blank", "noopener");
 
-    // نسخة على الإيميل (بتبعت في الخلفية — لو الخدمة مش متفعلة، الواتساب بيفضل شغال)
-    var endpoint = form.getAttribute("data-endpoint");
-    if (endpoint) {
-      try {
-        var p = picked();
-        var payload = {
-          "الخدمة": p.label,
-          "السعر": p.price,
-          "المدة": p.time,
-          "الاسم": (name.value.trim() || "—"),
-          "محتاج يخلص": (when.value.trim() || "—"),
-          "التفاصيل": need.value.trim(),
-          "رقم التواصل": "على واتساب",
-          "_subject": "طلب جديد من موقع سحاب — " + p.label,
-          "_template": "table",
-          "_captcha": "false"
-        };
-        fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(payload),
-          keepalive: true
-        }).catch(function () {});
-      } catch (err) {}
-    }
     btn.textContent = L.btnOpened;
     setTimeout(function () {
       btn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.4 1.3-1.94 1.35-.54.05-1.03.24-3.5-.73-2.98-1.17-4.85-4.25-5-4.45-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.14 1.02-2.43.27-.29.58-.37.78-.37.2 0 .39.002.56.01.18.008.42-.068.66.5.24.57.83 2.02.9 2.17.07.15.12.32.02.51-.1.2-.34.5-.5.68-.16.18-.24.26-.11.5.13.24.6 1.03 1.29 1.66.88.82 1.62 1.07 1.86 1.19.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.6-.18 1.28Z"/></svg> ' + L.btnDefault;
