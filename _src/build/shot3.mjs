@@ -20,7 +20,7 @@ for(const p of pages){for(const v of views){
  const sess=await connect(ver.webSocketDebuggerUrl.replace(/\/devtools\/browser\/.*/,"/devtools/page/"+targetId));
  await sess.send("Page.enable");
  await sess.send("Emulation.setDeviceMetricsOverride",{width:v.width,height:v.height,deviceScaleFactor:v.dsf,mobile:v.mobile});
- await sess.send("Page.navigate",{url:"file://"+SITE+"/preview/"+p+".html"});
+ await sess.send("Page.navigate",{url:(process.env.BASE?process.env.BASE+"/preview/"+p+".html":"file://"+SITE+"/preview/"+p+".html")});
  for(let i=0;i<80;i++){const r=await sess.send("Runtime.evaluate",{expression:"document.readyState",returnByValue:true});if(r.result.value==="complete")break;await sleep(100);}
  const diag=await sess.send("Runtime.evaluate",{expression:"(async()=>{await document.fonts.ready;await new Promise(r=>setTimeout(r,1400));const c=document.querySelector('canvas');let gl='none';try{gl=c?(c.getContext('webgl')?'webgl':'2d-or-null'):'no-canvas'}catch(e){gl='err'}return JSON.stringify({gl,scrollH:document.documentElement.scrollHeight,vh:innerHeight})})()",awaitPromise:true,returnByValue:true});
  const res=await sess.send("Page.captureScreenshot",{format:"png",fromSurface:true,captureBeyondViewport:false});
