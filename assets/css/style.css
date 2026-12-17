@@ -1082,3 +1082,30 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[
   .svc-list .svc:nth-child(1){grid-column:span 2;min-height:220px}
   .svc-list .svc:nth-child(1) .svc__price{font-size:2.5rem}
 }
+
+/* ---------- identity: display face + one fixed scale ---------- */
+:root{--fs-hero:clamp(2.125rem,5.2vw,3.5rem);--fs-h2:clamp(1.75rem,3.6vw,2.25rem);--fs-body:17px}
+h1,h2,h3,.h1,.h2,.band h2{font-family:'Almarai','Tajawal',system-ui,sans-serif;font-weight:800}
+.h1,.svc-hero h1{font-size:var(--fs-hero);line-height:1.2;letter-spacing:-1.2px}
+.h2,.band h2{font-size:var(--fs-h2);line-height:1.32;letter-spacing:-.8px}
+body{font-size:var(--fs-body);line-height:1.76}
+.lead{font-size:clamp(1rem,2.2vw,1.125rem);line-height:1.8}
+@media(max-width:559px){:root{--fs-h2:clamp(1.6rem,6.4vw,1.9rem)}.h1{letter-spacing:-.8px}}
+
+/* ---------- motion: entrance, hover, page in ---------- */
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body{animation:pageIn .4s ease both}
+.reveal{transform:translateY(12px)}
+.work,.svc,.pstep,.bento__t,.vcard{transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s ease,border-color .3s ease}
+.work:hover,.svc:hover,.pstep:hover,.bento__t:hover{transform:translateY(-4px)}
+.work__img{transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.work:hover .work__img{transform:scale(1.03)}
+.svc__price{transition:transform .3s ease}
+.svc:hover .svc__price{transform:scale(1.04)}
+.btn{transition:transform .18s ease,background-color .2s ease,box-shadow .2s ease,border-color .2s ease}
+.btn:active{transform:translateY(1px) scale(.995)}
+@media (prefers-reduced-motion:reduce){
+  body{animation:none}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
