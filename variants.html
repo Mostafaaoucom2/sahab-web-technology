@@ -50,7 +50,8 @@ a{color:inherit}
 .v2__in{position:relative;z-index:2}
 /* entrance: 36-cell curtain dissolving from the centre outward, opacity only */
 .v2__veil{position:absolute;inset:0;z-index:4;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);pointer-events:none}
-.v2__veil i{display:block;background:var(--teal);opacity:1;animation:veilOut .44s ease forwards;animation-delay:calc(var(--d) * 1ms)}
+.v2__veil i{display:block;background:var(--teal);opacity:0}
+.v2.in .v2__veil i{opacity:1;animation:veilOut .44s ease forwards;animation-delay:calc(var(--d) * 1ms)}
 @keyframes veilOut{to{opacity:0}}
 .v2__cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
 .v2c{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px;
@@ -204,6 +205,9 @@ a{color:inherit}
   if(!reduce){
     addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(parallax); } },{passive:true});
     parallax();
+    if(v2&&'IntersectionObserver' in window){
+      new IntersectionObserver(function(es,ob){es.forEach(function(en){if(en.isIntersecting){v2.classList.add('in');ob.disconnect();}});},{threshold:.25}).observe(v2);
+    }
   }
 
   if(!fine||reduce) return;
