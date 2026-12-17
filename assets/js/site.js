@@ -195,4 +195,101 @@
     hs.addEventListener("input", hfilter);
     if (hclear) hclear.addEventListener("click", function () { hs.value = ""; hfilter(); hs.focus(); });
   }
+
+  // ---- theme toggle ----
+  var root = document.documentElement;
+  function paintTheme(on) {
+    if (on) root.setAttribute("data-theme", "light"); else root.removeAttribute("data-theme");
+    [document.getElementById("themeToggle"), document.getElementById("themeTogglePanel")].forEach(function (b) {
+      if (b) b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  paintTheme(root.getAttribute("data-theme") === "light");
+  ["themeToggle", "themeTogglePanel"].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (!b) return;
+    b.addEventListener("click", function () {
+      var on = root.getAttribute("data-theme") !== "light";
+      paintTheme(on);
+      try { localStorage.setItem("sahab-theme", on ? "light" : "dark"); } catch (e) {}
+    });
+  });
+
+  // ---- cart (localStorage, no backend) ----
+  var CAT = window.SAHAB_CATALOG || [];
+  function catOf(slug) { for (var i = 0; i < CAT.length; i++) if (CAT[i].slug === slug) return CAT[i]; return null; }
+  function readCart() { try { var c = JSON.parse(localStorage.getItem("sahab-cart") || "{}"); return (c && typeof c === "object") ? c : {}; } catch (e) { return {}; } }
+  function writeCart(c) { try { localStorage.setItem("sahab-cart", JSON.stringify(c)); } catch (e) {} paintBadge(); }
+  function cartQty(c) { var n = 0; for (var k in c) n += c[k]; return n; }
+  function paintBadge() {
+    var n = cartQty(readCart());
+    var b = document.getElementById("cartCount");
+    if (b) { b.textContent = n; b.setAttribute("data-n", n); b.style.display = n ? "grid" : "none"; }
+  }
+  function money(n) { return n.toLocaleString("en-US") + " ج.م"; }
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest ? ev.target.closest("[data-add]") : null;
+    if (!t) return;
+    ev.preventDefault();
+    var slug = t.getAttribute("data-add");
+    var it = catOf(slug);
+    if (!it) return;
+    var c = readCart();
+    c[slug] = it.from ? 1 : (c[slug] || 0) + 1;
+    writeCart(c);
+    var lbl = t.querySelector("span");
+    if (lbl) { var old = lbl.textContent; lbl.textContent = "اتضافت ✓"; setTimeout(function () { lbl.textContent = old; }, 1400); }
+    else { t.classList.add("is-added"); setTimeout(function () { t.classList.remove("is-added"); }, 1200); }
+  });
+  paintBadge();
+
+  // cart page
+  var cartList = document.getElementById("cartList");
+  if (cartList) {
+    var cartEmpty = document.getElementById("cartEmpty");
+    var cartFoot = document.getElementById("cartFoot");
+    var cartTotal = document.getElementById("cartTotal");
+    var cartNote = document.getElementById("cartNote");
+    var cartOrder = document.getElementById("cartOrder");
+    function renderCart() {
+      var c = readCart();
+      var keys = Object.keys(c).filter(function (k) { return catOf(k) && c[k] > 0; });
+      cartList.innerHTML = "";
+      if (!keys.length) { cartEmpty.hidden = false; cartFoot.hidden = true; cartList.hidden = true; return; }
+      cartList.hidden = false; cartEmpty.hidden = true; cartFoot.hidden = false;
+      var total = 0, anyFrom = false, lines = [];
+      keys.forEach(function (k) {
+        var it = catOf(k), q = c[k];
+        var line = it.price * q;
+        total += line;
+        if (it.from) anyFrom = true;
+        var row = document.createElement("div");
+        row.className = "cart-row";
+        row.innerHTML =
+          '<div class="cart-row__main"><b>' + it.name + '</b><span class="tiny muted">' + (it.from ? "من " : "") + it.price.toLocaleString("en-US") + " ج.م" + (it.unit ? " " + it.unit : "") + '</span></div>' +
+          '<div class="cart-qty"><button type="button" data-q="-1" data-s="' + k + '" aria-label="قلل">−</button><span>' + q + '</span><button type="button" data-q="1" data-s="' + k + '" aria-label="زوّد">+</button></div>' +
+          '<div class="cart-row__line">' + (it.from ? "من " : "") + line.toLocaleString("en-US") + " ج.م</div>" +
+          '<button class="cart-row__del" type="button" data-del="' + k + '" aria-label="شيل من السلة">×</button>';
+        cartList.appendChild(row);
+        lines.push(q + "× " + it.name + " — " + (it.from ? "من " : "") + line.toLocaleString("en-US") + " ج.م");
+      });
+      cartTotal.textContent = (anyFrom ? "من " : "") + total.toLocaleString("en-US") + " ج.م";
+      cartNote.textContent = anyFrom ? "في خدمة سعرها بيبدأ من رقم، فالإجمالي النهائي بيتأكد على واتساب." : "السعر النهائي بيتثبت على واتساب قبل بدء الشغل.";
+      var msg = "السلام عليكم سحاب\nعايز أطلب:\n" + lines.join("\n") + "\nالإجمالي: " + (anyFrom ? "من " : "") + total.toLocaleString("en-US") + " ج.م";
+      cartOrder.href = "https://wa.me/201101329027?text=" + encodeURIComponent(msg);
+    }
+    cartList.addEventListener("click", function (ev) {
+      var t = ev.target.closest ? ev.target.closest("[data-q],[data-del]") : null;
+      if (!t) return;
+      var c = readCart();
+      if (t.hasAttribute("data-del")) { delete c[t.getAttribute("data-del")]; }
+      else {
+        var slug = t.getAttribute("data-s"), d = parseInt(t.getAttribute("data-q"), 10);
+        var it = catOf(slug);
+        c[slug] = Math.max(1, Math.min(it && it.from ? 1 : 99, (c[slug] || 1) + d));
+      }
+      writeCart(c); renderCart();
+    });
+    renderCart();
+  }
 })();
