@@ -545,3 +545,5 @@ a.card{display:block;color:inherit}
   .stats span{font-size:10.5px;line-height:1.5}
   .stats div{padding:14px 6px}
 }
+.offer-tag{display:inline-block;margin-top:10px;font-size:10.5px;font-weight:900;letter-spacing:.4px;padding:4px 10px;border-radius:999px;background:rgba(238,106,76,.16);border:1px solid rgba(238,106,76,.42);color:#B8422A}
+.payline--tight{margin-top:12px;font-size:12.5px;padding:12px 14px}
