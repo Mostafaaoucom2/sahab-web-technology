@@ -1022,3 +1022,34 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[
   .trustrow{gap:6px}
   .trustrow li{padding:8px 12px;font-size:12px}
 }
+
+/* hero proof: text + real phone shot */
+.heroProof{display:grid;gap:26px}
+.heroProof .hero__lead{margin:16px 0 0;max-width:44ch;margin-inline:auto}
+.heroProof .hero__actions{justify-content:center}
+.heroProof .kicker{display:inline-block;margin-bottom:10px}
+@media(min-width:960px){
+ .heroProof{grid-template-columns:minmax(0,1fr) 290px;gap:48px;align-items:center}
+ .heroProof__text{text-align:start}
+ .heroProof .hero__lead{margin-inline:0}
+ .heroProof .hero__actions{justify-content:flex-start}
+}
+.phoneShot{margin:0;display:grid;justify-items:center;gap:12px;position:relative}
+.phoneShot__tag{font-size:11px;font-weight:800;letter-spacing:.04em;padding:5px 11px;border-radius:999px;background:rgba(52,211,153,.14);color:#5CE0AE;border:1px solid rgba(52,211,153,.35)}
+[data-theme="light"] .phoneShot__tag{background:rgba(16,120,84,.10);color:#0E6E4C;border-color:rgba(16,120,84,.28)}
+.phoneShot__frame{display:block;width:100%;max-width:272px;padding:8px;border-radius:30px;background:linear-gradient(160deg,#2A3B57,#131C2B);border:1px solid rgba(255,255,255,.14);box-shadow:0 26px 60px -28px rgba(0,0,0,.75);transition:transform .35s ease, box-shadow .35s ease}
+.phoneShot__frame img{display:block;width:100%;height:auto;border-radius:23px}
+.phoneShot__frame:hover,.phoneShot__frame:focus-visible{transform:translateY(-3px) scale(1.012);box-shadow:0 32px 70px -28px rgba(0,0,0,.8)}
+[data-theme="light"] .phoneShot__frame{background:linear-gradient(160deg,#E7ECF4,#C9D3E2);border-color:rgba(14,30,54,.16);box-shadow:0 24px 50px -26px rgba(14,30,54,.45)}
+.phoneShot figcaption{display:grid;gap:6px;justify-items:center;text-align:center;font-size:13px;color:#B9C6D8;max-width:272px}
+[data-theme="light"] .phoneShot figcaption{color:#44536B}
+.phoneShot figcaption a{font-weight:800;color:var(--coral-2);text-decoration:none}
+.phoneShot figcaption a:hover{text-decoration:underline}
+.trustrow li.trustrow--link{padding:0}
+.trustrow li.trustrow--link a{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;color:inherit;text-decoration:none;border-radius:999px}
+.trustrow li.trustrow--link a:hover{text-decoration:underline}
+@media(max-width:559px){
+ .phoneShot__frame{max-width:238px}
+ .phoneShot figcaption{font-size:12px}
+}
+@media print{.phoneShot{display:none!important}}
