@@ -46,7 +46,7 @@
   function fmtDate(iso) {
     try {
       var d = new Date(iso);
-      return d.toLocaleString(L === "ar" ? "ar-EG" : "en-GB", {
+      return d.toLocaleString(L === "ar" ? "ar-EG-u-nu-latn" : "en-GB", {
         day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
       });
     } catch (e) { return iso || ""; }
