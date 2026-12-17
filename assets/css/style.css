@@ -1273,3 +1273,4 @@ body{animation:pageIn .4s ease both}
 [data-theme="light"] .section--teal .card__go{color:#FFB9A6!important}
 [data-theme="light"] .bento>.card:first-child .card__go{color:#A8381F!important}
 [data-theme="light"] .pricebox .tiny{color:#55606F!important}
+[data-theme="light"] .bento__wide .card__go,[data-theme="light"] .bento__wide .card__foot span{color:#FFB9A6!important}
