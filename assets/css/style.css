@@ -1053,3 +1053,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[
  .phoneShot figcaption{font-size:12px}
 }
 @media print{.phoneShot{display:none!important}}
+.phoneShot figcaption a{display:inline-flex;align-items:center;gap:6px}
+.phoneShot figcaption a svg{width:14px;height:14px;flex:0 0 auto}
