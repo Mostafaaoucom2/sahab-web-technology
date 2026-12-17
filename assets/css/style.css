@@ -1286,3 +1286,12 @@ body{animation:pageIn .4s ease both}
 /* dark mode: the card link on navy tiles needs a step up */
 .card__go{color:#F07A5E}
 [data-theme="light"] .card__go{color:#A8381F!important}
+/* --- card link contrast: deterministic, last word --- */
+/* light surfaces (cream / white) in BOTH themes */
+.bento__wide .card__go,.bento__wide b,.bento__wide strong{color:#A8381F!important}
+/* dark bento tile stays dark in both themes */
+.bento>.card:first-child .card__go{color:#FFB9A6!important}
+/* generic card link in light theme */
+[data-theme="light"] .card__go{color:#A8381F!important}
+[data-theme="light"] .bento>.card:first-child .card__go{color:#FFB9A6!important}
+[data-theme="light"] .section--teal .card__go{color:#FFB9A6!important}
