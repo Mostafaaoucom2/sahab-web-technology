@@ -1295,3 +1295,9 @@ body{animation:pageIn .4s ease both}
 [data-theme="light"] .card__go{color:#A8381F!important}
 [data-theme="light"] .bento>.card:first-child .card__go{color:#FFB9A6!important}
 [data-theme="light"] .section--teal .card__go{color:#FFB9A6!important}
+/* --- card link contrast: final --- */
+.bento>.card:first-child .card__go{color:#FFB9A6!important}
+[data-theme="light"] .bento>.card:first-child .card__go{color:#A8381F!important}
+.bento .card b{color:#FFB9A6!important}
+[data-theme="light"] .bento .card b{color:#A8381F!important}
+.bento__wide .card__go,.bento__wide b{color:#A8381F!important}
