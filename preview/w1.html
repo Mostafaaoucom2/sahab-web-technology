@@ -102,7 +102,7 @@ footer .note{margin-inline-start:auto;opacity:.72}
    </div>
   </div>
  </main>
- <div class="band" aria-hidden="true"><div class="band__t" id="band"></div></div>
+ <div class="band" aria-hidden="true"><div class="band__t" id="band"><span>مواقع<b></b></span><span>متاجر إلكترونية<b></b></span><span>برمجة<b></b></span><span>صفحات هبوط<b></b></span><span>سرعة<b></b></span><span>متابعة بعد التسليم<b></b></span><span>لوحات تحكم<b></b></span></div></div>
  <footer>
   <span><span class="dot"></span>رد في نفس اليوم</span>
   <span>فودافون كاش · إنستاباي · اتصالات كاش</span>
@@ -111,9 +111,7 @@ footer .note{margin-inline-start:auto;opacity:.72}
  </footer>
 </div>
 <script>
-(function(){var w=['مواقع','متاجر إلكترونية','برمجة','صفحات هبوط','سرعة','متابعة بعد التسليم','لوحات تحكم'],h='';
-for(var r=0;r<2;r++){for(var i=0;i<w.length;i++){h+='<span>'+w[i]+'<b></b></span>';}}
-document.getElementById('band').innerHTML=h;})();
+(function(){var b=document.getElementById('band');if(b)b.innerHTML=b.innerHTML+b.innerHTML;})();
 </script>
 </body>
 </html>
