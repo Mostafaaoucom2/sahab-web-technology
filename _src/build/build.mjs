@@ -10,7 +10,7 @@ const CATS = DATA.categories;
 const SERVICES = DATA.services;
 const EN_SVC = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "services.en.json"), "utf8")).en;
 const LANGS = ["ar", "en"];
-const ASSET_V = (() => { try { const s = fs.statSync(path.join(ROOT, "assets", "css", "style.css")); return String(Math.floor(s.mtimeMs / 1000)); } catch (e) { return "1"; } })();
+const ASSET_V = (() => { try { const m = ["style.css", "account.css"].map((f) => fs.statSync(path.join(ROOT, "assets", "css", f)).mtimeMs); return String(Math.floor(Math.max(...m) / 1000)); } catch (e) { return "1"; } })();
 const T_ = {};
 for (const l of LANGS) T_[l] = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "locales", l + ".json"), "utf8"));
 
@@ -149,7 +149,7 @@ ${o.noindex ? '<meta name="robots" content="noindex,follow">' : ""}
 <link rel="stylesheet" href="${c.a("assets/fonts/almarai.css")}">
 <link rel="stylesheet" href="${c.a("assets/fonts/tajawal.css")}">
 <link rel="stylesheet" href="${c.a("assets/css/style.css")}?v=${ASSET_V}">
-<script data-goatcounter="https://sahab-web.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+${o.noGC ? "" : '<script data-goatcounter="https://sahab-web.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'}
 ${o.jsonld ? `<script type="application/ld+json">${JSON.stringify({ ...o.jsonld, inLanguage: c.htmlLang })}</script>` : ""}
 </head><body>
 <div class="ld" id="ld" aria-hidden="true"><span class="ld__w">${[...(c.lang === "ar" ? BRAND.name : "Sahab")].map((ch) => `<i>${ch}</i>`).join("")}</span></div>
@@ -300,25 +300,25 @@ function homePage(c) {
   const heroServices = HOME_SERVICES.map(svcOf);
   const n = SERVICES.length;
   const body = `
-<section class="v2hero" id="hero">
-<div class="v2hero__fx" aria-hidden="true"><i class="b1" data-speed="0.07"></i><i class="b2" data-speed="0.13"></i></div>
-<div class="v2hero__chips" aria-hidden="true">${T.home.trustPay.split("·").map((x, i) => `<i class="ch" data-speed="${[0.12, 0.21, 0.08][i] || 0.1}" style="${["inset-inline-end:5%;inset-block-start:19%", "inset-inline-end:13%;inset-block-start:36%", "inset-inline-start:7%;inset-block-start:81%"][i] || ""}">${x.trim()}</i>`).join("")}</div>
-<div class="v2hero__veil" aria-hidden="true">${VEIL}</div>
-<div class="wrap v2hero__in">
-<div class="v2hero__top"><span>${c.brand}</span><span>${n} ${T.home.stat1}</span></div>
-<div class="v2hero__mid">
-<h1 class="huge lines"><span class="ln"><span style="--i:0">${T.home.title1}</span></span><span class="ln"><span style="--i:1"><span class="accent">${T.home.titleAccent}</span> ${T.home.title2}</span></span></h1>
-<p class="lead v2hero__lead">${T.home.lead}</p>
-<div class="v2hero__actions"><a class="btn btn--coral" href="${c.p("order.html")}">${T.home.cta1}</a><a class="btn btn--ghost" href="${c.p("services.html")}">${T.home.cta2} ${ARROW}</a></div>
+<section class="whero" id="hero">
+<div class="whero__stage" aria-hidden="true"><canvas id="heroShader"></canvas></div>
+<div class="whero__vig" aria-hidden="true"></div>
+<div class="whero__fade" aria-hidden="true"></div>
+<div class="whero__grain" aria-hidden="true"></div>
+<div class="whero__in">
+<h1 class="huge lines">${(T.home.heroLines || [T.home.title1, "*" + T.home.titleAccent + "*", T.home.title2]).map((l, i) => `<span class="ln"><span style="--i:${i}">${l.replace(/\*([^*]+)\*/g, '<span class="accent">$1</span>')}</span></span>`).join("")}</h1>
+<p class="lead whero__lead">${T.home.lead}</p>
+<div class="whero__actions"><a class="btn btn--coral" href="${c.p("order.html")}">${T.home.cta1}</a><a class="btn btn--ghost" href="${c.p("services.html")}">${T.home.cta2} ${ARROW}</a></div>
 <div class="v2hero__cards">${["web", "store", "brand"].map((id, i) => {
   const cat = CATS.find((x) => x.id === id) || { id, title: id, note: "" };
   const t = c.lang === "ar" ? cat.title : CATS_EN[id] || cat.title;
   const note = c.lang === "ar" ? cat.note : CAT_NOTE_EN[id] || "";
   return `<a class="v2c" style="--i:${i}" href="${c.p("services.html")}"><b>${t}</b><span>${note}</span></a>`;
 }).join("")}</div>
-</div>
 <div class="v2hero__foot"><span>${T.home.sameDay}</span><a href="${WORK[0].link}" target="_blank" rel="noopener">${T.home.shotCap}</a></div>
-</div></section>
+</div>
+<script src="${c.a("assets/js/hero-shader.js")}?v=${ASSET_V}" defer></script>
+</section>
 
 <section class="homeband"><div class="wrap"><div class="stats reveal">
 <div><b>${n}</b><span>${T.home.stat1}</span></div>
@@ -759,7 +759,7 @@ ${band2(c, `<span class="kicker">${C.name}</span><h1 class="huge lines"><span cl
 const ARD = "٠١٢٣٤٥٦٧٨٩";
 const fixDigits = (html) => html.replace(/[٠-٩]/g, (d) => String(ARD.indexOf(d)));
 
-const AUTH = authPages({ head, foot, band2 });
+const AUTH = authPages({ head, foot, band2, cssv: ASSET_V });
 const NOINDEX_PAGES = new Set(["login.html", "account.html", "admin.html"]);
 const PAGES = [
   ["index.html", homePage],

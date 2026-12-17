@@ -210,7 +210,13 @@
     "shotLink": "Open the store",
     "proofLive": "A project live right now — LAVON",
     "proofAgree": "Agreement before we start",
-    "sameDay": "Reply the same day"
+    "sameDay": "Reply the same day",
+    "heroLines": [
+      "Get your store",
+      "or site online",
+      "*with no surprises*",
+      "in the price."
+    ]
   },
   "services": {
     "kicker": "Services",

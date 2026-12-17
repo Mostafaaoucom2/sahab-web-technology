@@ -1,8 +1,11 @@
 // Account / orders / admin pages. Built by build.mjs via authPages(ui).
 // The heavy lifting is in assets/js/auth.js, account.js, admin.js — these are shells.
 
+let CSSV = "1";
+
 export function authPages(ui) {
   const { head, foot, band2 } = ui;
+  CSSV = ui.cssv || "1";
   const S = (c) => c.T.auth;
 
   function loginPage(c) {
@@ -107,7 +110,7 @@ ${band2(c, `<span class="kicker">${t.admKicker}</span><h1 class="huge lines"><sp
   <div id="analytics" class="anwrap"><p class="tiny muted">${t.analyticsLoading}</p></div>
 </div>
 </div></section>`;
-    return head(c, { title: t.admMetaTitle, desc: t.admMetaDesc, active: "admin.html", noindex: true })
+    return head(c, { title: t.admMetaTitle, desc: t.admMetaDesc, active: "admin.html", noindex: true, noGC: true })
       + body + foot(c) + pageScripts(c, ["admin.js"]);
   }
 
@@ -119,7 +122,7 @@ function pageScripts(c, files) {
   const a = (p) => c.a(p);
   return `
 <script>window.SAHAB_SUPABASE=${JSON.stringify(ui_conf())};window.SAHAB_LANG=${JSON.stringify(c.lang)};</script>
-<link rel="stylesheet" href="${a("assets/css/account.css")}">
+<link rel="stylesheet" href="${a("assets/css/account.css")}?v=${CSSV}">
 <script src="${a("assets/js/vendor/supabase.js")}" defer></script>
 <script src="${a("assets/js/sahab-auth.js")}" defer></script>
 ${files.map((f) => `<script src="${a("assets/js/" + f)}" defer></script>`).join("")}`;
