@@ -1013,3 +1013,12 @@ a.header__cta{margin-inline-start:0}
 :focus-visible{outline:3px solid #FF9C82;outline-offset:3px;border-radius:8px}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #FF9C82;outline-offset:3px}
 [data-theme="light"] :focus-visible{outline-color:#B8422A}
+
+/* phones: chips scroll in one row, trust facts sit tighter */
+@media(max-width:560px){
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chips .chip--filter{flex:0 0 auto}
+  .trustrow{gap:6px}
+  .trustrow li{padding:8px 12px;font-size:12px}
+}
