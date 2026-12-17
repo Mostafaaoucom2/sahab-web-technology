@@ -6,8 +6,12 @@
   var list = document.getElementById("ordersList");
   var note = document.getElementById("ordersNote");
   var T = S.lang === "ar"
-    ? { loading: "بنجيب طلباتك…", empty: "لسه مفيش طلبات. اطلب خدمة وأول ما تتبعت هتلاقيها هنا.", count: "عندك {n} طلب.", noName: "بدون اسم", saved: "اتحفظت البيانات.", err: "مش عارف أحفظ، جرّب تاني." }
-    : { loading: "Loading your orders…", empty: "No orders yet. Send one and it shows up here.", count: "{n} order(s).", noName: "No name", saved: "Saved.", err: "Could not save, try again." };
+    ? { loading: "بنجيب طلباتك…", empty: "لسه مفيش طلبات. اطلب خدمة وأول ما تتبعت هتلاقيها هنا.", count: "عندك {n} طلب.", noName: "بدون اسم", saved: "اتحفظت البيانات.", err: "مش عارف أحفظ، جرّب تاني.", dl: "وقت التسليم:", next: "فاضل:", noteNew: "طلبك وصلنا. هنتواصل معاك في نفس اليوم نأكد التفاصيل.", noteContacted: "اتكلمنا معاك لتأكيد التفاصيل.", noteProgress: "شغالين على طلبك دلوقتي.", noteDone: "طلبك خلص.", noteCancelled: "الطلب اتلغى." }
+    : { loading: "Loading your orders…", empty: "No orders yet. Send one and it shows up here.", count: "{n} order(s).", noName: "No name", saved: "Saved.", err: "Could not save, try again.", dl: "Deadline:", next: "Waiting on:", noteNew: "We have your order and will reply the same day to confirm.", noteContacted: "We talked to you to confirm the details.", noteProgress: "We are working on your order now.", noteDone: "Your order is done.", noteCancelled: "This order was cancelled." };
+
+  function nextNote(st) {
+    return { new: T.noteNew, contacted: T.noteContacted, in_progress: T.noteProgress, done: T.noteDone, cancelled: T.noteCancelled }[st] || T.noteNew;
+  }
 
   function orderCard(o) {
     var st = o.status;
@@ -17,7 +21,8 @@
       '<p class="ordercard__meta">' + S.esc(S.fmtDate(o.created_at)) +
       (S.servicePrice(o.service_slug) ? ' · ' + S.esc(S.servicePrice(o.service_slug)) : '') + '</p>' +
       '<p class="ordercard__details">' + S.esc(o.details) + '</p>' +
-      (o.deadline ? '<p class="ordercard__meta">' + S.esc(o.deadline) + '</p>' : '') +
+      '<p class="ordercard__next"><b>' + T.next + '</b> ' + S.esc(nextNote(st)) + '</p>' +
+      (o.deadline ? '<p class="ordercard__meta"><b>' + T.dl + '</b> ' + S.esc(o.deadline) + '</p>' : '') +
       '</article>';
   }
 

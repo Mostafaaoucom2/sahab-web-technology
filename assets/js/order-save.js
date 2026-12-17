@@ -69,12 +69,18 @@
     if (!phone) return;
     sending = true;
     note(T.saving);
+    var whenField = document.getElementById("when");
+    var clientWhen = whenField && whenField.value ? whenField.value.trim() : "";
+    var opt = svc && svc.selectedIndex >= 0 ? svc.options[svc.selectedIndex] : null;
+    var svcTime = opt ? (opt.getAttribute("data-time") || "") : "";
+    var deadline = [clientWhen, svcTime ? (AR ? "مدة الخدمة على الموقع: " + svcTime : "Site delivery window: " + svcTime) : ""]
+      .filter(Boolean).join(" · ") || null;
     var res = await sb.from("orders").insert({
       service_slug: slug,
       service_name: serviceName(slug),
       details: need.value.trim(),
       phone: phone,
-      deadline: (document.getElementById("when") || {}).value || null,
+      deadline: deadline,
     }).select("id");
     sending = false;
     if (res.error) { note(T.fail); return; }

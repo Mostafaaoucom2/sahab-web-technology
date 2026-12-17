@@ -16,7 +16,7 @@
       loading: "بنجيب الطلبات…", empty: "مفيش طلبات بالفلتر ده.", all: "كل الطلبات",
       total: "كل الطلبات", fresh: "طلبات جديدة", today: "النهاردة", clients: "عملاء مسجلين",
       client: "العميل", service: "الخدمة", details: "الرسالة", when: "التاريخ", status: "الحالة",
-      phone: "تليفون", email: "إيميل", noName: "بدون اسم", saved: "اتحدثت الحالة.",
+      phone: "تليفون", email: "إيميل", noName: "بدون اسم", saved: "اتحدثت الحالة.", dl: "وقت التسليم:",
       err: "مش عارف أحفظ، جرّب تاني.", newAlert: "طلب جديد من ",
       visits: "زيارة", visitors: "زائر", todayV: "زيارات النهاردة", weekV: "آخر ٧ أيام",
       allV: "إجمالي الزيارات", conv: "الزيارات اللي بقت طلبات", topPages: "أكتر الصفحات زيارة",
@@ -28,7 +28,7 @@
       loading: "Loading orders…", empty: "No orders match this filter.", all: "All orders",
       total: "All orders", fresh: "New orders", today: "Today", clients: "Registered clients",
       client: "Client", service: "Service", details: "Message", when: "Date", status: "Status",
-      phone: "Phone", email: "Email", noName: "No name", saved: "Status updated.",
+      phone: "Phone", email: "Email", noName: "No name", saved: "Status updated.", dl: "Deadline:",
       err: "Could not save, try again.", newAlert: "New order from ",
       visits: "pageviews", visitors: "visitors", todayV: "Views today", weekV: "Last 7 days",
       allV: "All-time views", conv: "Visits that became orders", topPages: "Most visited pages",
@@ -54,7 +54,7 @@
         '<span><i>' + T.when + '</i><b>' + S.esc(S.fmtDate(o.created_at)) + '</b></span>' +
       '</div>' +
       '<p class="ordercard__details">' + S.esc(o.details) + '</p>' +
-      (o.deadline ? '<p class="ordercard__meta">' + S.esc(o.deadline) + '</p>' : '') +
+      (o.deadline ? '<p class="ordercard__meta"><b>' + T.dl + '</b> ' + S.esc(o.deadline) + '</p>' : '') +
       '<div class="orderacts">' +
         '<a class="btn btn--wa btn--sm" href="https://wa.me/' + S.esc((o.phone || p.phone || "").replace(/[^0-9]/g, "").replace(/^0/, "20")) + '" target="_blank" rel="noopener">WhatsApp</a>' +
         '<a class="btn btn--ghost btn--sm" href="mailto:' + S.esc(p.email || "") + '">' + T.email + '</a>' +
