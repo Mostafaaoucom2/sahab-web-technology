@@ -34,7 +34,7 @@
   function servicePrice(slug) {
     var s = catalog()[slug];
     if (!s) return "";
-    var n = Number(s.price || 0).toLocaleString(L === "ar" ? "ar-EG" : "en-US");
+    var n = String(Number(s.price || 0)); // ASCII digits, same as the catalogue
     return (s.from ? (L === "ar" ? "من " : "from ") : "") + n + " " + (L === "ar" ? "ج.م" : "EGP") + (s.unit || "");
   }
 

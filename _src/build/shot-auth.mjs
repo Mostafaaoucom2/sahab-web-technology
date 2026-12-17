@@ -32,6 +32,7 @@ await ev(`(()=>{document.querySelector('[data-tab="signin"]')&&document.querySel
 await sleep(6000);
 const state=await ev(`JSON.stringify({url:location.pathname,guard:document.getElementById('authGuard')?document.getElementById('authGuard').hidden:null,body:document.getElementById('accountBody')?document.getElementById('accountBody').hidden:null,note:(document.getElementById('ordersNote')||{}).textContent,cards:document.querySelectorAll('.ordercard').length,msg:(document.getElementById('si-msg')||{}).textContent})`);
 console.log(TAG,state);
+if(process.env.SCROLL){await ev("window.scrollTo(0,"+Number(process.env.SCROLL)+")");await sleep(900);}
 const shot=await sess.send("Page.captureScreenshot",{format:"png",fromSurface:true,captureBeyondViewport:false});
 fs.writeFileSync(`${OUT}/${TAG}.png`,Buffer.from(shot.data,"base64"));
 chrome.kill();
