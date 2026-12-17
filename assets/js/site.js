@@ -20,6 +20,17 @@
     els.forEach(function (el) { el.classList.add("in"); });
   }
 
+  // video posters load only when the row is near the viewport
+  var posters=document.querySelectorAll('video[data-poster]');
+  if(posters.length){
+    if('IntersectionObserver' in window){
+      var pio=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ var v=e.target; v.setAttribute('poster',v.getAttribute('data-poster')); pio.unobserve(v); } });},{rootMargin:'400px'});
+      posters.forEach(function(v){ pio.observe(v); });
+    } else {
+      posters.forEach(function(v){ v.setAttribute('poster',v.getAttribute('data-poster')); });
+    }
+  }
+
   // close mobile menu when a link is clicked
   var menu = document.querySelector(".header__menu");
   if (menu) {
