@@ -517,3 +517,31 @@ a.card{display:block;color:inherit}
 .actionbar__price span{font-size:.62rem;font-weight:700;color:#93A3B8;margin-top:3px}
 .actionbar--price .btn{flex:1;font-size:.95rem;padding-inline:14px}
 .pricebox .btn--ghost{background:#fff;color:#0E1E36;border:1px solid rgba(14,30,54,.22);box-shadow:0 1px 0 rgba(14,30,54,.06)}
+
+/* ---------- home rhythm ---------- */
+.homeband{padding-block:30px 0}
+.home-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.home-search{margin-top:20px;position:relative;max-width:520px}
+.home-search input{width:100%;padding-block:14px;padding-inline-start:16px;padding-inline-end:46px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:15px}
+.home-search input::placeholder{color:#8B9AAE}
+.home-search button{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#8B9AAE;font-size:20px;line-height:1;cursor:pointer;padding:8px}
+.home-empty{margin-top:16px;color:#9AA8BB;font-size:14px}
+.home-empty a{color:#8FE0BA;font-weight:800}
+.payline{margin-top:24px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);color:#C7D2E0;font-size:13.5px;font-weight:700;text-align:center}
+.work-lg .work__art{height:250px}
+.work-lg .work__body p{-webkit-line-clamp:1;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.chip--offer{background:rgba(238,106,76,.16);border-color:rgba(238,106,76,.4);color:#FFB39E;font-weight:900}
+.band .chip--offer{background:rgba(238,106,76,.14);border-color:rgba(238,106,76,.45);color:#B8422A}
+/* deck: three cards, even spacing, clear of the stats band */
+.deck{grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.dcard{min-height:190px}
+.dcard--cream{grid-column:1 / -1}
+@media(min-width:900px){
+  .deck{grid-template-columns:1.15fr .95fr .9fr;align-items:stretch}
+  .dcard--cream{grid-column:auto}
+}
+@media(max-width:480px){
+  .stats b{font-size:1.15rem;letter-spacing:-.5px}
+  .stats span{font-size:10.5px;line-height:1.5}
+  .stats div{padding:14px 6px}
+}
