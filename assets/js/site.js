@@ -187,34 +187,25 @@
     }, 4000);
   });
   }
-  // ---- home: quick search over the featured services ----
-  var hs = document.getElementById("homeSearch");
-  if (hs) {
-    var grid = document.getElementById("homeGrid");
-    var hcards = [].slice.call(grid.querySelectorAll(".card"));
-    var hempty = document.getElementById("homeEmpty");
-    var hclear = document.getElementById("homeClear");
-    function hnorm(t) {
-      return (t || "").toString().toLowerCase()
-        .replace(/[\u064B-\u0652\u0640]/g, "")
-        .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627")
-        .replace(/\u0649/g, "\u064A")
-        .replace(/\u0629/g, "\u0647")
-        .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 1632); })
-        .replace(/\s+/g, " ").trim();
-    }
-    function hfilter() {
-      var q = hnorm(hs.value);
-      var shown = 0;
+  // ---- home: category chips over the featured services ----
+  var hgrid = document.getElementById("homeGrid");
+  if (hgrid) {
+    var hcards = [].slice.call(hgrid.querySelectorAll(".card"));
+    var hcat = "all";
+    var hchips = [].slice.call(document.querySelectorAll("#homeChips .chip--filter"));
+    function hpaint() {
       hcards.forEach(function (c) {
-        var hit = !q || hnorm(c.getAttribute("data-search")).indexOf(q) > -1;
-        c.style.display = hit ? "" : "none";
-        if (hit) shown++;
+        var ok = hcat === "all" || c.getAttribute("data-cat") === hcat;
+        c.style.display = ok ? "" : "none";
       });
-      hempty.hidden = shown > 0;
     }
-    hs.addEventListener("input", hfilter);
-    if (hclear) hclear.addEventListener("click", function () { hs.value = ""; hfilter(); hs.focus(); });
+    hchips.forEach(function (b) {
+      b.addEventListener("click", function () {
+        hcat = b.getAttribute("data-cat") || "all";
+        hchips.forEach(function (o) { o.classList.toggle("is-on", o === b); });
+        hpaint();
+      });
+    });
   }
 
   // ---- theme toggle ----

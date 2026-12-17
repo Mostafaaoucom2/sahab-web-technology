@@ -895,6 +895,121 @@ a.header__cta{margin-inline-start:0}
 @media(max-width:560px){.bento>.card{min-height:0}.bento__all{padding:16px 18px}}
 .bento__wide{grid-column:span 2}
 .bento__inc{list-style:none;padding:0;margin:16px 0 4px;display:grid;gap:9px}
-.bento__inc li{position:relative;padding-inline-start:19px;font-size:13px;line-height:1.55;color:#C3CDDC}
+.bento__inc li{position:relative;padding-inline-start:19px;font-size:13px;line-height:1.55;color:#4C5A72}
 .bento__inc li::before{content:"";position:absolute;inset-inline-start:0;top:7px;width:7px;height:7px;border-radius:50%;background:#EE6A4C}
+.bento>.card:first-child .bento__inc li{color:#C3CDDC}
 @media(max-width:980px){.bento__wide{grid-column:span 2}}
+
+/* ================= design pass: one rhythm, one grid, aligned edges ================= */
+:root{--sec:clamp(54px,6.2vw,84px);--gap:14px}
+.section{padding-block:var(--sec)}
+.section + .section{padding-top:0}
+.home-head{align-items:flex-end;margin-bottom:22px}
+.home-head .h2{margin:0}
+.home-head .kicker{margin-bottom:8px}
+.grid,.bento,.steps,.faq,.vids,.svc-list{gap:var(--gap)}
+
+/* hero without the card deck: deliberate height, no cramped collapse */
+.hero--solo{padding-block:clamp(56px,8vw,104px) clamp(34px,4.4vw,56px)}
+.hero--solo .hero__actions{margin-top:26px}
+@media(min-width:700px){.hero--solo .hero__actions{display:flex;justify-content:center;gap:12px}}
+.homeband{padding-block:0}
+.stats{background:rgba(255,255,255,.03)}
+.trustline{margin-top:12px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);color:#C7D2E0;font-size:12.5px;font-weight:700;text-align:center}
+[data-theme="light"] .trustline{color:#3C4A63;background:#fff}
+
+/* category chips over the bento */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:0;margin-bottom:16px}
+.home-search{margin-top:0;margin-bottom:18px;max-width:520px}
+
+/* process steps */
+.psteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+@media(min-width:1100px){.psteps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pstep{display:block;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:20px;padding:20px}
+.pstep__top{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.pstep__top h3{margin:0;font-size:1rem;line-height:1.45}
+.pstep__n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(238,106,76,.16);border:1px solid rgba(238,106,76,.42);color:#FFB39E;font-weight:700;font-size:14px}
+.pstep p{color:var(--text-2);font-size:13px;margin-top:10px;line-height:1.7}
+[data-theme="light"] .pstep{background:#fff;border-color:rgba(14,30,54,.1)}
+[data-theme="light"] .pstep h3{color:#0E1E36}
+[data-theme="light"] .pstep__n{background:rgba(238,106,76,.12);border-color:rgba(238,106,76,.35);color:#B8422A}
+@media(max-width:560px){.psteps{grid-template-columns:1fr}}
+
+/* delivery line under the price on the home tiles */
+.card__pblock{display:flex;flex-direction:column;gap:2px;min-width:0}
+.card__delivery{font-size:11.5px;font-weight:700;color:#5B6880;white-space:nowrap}
+.bento>.card:first-child .card__delivery{color:#A9B6C9}
+
+/* FAQ: two columns on wide screens, one on phones */
+.faq--two{grid-template-columns:1fr}
+@media(min-width:900px){.faq--two{grid-template-columns:1fr 1fr;align-items:start}}
+.faq summary{font-size:15px}
+
+/* desktop WhatsApp float (phones already have the sticky action bar) */
+.wa-float{position:fixed;inset-block-end:24px;inset-inline-start:24px;z-index:80;display:inline-flex;align-items:center;gap:9px;padding:12px 16px;border-radius:999px;background:#1E8F5E;color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+.wa-float:hover{background:#177a4f}
+.wa-float svg{width:20px;height:20px}
+@media(max-width:900px){.wa-float{display:none}}
+
+/* services page rows in the same visual language as the bento */
+.svc{border-radius:20px;padding:18px}
+.svc__price{font-size:1.22rem;letter-spacing:-.5px}
+.svc__time{margin-top:4px;display:inline-block}
+
+/* ================= quality pass: delivery line, steps, trust row, faq columns, band ================= */
+.card__delivery{display:block;margin-top:10px;font-size:11.5px;font-weight:700;color:#55627A;letter-spacing:.2px}
+.bento>.card:first-child .card__delivery{color:#AEBACB}
+.bento>.card .card__foot{margin-top:auto}
+
+/* steps: number and title share one baseline, text starts under them */
+
+
+/* trust row under the hero stats: three real facts, not a footnote */
+.trustrow{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;justify-content:center}
+.trustrow li{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);color:#CBD5E3;font-size:12.5px;font-weight:700}
+.trustrow li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--coral-2);flex:0 0 auto}
+[data-theme="light"] .trustrow li{background:#fff;border-color:rgba(14,30,54,.14);color:#3C4A63}
+
+/* FAQ columns read down each column, not across */
+.faq2{display:grid;gap:var(--gap)}
+@media(min-width:900px){.faq2{grid-template-columns:1fr 1fr;align-items:start}}
+
+/* the wide "all services" tile: one link, arrow at the end */
+.bento__all{text-decoration:none}
+.bento__all-a{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(238,106,76,.18);border:1px solid rgba(238,106,76,.45);color:#FFB39E}
+.bento__all-a svg{width:16px;height:16px}
+[data-theme="light"] .bento__all-a{background:#fff;border-color:rgba(238,106,76,.5);color:#B8422A}
+.bento__all:hover .bento__all-a{background:rgba(238,106,76,.32)}
+
+/* founding-price band: text and CTA on one side, three real facts on the other */
+.band__list{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
+.band__list li{padding:8px 13px;border-radius:999px;background:rgba(14,30,54,.07);border:1px solid rgba(14,30,54,.12);color:#33415C;font-size:12.5px;font-weight:700}
+@media(min-width:900px){
+  .band{display:grid;grid-template-columns:1fr auto;grid-template-areas:"chip chip" "head list" "text list" "cta list";align-items:start;column-gap:40px;padding:40px}
+  .band .chip--offer{grid-area:chip;justify-self:start}
+  .band h2{grid-area:head;margin-top:12px}
+  .band p{grid-area:text}
+  .band .btn{grid-area:cta;justify-self:start}
+  .band__list{grid-area:list;flex-direction:column;align-items:flex-start;margin-top:6px;gap:10px}
+}
+
+/* phones: stats become rows instead of three squeezed columns */
+@media(max-width:560px){
+  .stats{grid-template-columns:1fr}
+  .stats div{display:flex;align-items:center;gap:10px;text-align:start;padding:12px 14px}
+  .stats b{font-size:1.05rem;letter-spacing:-.3px;margin:0}
+  .stats span{font-size:12px;margin:0}
+}
+
+/* videos: portrait reels, sized on purpose instead of filling the column */
+.vids{align-items:start;justify-items:center}
+@media(min-width:700px){.vids{grid-template-columns:repeat(3,minmax(0,1fr))}.vid{width:100%;max-width:300px}}
+@media(max-width:699px){
+  .vids{display:grid;grid-auto-flow:column;grid-auto-columns:74%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+  .vid{scroll-snap-align:center}
+}
+
+/* visible keyboard focus everywhere */
+:focus-visible{outline:3px solid #FF9C82;outline-offset:3px;border-radius:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #FF9C82;outline-offset:3px}
+[data-theme="light"] :focus-visible{outline-color:#B8422A}
