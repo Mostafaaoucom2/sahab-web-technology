@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark">
+<title>سحاب — نسخة ج: السحابة المتحركة</title>
+<meta name="description" content="معاينة تصميم — نسخة ج: السحابة المتحركة.">
+<style>
+@font-face{font-family:'Almarai';font-style:normal;font-weight:800;font-display:swap;
+src:url(../assets/fonts/almarai-ar-800.woff2) format('woff2');
+unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Almarai';font-style:normal;font-weight:800;font-display:swap;
+src:url(../assets/fonts/almarai-lat-800.woff2) format('woff2');
+unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:400;font-display:swap;
+src:url(../assets/fonts/tajawal-arabic-400.woff2) format('woff2');
+unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:700;font-display:swap;
+src:url(../assets/fonts/tajawal-arabic-700.woff2) format('woff2');
+unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+:root{--ink:#04070B;--deep:#070D15;--cream:#F4EEE4;--muted:#A7B2BE;
+  --coral:#EE6A4C;--violet:#8B6BFF;--teal:#2FD6D6;--line:rgba(244,238,228,.14);
+  --pad:clamp(18px,5vw,72px);--max:1240px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--cream);
+  font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  font-size:17px;line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.hdr{position:sticky;top:0;z-index:40;background:rgba(4,7,11,.94);border-bottom:1px solid rgba(244,238,228,.08)}
+.hdr__in{display:flex;align-items:center;gap:16px;height:64px}
+.mark{font-family:'Almarai';font-weight:800;font-size:20px;text-decoration:none}
+.mark small{display:block;font-family:'Tajawal';font-weight:700;font-size:8.5px;letter-spacing:.22em;color:var(--muted);margin-top:2px}
+.hdr__nav{display:none;gap:22px;margin-inline-start:auto;font-size:13.5px;font-weight:700}
+.hdr__nav a{color:var(--muted);text-decoration:none}
+.hdr__nav a:hover{color:var(--cream)}
+.hdr__cta{margin-inline-start:auto;font-size:13px;font-weight:700;text-decoration:none;border:1px solid var(--line);
+  border-radius:999px;padding:9px 16px}
+.hdr__cta:hover{background:rgba(244,238,228,.08)}
+@media(min-width:900px){.hdr__nav{display:flex}.hdr__cta{margin-inline-start:0}}
+
+.lbl{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;
+  background:linear-gradient(90deg,var(--coral),var(--violet),var(--teal),var(--coral));
+  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:hue 9s linear infinite}
+@keyframes hue{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+
+/* hero: title split around the cloud */
+.hero{position:relative;overflow:hidden;padding:clamp(26px,5vw,54px) 0 clamp(34px,6vw,70px);
+  background:radial-gradient(110% 70% at 50% -10%,rgba(139,107,255,.16),transparent 60%),
+             radial-gradient(90% 60% at 50% 110%,rgba(47,214,214,.12),transparent 62%),
+             linear-gradient(180deg,#04070B,#070D15 60%,#04070B)}
+.hero__in{position:relative;display:grid;justify-items:center;text-align:center;gap:0}
+.h1a,.h1b{font-family:'Almarai';font-weight:800;line-height:.94;letter-spacing:-.035em;margin:0;
+  font-size:clamp(2.2rem,7.2vw,5rem);position:relative;z-index:2}
+.h1a{margin-bottom:-.06em}
+.h1b{margin-top:-.04em}
+.ghost{position:absolute;inset-block-start:50%;inset-inline-start:50%;transform:translate(50%,-50%);
+  font-family:'Almarai';font-weight:800;font-size:clamp(6rem,22vw,17rem);line-height:.8;
+  color:rgba(244,238,228,.055);white-space:nowrap;pointer-events:none;user-select:none;z-index:0}
+.scene{position:relative;width:min(100%,720px);aspect-ratio:900/560;margin:clamp(-26px,-3vw,-10px) 0;z-index:1}
+.scene__static{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#smoke{position:absolute;inset:0;width:100%;height:100%;z-index:2;mix-blend-mode:screen}
+.hero__lead{color:#C6CFD9;max-width:46ch;margin:6px auto 0;font-size:clamp(15px,2.1vw,18px);position:relative;z-index:2}
+.hero__acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px;position:relative;z-index:2}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15px;
+  padding:14px 24px;border-radius:999px;transition:transform .18s,background .2s,box-shadow .2s}
+.btn--solid{background:var(--coral);color:#120A06;box-shadow:0 20px 44px -20px rgba(238,106,76,.9)}
+.btn--solid:hover{transform:translateY(-2px)}
+.btn--ghost{border:1px solid rgba(244,238,228,.28)}
+.btn--ghost:hover{background:rgba(244,238,228,.08)}
+
+.sect{position:relative;padding:clamp(52px,9vw,118px) 0;border-top:1px solid rgba(244,238,228,.07);
+  background:linear-gradient(180deg,#06090E,#04070B)}
+.sect__head{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:900px){.sect__head{grid-template-columns:.9fr 1.1fr;align-items:end;gap:44px}}
+.sect__num{font-family:'Almarai';font-weight:800;font-size:12px;letter-spacing:.3em;color:rgba(244,238,228,.42)}
+.sect h2{font-family:'Almarai';font-weight:800;font-size:clamp(1.9rem,5.2vw,3.5rem);line-height:1.02;
+  letter-spacing:-.035em;margin:10px 0 0;text-wrap:balance}
+.sect__p{color:#C2CBD5;margin:0;max-width:46ch}
+.spec{display:grid;margin-top:22px;border-top:1px solid var(--line)}
+.spec div{display:flex;justify-content:space-between;gap:16px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.spec span{color:var(--muted)}
+.link{display:inline-flex;gap:8px;margin-top:20px;font-weight:700;font-size:14px;color:var(--coral);text-decoration:none}
+.shot{position:relative;margin-top:clamp(26px,4vw,46px);border-radius:14px;overflow:hidden;
+  border:1px solid rgba(244,238,228,.12);aspect-ratio:16/9;background:#0A1119}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.shot .demo{position:absolute;inset-block-start:12px;inset-inline-start:12px;background:rgba(4,7,11,.82);
+  border:1px solid rgba(244,238,228,.2);border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700}
+
+.end{padding:clamp(56px,9vw,110px) 0;text-align:center;background:#04070B}
+.end h2{font-family:'Almarai';font-weight:800;font-size:clamp(1.9rem,5.4vw,3.4rem);line-height:1.05;margin:12px 0 0}
+.foot{border-top:1px solid rgba(244,238,228,.08);padding:26px 0 40px;font-size:12.5px;color:var(--muted)}
+.foot__in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+.foot a{color:var(--muted);text-decoration:none}
+
+.js .rise{opacity:0;transform:translateY(24px)}
+.js .rise.in{opacity:1;transform:none;transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){
+  .lbl{animation:none;color:var(--coral);-webkit-text-fill-color:var(--coral)}
+  .js .rise,.js .rise.in{opacity:1!important;transform:none!important;transition:none!important}
+  #smoke{display:none}
+  .btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<header class="hdr"><div class="wrap hdr__in">
+  <a class="mark" href="../index.html">سحاب<small>SAHAB WEB TECHNOLOGY</small></a>
+  <nav class="hdr__nav"><a href="#srv">الخدمات</a><a href="../prices.html">الأسعار</a><a href="../work.html">أعمالنا</a></nav>
+  <a class="hdr__cta" href="https://wa.me/201101329027" target="_blank" rel="noopener">اطلب على واتساب</a>
+</div></header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero__in">
+    <span class="lbl">نسخة ج — السحابة المتحركة</span>
+    <div class="ghost" aria-hidden="true">سحاب</div>
+    <h1 class="h1a">موقعك</h1>
+    <div class="scene" aria-hidden="true">
+      <svg class="scene__static" viewBox="0 0 900 560" aria-hidden="true">
+        <defs>
+          <linearGradient id="cg3" gradientUnits="userSpaceOnUse" x1="0" y1="170" x2="0" y2="430">
+            <stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#E6EDF6"/>
+            <stop offset=".8" stop-color="#B9C7DA"/><stop offset="1" stop-color="#8FA2BB"/>
+          </linearGradient>
+          <radialGradient id="halo3" cx="50%" cy="52%" r="52%">
+            <stop offset="0" stop-color="#2FD6D6" stop-opacity=".30"/>
+            <stop offset=".6" stop-color="#8B6BFF" stop-opacity=".10"/>
+            <stop offset="1" stop-color="#2FD6D6" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="c3b" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
+          <filter id="c3s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter>
+        </defs>
+        <circle cx="450" cy="300" r="255" fill="url(#halo3)"/>
+        <ellipse cx="450" cy="462" rx="270" ry="38" fill="#03060A" opacity=".7" filter="url(#c3s)"/>
+        <g fill="url(#cg3)">
+          <circle cx="312" cy="308" r="104"/><circle cx="452" cy="260" r="138"/>
+          <circle cx="590" cy="308" r="98"/><rect x="232" y="294" width="452" height="116" rx="58"/>
+        </g>
+        <g fill="#6F839A" opacity=".4" filter="url(#c3b)"><ellipse cx="466" cy="390" rx="176" ry="40"/></g>
+        <g fill="#FFFFFF" opacity=".7" filter="url(#c3b)"><ellipse cx="398" cy="208" rx="52" ry="24"/></g>
+      </svg>
+      <canvas id="smoke"></canvas>
+    </div>
+    <h1 class="h1b">للسحابة.</h1>
+    <p class="hero__lead">بنبني مواقع ومتاجر بتفتح بسرعة على الموبايل، وبتحوّل اللي بيدخلها لعميل بيسأل. تصميم على هويتك، وسعر ومدة مكتوبين قبل ما نبدأ.</p>
+    <div class="hero__acts">
+      <a class="btn btn--solid" href="https://wa.me/201101329027" target="_blank" rel="noopener">اطلب على واتساب</a>
+      <a class="btn btn--ghost" href="../services.html">شوف الخدمات</a>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="srv">
+  <div class="wrap">
+    <div class="sect__head">
+      <div class="rise">
+        <span class="sect__num">01</span>
+        <span class="lbl" style="display:block;margin-top:10px">مواقع وبناء</span>
+        <h2>موقع بيشرح شغلك<br>قبل ما تتكلم.</h2>
+      </div>
+      <div class="rise">
+        <p class="sect__p">صفحة واحدة أو موقع كامل: تصميم مخصوص على هويتك، سريع على الموبايل، والزائر يوصل لواتساب من غير ما يدوّر.</p>
+        <div class="spec">
+          <div><span>صفحة هبوط</span><b>من 5000 إلى 6500 ج.م</b></div>
+          <div><span>موقع 5 صفحات</span><b>من 9000 إلى 12000 ج.م</b></div>
+          <div><span>المدة</span><b>من 3 إلى 10 أيام</b></div>
+        </div>
+        <a class="link" href="../services/landing-page.html">تفاصيل الخدمة ←</a>
+      </div>
+    </div>
+    <div class="shot rise">
+      <img src="../assets/img/work/five-page.webp" width="1200" height="675" loading="lazy" decoding="async"
+           alt="نموذج توضيحي لموقع تعريفي بخمس صفحات">
+      <span class="demo">نموذج توضيحي</span>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap rise">
+    <span class="lbl">ابدأ من رسالة</span>
+    <h2>قولنا محتاج إيه،<br>ونرد بسعر ومدة.</h2>
+    <div class="hero__acts" style="margin-top:26px">
+      <a class="btn btn--solid" href="https://wa.me/201101329027" target="_blank" rel="noopener">اطلب على واتساب</a>
+      <a class="btn btn--ghost" href="../prices.html">كل الأسعار</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap foot__in">
+  <span>© 2026 سحاب ويب تكنولوجي</span>
+  <span><a href="../prices.html">الأسعار</a> · <a href="../services.html">الخدمات</a></span>
+  <span>معاينة تصميم — مش صفحة منشورة في الموقع الأساسي</span>
+</div></footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // scroll reveals
+  if(!reduce){
+    var items=[].slice.call(document.querySelectorAll('.rise'));
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+      items.forEach(function(e){io.observe(e)});
+    } else items.forEach(function(e){e.classList.add('in')});
+  } else {
+    [].slice.call(document.querySelectorAll('.rise')).forEach(function(e){e.classList.add('in')});
+  }
+
+  if(reduce) return;
+
+  // breathing smoke cloud on canvas
+  var cv=document.getElementById('smoke'); if(!cv) return;
+  var ctx=cv.getContext('2d',{alpha:true}); if(!ctx) return;
+  var W=0,H=0,dpr=1,parts=[],raf=0,t0=0,running=false;
+
+  function size(){
+    var r=cv.getBoundingClientRect();
+    dpr=Math.min(window.devicePixelRatio||1,1.6);
+    W=r.width; H=r.height;
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function build(){
+    parts=[];
+    var n=W<520?44:74;
+    var lobes=[[.35,.56,.15],[.5,.46,.19],[.65,.56,.14]];
+    for(var i=0;i<n;i++){
+      var L=lobes[i%3];
+      var a=Math.random()*Math.PI*2, rad=Math.pow(Math.random(),.55);
+      parts.push({
+        x:W*L[0]+Math.cos(a)*rad*W*L[2],
+        y:H*L[1]+Math.sin(a)*rad*W*L[2]*.62,
+        r:(W<520?16:24)+Math.random()*(W<520?30:52),
+        ph:Math.random()*Math.PI*2,
+        sp:.18+Math.random()*.32,
+        am:(W<520?5:9)+Math.random()*7,
+        hue:Math.random()
+      });
+    }
+  }
+  function frame(ts){
+    if(!t0) t0=ts;
+    var t=(ts-t0)/1000;
+    ctx.clearRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i];
+      var dx=Math.cos(t*p.sp+p.ph)*p.am;
+      var dy=Math.sin(t*p.sp*.8+p.ph*1.3)*p.am*.6;
+      var x=p.x+dx, y=p.y+dy;
+      var g=ctx.createRadialGradient(x,y,0,x,y,p.r);
+      var col=p.hue<.62?'255,255,255':(p.hue<.84?'150,205,235':'120,255,240');
+      g.addColorStop(0,'rgba('+col+',0.14)');
+      g.addColorStop(.55,'rgba('+col+',0.05)');
+      g.addColorStop(1,'rgba('+col+',0)');
+      ctx.fillStyle=g;
+      ctx.beginPath(); ctx.arc(x,y,p.r,0,Math.PI*2); ctx.fill();
+    }
+    ctx.globalCompositeOperation='source-over';
+    raf=requestAnimationFrame(frame);
+  }
+  function start(){ if(running) return; running=true; t0=0; raf=requestAnimationFrame(frame); }
+  function stop(){ running=false; if(raf) cancelAnimationFrame(raf); raf=0; }
+
+  size(); build(); start();
+  var rt;
+  window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ size(); build(); },180) },{passive:true});
+  document.addEventListener('visibilitychange',function(){ document.hidden?stop():start(); });
+})();
+</script>
+</body>
+</html>
