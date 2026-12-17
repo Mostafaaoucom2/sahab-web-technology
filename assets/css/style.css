@@ -788,3 +788,57 @@ a.card{display:block;color:inherit}
 [data-theme="light"] .crumb__now{color:#0E1E36}
 [dir="ltr"] .doc__table th,[dir="ltr"] .doc__table td{text-align:left}
 [dir="ltr"] .doc__table--sum td:last-child{text-align:right}
+
+/* ================= header v2: brand lockup, no collisions at any width ================= */
+.header__in{display:flex;align-items:center;gap:14px;height:68px;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:14px;flex:0 0 auto;min-width:0;text-decoration:none}
+.brand__text{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.brand__mark{width:40px;height:40px;flex:0 0 auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.brand__name{white-space:nowrap;line-height:1.1}
+.brand__sub{white-space:nowrap;line-height:1.25}
+.nav{flex:0 0 auto}
+.header__in > .lang-btn{margin-inline-start:auto}
+a.header__cta{margin-inline-start:0}
+.header__menu{margin-inline-start:0}
+/* tablet band: keep only what fits */
+@media (min-width:1000px) and (max-width:1179px){
+  .nav{display:none}
+  a.header__cta{display:none}
+  .header__menu{display:block}
+}
+@media (max-width:699px){
+  .header .theme-toggle{display:none}
+}
+@media (max-width:559px){
+  .header .lang-btn{display:none}
+  .header__in{gap:10px}
+  .brand{gap:11px}
+  .brand__sub{font-size:9px}
+}
+@media (min-width:1180px){
+  .nav{display:flex;margin-inline:auto}
+  a.header__cta{display:inline-flex}
+  .header__menu{display:none}
+  .header__in > .lang-btn{margin-inline-start:0}
+}
+@media (max-width:360px){
+  .brand__sub{display:none}
+}
+/* hero stat card replaces the price card */
+.dcard--stat b{font-size:46px;letter-spacing:-2.4px;line-height:1;margin-top:12px;display:block}
+.dcard--stat .dl{margin-top:14px}
+@media (min-width:900px){.dcard--stat b{font-size:56px}}
+
+/* header actions group */
+.header__acts{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+@media (max-width:1179px){.header__acts{margin-inline-start:auto}}
+.header__in > .lang-btn{margin-inline-start:0}
+/* hero deck: even, centred, no tilt overflow */
+@media (min-width:760px){.deck{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media (min-width:900px){
+  .deck{grid-template-columns:1fr 1fr 1fr;gap:18px;perspective:none}
+  .deck > .dcard:nth-child(1),.deck > .dcard:nth-child(2),.deck > .dcard:nth-child(3){transform:none;margin-inline:0;z-index:auto}
+}
+.dcard--stat{text-align:center;display:flex;flex-direction:column;justify-content:center}
+.dcard--stat .dl{justify-content:center;margin-top:10px}
+.dcard--stat small{opacity:.6}
