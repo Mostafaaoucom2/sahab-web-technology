@@ -1,0 +1,229 @@
+{
+  "en": {
+    "landing-page": {
+      "name": "Landing page",
+      "short": "One page that explains your service and pushes the visitor to order.",
+      "delivery": "3-5 days",
+      "includes": [
+        "A design built on your own identity, not a template",
+        "Mobile and desktop versions",
+        "Order button or a form that reaches WhatsApp",
+        "Fast loading and basic search-engine setup",
+        "Full code and files, yours to keep"
+      ],
+      "forWho": "For a single service, an offer, or an ad campaign that sends people to one page."
+    },
+    "website-5-pages": {
+      "name": "5-page website",
+      "short": "A complete profile site: who you are, what you do, and how to reach you.",
+      "delivery": "7-10 days",
+      "includes": [
+        "5 pages: home, about, services, work, contact",
+        "Fully Arabic RTL design",
+        "Image gallery and contact form",
+        "WhatsApp and social links",
+        "Code and files handed over"
+      ],
+      "forWho": "For companies, shops, clinics and offices that need a serious presence online."
+    },
+    "bilingual-website": {
+      "name": "Bilingual website",
+      "short": "Arabic and English on the same site, with a working switch on every page.",
+      "delivery": "12-15 days",
+      "includes": [
+        "Two complete versions: Arabic and English",
+        "Language switch on every page",
+        "Same design and identity across both",
+        "Search-engine setup for each language",
+        "Code and files handed over"
+      ],
+      "forWho": "For anyone working with clients outside Egypt or with foreign companies."
+    },
+    "online-store": {
+      "name": "Online store up to 50 products",
+      "short": "A store that sells and manages orders from one dashboard.",
+      "delivery": "15-20 days",
+      "includes": [
+        "Product page, cart and checkout",
+        "Dashboard for products, orders and stock",
+        "Up to 50 products with categories and photos",
+        "Orders arrive on WhatsApp or a form",
+        "A 30-minute training session on running the store"
+      ],
+      "forWho": "For shops that want to show their products and take orders without paying commission to anyone."
+    },
+    "domain-hosting-email": {
+      "name": "Domain, hosting and email",
+      "short": "Your site's name, the space it runs on, and email on your own domain.",
+      "delivery": "1-2 days",
+      "includes": [
+        "A .com domain for one year",
+        "Hosting for one year",
+        "Email on your domain",
+        "SSL certificate (https) and site security",
+        "Installing and testing the site on the hosting"
+      ],
+      "forWho": "For any finished site that needs to go live under its own name."
+    },
+    "website-fix": {
+      "name": "Website repair",
+      "short": "Site down, broken, or pages that won't open? We get it working again.",
+      "delivery": "1-3 days",
+      "includes": [
+        "A full review of the site",
+        "Fixing the visible errors",
+        "Fixing broken links and images",
+        "A report of what was fixed and what still needs work"
+      ],
+      "forWho": "For an existing site with a problem that stops people from using it."
+    },
+    "speed-up": {
+      "name": "Speed optimisation",
+      "short": "Slow to open? We make it open fast on a phone.",
+      "delivery": "2-3 days",
+      "includes": [
+        "Speed measured before and after",
+        "Image compression and fewer files",
+        "Faster loading on mobile",
+        "A report with the numbers"
+      ],
+      "forWho": "For a site that works but is slow, where visitors leave before it loads."
+    },
+    "hosting-migration": {
+      "name": "Hosting migration",
+      "short": "Move your site to new hosting without it going down for a day.",
+      "delivery": "1-2 days",
+      "includes": [
+        "Moving the site and the domain",
+        "Moving databases and email",
+        "Testing every page after the move",
+        "Three days of follow-up after the move"
+      ],
+      "forWho": "For anyone whose hosting is slow, expensive, or has just expired."
+    },
+    "logo": {
+      "name": "Logo",
+      "short": "A simple mark that sticks, and works at any size.",
+      "delivery": "3-5 days",
+      "includes": [
+        "3 design directions to choose from",
+        "Final version plus two rounds of edits",
+        "4 file formats: SVG, EPS, transparent PNG and PDF",
+        "A version for small sizes and avatars",
+        "Open files that are yours"
+      ],
+      "forWho": "For a new project just starting, or an old one that needs a look to match it."
+    },
+    "logo-identity": {
+      "name": "Logo and full identity",
+      "short": "Logo, colours, type and templates, all in one voice.",
+      "delivery": "10-14 days",
+      "includes": [
+        "A complete logo in every format",
+        "Official colours and typefaces",
+        "Business card, letterhead and basic print",
+        "Ready-made social templates",
+        "A PDF identity guide"
+      ],
+      "forWho": "For a brand that needs to look consistent everywhere: social, print and the site."
+    },
+    "business-card": {
+      "name": "Business card",
+      "short": "A two-sided card ready for the printer.",
+      "delivery": "2-3 days",
+      "includes": [
+        "Two-sided design on your identity",
+        "Print-ready file with bleed",
+        "A version for printing at home",
+        "One round of edits"
+      ],
+      "forWho": "For anyone meeting clients who needs something to hand over."
+    },
+    "pdf-profile": {
+      "name": "PDF profile",
+      "short": "A tidy profile you can send any client without explaining everything.",
+      "delivery": "4-6 days",
+      "includes": [
+        "Up to 8 pages",
+        "Designed on your identity",
+        "A PDF for WhatsApp and a version for print",
+        "Two rounds of edits"
+      ],
+      "forWho": "For companies, contractors and service providers pitching to clients."
+    },
+    "social-10-designs": {
+      "name": "10 social designs",
+      "short": "Ten posts in one consistent look, ready to publish.",
+      "delivery": "5-7 days",
+      "includes": [
+        "10 designs at 1080x1080",
+        "One consistent style",
+        "Ready text for each post",
+        "The open files"
+      ],
+      "forWho": "For a page that needs to post regularly without starting from zero each time."
+    },
+    "photo-retouch": {
+      "name": "Photo retouching",
+      "short": "Product photos that look clean and ready for social and the site.",
+      "delivery": "24 hours per 20 photos",
+      "includes": [
+        "Cropping and background cleanup",
+        "Colour and lighting correction",
+        "A size ready for social and the site",
+        "Before and after delivered"
+      ],
+      "forWho": "For shops and products shot on a phone that need to look better."
+    },
+    "reel-30s": {
+      "name": "30-second reel",
+      "short": "A reel with a natural Egyptian voice-over and captions in sync.",
+      "delivery": "2-3 days",
+      "includes": [
+        "Script and an Egyptian voice-over",
+        "Editing at 1080x1920",
+        "Captions synced to the audio",
+        "Suitable music",
+        "The file ready to publish"
+      ],
+      "forWho": "For a page that needs to move and reach more people than posts do."
+    },
+    "reels-8": {
+      "name": "8 reels",
+      "short": "A full reel package in one identity, delivered over two weeks.",
+      "delivery": "10-14 days",
+      "includes": [
+        "8 reels in the same identity",
+        "Scripts and ideas",
+        "A voice-over for every reel",
+        "Weekly delivery (2 per week)"
+      ],
+      "forWho": "For a page that needs to post regularly and stay in people's minds."
+    },
+    "ad-30s": {
+      "name": "30-second ad",
+      "short": "An ad ready for campaigns, in three sizes.",
+      "delivery": "5-7 days",
+      "includes": [
+        "Advertising script",
+        "Editing and colour correction",
+        "Voice and music",
+        "3 sizes: reel, square, YouTube",
+        "A silent version for text"
+      ],
+      "forWho": "For anyone advertising on Facebook, Instagram or YouTube."
+    },
+    "video-editing": {
+      "name": "Video editing",
+      "short": "Got raw footage? We turn it into something ready to publish.",
+      "delivery": "2-4 days",
+      "includes": [
+        "Ordering and cutting",
+        "Colour and audio correction",
+        "Text and logo added",
+        "Reel or YouTube sizing"
+      ],
+      "forWho": "For anyone with a recording that needs clean editing."
+    }
+  }
+}
