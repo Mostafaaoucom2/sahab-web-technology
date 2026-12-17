@@ -1113,9 +1113,9 @@ body{animation:pageIn .4s ease both}
 .reveal{opacity:1;transform:none}
 .lines .ln{display:block;overflow:hidden;padding-block:.04em}
 .lines .ln>span{display:block}
-.js .lines .ln>span{transform:translate3d(0,110%,0);filter:blur(4px)}
+.js .lines .ln>span{transform:translate3d(0,110%,0)}
 .js.v2play .lines .ln>span{animation:lineUp2 .62s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i,0) * 55ms)}
-@keyframes lineUp2{to{transform:none;filter:blur(0)}}
+@keyframes lineUp2{to{transform:none}}
 @keyframes lineUp{to{translate:0 0}}
 .h1{font-size:clamp(2.25rem,6.2vw,4.25rem);line-height:1.12;letter-spacing:-1.6px}
 .h2{font-size:clamp(1.85rem,4.2vw,2.9rem);line-height:1.22;letter-spacing:-1.1px}
@@ -1158,12 +1158,12 @@ body{animation:pageIn .4s ease both}
 .ld.on{display:grid}
 .ld.off{opacity:0;transition:opacity .22s ease}
 .ld__w{display:flex;gap:.02em;font-family:"Almarai","Tajawal",sans-serif;font-weight:800;font-size:clamp(2.4rem,7vw,3.6rem);color:var(--cream);letter-spacing:-.02em;line-height:1}
-.ld__w i{display:block;font-style:normal;opacity:0;transform:translateY(.3em) scale(.9);filter:blur(7px);animation:ldIn .36s cubic-bezier(.16,1,.3,1) forwards}
+.ld__w i{display:block;font-style:normal;opacity:0;transform:translateY(.28em) scale(.94);animation:ldIn .3s cubic-bezier(.16,1,.3,1) forwards}
 .ld__w i:nth-child(2){animation-delay:.07s}
 .ld__w i:nth-child(3){animation-delay:.14s}
 .ld__w i:nth-child(4){animation-delay:.21s}
 .ld__w i:nth-child(5){animation-delay:.28s}
-@keyframes ldIn{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes ldIn{to{opacity:1;transform:none}}
 
 .v2hero{position:relative;isolation:isolate;overflow:hidden;background:var(--teal);color:#fff}
 .v2hero__fx{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
