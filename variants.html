@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className="js";</script>
 <meta name="robots" content="noindex,nofollow">
 <title>ثلاث معالجات للواجهة — سحاب ويب تكنولوجي</title>
 <meta name="description" content="صفحة نموذج داخلية: ثلاث معالجات مختلفة للواجهة الأولى.">
@@ -22,7 +23,7 @@ a{color:inherit}
 .kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:none}
 .meta{font-size:12.5px;color:rgba(255,255,255,.72)}
 .ln{display:block;overflow:hidden;padding-block:.03em}
-.ln>span{display:block;translate:0 110%;animation:lineUp 1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i,0) * 95ms)}
+.v1 .ln>span,.v3 .ln>span{display:block;translate:0 110%;animation:lineUp 1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i,0) * 95ms)}
 @keyframes lineUp{to{translate:0 0}}
 .huge{font-size:var(--huge);line-height:1.02;letter-spacing:-2.2px;overflow-wrap:normal;word-break:normal}
 .accent{color:var(--coral)}
@@ -50,9 +51,36 @@ a{color:inherit}
 .v2__in{position:relative;z-index:2}
 /* entrance: 36-cell curtain dissolving from the centre outward, opacity only */
 .v2__veil{position:absolute;inset:0;z-index:4;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);pointer-events:none}
-.v2__veil i{display:block;background:var(--teal);opacity:0}
-.v2.in .v2__veil i{opacity:1;animation:veilOut .44s ease forwards;animation-delay:calc(var(--d) * 1ms)}
+.v2__veil i{display:block;background:#17615F;opacity:0}
+.v2.in .v2__veil i{opacity:1;animation:veilOut .62s ease forwards;animation-delay:calc(var(--d) * 1ms)}
 @keyframes veilOut{to{opacity:0}}
+
+/* ---------- loader (first visit only) ---------- */
+.ld{position:fixed;inset:0;z-index:9999;display:none;place-items:center;background:var(--navy)}
+.ld.on{display:grid}
+.ld.off{opacity:0;transition:opacity .22s ease}
+.ld__w{display:flex;gap:.01em;font-family:'Almarai',sans-serif;font-weight:800;font-size:clamp(2.4rem,6vw,4.2rem);color:#fff;letter-spacing:-.02em}
+.ld__w i{display:block;font-style:normal;opacity:0;transform:translateY(.3em) scale(.9);filter:blur(7px);animation:ldIn .36s cubic-bezier(.16,1,.3,1) forwards}
+.ld__w i:nth-child(2){animation-delay:.07s}
+.ld__w i:nth-child(3){animation-delay:.14s}
+.ld__w i:nth-child(4){animation-delay:.21s}
+@keyframes ldIn{to{opacity:1;transform:none;filter:blur(0)}}
+
+/* ---------- headline lines: rise + fade + blur, 70ms apart ---------- */
+html.js .v2 .ln>span{opacity:0;transform:translate3d(0,110%,0);filter:blur(7px)}
+html.js.v2play .v2 .ln>span{animation:lineUp2 .9s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i) * 70ms)}
+@keyframes lineUp2{to{opacity:1;transform:none;filter:blur(0)}}
+
+/* ---------- cards: staggered rise + scale on entry ---------- */
+html.js .v2 .v2c__in{opacity:0;transform:translate3d(0,18px,0) scale(.97)}
+html.js.v2play .v2 .v2c__in{animation:cardIn .58s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(300ms + var(--i) * 90ms)}
+@keyframes cardIn{to{opacity:1;transform:none}}
+
+/* ---------- floating chips ---------- */
+.v2__chips{position:absolute;inset:0;z-index:1;pointer-events:none}
+.ch{position:absolute;display:block;font-style:normal;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.82);will-change:transform}
+@media(max-width:760px){.ch{font-size:11px;padding:5px 10px}.ch--3{display:none}}
 .v2__cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
 .v2c{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px;
   transition:transform .2s ease-out,box-shadow .2s ease-out,background-color .2s ease-out;will-change:transform}
@@ -99,6 +127,8 @@ a{color:inherit}
 @media (hover:none),(pointer:coarse){.cursor{display:none}}
 @media (prefers-reduced-motion:reduce){
   .v2__veil{display:none}
+  html.js .v2 .ln>span,html.js .v2 .v2c__in{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
+  .ch{transform:none!important}
   .v2c,.v2c:hover,.v2c:active{transform:none;box-shadow:none}
   .v2__fx i{transform:none!important}
   .ln>span{translate:0 0;animation:none}
@@ -109,6 +139,23 @@ a{color:inherit}
 </style>
 </head>
 <body>
+<div class="ld" id="ld" aria-hidden="true"><span class="ld__w"><i>س</i><i>ح</i><i>ا</i><i>ب</i></span></div>
+<script>
+(function(){
+  var ld=document.getElementById('ld'); if(!ld) return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var first=false;
+  try{ first=!sessionStorage.getItem('sahab.ld'); sessionStorage.setItem('sahab.ld','1'); }catch(e){ first=false; }
+  if(reduce||!first){ ld.parentNode.removeChild(ld); return; }
+  window.__ldPending=true;
+  ld.classList.add('on');
+  setTimeout(function(){ ld.classList.add('off'); },560);
+  setTimeout(function(){
+    if(ld.parentNode) ld.parentNode.removeChild(ld);
+    window.__ldPending=false; dispatchEvent(new Event('ld:done'));
+  },790);
+})();
+</script>
 
 <!-- 1 -->
 <section class="hero v1" id="v1">
@@ -136,6 +183,11 @@ a{color:inherit}
 <!-- 2 -->
 <section class="hero v2" id="v2">
   <div class="v2__fx" aria-hidden="true"><i class="b1" data-speed="0.07"></i><i class="b2" data-speed="0.13"></i></div>
+  <div class="v2__chips" aria-hidden="true">
+    <i class="ch ch--1" data-speed="0.12" style="inset-inline-start:4%;inset-block-start:17%">فودافون كاش</i>
+    <i class="ch ch--2" data-speed="0.21" style="inset-inline-start:9%;inset-block-start:68%">إنستاباي</i>
+    <i class="ch ch--3" data-speed="0.08" style="inset-inline-end:5%;inset-block-start:79%">اتصالات كاش</i>
+  </div>
   <div class="v2__veil" aria-hidden="true"><i style="--d:336"></i><i style="--d:277"></i><i style="--d:242"></i><i style="--d:242"></i><i style="--d:277"></i><i style="--d:336"></i><i style="--d:277"></i><i style="--d:202"></i><i style="--d:150"></i><i style="--d:150"></i><i style="--d:202"></i><i style="--d:277"></i><i style="--d:242"></i><i style="--d:150"></i><i style="--d:67"></i><i style="--d:67"></i><i style="--d:150"></i><i style="--d:242"></i><i style="--d:242"></i><i style="--d:150"></i><i style="--d:67"></i><i style="--d:67"></i><i style="--d:150"></i><i style="--d:242"></i><i style="--d:277"></i><i style="--d:202"></i><i style="--d:150"></i><i style="--d:150"></i><i style="--d:202"></i><i style="--d:277"></i><i style="--d:336"></i><i style="--d:277"></i><i style="--d:242"></i><i style="--d:242"></i><i style="--d:277"></i><i style="--d:336"></i></div>
   <span class="tag">٢ — تايبوجرافي بس</span>
   <div class="v2__in">
@@ -151,14 +203,14 @@ a{color:inherit}
       </h2>
       <p>اتفاقية قبل ما نبدأ، والملفات والكود ملكك بعد آخر دفعة.</p>
       <div class="v2__cards">
-        <article class="v2c"><b>متجر كامل</b><span>منتجات وسلة ولوحة إدارة</span></article>
-        <article class="v2c"><b>موقع تعريفي</b><span>٥ صفحات بتوصل للطلب</span></article>
-        <article class="v2c"><b>هوية بصرية</b><span>لوجو وألوان وخطوط</span></article>
+        <article class="v2c" style="--i:0"><div class="v2c__in"><b>متجر كامل</b><span>منتجات وسلة ولوحة إدارة</span></div></article>
+        <article class="v2c" style="--i:1"><div class="v2c__in"><b>موقع تعريفي</b><span>٥ صفحات بتوصل للطلب</span></div></article>
+        <article class="v2c" style="--i:2"><div class="v2c__in"><b>هوية بصرية</b><span>لوجو وألوان وخطوط</span></div></article>
       </div>
     </div>
     <div class="v2__foot">
       <span class="meta">رد في نفس اليوم</span>
-      <span class="meta">فودافون كاش · إنستاباي · اتصالات كاش</span>
+      <span class="meta">١٨ خدمة بسعر معلن</span>
     </div>
   </div>
 </section>
@@ -187,7 +239,7 @@ a{color:inherit}
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   /* light parallax: two blur layers + the type, one rAF, throttled */
-  var fx=[].slice.call(document.querySelectorAll('.v2__fx i'));
+  var fx=[].slice.call(document.querySelectorAll('.v2__fx i,.v2__chips .ch'));
   var v2=document.getElementById('v2'), huge=v2?v2.querySelector('.huge'):null;
   var ticking=false;
   function parallax(){
@@ -205,9 +257,17 @@ a{color:inherit}
   if(!reduce){
     addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(parallax); } },{passive:true});
     parallax();
-    if(v2&&'IntersectionObserver' in window){
-      new IntersectionObserver(function(es,ob){es.forEach(function(en){if(en.isIntersecting){v2.classList.add('in');ob.disconnect();}});},{threshold:.25}).observe(v2);
+    /* the reveal sequence waits for the loader and for the section to be on screen */
+    var root=document.documentElement, ready=!window.__ldPending, seen=false, played=false;
+    function play(){
+      if(played||!ready||!seen) return;
+      played=true; root.classList.add('v2play'); if(v2) v2.classList.add('in');
     }
+    addEventListener('ld:done',function(){ ready=true; play(); });
+    if(v2&&'IntersectionObserver' in window){
+      new IntersectionObserver(function(es,ob){es.forEach(function(en){if(en.isIntersecting){seen=true;play();ob.disconnect();}});},{threshold:.25}).observe(v2);
+    }
+    setTimeout(function(){ seen=true; play(); },1600);
   }
 
   if(!fine||reduce) return;
