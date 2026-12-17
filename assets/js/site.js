@@ -422,6 +422,12 @@
       ring.classList.toggle('hot',!!t);
     },{passive:true});
   }
+  /* safety net: anything already on screen is revealed even if the observer never fires */
+  setTimeout(function(){
+    var left=document.querySelectorAll('.reveal:not(.in)');
+    for(var i=0;i<left.length;i++){ var r=left[i].getBoundingClientRect(); if(r.top<innerHeight&&r.bottom>0) left[i].classList.add('in'); }
+    if(!document.documentElement.classList.contains('v2play')) document.documentElement.classList.add('v2play');
+  },1200);
   var items=document.querySelectorAll('.reveal');
   if(!items.length) return;
   if(reduce||!('IntersectionObserver' in window)){

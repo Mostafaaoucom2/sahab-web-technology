@@ -32,6 +32,14 @@
 <script data-goatcounter="https://sahab-web.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
 </head><body>
+<div class="ld" id="ld" aria-hidden="true"><span class="ld__w"><i>S</i><i>a</i><i>h</i><i>a</i><i>b</i></span></div>
+<script>
+(function(){var r=document.documentElement,ld=document.getElementById('ld'),first=false;
+try{first=!sessionStorage.getItem('sahab.session');sessionStorage.setItem('sahab.session','1')}catch(e){first=false}
+function done(){r.classList.add('v2play');if(ld&&ld.parentNode)ld.parentNode.removeChild(ld)}
+if(!ld||!first||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){if(ld&&ld.parentNode)ld.parentNode.removeChild(ld);done();return}
+ld.classList.add('on');setTimeout(function(){ld.classList.add('off')},540);setTimeout(done,770);setTimeout(done,1800)})();
+</script>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="wrap header__in">
 <a class="brand" href="index.html" aria-label="Sahab Web Technology"><svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".45" stop-color="#AFB8C4"/><stop offset=".7" stop-color="#FFFFFF"/><stop offset="1" stop-color="#98A2B0"/></linearGradient></defs><circle cx="24" cy="24" r="23" fill="#0E1E36" stroke="rgba(255,255,255,.35)" stroke-width="1"/><circle cx="24" cy="24" r="18" fill="none" stroke="url(#cg)" stroke-width="2.4"/><text x="24" y="31.5" text-anchor="middle" font-family="Tajawal,system-ui,sans-serif" font-weight="700" font-size="21" fill="#FAF4E9">S</text></svg>
@@ -47,11 +55,11 @@
 </div>
 </div></header>
 <main id="main">
-<section class="section--tight" style="padding-top:34px"><div class="wrap">
-<span class="kicker">Order</span>
-<h1 class="h1" style="font-size:clamp(1.9rem,6.4vw,3.1rem)">Pick the service and describe what you need.</h1>
-<p class="lead" style="margin-top:14px;max-width:58ch">There is no payment on the site. The button opens WhatsApp with a message carrying the service, the price and what you wrote, and you send it from there.</p>
-</div></section>
+<section class="v2hero v2hero--short">
+<div class="v2hero__fx" aria-hidden="true"><i class="b1" data-speed="0.07"></i><i class="b2" data-speed="0.13"></i></div>
+<div class="v2hero__veil" aria-hidden="true"><i style="--d:389"></i><i style="--d:321"></i><i style="--d:280"></i><i style="--d:280"></i><i style="--d:321"></i><i style="--d:389"></i><i style="--d:321"></i><i style="--d:233"></i><i style="--d:174"></i><i style="--d:174"></i><i style="--d:233"></i><i style="--d:321"></i><i style="--d:280"></i><i style="--d:174"></i><i style="--d:78"></i><i style="--d:78"></i><i style="--d:174"></i><i style="--d:280"></i><i style="--d:280"></i><i style="--d:174"></i><i style="--d:78"></i><i style="--d:78"></i><i style="--d:174"></i><i style="--d:280"></i><i style="--d:321"></i><i style="--d:233"></i><i style="--d:174"></i><i style="--d:174"></i><i style="--d:233"></i><i style="--d:321"></i><i style="--d:389"></i><i style="--d:321"></i><i style="--d:280"></i><i style="--d:280"></i><i style="--d:321"></i><i style="--d:389"></i></div>
+<div class="wrap v2hero__in"><div class="v2hero__mid"><span class="kicker">Order</span><h1 class="huge lines"><span class="ln"><span style="--i:0">Pick the service and describe what you need.</span></span></h1><p class="lead v2hero__lead">There is no payment on the site. The button opens WhatsApp with a message carrying the service, the price and what you wrote, and you send it from there.</p></div></div>
+</section>
 <section class="section--tight"><div class="wrap"><div class="order">
 <form class="form-card reveal" id="orderForm" data-endpoint="https://formsubmit.co/ajax/mustafaamer686@gmail.com" novalidate>
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:0;width:1px;height:1px;opacity:0;pointer-events:none">
