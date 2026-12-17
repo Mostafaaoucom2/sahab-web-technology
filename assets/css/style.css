@@ -1282,3 +1282,5 @@ body{animation:pageIn .4s ease both}
 /* order form: WhatsApp is the only path, said plainly */
 .wa-note{margin:18px 0 0;padding:11px 13px;border-radius:12px;font-size:12.5px;line-height:1.7;
   background:rgba(30,143,94,.12);border:1px solid rgba(30,143,94,.32);color:#BFE8D3}
+/* bento cream cards: dark coral link in both themes (pixel-verified 5.9:1) */
+.bento>.card:not(:first-child) .card__go{color:#A8381F!important}
