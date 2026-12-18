@@ -76,6 +76,24 @@ ld.classList.add('on');setTimeout(function(){ld.classList.add('off')},540);setTi
   <div class="panel"><p>محتاج تسجل دخول الأول عشان تشوف طلباتك.</p><div class="authdone__acts"><a class="btn btn--coral" href="login.html?next=account">تسجيل الدخول</a></div></div>
 </div>
 <div id="accountBody" hidden>
+  <div class="accthead">
+    <div class="acctava acctava--lg" id="avaBlock">
+      <div class="acctava__pic" id="avaPic" aria-hidden="true">ص</div>
+      <button class="acctava__cam" type="button" id="avaBtn" aria-label="ارفع صورة" title="ارفع صورة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.2"/></svg>
+      </button>
+      <input id="avaInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+    </div>
+    <div class="accthead__id">
+      <h2 class="accthead__name" id="acctName">ص</h2>
+      <p class="accthead__mail"><bdi dir="ltr" id="acctMail">—</bdi></p>
+      <p class="accthead__meta" id="acctMeta"></p>
+      <p class="tiny muted acctava__msg" id="avaMsg" role="status" aria-live="polite">صورة مربعة، بتتقص تلقائيًا. JPG أو PNG لحد 5 ميجا.</p>
+    </div>
+    <div class="accthead__side">
+      <button class="btn btn--ghost btn--sm" type="button" id="signOutHead">خروج</button>
+    </div>
+  </div>
   <div class="acctats">
     <div class="statcard"><b id="st-total">—</b><span>كل الطلبات</span></div>
     <div class="statcard"><b id="st-active">—</b><span>شغال دلوقتي</span></div>
@@ -95,19 +113,13 @@ ld.classList.add('on');setTimeout(function(){ld.classList.add('off')},540);setTi
     <div>
       <div class="form-card">
         <h2 class="authh2">بياناتي</h2>
-        <div class="acctava" id="avaBlock">
-          <div class="acctava__pic" id="avaPic" aria-hidden="true">ص</div>
-          <div class="acctava__side">
-            <button class="btn btn--ghost btn--sm" type="button" id="avaBtn">ارفع صورة</button>
-            <p class="tiny muted" id="avaMsg" role="status" aria-live="polite">صورة مربعة، بتتقص تلقائيًا. JPG أو PNG لحد 5 ميجا.</p>
-            <input id="avaInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-          </div>
-        </div>
         <form id="profileForm" novalidate>
+          <div class="fgrid">
           <div class="field"><label for="pf-name">اسمك</label><input id="pf-name" name="full_name" type="text" maxlength="80" required></div>
-          <div class="field" style="margin-top:14px"><label for="pf-phone">رقم الموبايل (واتساب)</label><input id="pf-phone" name="phone" type="tel" dir="ltr" maxlength="25"></div>
-          <div class="field" id="pf-company-wrap" style="margin-top:14px" hidden><label for="pf-company">الشركة / النشاط</label><input id="pf-company" name="company" type="text" maxlength="120"><p class="tiny muted" style="margin-top:6px">اختياري — لو بتشتغل باسم شركة أو محل.</p></div>
-          <div class="field" style="margin-top:14px"><label>الإيميل</label><div class="readonly" id="pf-email" dir="ltr"></div></div>
+          <div class="field"><label for="pf-phone">رقم الموبايل (واتساب)</label><input id="pf-phone" name="phone" type="tel" dir="ltr" maxlength="25"></div>
+          <div class="field" id="pf-company-wrap" hidden><label for="pf-company">الشركة / النشاط</label><input id="pf-company" name="company" type="text" maxlength="120"><p class="tiny muted" style="margin-top:6px">اختياري — لو بتشتغل باسم شركة أو محل.</p></div>
+          <div class="field"><label>الإيميل</label><div class="readonly" id="pf-email" dir="ltr"></div></div>
+          </div>
           <p class="tiny muted" style="margin-top:6px">الإيميل مش بيتغيّر من هنا لأنه مربوط بحسابك وطلباتك. لو محتاج تغييره كلّمنا على واتساب.</p>
           <p class="authmsg" id="pf-msg" role="status" aria-live="polite"></p>
           <button class="btn btn--ghost btn--block" type="submit" style="margin-top:12px">حفظ البيانات</button>
@@ -151,7 +163,7 @@ ld.classList.add('on');setTimeout(function(){ld.classList.add('off')},540);setTi
 <script src="assets/js/site.min.js?v=001cd905" defer></script>
 </body></html>
 <script>window.SAHAB_SUPABASE={"url":"https://toqxoobcldvwksmjotus.supabase.co","key":"sb_publishable_GE58Hh7bO_fU0qb2gfAHrw__u0EPD5e","gc":"https://sahab-web.goatcounter.com"};window.SAHAB_LANG="ar";</script>
-<link rel="stylesheet" href="assets/css/account.min.css?v=8e9ab582">
-<script src="assets/js/vendor/supabase.js?v=1797608550" defer></script>
-<script src="assets/js/sahab-auth.js?v=1797608550" defer></script>
-<script src="assets/js/account.js?v=1797608550" defer></script>
+<link rel="stylesheet" href="assets/css/account.min.css?v=edfde79c">
+<script src="assets/js/vendor/supabase.js?v=1797610491" defer></script>
+<script src="assets/js/sahab-auth.js?v=1797610491" defer></script>
+<script src="assets/js/account.js?v=1797610491" defer></script>

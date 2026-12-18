@@ -25,7 +25,7 @@
       ratio: "من كل {v} زيارة، {o} طلب",
       older: "هات الأقدم", olderLoad: "بنجيب الأقدم…", loadedTxt: "محمّل {n} من {m} طلب",
       emptyMore: "مفيش نتايج في الطلبات المحمّلة — اضغط «هات الأقدم» عشان نوسّع البحث.",
-      working: "قيد التنفيذ", doneS: "مكتملة", value: "إجمالي القيمة", pdf: "تحميل PDF", details: "تفاصيل الطلب", csv: "تصدير CSV", csvBusy: "بنجهّز الملف…",
+      refs: "مصدر الزيارة", working: "قيد التنفيذ", doneS: "مكتملة", value: "إجمالي القيمة", pdf: "تحميل PDF", details: "تفاصيل الطلب", csv: "تصدير CSV", csvBusy: "بنجهّز الملف…",
       csvEmpty: "مفيش طلبات تتصدّر.", csvDone: "الملف اتنزّل: {n} طلب.", csvFail: "مش عارف أجهّز الملف، جرّب تاني.",
     }
     : {
@@ -41,7 +41,7 @@
       ratio: "{o} orders out of {v} visits",
       older: "Load older", olderLoad: "Loading older…", loadedTxt: "{n} of {m} orders loaded",
       emptyMore: "No match in the orders loaded so far — press Load older to widen the search.",
-      working: "قيد التنفيذ", doneS: "مكتملة", value: "إجمالي القيمة", pdf: "Download PDF", details: "Order details", csv: "Export CSV", csvBusy: "Building the file…",
+      refs: "مصدر الزيارة", working: "قيد التنفيذ", doneS: "مكتملة", value: "إجمالي القيمة", pdf: "Download PDF", details: "Order details", csv: "Export CSV", csvBusy: "Building the file…",
       csvEmpty: "No orders to export.", csvDone: "Downloaded: {n} orders.", csvFail: "Could not build the file, try again.",
     };
 
@@ -318,7 +318,7 @@
       ["all", "total", { start: "2026-01-01T00:00:00Z", end: dayStr(now) + "T23:59:59Z" }],
       ["hits", "hits", { start: dayStr(week) + "T00:00:00Z", end: dayStr(now) + "T23:59:59Z", limit: 10 }],
       ["locs", "locations", { start: dayStr(week) + "T00:00:00Z", end: dayStr(now) + "T23:59:59Z", limit: 8 }],
-      ["browsers", "browsers", { start: dayStr(week) + "T00:00:00Z", end: dayStr(now) + "T23:59:59Z", limit: 8 }],
+      ["refs", "toprefs", { start: dayStr(week) + "T00:00:00Z", end: dayStr(now) + "T23:59:59Z", limit: 8 }],
     ];
     var got = {};
     var failed = 0;
@@ -344,7 +344,7 @@
     var conv = weekN ? Math.round((orderWeek / weekN) * 100) : 0;
     var hits = (got.hits && got.hits.hits) || [];
     var locs = (got.locs && got.locs.stats) || [];
-    var browsers = (got.browsers && got.browsers.stats) || [];
+    var refs = (got.refs && got.refs.stats) || [];
 
     analytics.innerHTML =
       '<div class="statgrid">' +
@@ -357,7 +357,7 @@
       '<div class="angrid">' +
         listBlock(T.topPages, hits, "path") +
         listBlock(T.countries, locs, "id") +
-        listBlock(T.devices, browsers, "id") +
+        listBlock(T.refs, refs, "id") +
       '</div>' +
       (failed ? '<p class="tiny muted">' + T.gcPart.replace("{n}", failed) + '</p>' : "") +
       (todayN + weekN + allN === 0 ? '<p class="tiny muted">' + T.noStats + '</p>' : "");

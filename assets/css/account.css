@@ -196,3 +196,33 @@
 [data-theme="light"] .admdate input{color:var(--bg-2)}
 [data-theme="light"] .admdate input::-webkit-calendar-picker-indicator{filter:none;opacity:.55}
 @media(max-width:560px){.admhead__acts{width:100%}.admhead__acts>*{flex:1 1 auto}.admsearch{min-width:0;width:100%}}
+
+/* ===== account: professional profile header ===== */
+.accthead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;
+  background:linear-gradient(165deg,var(--rg-255-255-255-a80),var(--rg-255-255-255-a30));
+  border:1px solid var(--line);border-radius:22px;padding:20px 22px;margin:6px 0 16px}
+.acctava--lg{position:relative;width:88px;height:88px;flex:0 0 auto}
+.acctava--lg .acctava__pic{width:88px;height:88px;border-radius:50%;font-size:30px;background-size:cover;
+  background-position:center;border:2px solid var(--rg-255-255-255-a200)}
+.acctava__cam{position:absolute;inset-block-end:-3px;inset-inline-end:-3px;width:32px;height:32px;border-radius:50%;
+  background:var(--coral);color:var(--white);border:2px solid var(--bg);display:grid;place-items:center;cursor:pointer;padding:0}
+.acctava__cam:hover{background:var(--coral-2)}
+.acctava__cam svg{width:16px;height:16px}
+.accthead__name{font-size:1.32rem;color:var(--white);margin:0;line-height:1.25}
+.accthead__mail{font-size:13.5px;color:var(--text-2);margin-top:3px}
+.accthead__meta{font-size:12.5px;color:var(--text-2);margin-top:7px;font-weight:700}
+.acctava__msg{margin-top:6px}
+.accthead__side{align-self:start}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgrid .field{margin-top:0}
+@media(max-width:560px){
+  .accthead{grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px;border-radius:18px}
+  .accthead__side{grid-column:1/-1}
+  .fgrid{grid-template-columns:1fr}
+  .acctava--lg,.acctava--lg .acctava__pic{width:72px;height:72px}
+  .acctava--lg .acctava__pic{font-size:24px}
+}
+[data-theme="light"] .accthead{background:var(--white);border-color:var(--rg-14-30-54-a100);box-shadow:0 20px 40px -36px var(--rg-14-30-54-a500)}
+[data-theme="light"] .accthead__name{color:var(--bg-2)}
+[data-theme="light"] .acctava--lg .acctava__pic{border-color:var(--rg-14-30-54-a120)}
+[data-theme="light"] .acctava__cam{border-color:var(--white)}

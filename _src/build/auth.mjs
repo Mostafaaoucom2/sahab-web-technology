@@ -83,6 +83,24 @@ ${band2(c, `<span class="kicker">${t.accKicker}</span><h1 class="huge lines"><sp
   <div class="panel"><p>${t.guardText}</p><div class="authdone__acts"><a class="btn btn--coral" href="${c.p("login.html")}?next=account">${t.guardBtn}</a></div></div>
 </div>
 <div id="accountBody" hidden>
+  <div class="accthead">
+    <div class="acctava acctava--lg" id="avaBlock">
+      <div class="acctava__pic" id="avaPic" aria-hidden="true">${t.avaInitials}</div>
+      <button class="acctava__cam" type="button" id="avaBtn" aria-label="${t.avaPick}" title="${t.avaPick}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.2"/></svg>
+      </button>
+      <input id="avaInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+    </div>
+    <div class="accthead__id">
+      <h2 class="accthead__name" id="acctName">${t.avaInitials}</h2>
+      <p class="accthead__mail"><bdi dir="ltr" id="acctMail">—</bdi></p>
+      <p class="accthead__meta" id="acctMeta"></p>
+      <p class="tiny muted acctava__msg" id="avaMsg" role="status" aria-live="polite">${t.avaHint}</p>
+    </div>
+    <div class="accthead__side">
+      <button class="btn btn--ghost btn--sm" type="button" id="signOutHead">${t.signOut}</button>
+    </div>
+  </div>
   <div class="acctats">
     <div class="statcard"><b id="st-total">—</b><span>${t.stTotal}</span></div>
     <div class="statcard"><b id="st-active">—</b><span>${t.stActive}</span></div>
@@ -102,19 +120,13 @@ ${band2(c, `<span class="kicker">${t.accKicker}</span><h1 class="huge lines"><sp
     <div>
       <div class="form-card">
         <h2 class="authh2">${t.profileTitle}</h2>
-        <div class="acctava" id="avaBlock">
-          <div class="acctava__pic" id="avaPic" aria-hidden="true">${t.avaInitials}</div>
-          <div class="acctava__side">
-            <button class="btn btn--ghost btn--sm" type="button" id="avaBtn">${t.avaPick}</button>
-            <p class="tiny muted" id="avaMsg" role="status" aria-live="polite">${t.avaHint}</p>
-            <input id="avaInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-          </div>
-        </div>
         <form id="profileForm" novalidate>
+          <div class="fgrid">
           <div class="field"><label for="pf-name">${t.nameLabel}</label><input id="pf-name" name="full_name" type="text" maxlength="80" required></div>
-          <div class="field" style="margin-top:14px"><label for="pf-phone">${t.phoneLabel}</label><input id="pf-phone" name="phone" type="tel" dir="ltr" maxlength="25"></div>
-          <div class="field" id="pf-company-wrap" style="margin-top:14px" hidden><label for="pf-company">${t.companyLabel}</label><input id="pf-company" name="company" type="text" maxlength="120"><p class="tiny muted" style="margin-top:6px">${t.companyHint}</p></div>
-          <div class="field" style="margin-top:14px"><label>${t.emailLabel}</label><div class="readonly" id="pf-email" dir="ltr"></div></div>
+          <div class="field"><label for="pf-phone">${t.phoneLabel}</label><input id="pf-phone" name="phone" type="tel" dir="ltr" maxlength="25"></div>
+          <div class="field" id="pf-company-wrap" hidden><label for="pf-company">${t.companyLabel}</label><input id="pf-company" name="company" type="text" maxlength="120"><p class="tiny muted" style="margin-top:6px">${t.companyHint}</p></div>
+          <div class="field"><label>${t.emailLabel}</label><div class="readonly" id="pf-email" dir="ltr"></div></div>
+          </div>
           <p class="tiny muted" style="margin-top:6px">${t.emailLocked}</p>
           <p class="authmsg" id="pf-msg" role="status" aria-live="polite"></p>
           <button class="btn btn--ghost btn--block" type="submit" style="margin-top:12px">${t.saveProfile}</button>
@@ -151,6 +163,8 @@ ${band2(c, `<span class="kicker">${t.admKicker}</span><h1 class="huge lines"><sp
 </div>
 <div id="adminBody" hidden>
   <p id="liveAlert" role="status" aria-live="polite" hidden></p>
+  <div class="admhead"><h2 class="authh2">${t.analyticsTitle}</h2><span class="chip chip--green" id="gcStatus">GoatCounter</span></div>
+  <div id="analytics" class="anwrap"><p class="tiny muted">${t.analyticsLoading}</p></div>
   <div class="statgrid" id="statGrid">${SK_STAT(5)}</div>
   <div class="admhead">
     <h2 class="authh2">${t.ordersTitle}</h2>
@@ -165,8 +179,6 @@ ${band2(c, `<span class="kicker">${t.admKicker}</span><h1 class="huge lines"><sp
   <p class="tiny muted" id="adminNote"></p>
   <div id="adminOrders" class="orders orders--admin">${SK_ORDER(3)}</div>
 
-  <div class="admhead" style="margin-top:34px"><h2 class="authh2">${t.analyticsTitle}</h2><span class="chip chip--green" id="gcStatus">GoatCounter</span></div>
-  <div id="analytics" class="anwrap"><p class="tiny muted">${t.analyticsLoading}</p></div>
 </div>
 </div></section>`;
     return head(c, { title: t.admMetaTitle, desc: t.admMetaDesc, active: "admin.html", noindex: true, noGC: true })

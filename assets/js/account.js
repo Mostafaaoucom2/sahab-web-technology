@@ -168,6 +168,21 @@
     var ordersRes = pre[1];
     var notifRes = pre[2];
     var hasCompany = !!(prof && Object.prototype.hasOwnProperty.call(prof, "company"));
+    /* profile header */
+    var hName = document.getElementById("acctName");
+    var hMail = document.getElementById("acctMail");
+    var hMeta = document.getElementById("acctMeta");
+    if (hName) hName.textContent = (prof && prof.full_name) || (email.split("@")[0] || "—");
+    if (hMail) hMail.textContent = email || "—";
+    if (hMeta) {
+      var bits = [];
+      var u = session.user || {};
+      if (u.last_sign_in_at) bits.push((AR ? "آخر دخول: " : "Last sign-in: ") + new Date(u.last_sign_in_at).toLocaleDateString("en-GB"));
+      if (u.created_at) bits.push((AR ? "عضو من: " : "Member since: ") + new Date(u.created_at).toLocaleDateString("en-GB"));
+      hMeta.textContent = bits.join(" · ");
+    }
+    var hOut = document.getElementById("signOutHead");
+    if (hOut) hOut.addEventListener("click", function () { S.signOut("index.html"); });
     document.getElementById("pf-name").value = (prof && prof.full_name) || "";
     document.getElementById("pf-phone").value = (prof && prof.phone) || "";
     var emEl = document.getElementById("pf-email");
@@ -228,6 +243,7 @@
       e.preventDefault();
       var msg = document.getElementById("pf-msg");
       var name = document.getElementById("pf-name").value.trim();
+      var hNameNow = document.getElementById("acctName"); if (hNameNow && name) hNameNow.textContent = name;
       var phone = document.getElementById("pf-phone").value.trim();
       if (name.length < 2) return S.say(msg, L("اكتب اسمك.", "Enter your name."), "err");
       // Only these columns are writable — the database refuses anything else.
