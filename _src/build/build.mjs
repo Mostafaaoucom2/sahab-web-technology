@@ -373,8 +373,7 @@ ${CATS.map((k) => { const cnt = heroServices.filter((s2) => s2.cat === k.id).len
 
 
 <section class="section"><div class="wrap">
-<div class="home-head reveal"><div><span class="kicker">${T.home.videosKicker}</span><h2 class="h2">${T.home.videosTitle}</h2></div>
-<a class="btn btn--ghost btn--sm" href="${c.p("videos.html")}">${T.home.videosAll} ${ARROW}</a></div>
+<div class="home-head reveal"><div><span class="kicker">${T.home.videosKicker}</span><h2 class="h2">${T.home.videosTitle}</h2></div></div>
 <div class="vids reveal" style="margin-top:22px">${VIDEOS.map((v) => videoCard(v, c)).join("")}</div>
 </div></section>
 
@@ -774,7 +773,6 @@ const NOINDEX_PAGES = new Set(["login.html", "account.html", "admin.html"]);
 const PAGES = [
   ["index.html", homePage],
   ["services.html", servicesPage],
-  ["videos.html", videosPage],
   ["offers.html", offersPage],
   ["order.html", orderPage],
   ["cart.html", cartPage],

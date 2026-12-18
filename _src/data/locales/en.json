@@ -17,10 +17,6 @@
       "label": "Prices"
     },
     {
-      "href": "videos.html",
-      "label": "Videos"
-    },
-    {
       "href": "offers.html",
       "label": "Offers"
     },
@@ -280,7 +276,7 @@
     "depositLabel": "Payment",
     "deposit": "50% up front, the rest on delivery",
     "guaranteeLabel": "Guarantee",
-    "guarantee": "30 days after delivery"
+    "guarantee": "30-day warranty on defects in the work — details in the terms"
   },
   "work": {
     "kicker": "Work",
@@ -406,6 +402,10 @@
         "We hand over the files and the code once the full amount is paid, and they are yours to edit or hand to anyone. We keep the right to show the work in our portfolio unless you ask us not to."
       ],
       [
+        "Warranty",
+        "30-day warranty after delivery, covering defects in the work delivered: anything wrong in our own work — design, code, setup, or something missing from what we agreed — is fixed at no cost, and if we cannot fix it we refund what was paid for the part that is defective. The warranty does not cover new requests, additions or changes of direction (those are quoted before any work), nor edits made by anyone else to the files or code after delivery."
+      ],
+      [
         "Responsibility for content",
         "You are responsible for the accuracy of the text, images and data you send, and for having the right to use them. We are not responsible for content you send us that infringes someone else's rights."
       ],
@@ -512,7 +512,9 @@
     "langOther": "ar",
     "orderWaPhone": "Phone:",
     "phoneError": "Enter a valid mobile number (WhatsApp)",
-    "acceptNeeded": "Please accept the terms of service first."
+    "acceptNeeded": "Please accept the terms of service first.",
+    "docWarrantyTitle": "Warranty",
+    "docWarrantyBody": "30-day warranty after delivery on defects in the work delivered. Defects in our own work are fixed free of charge, and where a fix is not possible we refund what was paid for the defective part. The warranty does not cover new requests, additions or changes of direction (quoted separately), nor edits by anyone else to the files after delivery."
   },
   "faqPage": {
     "kicker": "FAQ",

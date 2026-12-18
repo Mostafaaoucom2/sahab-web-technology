@@ -393,6 +393,7 @@
       '</tbody></table>' +
       '<h2>' + L.docDeliveryTitle + '</h2><p>' + L.docDeliveryBody + '</p>' +
       '<h2>' + L.docEditsTitle + '</h2><p>' + L.docEditsBody + '</p>' +
+      '<h2>' + (L.docWarrantyTitle || 'الضمان') + '</h2><p>' + (L.docWarrantyBody || '') + '</p>' +
       '<h2>' + L.docPayTitle + '</h2><p>' + L.docPayBody + '</p>' +
       '<h2>' + L.docCancelTitle + '</h2><p>' + L.docCancelBody + '</p>' +
       '<h2>' + L.docOwnTitle + '</h2><p>' + L.docOwnBody + '</p>' +
