@@ -809,6 +809,10 @@ ${band2(c, `<h1 class="huge lines"><span class="ln"><span style="--i:0">${ar ? "
 
 // preview: design-clean copy of the homepage. Not linked from any live page.
 {
+  const cPv = ctx("ar", "preview/account.html");
+  fs.mkdirSync(path.join(ROOT, "preview"), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, "preview", "account.html"), fixDigits(AUTH.previewAccountPage(cPv)));
+
   const c = ctx("ar", "preview/clean.html");
   let html = homePage(c);
   html = html.replace("<body>", '<body class="pv">');

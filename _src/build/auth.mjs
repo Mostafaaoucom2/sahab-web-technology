@@ -20,6 +20,7 @@ ${band2(c, `<span class="kicker">${t.kicker}</span><h1 class="huge lines"><span 
   </div>
 
   <form class="form-card" id="signinForm" novalidate autocomplete="on">
+    <div class="hp" aria-hidden="true"><label>Website</label><input id="si-hp" name="website" type="text" tabindex="-1" autocomplete="off"></div>
     <div class="field"><label for="si-email">${t.emailLabel}</label><input id="si-email" name="email" type="email" autocomplete="email" required dir="ltr"></div>
     <div class="field" style="margin-top:14px"><label for="si-pass">${t.passLabel}</label><input id="si-pass" name="password" type="password" autocomplete="current-password" required minlength="8" dir="ltr"></div>
     <p class="authmsg" id="si-msg" role="status" aria-live="polite"></p>
@@ -46,6 +47,7 @@ ${band2(c, `<span class="kicker">${t.kicker}</span><h1 class="huge lines"><span 
   </form>
 
   <form class="form-card" id="signupForm" novalidate hidden autocomplete="on">
+    <div class="hp" aria-hidden="true"><label>Website</label><input id="su-hp" name="website" type="text" tabindex="-1" autocomplete="off"></div>
     <div class="field"><label for="su-name">${t.nameLabel}</label><input id="su-name" name="full_name" type="text" autocomplete="name" required maxlength="80"></div>
     <div class="field" style="margin-top:14px"><label for="su-email">${t.emailLabel}</label><input id="su-email" name="email" type="email" autocomplete="email" required dir="ltr"></div>
     <div class="field" style="margin-top:14px"><label for="su-phone">${t.phoneLabel}</label><input id="su-phone" name="phone" type="tel" autocomplete="tel" required dir="ltr" placeholder="01xxxxxxxxx"></div>
@@ -147,7 +149,72 @@ ${band2(c, `<span class="kicker">${t.admKicker}</span><h1 class="huge lines"><sp
       + body + foot(c) + pageScripts(c, ["admin.js"]);
   }
 
-  return { loginPage, accountPage, adminPage };
+
+  // Static prototype of the full customer page (preview only, sample data).
+  function previewAccountPage(c) {
+    const t = S(c);
+    const step = (label, state) => `<span class="tl__step ${state}">${label}</span>`;
+    const order = (name, price, when, status, st) => `
+<article class="ordercard ordercard--admin">
+  <div class="ordercard__top"><b>${name}</b><span class="badge badge--${st}">${status}</span></div>
+  <div class="ordercard__meta" style="margin-top:8px"><b>${price}</b> · ${when}</div>
+  <div class="tl">${step("جديد","is-done")}${step("اتكلمنا","is-done")}${step("شغال",st==="in_progress"?"is-now":"is-done")}${step("خلص",st==="done"?"is-now":"")}</div>
+  <div class="ordercard__acts">
+    <a class="btn btn--ghost btn--sm" href="#">تفاصيل الطلب</a>
+    <a class="btn btn--wa btn--sm" href="#">كلّمنا عن الطلب</a>
+    <a class="btn btn--ghost btn--sm" href="#">تحميل PDF</a>
+  </div>
+</article>`;
+    const notif = (title, when) => `<div class="notif"><span class="notif__dot"></span><div><b>${title}</b><span>${when}</span></div></div>`;
+    const body = `
+${band2(c, `<h1 class="huge lines"><span class="ln"><span style="--i:0">حسابي</span></span></h1><p class="lead v2hero__lead">كل طلب بعتّه، حالته، وتفاصيله — وبياناتك وأمان حسابك في مكان واحد.</p>`)}
+<section class="section--tight"><div class="wrap">
+  <p class="tiny muted" style="margin-bottom:10px">نموذج توضيحي — بيانات عينة للعرض فقط.</p>
+  <div class="acctats">
+    <div class="statcard"><b>4</b><span>كل الطلبات</span></div>
+    <div class="statcard"><b>2</b><span>شغال دلوقتي</span></div>
+    <div class="statcard"><b>2</b><span>خلص</span></div>
+  </div>
+  <div class="acccols">
+    <div>
+      <div class="form-card">
+        <h2 class="authh2">الإشعارات</h2>
+        <div style="margin-top:12px">
+          ${notif("شغالين على طلبك: صفحة هبوط", "النهاردة 10:20")}
+          ${notif("اتكلمنا معاك لتأكيد التفاصيل: متجر إلكتروني", "أمس 17:40")}
+          ${notif("طلبك خلص: هوية بصرية", "12/12/2026 · 14:05")}
+        </div>
+      </div>
+      <h2 class="authh2" style="margin:22px 0 10px">طلباتي</h2>
+      ${order("صفحة هبوط", "6,500 جنيه", "التسليم من 3 إلى 5 أيام", "شغال", "in_progress")}
+      ${order("متجر إلكتروني", "19,000 جنيه", "التسليم من 15 إلى 20 يوم", "اتكلمنا", "contacted")}
+    </div>
+    <div>
+      <div class="form-card">
+        <h2 class="authh2">بياناتي</h2>
+        <div class="field" style="margin-top:14px"><label>اسمك</label><input value="أحمد محمود" type="text"></div>
+        <div class="field" style="margin-top:14px"><label>رقم الموبايل (واتساب)</label><input value="01012345678" type="tel" dir="ltr"></div>
+        <div class="field" style="margin-top:14px"><label>الشركة / النشاط</label><input value="متجر ملابس — القاهرة" type="text"></div>
+        <div class="field" style="margin-top:14px"><label>الإيميل</label><div class="readonly" dir="ltr">ahmed@example.com</div></div>
+        <p class="tiny muted" style="margin-top:6px">الإيميل مش بيتغيّر من هنا لأنه مربوط بحسابك وطلباتك. لو محتاج تغييره كلّمنا على واتساب.</p>
+        <button class="btn btn--ghost btn--block" type="button" style="margin-top:12px">حفظ البيانات</button>
+      </div>
+      <div class="form-card" style="margin-top:14px">
+        <h2 class="authh2">الأمان</h2>
+        <div class="field" style="margin-top:12px"><label>الباسورد الحالي</label><input type="password" dir="ltr"></div>
+        <div class="field" style="margin-top:14px"><label>الباسورد الجديد</label><input type="password" dir="ltr"></div>
+        <div class="field" style="margin-top:14px"><label>تأكيد الباسورد الجديد</label><input type="password" dir="ltr"></div>
+        <button class="btn btn--ghost btn--block" type="button" style="margin-top:12px">غيّر الباسورد</button>
+        <button class="btn btn--ghost btn--block" type="button" style="margin-top:10px">تسجيل الخروج من كل الأجهزة</button>
+      </div>
+    </div>
+  </div>
+</div></section>`;
+    return head(c, { title: "حسابي — نموذج توضيحي | " + c.brand, desc: "نموذج توضيحي لصفحة العميل.", active: "account.html", noindex: true })
+      + body + foot(c) + pageScripts(c, []);
+  }
+
+  return { loginPage, accountPage, adminPage, previewAccountPage };
 }
 
 // Config + scripts for the three account pages.

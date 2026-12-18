@@ -44,6 +44,7 @@
 
   signinForm.addEventListener("submit", async function (e) {
     e.preventDefault();
+    if ((document.getElementById("si-hp") || {}).value) return;
     var msg = document.getElementById("si-msg");
     var btn = signinForm.querySelector("button[type=submit]");
     var email = document.getElementById("si-email").value.trim();
@@ -110,6 +111,7 @@
 
   signupForm.addEventListener("submit", async function (e) {
     e.preventDefault();
+    if ((document.getElementById("su-hp") || {}).value) return;
     var msg = document.getElementById("su-msg");
     var btn = signupForm.querySelector("button[type=submit]");
     var name = document.getElementById("su-name").value.trim();

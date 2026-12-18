@@ -128,3 +128,34 @@
 /* read-only value (email): wraps instead of cutting the address */
 .readonly{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);color:#C9D4E2;font-size:13.5px;line-height:1.5;word-break:break-all}
 [data-theme="light"] .readonly{background:rgba(14,30,54,.04);color:#3B4A63}
+
+/* ---- full customer page (preview prototype) ---- */
+.acctats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 18px}
+.acctats .statcard{padding:16px 18px}
+.acctats .statcard b{font-size:1.6rem}
+@media (max-width:560px){.acctats{gap:8px}.acctats .statcard{padding:12px}.acctats .statcard b{font-size:1.25rem}}
+.acccols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start}
+@media (max-width:900px){.acccols{grid-template-columns:minmax(0,1fr)}}
+.tl{display:flex;align-items:center;margin:14px 0 4px;position:relative}
+.tl__step{flex:1 1 0;position:relative;text-align:center;font-size:11.5px;color:#7A879B;padding-top:20px}
+.tl__step:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);z-index:2}
+.tl__step:after{content:"";position:absolute;top:5px;inset-inline-start:50%;width:100%;height:2px;background:rgba(255,255,255,.14)}
+.tl__step:last-child:after{display:none}
+.tl__step.is-done{color:#C9D4E2}
+.tl__step.is-done:before{background:#1E8F5E;border-color:#1E8F5E}
+.tl__step.is-now{color:#fff;font-weight:700}
+.tl__step.is-now:before{background:#EE6A4C;border-color:#EE6A4C;box-shadow:0 0 0 4px rgba(238,106,76,.18)}
+[data-theme="light"] .tl__step{color:#6B7890}
+[data-theme="light"] .tl__step:before{background:#D8DEE7;border-color:#C6CEDA}
+[data-theme="light"] .tl__step:after{background:#E4DCCC}
+.notif{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);margin-bottom:10px}
+.notif__dot{width:9px;height:9px;border-radius:50%;background:#EE6A4C;margin-top:6px;flex:0 0 auto}
+.notif b{display:block;font-size:13.5px;color:#fff;margin-bottom:3px}
+.notif span{font-size:12px;color:#8B9AAE}
+[data-theme="light"] .notif{background:rgba(14,30,54,.03)}
+[data-theme="light"] .notif b{color:#0E1E36}
+[data-theme="light"] .notif span{color:#5B6A81}
+.ordercard__acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+/* honeypot: invisible to people, filled by bots */
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;opacity:0}
