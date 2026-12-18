@@ -1,0 +1,38 @@
+/* Print view of one order: fills the sheet from Supabase, then opens the print dialog. */
+(function () {
+  var S = window.Sahab, sb = S.sb;
+  var AR = S.lang === "ar";
+  var L = function (a, b) { return AR ? a : b; };
+  var id = new URLSearchParams(location.search).get("order") || "";
+  var STEP = { ar: { new: "جديد", contacted: "اتكلمنا", in_progress: "شغال", done: "خلص", cancelled: "ملغي" },
+               en: { new: "New", contacted: "Contacted", in_progress: "In progress", done: "Done", cancelled: "Cancelled" } }[AR ? "ar" : "en"];
+  function fill(o, email, name) {
+    var price = S.servicePrice(o.service_slug) || "—";
+    document.getElementById("p-title").textContent = (AR ? "طلب خدمة: " : "Order: ") + S.serviceName(o.service_slug, o.service_name);
+    document.getElementById("p-num").textContent = o.id.slice(0, 8).toUpperCase();
+    document.getElementById("p-date").textContent = S.fmtDate(o.created_at);
+    document.getElementById("p-name").textContent = name || "—";
+    document.getElementById("p-phone").textContent = o.phone || "—";
+    document.getElementById("p-email").textContent = email || "—";
+    document.getElementById("p-service").textContent = S.serviceName(o.service_slug, o.service_name);
+    document.getElementById("p-details").textContent = o.details || "—";
+    var pTxt = String(price).replace(/ج\.م/g, AR ? "جنيه" : "EGP");
+    document.getElementById("p-price").innerHTML = pTxt.replace(/([0-9][0-9,]*)/g, '<bdi dir="ltr">$1</bdi>');
+    document.getElementById("p-deadline").textContent = o.deadline || "—";
+    document.getElementById("p-when").textContent = S.fmtDate(o.created_at);
+    document.getElementById("p-status").textContent = STEP[o.status] || o.status;
+    document.getElementById("p-foot-num").textContent = o.id.slice(0, 8).toUpperCase();
+  }
+  (async function () {
+    var session = await S.session();
+    if (!session) { document.getElementById("p-title").textContent = L("لازم تسجل دخول الأول.", "Sign in first."); return; }
+    var prof = await S.profile();
+    var r = await sb.from("orders")
+      .select("id,service_slug,service_name,details,phone,deadline,status,created_at")
+      .eq("id", id).maybeSingle();
+    if (r.error || !r.data) { document.getElementById("p-title").textContent = L("الطلب مش موجود.", "Order not found."); return; }
+    fill(r.data, (session.user && session.user.email) || "", (prof && prof.full_name) || "");
+    await document.fonts.ready;
+    setTimeout(function () { window.print(); }, 400);
+  })();
+})();

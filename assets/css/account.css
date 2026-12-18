@@ -172,3 +172,11 @@
 .tl__step.is-off:before{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22)}
 [data-theme="light"] .tl__step.is-off{color:#8B97A8}
 [data-theme="light"] .tl__step.is-off:before{background:#E4DCCC;border-color:#D6CBB8}
+
+/* order detail: message box */
+.ordercard .box{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px;background:rgba(255,255,255,.03)}
+.ordercard .box h2{font-size:12px;color:#8B9AAE;margin:0 0 6px;font-weight:700}
+.ordercard .box p{margin:0;font-size:14px;line-height:1.85;color:#E7EDF5}
+[data-theme="light"] .ordercard .box{background:rgba(14,30,54,.03)}
+[data-theme="light"] .ordercard .box h2{color:#6B7890}
+[data-theme="light"] .ordercard .box p{color:#22303F}

@@ -233,7 +233,74 @@ ${band2(c, `<h1 class="huge lines"><span class="ln"><span style="--i:0">حساب
       + body + foot(c) + pageScripts(c, []);
   }
 
-  return { loginPage, accountPage, adminPage, previewAccountPage };
+
+  function orderDetailPage(c) {
+    const t = S(c);
+    const ar = c.lang === "ar";
+    const body = `
+${band2(c, `<h1 class="huge lines"><span class="ln"><span style="--i:0">${ar ? "تفاصيل الطلب" : "Order details"}</span></span></h1><p class="lead v2hero__lead">${ar ? "كل حاجة عن الطلب: الخدمة، حالته، وقت التسليم، ونص رسالتك." : "Everything about this order: the service, its status, the delivery window and your message."}</p>`)}
+<section class="section--tight"><div class="wrap wrap--narrow">
+  <div class="authguard" id="orderGuard" hidden>
+    <div class="panel"><p>${ar ? "الطلب ده مش موجود أو محتاج تسجل دخول." : "This order is not here, or you need to sign in."}</p>
+      <div class="authdone__acts"><a class="btn btn--coral" href="${c.p("login.html")}?next=account">${t.guardBtn}</a></div></div>
+  </div>
+  <div id="orderBody" hidden><article class="ordercard" id="orderCard"></article></div>
+</div></section>`;
+    return head(c, { title: (ar ? "تفاصيل الطلب | " : "Order details | ") + c.brand, desc: ar ? "تفاصيل طلبك في سحاب." : "Your order at Sahab.", active: "account.html", noindex: true })
+      + body + foot(c) + pageScripts(c, ["order-detail.js"]);
+  }
+
+  function orderPrintPage(c) {
+    const a = (p) => c.a(p);
+    const ar = c.lang === "ar";
+    return `<!doctype html>
+<html lang="${c.htmlLang}" dir="${c.dir}">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>${ar ? "ملف الطلب" : "Order sheet"} | ${c.brand}</title>
+<link rel="stylesheet" href="${a("assets/fonts/almarai.css")}">
+<link rel="stylesheet" href="${a("assets/fonts/tajawal.css")}">
+<link rel="stylesheet" href="${a("assets/css/order-print.css")}?v=${CSSV}">
+</head>
+<body class="pv-print">
+<div class="sheet">
+  <div class="top">
+    <div class="brand"><div class="mark">S</div><div><b>${ar ? "سحاب ويب تكنولوجي" : "Sahab Web Technology"}</b><span>SAHAB WEB TECHNOLOGY</span></div></div>
+    <div class="doc"><b>${ar ? "ملف طلب" : "Order sheet"}</b><span id="p-num"></span><span id="p-date"></span></div>
+  </div>
+  <h1 id="p-title"></h1>
+  <p class="sub">${ar ? "مستند من سحاب ويب تكنولوجي — بيتولد من حسابك." : "Generated from your Sahab account."}</p>
+  <div class="grid">
+    <div class="cell"><i>${ar ? "اسم العميل" : "Customer"}</i><b id="p-name"></b></div>
+    <div class="cell"><i>${ar ? "الموبايل" : "Phone"}</i><b class="ltr" id="p-phone"></b></div>
+    <div class="cell"><i>${ar ? "الإيميل" : "Email"}</i><b class="ltr" id="p-email"></b></div>
+    <div class="cell"><i>${ar ? "الخدمة" : "Service"}</i><b id="p-service"></b></div>
+  </div>
+  <div class="box"><h2>${ar ? "نص الطلب" : "Your message"}</h2><p id="p-details"></p></div>
+  <div class="price">
+    <div><i>${ar ? "السعر" : "Price"}</i><b id="p-price"></b></div>
+    <div class="note">${ar ? "السعر النهائي بنأكده معاك على واتساب قبل بدء الشغل. الدفع: فودافون كاش، إنستاباي، اتصالات كاش." : "We confirm the final price on WhatsApp before starting. Payment: Vodafone Cash, InstaPay, Etisalat Cash."}</div>
+  </div>
+  <table>
+    <tr><th>${ar ? "وقت التسليم" : "Delivery"}</th><th>${ar ? "تاريخ الطلب" : "Order date"}</th><th>${ar ? "حالة الطلب" : "Status"}</th></tr>
+    <tr><td id="p-deadline"></td><td id="p-when"></td><td><span class="stamp" id="p-status"></span></td></tr>
+  </table>
+  <div class="foot">
+    <span>${ar ? "سحاب ويب تكنولوجي — واتساب 0101 329 3027" : "Sahab Web Technology — WhatsApp +20 101 329 3027"}</span>
+    <span>${ar ? "رقم الطلب" : "Order"} <span id="p-foot-num"></span></span>
+  </div>
+</div>
+<script>window.SAHAB_SUPABASE=${JSON.stringify(ui_conf())};window.SAHAB_LANG=${JSON.stringify(c.lang)};</script>
+<script src="${a("assets/js/catalog.js")}?v=${CSSV}"></script>
+<script src="${a("assets/js/vendor/supabase.js")}?v=${CSSV}"></script>
+<script src="${a("assets/js/sahab-auth.js")}?v=${CSSV}"></script>
+<script src="${a("assets/js/order-print.js")}?v=${CSSV}"></script>
+</body>
+</html>`;
+  }
+
+  return { loginPage, accountPage, adminPage, previewAccountPage, orderDetailPage, orderPrintPage };
 }
 
 // Config + scripts for the three account pages.

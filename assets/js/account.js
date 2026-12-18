@@ -23,6 +23,10 @@
       '<p class="ordercard__details">' + S.esc(o.details) + '</p>' +
       '<p class="ordercard__next"><b>' + T.next + '</b> ' + S.esc(nextNote(st)) + '</p>' +
       (o.deadline ? '<p class="ordercard__meta"><b>' + T.dl + '</b> ' + S.esc(o.deadline) + '</p>' : '') +
+      '<div class="ordercard__acts">' +
+        '<a class="btn btn--ghost btn--sm" href="order-detail.html?order=' + encodeURIComponent(o.id) + '">' + (S.lang === "ar" ? "تفاصيل الطلب" : "Order details") + '</a>' +
+        '<a class="btn btn--ghost btn--sm" href="order-print.html?order=' + encodeURIComponent(o.id) + '">' + (S.lang === "ar" ? "تحميل PDF" : "Download PDF") + '</a>' +
+      '</div>' +
       '</article>';
   }
 

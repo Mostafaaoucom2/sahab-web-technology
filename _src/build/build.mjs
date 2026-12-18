@@ -789,6 +789,8 @@ const PAGES = [
   ["login.html", AUTH.loginPage],
   ["account.html", AUTH.accountPage],
   ["admin.html", AUTH.adminPage],
+  ["order-detail.html", AUTH.orderDetailPage],
+  ["order-print.html", AUTH.orderPrintPage],
 ];
 
 function notFoundPage(c) {
