@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-const BASE = process.env.BASE || "https://mostafaaoucom2.github.io/sahab-web-technology";
+const BASE = process.env.BASE || "https://sahab-web-technology.pages.dev";
 const pages = (process.env.PAGES || "index,services,work,videos,offers,faq,terms,contact,order,cart").split(",");
 const views = [{ tag: "1440", width: 1440, height: 900, dsf: 1, mobile: false }, { tag: "390", width: 390, height: 844, dsf: 2, mobile: true }];
 const PORT = 9377;

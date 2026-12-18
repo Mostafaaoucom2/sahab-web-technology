@@ -4,7 +4,7 @@ import { BRAND, HOME_SERVICES, CATS_EN, UNITS_EN } from "./data.mjs";
 import { authPages } from "./auth.mjs";
 
 const ROOT = process.env.SAHAB_ROOT || "/downloads/sahab-site";
-const SITE = "https://mostafaaoucom2.github.io/sahab-web-technology/";
+const SITE = "https://sahab-web-technology.pages.dev/";
 const ADDONS = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "addons.json"), "utf8"));
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "services.json"), "utf8"));
 const CATS = DATA.categories;

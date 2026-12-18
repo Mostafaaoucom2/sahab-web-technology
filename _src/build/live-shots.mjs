@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import fs from "node:fs";
-const OUT="/downloads/sahab-proof", BASE="https://mostafaaoucom2.github.io/sahab-web-technology";
+const OUT="/downloads/sahab-proof", BASE="https://sahab-web-technology.pages.dev";
 const EMAIL="iso.test.b.1797569@sahab-demo.test", PW="NewIso!2026xQ9";
 const PORT=9433;
 const chrome=spawn("/usr/bin/google-chrome",["--headless=new","--no-sandbox","--hide-scrollbars","--disable-dev-shm-usage","--enable-unsafe-swiftshader","--use-gl=angle","--use-angle=swiftshader","--remote-debugging-port="+PORT,"--user-data-dir=/tmp/chrome-lv-"+Date.now(),"about:blank"],{stdio:["ignore","ignore","ignore"]});

@@ -9,7 +9,7 @@
 
 موقع شركة سحاب ويب تكنولوجي: ستاتيك، عربي RTL أولاً + إنجليزي على `/en/`، مبني بـNode من غير أي مكتبة، ومنشور على GitHub Pages.
 
-- الموقع الحي: https://mostafaaoucom2.github.io/sahab-web-technology/
+- الموقع الحي: https://sahab-web-technology.pages.dev/
 - الريبو: `Mostafaaoucom2/sahab-web-technology` (فرع `main`، Pages من root)
 - المشروع محليًا: `/downloads/sahab-site`
 - الباك إند: Supabase (`toqxoobcldvwksmjotus`)، المفتاح العلني `sb_publishable_GE58Hh7bO_fU0qb2gfAHrw__u0EPD5e` (مصمم يبقى ظاهر)
