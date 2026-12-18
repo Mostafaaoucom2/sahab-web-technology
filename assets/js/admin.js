@@ -21,7 +21,7 @@
       visits: "زيارة", visitors: "زائر", todayV: "زيارات النهاردة", weekV: "آخر ٧ أيام",
       allV: "إجمالي الزيارات", conv: "الزيارات اللي بقت طلبات", topPages: "أكتر الصفحات زيارة",
       countries: "الزوار منين", devices: "الأجهزة", noStats: "مفيش بيانات كفاية لسه.",
-      gcOff: "محتاج مفتاح GoatCounter — هيتظبط من الإعدادات.", gcErr: "مش عارف أقرأ إحصائيات GoatCounter.",
+      gcOff: "محتاج مفتاح GoatCounter — هيتظبط من الإعدادات.", gcErr: "مش عارف أقرأ إحصائيات GoatCounter.", gcPart: "فيه {n} قسم إحصائيات مش راضي ييجي دلوقتي، جرّب تحديث بعد شوية.",
       ratio: "من كل {v} زيارة، {o} طلب",
     }
     : {
@@ -33,7 +33,7 @@
       visits: "pageviews", visitors: "visitors", todayV: "Views today", weekV: "Last 7 days",
       allV: "All-time views", conv: "Visits that became orders", topPages: "Most visited pages",
       countries: "Where visitors are", devices: "Devices", noStats: "Not enough data yet.",
-      gcOff: "Needs a GoatCounter key in settings.", gcErr: "Could not read GoatCounter stats.",
+      gcOff: "Needs a GoatCounter key in settings.", gcErr: "Could not read GoatCounter stats.", gcPart: "{n} stats block(s) did not load, try refresh in a moment.",
       ratio: "{o} orders out of {v} visits",
     };
 
@@ -130,7 +130,7 @@
   function gcGet(token, path, params) {
     var q = Object.keys(params).map(function (k) { return k + "=" + encodeURIComponent(params[k]); }).join("&");
     return fetch(S.cfg.gc + "/api/v0/" + path + (q ? "?" + q : ""), {
-      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      headers: { Authorization: "Bearer " + token },
     }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); });
   }
 
@@ -161,48 +161,58 @@
     var now = new Date();
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var week = new Date(today.getTime() - 6 * 86400000);
-    try {
-      // GoatCounter allows 4 requests/second: ask one at a time.
-      var urls = [
-        ["total", { start: dayStr(today) + "T00:00:00Z", end: dayStr(now) + "T23:59:59Z" }],
-        ["total", { start: dayStr(week) + "T00:00:00Z", end: dayStr(now) + "T23:59:59Z" }],
-        ["total", { start: "2026-01-01T00:00:00Z", end: dayStr(now) + "T23:59:59Z" }],
-        ["hits", { start: dayStr(week) + "T00:00:00Z", end: dayStr(now) + "T23:59:59Z", limit: 10 }],
-        ["locations", { start: dayStr(week) + "T00:00:00Z", end: dayStr(now) + "T23:59:59Z", limit: 8 }],
-        ["browsers", { start: dayStr(week) + "T00:00:00Z", end: dayStr(now) + "T23:59:59Z", limit: 8 }],
-      ];
-      var res = [];
-      for (var i = 0; i < urls.length; i++) {
-        if (i) await new Promise(function (r) { setTimeout(r, 400); });
-        res.push(await gcGet(token, "stats/" + urls[i][0], urls[i][1]));
+    // GoatCounter allows 4 requests a second, and each one costs a preflight too:
+    // ask one at a time, slowly, and keep whatever answers.
+    var jobs = [
+      ["today", "total", { start: dayStr(today) + "T00:00:00Z", end: dayStr(now) + "T23:59:59Z" }],
+      ["week", "total", { start: dayStr(week) + "T00:00:00Z", end: dayStr(now) + "T23:59:59Z" }],
+      ["all", "total", { start: "2026-01-01T00:00:00Z", end: dayStr(now) + "T23:59:59Z" }],
+      ["hits", "hits", { start: dayStr(week) + "T00:00:00Z", end: dayStr(now) + "T23:59:59Z", limit: 10 }],
+      ["locs", "locations", { start: dayStr(week) + "T00:00:00Z", end: dayStr(now) + "T23:59:59Z", limit: 8 }],
+      ["browsers", "browsers", { start: dayStr(week) + "T00:00:00Z", end: dayStr(now) + "T23:59:59Z", limit: 8 }],
+    ];
+    var got = {};
+    var failed = 0;
+    for (var i = 0; i < jobs.length; i++) {
+      var j = jobs[i];
+      try {
+        got[j[0]] = await gcGet(token, "stats/" + j[1], j[2]);
+      } catch (err) {
+        failed++;
+        got[j[0]] = null;
       }
-      var n = function (r) { return (r && typeof r.total === "number") ? r.total : 0; };
-      var todayN = n(res[0]), weekN = n(res[1]), allN = n(res[2]);
-      var orderWeek = all.filter(function (o) { return new Date(o.created_at) >= week; }).length;
-      var conv = weekN ? Math.round((orderWeek / weekN) * 100) : 0;
-      var hits = (res[3] && res[3].hits) || [];
-      var locs = (res[4] && res[4].stats) || [];
-      var browsers = (res[5] && res[5].stats) || [];
-
-      analytics.innerHTML =
-        '<div class="statgrid">' +
-          '<div class="statcard"><b>' + todayN + '</b><span>' + T.todayV + '</span></div>' +
-          '<div class="statcard"><b>' + weekN + '</b><span>' + T.weekV + '</span></div>' +
-          '<div class="statcard"><b>' + allN + '</b><span>' + T.allV + '</span></div>' +
-          '<div class="statcard"><b>' + conv + '%</b><span>' + T.conv + '</span></div>' +
-        '</div>' +
-        '<p class="tiny muted">' + T.ratio.replace("{v}", weekN).replace("{o}", orderWeek) + '</p>' +
-        '<div class="angrid">' +
-          listBlock(T.topPages, hits, "path") +
-          listBlock(T.countries, locs, "id") +
-          listBlock(T.devices, browsers, "id") +
-        '</div>' +
-        (todayN + weekN + allN === 0 ? '<p class="tiny muted">' + T.noStats + '</p>' : "");
-      gcStatus.textContent = "GoatCounter ✓";
-    } catch (err) {
-      analytics.innerHTML = '<p class="tiny muted">' + T.gcErr + '</p>';
-      gcStatus.textContent = "—";
+      if (i < jobs.length - 1) await new Promise(function (r) { setTimeout(r, 1200); });
     }
+    var n = function (r) { return (r && typeof r.total === "number") ? r.total : null; };
+    var todayN = n(got.today), weekN = n(got.week), allN = n(got.all);
+    if (todayN === null && weekN === null && allN === null) {
+      analytics.innerHTML = '<p class="tiny muted">' + T.gcErr + "</p>";
+      gcStatus.textContent = "—";
+      return;
+    }
+    var num = function (v) { return v === null ? "—" : v; };
+    var orderWeek = all.filter(function (o) { return new Date(o.created_at) >= week; }).length;
+    var conv = weekN ? Math.round((orderWeek / weekN) * 100) : 0;
+    var hits = (got.hits && got.hits.hits) || [];
+    var locs = (got.locs && got.locs.stats) || [];
+    var browsers = (got.browsers && got.browsers.stats) || [];
+
+    analytics.innerHTML =
+      '<div class="statgrid">' +
+        '<div class="statcard"><b>' + num(todayN) + '</b><span>' + T.todayV + '</span></div>' +
+        '<div class="statcard"><b>' + num(weekN) + '</b><span>' + T.weekV + '</span></div>' +
+        '<div class="statcard"><b>' + num(allN) + '</b><span>' + T.allV + '</span></div>' +
+        '<div class="statcard"><b>' + conv + '%</b><span>' + T.conv + '</span></div>' +
+      '</div>' +
+      (weekN ? '<p class="tiny muted">' + T.ratio.replace("{v}", weekN).replace("{o}", orderWeek) + '</p>' : '') +
+      '<div class="angrid">' +
+        listBlock(T.topPages, hits, "path") +
+        listBlock(T.countries, locs, "id") +
+        listBlock(T.devices, browsers, "id") +
+      '</div>' +
+      (failed ? '<p class="tiny muted">' + T.gcPart.replace("{n}", failed) + '</p>' : "") +
+      (todayN + weekN + allN === 0 ? '<p class="tiny muted">' + T.noStats + '</p>' : "");
+    gcStatus.textContent = "GoatCounter ✓";
   }
 
   (async function () {
