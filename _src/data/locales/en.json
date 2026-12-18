@@ -17,10 +17,6 @@
       "label": "Prices"
     },
     {
-      "href": "work.html",
-      "label": "Work"
-    },
-    {
       "href": "videos.html",
       "label": "Videos"
     },
@@ -131,7 +127,7 @@
     "stat3": "Yours",
     "stat3Note": "Files and code after delivery",
     "servicesKicker": "Services",
-    "servicesTitle": "{n} services to start with",
+    "servicesTitle": "Our most requested services",
     "servicesAll": "See all {n}",
     "searchPlaceholder": "Search a service: logo, store, reel…",
     "searchAria": "Search a service",
@@ -515,7 +511,8 @@
     "waIntroPlain": "I would like to ask about your services.",
     "langOther": "ar",
     "orderWaPhone": "Phone:",
-    "phoneError": "Enter a valid mobile number (WhatsApp)"
+    "phoneError": "Enter a valid mobile number (WhatsApp)",
+    "acceptNeeded": "Please accept the terms of service first."
   },
   "faqPage": {
     "kicker": "FAQ",
@@ -538,7 +535,7 @@
     "btnSignin": "Sign in",
     "nameLabel": "Your name",
     "phoneLabel": "Mobile (WhatsApp)",
-    "passNewLabel": "Choose a password (8+ characters)",
+    "passNewLabel": "Choose a password (10+ characters, upper and lower case, a digit and a symbol)",
     "btnSignup": "Create my account",
     "signupNote": "No email confirmation right now — the account works straight away. Use a real email so we can reply.",
     "alreadyIn": "You are already signed in.",
@@ -591,7 +588,7 @@
     "resetBtn": "Save the password",
     "resetDone": "Password changed. You can sign in with it now.",
     "pwMismatch": "The two passwords do not match.",
-    "pwShort": "Password must be at least 8 characters.",
+    "pwShort": "The password needs 10+ characters with upper and lower case, a digit and a symbol.",
     "secTitle": "Security",
     "secLead": "You can change your password here at any time.",
     "curPass": "Current password",

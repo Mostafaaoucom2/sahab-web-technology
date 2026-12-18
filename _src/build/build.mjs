@@ -8,6 +8,7 @@ const SITE = "https://mostafaaoucom2.github.io/sahab-web-technology/";
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "services.json"), "utf8"));
 const CATS = DATA.categories;
 const SERVICES = DATA.services;
+const HAS_OFFERS = (() => { try { const o = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "offers.json"), "utf8")); return !!(o.offers && o.offers.length); } catch (e) { return false; } })();
 const EN_SVC = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "services.en.json"), "utf8")).en;
 const LANGS = ["ar", "en"];
 const ASSET_V = (() => {
@@ -120,8 +121,10 @@ const OFFERS = (() => {
 
 function head(c, o) {
   const T = c.T;
-  const nav = T.nav.map((n) => `<a href="${c.p(n.href)}"${o.active === n.href ? ' aria-current="page"' : ""}>${n.label}</a>`).join("");
-  const navPanel = T.nav.map((n) => `<a href="${c.p(n.href)}">${n.label}</a>`).join("");
+  // An empty offers page is a dead link: keep it out of the nav until there is an offer.
+  const NAVL = T.nav.filter((n) => n.href !== "offers.html" || HAS_OFFERS);
+  const nav = NAVL.map((n) => `<a href="${c.p(n.href)}"${o.active === n.href ? ' aria-current="page"' : ""}>${n.label}</a>`).join("");
+  const navPanel = NAVL.map((n) => `<a href="${c.p(n.href)}">${n.label}</a>`).join("");
   const canon = c.abs;
   return `<!doctype html><html lang="${c.htmlLang}" dir="${c.dir}"><head>
 <script>document.documentElement.classList.add("js")</script>
@@ -198,7 +201,7 @@ function foot(c, waHref, ctaLabel, priceInfo) {
 <div class="footer__brand">${MARK.replace('class="brand__mark"', 'class="brand__mark" style="width:44px;height:44px"')}
 <div class="brand__name" style="margin-top:10px">${c.brand}</div>
 <p>${T.footer.about}</p></div>
-<div><h4>${T.footer.site}</h4><div class="footer__links">${T.nav.map((n) => `<a href="${c.p(n.href)}">${n.label}</a>`).join("")}<a href="${c.p("work.html")}">${T.footer.workLink}</a><a href="${c.p("faq.html")}">${T.footer.faqLink}</a><a href="${c.p("terms.html")}">${T.terms.title}</a><a href="${c.p("login.html")}">${T.auth.footLogin}</a></div></div>
+<div><h4>${T.footer.site}</h4><div class="footer__links">${T.nav.filter((n) => n.href !== "offers.html" || HAS_OFFERS).map((n) => `<a href="${c.p(n.href)}">${n.label}</a>`).join("")}<a href="${c.p("faq.html")}">${T.footer.faqLink}</a><a href="${c.p("terms.html")}">${T.terms.title}</a><a href="${c.p("login.html")}">${T.auth.footLogin}</a></div></div>
 <div><h4>${T.footer.contact}</h4><div class="footer__links">
 <a href="${c.plain}" target="_blank" rel="noopener">${T.footer.wa} <bdi>${BRAND.waUser}</bdi></a>
 <a href="${c.plain}" target="_blank" rel="noopener">${T.footer.orderLink}</a>
@@ -231,10 +234,11 @@ function serviceCard(s, c, opts) {
 </div>`;
 }
 
-function workArt(kind) {
-  if (kind === "dash") return `<div class="art-dash"><div class="art-dash__top"><i></i><i></i><i></i></div><div class="art-dash__body"><div class="art-dash__side"><span></span><span></span><span></span><span></span></div><div class="art-dash__main"><b>الطلبات</b><u></u><u></u><u></u><div class="art-dash__chart"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:65%"></i></div></div></div></div>`;
-  if (kind === "palette") return `<div class="art-palette"><i style="background:#450526"></i><i style="background:#DB9D3C"></i><i style="background:#FCF5E4"></i><div class="cap">وش الصبح — هوية</div></div>`;
-  if (kind === "reel") return `<div class="art-reel"><div class="ph"><i></i><b>صفحة واحدة<br>بتقفل البيعة</b></div></div>`;
+function workArt(kind, lang) {
+  const AR = lang !== "en";
+  if (kind === "dash") return `<div class="art-dash"><div class="art-dash__top"><i></i><i></i><i></i></div><div class="art-dash__body"><div class="art-dash__side"><span></span><span></span><span></span><span></span></div><div class="art-dash__main"><b>${AR ? "الطلبات" : "Orders"}</b><u></u><u></u><u></u><div class="art-dash__chart"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:65%"></i></div></div></div></div>`;
+  if (kind === "palette") return `<div class="art-palette"><i style="background:#450526"></i><i style="background:#DB9D3C"></i><i style="background:#FCF5E4"></i><div class="cap">${AR ? "وش الصبح — هوية" : "Wajh El Sobh — identity"}</div></div>`;
+  if (kind === "reel") return `<div class="art-reel"><div class="ph"><i></i><b>${AR ? "صفحة واحدة<br>بتقفل البيعة" : "One page<br>that closes the sale"}</b></div></div>`;
   if (kind === "landing") return `<div class="art-landing"><div class="top"><i></i><span><u></u><u></u><u></u></span></div><div class="h"></div><div class="h2"></div><div class="cta"></div><div class="cards"><i></i><i></i><i></i></div></div>`;
   if (kind === "store") return `<div class="art-store"><i></i><i></i><i></i><i></i><i></i></div>`;
   if (kind === "social") return `<div class="art-social"><div></div><div></div><div></div><div></div></div>`;
@@ -245,7 +249,7 @@ function artOf(w, c) {
   const v = workView(w, c.lang);
   return w.img
     ? `<img class="work__img" src="${c.a("assets/img/work/" + w.img)}" alt="${v.title}" loading="lazy" decoding="async">`
-    : workArt(w.art);
+    : workArt(w.art, c.lang);
 }
 
 function workCard(w, c) {
@@ -346,8 +350,8 @@ function homePage(c) {
 <section class="section section--teal"><div class="wrap">
 <div class="home-head reveal"><div><span class="kicker">${T.home.servicesKicker}</span><h2 class="h2">${fill(T.home.servicesTitle, { n: heroServices.length })}</h2></div></div>
 <div class="chips reveal" id="homeChips" role="group" aria-label="${T.home.chipsLabel}">
-<button type="button" class="chip chip--filter is-on" data-cat="all">${T.services.all} <b>${heroServices.length}</b></button>
-${CATS.map((k) => { const cnt = heroServices.filter((s2) => s2.cat === k.id).length; return cnt ? `<button type="button" class="chip chip--filter" data-cat="${k.id}">${catTitle(k.id, c.lang)} <b>${cnt}</b></button>` : ""; }).join("")}
+<button type="button" class="chip chip--filter is-on" data-cat="all">${T.services.all}</button>
+${CATS.map((k) => { const cnt = heroServices.filter((s2) => s2.cat === k.id).length; return cnt ? `<button type="button" class="chip chip--filter" data-cat="${k.id}">${catTitle(k.id, c.lang)}</button>` : ""; }).join("")}
 </div>
 <div class="bento reveal" id="homeGrid" style="margin-top:18px">${heroServices.map((s, i) => {
   const v = svcView(s, c.lang);
@@ -364,12 +368,7 @@ ${CATS.map((k) => { const cnt = heroServices.filter((s2) => s2.cat === k.id).len
 <div class="psteps reveal" style="margin-top:22px">${T.home.processSteps.map(([h, p], i) => `<div class="pstep reveal"><div class="pstep__top"><span class="pstep__n">${i + 1}</span><h3>${h}</h3></div><p>${p}</p></div>`).join("")}</div>
 </div></section>
 
-<section class="section"><div class="wrap">
-<div class="home-head reveal"><div><span class="kicker">${T.home.workKicker}</span><h2 class="h2">${T.home.workTitle}</h2></div>
-<a class="btn btn--ghost btn--sm" href="${c.p("work.html")}">${T.home.workAll} ${ARROW}</a></div>
-<div class="grid grid--3 work-lg reveal" style="margin-top:22px">${WORK.slice(0, 3).map((w) => workCard(w, c)).join("")}</div>
-<p class="tiny muted" style="margin-top:14px">${T.home.workNote}</p>
-</div></section>
+
 
 <section class="section"><div class="wrap">
 <div class="home-head reveal"><div><span class="kicker">${T.home.videosKicker}</span><h2 class="h2">${T.home.videosTitle}</h2></div>
@@ -503,9 +502,8 @@ function servicesPage(c) {
   const rows = SERVICES.map((s) => {
     const v = svcView(s, c.lang);
     return `<a class="svc" href="${c.p("services/" + s.slug + ".html")}" data-cat="${s.cat}" data-search="${searchText(s, c.lang)}">
-<span class="svc__n">${s.n}</span>
 <span class="svc__body"><h3>${v.name}</h3><p>${v.short}</p><span class="svc__cat">${catTitle(s.cat, c.lang)}</span></span>
-<span class="svc__side"><span class="svc__price">${priceOf(s, c.lang)}</span><span class="svc__time">${v.delivery}</span></span>
+<span class="svc__side"><span class="svc__n">${s.n}</span><span class="svc__price">${priceOf(s, c.lang)}</span><span class="svc__time">${v.delivery}</span></span>
 </a>`;
   }).join("");
   const chips = CATS.map((k) => `<button type="button" class="chip chip--filter" data-filter="${k.id}">${catTitle(k.id, c.lang)} <b>${SERVICES.filter((s) => s.cat === k.id).length}</b></button>`).join("");
@@ -616,7 +614,7 @@ ${band2(c, `<div class="crumb"><a href="${c.p("index.html")}">${T.servicePage.cr
 <a class="btn btn--ghost" style="margin-top:10px" href="${c.p("order.html")}">${T.servicePage.moreDetails}</a>
 <p class="tiny muted" style="margin-top:12px">${T.servicePage.priceNote}</p>
 </div>
-${sample ? `<div class="side-sample reveal"><div class="side-sample__art"><span class="work__badge ${sample.badge === "real" ? "work__badge--real" : "work__badge--demo"}">${sampleView.badgeText}</span>${artOf(sample, c)}</div><div class="side-sample__body"><b>${sampleView.title}</b><span>${sampleView.text}</span><a href="${c.p("work.html")}">${T.servicePage.workAll} ${ARROW}</a></div></div>` : ""}
+
 </div></section>
 
 <section class="section--tight"><div class="wrap">
@@ -774,7 +772,6 @@ const NOINDEX_PAGES = new Set(["login.html", "account.html", "admin.html"]);
 const PAGES = [
   ["index.html", homePage],
   ["services.html", servicesPage],
-  ["work.html", workPage],
   ["videos.html", videosPage],
   ["offers.html", offersPage],
   ["order.html", orderPage],
@@ -803,7 +800,7 @@ ${band2(c, `<h1 class="huge lines"><span class="ln"><span style="--i:0">${ar ? "
 <a class="btn btn--coral" href="${c.p("index.html")}">${ar ? "الرئيسية" : "Home"}</a>
 <a class="btn btn--ghost" href="${c.p("services.html")}">${ar ? "الخدمات والأسعار" : "Services and prices"}</a>
 <a class="btn btn--ghost" href="${c.p("order.html")}">${ar ? "اطلب خدمة" : "Order a service"}</a>
-<a class="btn btn--ghost" href="${c.p("contact.html")}">${ar ? "كلّمنا" : "Contact"}</a>
+<a class="btn btn--wa" href="${c.plain}" target="_blank" rel="noopener">${ar ? "كلّمنا على واتساب" : "Talk to us on WhatsApp"}</a>
 </div>
 </div></section>`;
   return head(c, { title: (ar ? "الصفحة مش موجودة | " : "Page not found | ") + c.brand, desc: ar ? "الرابط ده مش موجود." : "This link does not exist.", active: "" }) + body + foot(c);
@@ -850,7 +847,7 @@ for (const lang of LANGS) {
 // catalog for the client (both languages, keyed by slug)
 const catFor = (lang) => Object.fromEntries(SERVICES.map((s) => {
   const v = svcView(s, lang);
-  return [s.slug, { slug: s.slug, name: v.name, price: s.price, unit: lang === "ar" ? (s.unit || "") : (UNITS_EN[s.unit] || ""), from: !!s.priceFrom, delivery: v.delivery }];
+  return [s.slug, { slug: s.slug, name: v.name, price: s.price, unit: lang === "ar" ? (s.unit || "") : (UNITS_EN[s.unit] || ""), from: !!(s.priceFrom || s.priceMax), delivery: v.delivery }];
 }));
 fs.writeFileSync(path.join(ROOT, "assets", "js", "catalog.js"),
   "window.SAHAB_CATALOG=" + JSON.stringify({ ar: catFor("ar"), en: catFor("en") }) + ";\n");

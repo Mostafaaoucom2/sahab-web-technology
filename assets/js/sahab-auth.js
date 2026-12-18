@@ -71,11 +71,17 @@
       "Invalid login credentials": L === "ar" ? "الإيميل أو الباسورد غلط." : "Wrong email or password.",
       "Email not confirmed": L === "ar" ? "الإيميل مش متفعل." : "Email not confirmed.",
       "User already registered": L === "ar" ? "الإيميل ده متسجل بالفعل. جرّب تسجيل الدخول." : "This email is already registered.",
-      "Password should be at least 6 characters": L === "ar" ? "الباسورد لازم 8 حروف على الأقل." : "Password must be at least 8 characters.",
+      "Password should be at least 6 characters": L === "ar" ? "الباسورد لازم 10 حروف على الأقل، وفيه حرف كبير وصغير ورقم ورمز." : "Password must be at least 10 characters, with upper and lower case, a digit and a symbol.",
+      "Password should be at least 10 characters.": L === "ar" ? "الباسورد لازم 10 حروف على الأقل، وفيه حرف كبير وصغير ورقم ورمز." : "Password must be at least 10 characters, with upper and lower case, a digit and a symbol.",
       "Unable to validate email address: invalid format": L === "ar" ? "صيغة الإيميل غلط." : "That email address is not valid.",
       "Email rate limit exceeded": L === "ar" ? "محاولات كتير، استنى شوية." : "Too many attempts, wait a bit.",
     };
     if (map[m]) return map[m];
+    if (/password/i.test(m) && /(weak|character|least|symbol|strength)/i.test(m)) {
+      return L === "ar"
+        ? "الباسورد لازم 10 حروف على الأقل، وفيه حرف كبير وصغير ورقم ورمز (زي Sahab!2026x)."
+        : "The password needs 10+ characters with upper and lower case, a digit and a symbol (like Sahab!2026x).";
+    }
     if (/rate limit/i.test(m)) return L === "ar" ? "محاولات كتير، استنى شوية." : "Too many attempts, wait a bit.";
     if (/is invalid|unable to validate email|invalid format/i.test(m)) return L === "ar" ? "الإيميل ده مش صالح — اتأكد منه وجرب تاني." : "That email address is not valid, check it and try again.";
     if (/for security purposes/i.test(m)) {

@@ -2,7 +2,7 @@
 // Usage: node build/predeploy.mjs   (exit code 1 = do not deploy)
 import { spawn } from "node:child_process";
 const ROOT = process.env.SAHAB_ROOT || "/downloads/sahab-site";
-const PAGES = (process.env.CHECK || "index,services,prices,work,videos,offers,order,cart,faq,terms,agreement,login,account,admin,404,preview/clean").split(",");
+const PAGES = (process.env.CHECK || "index,services,prices,videos,offers,order,cart,faq,terms,agreement,login,account,admin,404,preview/clean").split(",");
 const PORT = 9411;
 const chrome = spawn("/usr/bin/google-chrome", ["--headless=new","--no-sandbox","--hide-scrollbars","--disable-dev-shm-usage",
   "--enable-unsafe-swiftshader","--use-gl=angle","--use-angle=swiftshader",

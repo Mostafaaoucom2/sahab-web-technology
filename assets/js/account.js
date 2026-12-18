@@ -148,7 +148,21 @@
     var email = (session.user && session.user.email) || "";
 
     /* ---- profile (company only exists after the DB upgrade) ---- */
-    var prof = await S.profile(uid);
+    // one round trip each, fired together: the page used to wait for them in series
+    var pre = await Promise.all([
+      S.profile(uid),
+      sb.from("orders")
+        .select("id,service_slug,service_name,details,deadline,status,created_at")
+        .order("created_at", { ascending: false })
+        .limit(200),
+      sb.from("notifications")
+        .select("id,title,body,status,order_id,read_at,created_at")
+        .order("created_at", { ascending: false })
+        .limit(8),
+    ]);
+    var prof = pre[0];
+    var ordersRes = pre[1];
+    var notifRes = pre[2];
     var hasCompany = !!(prof && Object.prototype.hasOwnProperty.call(prof, "company"));
     document.getElementById("pf-name").value = (prof && prof.full_name) || "";
     document.getElementById("pf-phone").value = (prof && prof.phone) || "";
@@ -243,17 +257,14 @@
     });
 
     note.textContent = T.loading;
-    var r = await sb.from("orders")
-      .select("id,service_slug,service_name,details,deadline,status,created_at")
-      .order("created_at", { ascending: false })
-      .limit(200);
-    if (r.error) { note.textContent = S.errorText(r.error); return; }
-    var rows = r.data || [];
+    if (ordersRes.error) { note.textContent = S.errorText(ordersRes.error); return; }
+    var rows = ordersRes.data || [];
     setStats(rows);
     note.textContent = rows.length ? T.count.replace("{n}", rows.length) : "";
     list.innerHTML = rows.length ? rows.map(orderCard).join("")
       : '<div class="panel"><p>' + T.empty + '</p></div>';
 
-    loadNotifs();
+    if (!notifRes.error) { notifs = notifRes.data || []; paintNotifs(); }
+    else { notifCard.hidden = true; }   // table not there yet
   })();
 })();

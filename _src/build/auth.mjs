@@ -22,7 +22,7 @@ ${band2(c, `<span class="kicker">${t.kicker}</span><h1 class="huge lines"><span 
   <form class="form-card" id="signinForm" novalidate autocomplete="on">
     <div class="hp" aria-hidden="true"><label>Website</label><input id="si-hp" name="website" type="text" tabindex="-1" autocomplete="off"></div>
     <div class="field"><label for="si-email">${t.emailLabel}</label><input id="si-email" name="email" type="email" autocomplete="email" required dir="ltr"></div>
-    <div class="field" style="margin-top:14px"><label for="si-pass">${t.passLabel}</label><input id="si-pass" name="password" type="password" autocomplete="current-password" required minlength="8" dir="ltr"></div>
+    <div class="field" style="margin-top:14px"><label for="si-pass">${t.passLabel}</label><input id="si-pass" name="password" type="password" autocomplete="current-password" required minlength="10" dir="ltr"></div>
     <p class="authmsg" id="si-msg" role="status" aria-live="polite"></p>
     <button class="btn btn--coral btn--block" type="submit" style="margin-top:14px">${t.btnSignin}</button>
     <button class="authlink" type="button" id="forgotOpen" style="margin-top:12px">${t.forgotLink}</button>
@@ -40,8 +40,8 @@ ${band2(c, `<span class="kicker">${t.kicker}</span><h1 class="huge lines"><span 
   <form class="form-card" id="resetForm" novalidate hidden autocomplete="on">
     <h2 class="authh2">${t.resetTitle}</h2>
     <p class="tiny muted" style="margin:6px 0 14px">${t.resetLead}</p>
-    <div class="field"><label for="rp-pass">${t.newPass}</label><input id="rp-pass" name="password" type="password" autocomplete="new-password" required minlength="8" dir="ltr"></div>
-    <div class="field" style="margin-top:14px"><label for="rp-rep">${t.repPass}</label><input id="rp-rep" name="password2" type="password" autocomplete="new-password" required minlength="8" dir="ltr"></div>
+    <div class="field"><label for="rp-pass">${t.newPass}</label><input id="rp-pass" name="password" type="password" autocomplete="new-password" required minlength="10" dir="ltr"></div>
+    <div class="field" style="margin-top:14px"><label for="rp-rep">${t.repPass}</label><input id="rp-rep" name="password2" type="password" autocomplete="new-password" required minlength="10" dir="ltr"></div>
     <p class="authmsg" id="rp-msg" role="status" aria-live="polite"></p>
     <button class="btn btn--coral btn--block" type="submit" style="margin-top:14px">${t.resetBtn}</button>
   </form>
@@ -51,7 +51,7 @@ ${band2(c, `<span class="kicker">${t.kicker}</span><h1 class="huge lines"><span 
     <div class="field"><label for="su-name">${t.nameLabel}</label><input id="su-name" name="full_name" type="text" autocomplete="name" required maxlength="80"></div>
     <div class="field" style="margin-top:14px"><label for="su-email">${t.emailLabel}</label><input id="su-email" name="email" type="email" autocomplete="email" required dir="ltr"></div>
     <div class="field" style="margin-top:14px"><label for="su-phone">${t.phoneLabel}</label><input id="su-phone" name="phone" type="tel" autocomplete="tel" required dir="ltr" placeholder="01xxxxxxxxx"></div>
-    <div class="field" style="margin-top:14px"><label for="su-pass">${t.passNewLabel}</label><input id="su-pass" name="password" type="password" autocomplete="new-password" required minlength="8" dir="ltr"></div>
+    <div class="field" style="margin-top:14px"><label for="su-pass">${t.passNewLabel}</label><input id="su-pass" name="password" type="password" autocomplete="new-password" required minlength="10" dir="ltr"></div>
     <p class="authmsg" id="su-msg" role="status" aria-live="polite"></p>
     <button class="btn btn--coral btn--block" type="submit" style="margin-top:14px">${t.btnSignup}</button>
     <p class="tiny muted" style="margin-top:12px;text-align:center">${t.signupNote}</p>
@@ -117,9 +117,9 @@ ${band2(c, `<span class="kicker">${t.accKicker}</span><h1 class="huge lines"><sp
         <h2 class="authh2">${t.secTitle}</h2>
         <p class="tiny muted" style="margin:6px 0 14px">${t.secLead}</p>
         <form id="pwForm" novalidate>
-          <div class="field"><label for="pw-cur">${t.curPass}</label><input id="pw-cur" name="current" type="password" autocomplete="current-password" required minlength="8" dir="ltr"></div>
-          <div class="field" style="margin-top:14px"><label for="pw-new">${t.newPass}</label><input id="pw-new" name="password" type="password" autocomplete="new-password" required minlength="8" dir="ltr"></div>
-          <div class="field" style="margin-top:14px"><label for="pw-rep">${t.repPass}</label><input id="pw-rep" name="password2" type="password" autocomplete="new-password" required minlength="8" dir="ltr"></div>
+          <div class="field"><label for="pw-cur">${t.curPass}</label><input id="pw-cur" name="current" type="password" autocomplete="current-password" required minlength="10" dir="ltr"></div>
+          <div class="field" style="margin-top:14px"><label for="pw-new">${t.newPass}</label><input id="pw-new" name="password" type="password" autocomplete="new-password" required minlength="10" dir="ltr"></div>
+          <div class="field" style="margin-top:14px"><label for="pw-rep">${t.repPass}</label><input id="pw-rep" name="password2" type="password" autocomplete="new-password" required minlength="10" dir="ltr"></div>
           <p class="authmsg" id="pw-msg" role="status" aria-live="polite"></p>
           <button class="btn btn--ghost btn--block" type="submit" style="margin-top:12px">${t.savePass}</button>
         </form>
@@ -274,6 +274,7 @@ ${band2(c, `<h1 class="huge lines"><span class="ln"><span style="--i:0">${ar ? "
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <title>${ar ? "ملف الطلب" : "Order sheet"} | ${c.brand}</title>
+<meta name="description" content="${ar ? "ملف طلبك في سحاب ويب تكنولوجي: الخدمة، السعر، وقت التسليم وحالة الطلب — جاهز للطباعة أو الحفظ PDF." : "Your Sahab Web Technology order sheet: service, price, delivery window and status, ready to print or save as PDF."}">
 <link rel="stylesheet" href="${a("assets/fonts/almarai.css")}">
 <link rel="stylesheet" href="${a("assets/fonts/tajawal.css")}">
 <link rel="stylesheet" href="${a("assets/css/order-print.css")}?v=${CSSV}">

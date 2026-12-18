@@ -157,6 +157,20 @@
   if (accEl) accEl.addEventListener("change", render);
   render();
 
+  function warnTerms(acc) {
+    var box = acc.closest(".accept") || acc.parentElement;
+    var msg = box && box.parentElement ? box.parentElement.querySelector(".acceptmsg") : null;
+    if (!msg && box) {
+      msg = document.createElement("p");
+      msg.className = "acceptmsg";
+      msg.setAttribute("role", "alert");
+      box.parentElement.insertBefore(msg, box.nextSibling);
+    }
+    if (msg) msg.textContent = L.acceptNeeded || "لازم توافق على شروط الخدمة الأول عشان نكمّل.";
+    acc.focus();
+    if (box && box.scrollIntoView) box.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!need.value.trim()) {
@@ -172,7 +186,7 @@
       return;
     }
     var acc = document.getElementById("acceptTerms");
-    if (acc && !acc.checked) return;
+    if (acc && !acc.checked) { warnTerms(acc); return; }
     window.open(WA + encodeURIComponent(message() + acceptLine()), "_blank", "noopener");
 
     btn.textContent = L.btnOpened;
@@ -331,6 +345,10 @@
     }
     acceptBox.addEventListener("change", gate);
     gate();
+    document.addEventListener("click", function (ev) {
+      var g = ev.target.closest ? ev.target.closest('[data-gate="accept"]') : null;
+      if (g && !acceptBox.checked) { ev.preventDefault(); warnTerms(acceptBox); }
+    }, true);
   }
 
   // ---- agreement from the cart ----
