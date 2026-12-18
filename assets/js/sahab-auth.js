@@ -48,6 +48,14 @@
     return o[L] || o.ar;
   }
 
+  // A delivery date is stored as YYYY-MM-DD (or free text from the order form):
+  // show it the same way as every other date on the site, dd/mm/yyyy.
+  function fmtDay(v) {
+    if (!v) return "";
+    var m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? m[3] + "/" + m[2] + "/" + m[1] : String(v);
+  }
+
   function fmtDate(iso) {
     try {
       var d = new Date(iso);
@@ -97,7 +105,7 @@
   window.Sahab = {
     sb: sb, cfg: cfg, lang: L,
     esc: esc, serviceName: serviceName, servicePrice: servicePrice,
-    statusLabel: statusLabel, fmtDate: fmtDate, orderNo: orderNo, say: say, errorText: errorText,
+    statusLabel: statusLabel, fmtDate: fmtDate, fmtDay: fmtDay, orderNo: orderNo, say: say, errorText: errorText,
     STATUS: STATUS,
     async session() {
       var r = await sb.auth.getSession();

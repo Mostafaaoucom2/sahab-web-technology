@@ -101,7 +101,7 @@
       '</div>' +
       '<p class="ordercard__details">' + S.esc(o.details) + '</p>' +
       addonLines(o) +
-      (o.deadline ? '<p class="ordercard__meta"><b>' + T.dl + '</b> ' + S.esc(o.deadline) + '</p>' : '') +
+      (o.deadline ? '<p class="ordercard__meta"><b>' + T.dl + '</b> ' + S.esc(S.fmtDay(o.deadline)) + '</p>' : '') +
       '<div class="orderacts">' +
         '<a class="btn btn--ghost btn--sm" href="order-detail.html?order=' + encodeURIComponent(o.id) + '">' + T.details + '</a>' +
         '<a class="btn btn--ghost btn--sm" href="order-print.html?order=' + encodeURIComponent(o.id) + '">' + T.pdf + '</a>' +

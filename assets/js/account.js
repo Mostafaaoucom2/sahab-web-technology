@@ -79,7 +79,7 @@
       timeline(st) +
       '<p class="ordercard__details">' + S.esc(o.details) + '</p>' +
       '<p class="ordercard__next"><b>' + T.next + '</b> ' + S.esc(nextNote(st)) + '</p>' +
-      (o.deadline ? '<p class="ordercard__meta"><b>' + T.dl + '</b> ' + S.esc(o.deadline) + '</p>' : '') +
+      (o.deadline ? '<p class="ordercard__meta"><b>' + T.dl + '</b> ' + S.esc(S.fmtDay(o.deadline)) + '</p>' : '') +
       '<p class="ordercard__meta"><b>' + T.orderNo + '</b> <bdi dir="ltr">' + S.esc(S.orderNo(o.id)) + '</bdi></p>' +
       '<div class="ordercard__acts">' +
         '<a class="btn btn--ghost btn--sm" href="order-detail.html?order=' + encodeURIComponent(o.id) + '">' + T.detail + '</a>' +

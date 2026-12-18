@@ -26,7 +26,7 @@
       : "");
     var pTxt = (o.total_price != null && o.total_price !== "" ? String(o.total_price) : String(price)).replace(/ج\.م/g, AR ? "جنيه" : "EGP");
     document.getElementById("p-price").innerHTML = pTxt.replace(/([0-9][0-9,]*)/g, '<bdi dir="ltr">$1</bdi>');
-    document.getElementById("p-deadline").textContent = o.deadline || "—";
+    document.getElementById("p-deadline").textContent = S.fmtDay(o.deadline) || "—";
     document.getElementById("p-when").innerHTML = '<bdi dir="ltr">' + S.esc(S.fmtDate(o.created_at)) + "</bdi>";
     document.getElementById("p-status").textContent = STEP[o.status] || o.status;
     document.getElementById("p-foot-num").textContent = S.orderNo(o.id);

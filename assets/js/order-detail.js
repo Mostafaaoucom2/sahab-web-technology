@@ -50,7 +50,7 @@
       '<p class="ordercard__meta" style="margin-top:8px"><bdi dir="ltr">' + S.esc(S.fmtDate(o.created_at)) + '</bdi>' + (price ? " · " + S.esc(price) : "") + "</p>" +
       timeline(o.status) +
       '<div class="box"><h2>' + L("نص الطلب", "Your message") + "</h2><p>" + S.esc(o.details) + "</p></div>" +
-      (o.deadline ? '<p class="ordercard__meta"><b>' + L("وقت التسليم:", "Delivery:") + "</b> " + S.esc(o.deadline) + "</p>" : "") +
+      (o.deadline ? '<p class="ordercard__meta"><b>' + L("وقت التسليم:", "Delivery:") + "</b> " + S.esc(S.fmtDay(o.deadline)) + "</p>" : "") +
       '<p class="ordercard__meta"><b>' + L("رقم الطلب:", "Order number:") + '</b> <bdi dir="ltr">' + S.esc(S.orderNo(o.id)) + "</bdi></p>" +
       '<div class="ordercard__acts">' +
         '<a class="btn btn--wa btn--sm" href="' + wa + '" target="_blank" rel="noopener">' + L("كلّمنا عن الطلب", "Talk to us about it") + "</a>" +
