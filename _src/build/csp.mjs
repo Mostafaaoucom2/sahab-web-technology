@@ -23,7 +23,7 @@ for (const f of files) {
     "default-src 'self'",
     "script-src 'self' https://gc.zgo.at " + hashes.join(" "),
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    "img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co",
     "media-src 'self' blob:",
     "font-src 'self'",
     "connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co",
