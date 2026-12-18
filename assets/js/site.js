@@ -35,16 +35,6 @@
     els.forEach(function (el) { el.classList.add("in"); });
   }
 
-  // video posters load only when the row is near the viewport
-  var posters=document.querySelectorAll('video[data-poster]');
-  if(posters.length){
-    if('IntersectionObserver' in window){
-      var pio=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ var v=e.target; v.setAttribute('poster',v.getAttribute('data-poster')); pio.unobserve(v); } });},{rootMargin:'400px'});
-      posters.forEach(function(v){ pio.observe(v); });
-    } else {
-      posters.forEach(function(v){ v.setAttribute('poster',v.getAttribute('data-poster')); });
-    }
-  }
 
   // close mobile menu when a link is clicked
   var menu = document.querySelector(".header__menu");
@@ -418,19 +408,6 @@
   if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
   renderAgreement();
 
-  // ---- video cards: tap to play, muted first ----
-  document.addEventListener("click", function (ev) {
-    var b = ev.target.closest ? ev.target.closest("[data-play]") : null;
-    if (!b) return;
-    var v = document.getElementById(b.getAttribute("data-play"));
-    if (!v) return;
-    if (!v.getAttribute("src")) v.setAttribute("src", v.getAttribute("data-src"));
-    v.muted = true;
-    v.controls = true;
-    var p = v.play();
-    if (p && p.then) p.then(function () { b.classList.add("is-hidden"); }).catch(function () { b.classList.remove("is-hidden"); });
-    else b.classList.add("is-hidden");
-  });
 })();
 
 /* pointer ring + masked reveals */

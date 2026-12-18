@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { BRAND, HOME_SERVICES, VIDEOS, CATS_EN, VIDEOS_EN, UNITS_EN } from "./data.mjs";
+import { BRAND, HOME_SERVICES, CATS_EN, UNITS_EN } from "./data.mjs";
 import { authPages } from "./auth.mjs";
 
 const ROOT = process.env.SAHAB_ROOT || "/downloads/sahab-site";
@@ -47,7 +47,6 @@ const searchText = (s, lang) => {
   const v = svcView(s, lang);
   return [v.name, v.short, catTitle(s.cat, lang), (v.includes || []).join(" ")].join(" ").replace(/\s+/g, " ");
 };
-const videoView = (v, lang) => (lang === "ar" ? { title: v.title, text: v.text } : VIDEOS_EN[v.id] || { title: v.title, text: v.text });
 
 const VEIL = (() => {
   const out = [];
@@ -270,16 +269,6 @@ ${band2(c, `<span class="kicker">${T.faqPage.kicker}</span><h1 class="huge lines
 
 const PLAY = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>`;
 
-function videoCard(v, c) {
-  const d = videoView(v, c.lang);
-  return `<figure class="vid">
-<div class="vid__stage">
-<video class="vid__v" id="vid-${v.id}" poster="${c.a("assets/video/" + v.poster)}" data-poster="${c.a("assets/video/" + v.poster)}" preload="none" playsinline muted data-src="${c.a("assets/video/" + v.file)}"></video>
-<button class="vid__play" type="button" data-play="vid-${v.id}" aria-label="${fill(c.T.videos.playAria, { title: d.title })}">${PLAY}</button>
-</div>
-<figcaption><b>${d.title}</b><span>${d.text}</span></figcaption>
-</figure>`;
-}
 
 /* ---------- pages ---------- */
 function homePage(c) {
@@ -342,10 +331,6 @@ ${CATS.map((k) => { const cnt = heroServices.filter((s2) => s2.cat === k.id).len
 
 
 
-<section class="section"><div class="wrap">
-<div class="home-head reveal"><div><span class="kicker">${T.home.videosKicker}</span><h2 class="h2">${T.home.videosTitle}</h2></div></div>
-<div class="vids reveal" style="margin-top:22px">${VIDEOS.map((v) => videoCard(v, c)).join("")}</div>
-</div></section>
 
 <section class="section"><div class="wrap"><div class="band reveal"><div class="band__glow"></div>
 <span class="chip chip--offer">${T.home.offerChip}</span>
@@ -451,18 +436,6 @@ function agreementPage(c) {
 <div class="doc" id="doc"><p class="doc__loading">${T.agreement.loading}</p></div>
 </div></section>`;
   return head(c, { title: T.agreement.metaTitle, desc: T.agreement.metaDesc, active: "cart.html" }) + body + foot(c);
-}
-
-function videosPage(c) {
-  const T = c.T;
-  const body = `
-${band2(c, `<span class="kicker">${T.videos.kicker}</span><h1 class="huge lines"><span class="ln"><span style="--i:0">${T.videos.title}</span></span></h1><p class="lead v2hero__lead">${T.videos.lead}</p>`)}
-<section class="section"><div class="wrap">
-<div class="vids" style="margin-top:24px">${VIDEOS.map((v) => videoCard(v, c)).join("")}</div>
-<p class="tiny muted" style="margin-top:16px">${T.videos.note}</p>
-<div class="hero__actions" style="max-width:520px;margin-top:22px"><a class="btn btn--coral" href="${c.p("services/reel-30s.html")}">${T.videos.cta1}</a><a class="btn btn--ghost" href="${c.p("services.html")}">${T.videos.cta2} ${ARROW}</a></div>
-</div></section>`;
-  return head(c, { title: T.videos.metaTitle, desc: T.videos.metaDesc, active: "videos.html" }) + body + foot(c);
 }
 
 function cartPage(c) {

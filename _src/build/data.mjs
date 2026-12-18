@@ -324,24 +324,6 @@ export const WORK = [
 
 export const HOME_SERVICES = ["landing-page", "website-5-pages", "online-store", "logo-identity", "reel-30s", "website-fix", "logo", "social-10-designs"];
 
-export const VIDEOS = [
-  {
-    id: "store", file: "store.mp4", poster: "store-poster.webp",
-    title: "ريل متجر إلكتروني",
-    text: "منتج وسعر وطلب في 30 ثانية، بصوت مصري وكابشن متزامن.",
-  },
-  {
-    id: "system", file: "system.mp4", poster: "system-poster.webp",
-    title: "ريل نظام إدارة",
-    text: "بنوضح فيه إزاي النظام بيجمع الطلبات في شاشة واحدة.",
-  },
-  {
-    id: "landing", file: "landing.mp4", poster: "landing-poster.webp",
-    title: "ريل صفحة هبوط",
-    text: "صفحة واحدة بتشرح الخدمة وتخلي الزائر يطلب — في ريل قصير.",
-  },
-];
-
 /* ---------- English copy for the same records ---------- */
 export const CATS_EN = {
   web: "Websites & build",
@@ -413,12 +395,6 @@ export const WORK_EN = {
     title: "Mobile landing page",
     text: "The mobile version of the landing page: the same message on a small screen, with the order button where it belongs.",
   },
-};
-
-export const VIDEOS_EN = {
-  store: { title: "E-commerce store reel", text: "Product, price and order in 30 seconds, with an Egyptian voice and synced captions." },
-  system: { title: "Management system reel", text: "We show how the system pulls the orders into one screen." },
-  landing: { title: "Landing page reel", text: "One page that explains the service and moves the visitor to order, in a short reel." },
 };
 
 export const UNITS_EN = { "": "", "/سنة": "/year", "/صورة": "/image", "/شهر": "/mo" };

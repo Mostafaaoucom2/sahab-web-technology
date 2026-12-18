@@ -765,22 +765,7 @@ a.card{display:block;color:inherit}
 }
 
 /* ---------- video cards ---------- */
-.vids{display:grid;gap:16px;grid-template-columns:1fr}
-@media(min-width:700px){.vids{grid-template-columns:repeat(3,1fr)}}
-.vid{position:relative;margin:0;background:#0A1626;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--sh-sm)}
-.vid__v{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#0A1626}
-.vid__stage{position:relative;display:block;line-height:0}
 /* the play button sits on the video only: it used to cover the reel title */
-.vid__play{position:absolute;inset-block-end:16px;inset-inline-start:16px;display:grid;place-items:center;border:0;background:rgba(11,24,41,.35);border-radius:999px;padding:0;width:60px;height:60px;cursor:pointer;color:#fff;transition:opacity .2s,background .2s}
-.vid__play svg{width:44px;height:44px;border-radius:50%;background:rgba(238,106,76,.98);box-shadow:0 18px 34px -18px rgba(238,106,76,.95)}
-.vid__play:hover svg{background:var(--coral-2)}
-.vid__play.is-hidden{opacity:0;pointer-events:none}
-.vid figcaption{padding:12px 16px 16px;display:grid;gap:3px}
-.vid figcaption b{font-size:15px;font-weight:700;color:#fff}
-.vid figcaption span{font-size:12.5px;color:var(--text-2);line-height:1.7}
-[data-theme="light"] .vid{background:#fff;border-color:rgba(14,30,54,.1)}
-[data-theme="light"] .vid figcaption b{color:#0E1E36}
-[data-theme="light"] .vid figcaption span{color:#5B6A81}
 
 /* ---- language switch ---- */
 .lang-btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 13px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:13px;font-weight:700;letter-spacing:.2px;text-decoration:none;flex:0 0 auto;transition:background .15s,color .15s,border-color .15s}
@@ -915,7 +900,7 @@ a.header__cta{margin-inline-start:0}
 .home-head{align-items:flex-end;margin-bottom:22px}
 .home-head .h2{margin:0}
 .home-head .kicker{margin-bottom:8px}
-.grid,.bento,.steps,.faq,.vids,.svc-list{gap:var(--gap)}
+.grid,.bento,.steps,.faq,.svc-list{gap:var(--gap)}
 
 /* hero without the card deck: deliberate height, no cramped collapse */
 .hero--solo{padding-block:clamp(56px,8vw,104px) clamp(34px,4.4vw,56px)}
@@ -1010,11 +995,7 @@ a.header__cta{margin-inline-start:0}
 }
 
 /* videos: portrait reels, sized on purpose instead of filling the column */
-.vids{align-items:start;justify-items:center}
-@media(min-width:700px){.vids{grid-template-columns:repeat(3,minmax(0,1fr))}.vid{width:100%;max-width:300px}}
 @media(max-width:699px){
-  .vids{display:grid;grid-auto-flow:column;grid-auto-columns:74%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}
-  .vid{scroll-snap-align:center}
 }
 
 /* visible keyboard focus everywhere */

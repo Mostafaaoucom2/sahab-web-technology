@@ -136,9 +136,6 @@
     "workTitle": "See the look before you order",
     "workAll": "All work",
     "workNote": "Anything marked \"sample\" is a piece made for display, not client work. Real work carries the client's name.",
-    "videosKicker": "Videos",
-    "videosTitle": "See work in motion",
-    "videosAll": "All videos",
     "whyKicker": "Why Sahab",
     "whyTitle": "3 things that change the work",
     "why": [
@@ -284,17 +281,6 @@
     "deposit": "50% up front, the rest on delivery",
     "guaranteeLabel": "Guarantee",
     "guarantee": "30-day warranty on defects in the work — details in the terms"
-  },
-  "videos": {
-    "kicker": "Videos",
-    "title": "Reels we made for our own page",
-    "lead": "These reels were produced by Sahab Web Technology for Sahab's own page, not for a client. We make the same kind for any brand or business. Tap a card to play; the sound stays off until you turn it on.",
-    "note": "Each reel runs 30 seconds with an Egyptian voice and synced captions. If you want one for your business, order it from the services page.",
-    "cta1": "Reel service details",
-    "cta2": "All services",
-    "playAria": "Play {title}",
-    "metaTitle": "Videos — Sahab Web Technology",
-    "metaDesc": "Reels produced by Sahab Web Technology: a store, a management system and a landing page, with an Egyptian voice and synced captions."
   },
   "offers": {
     "kicker": "Offers",
