@@ -59,4 +59,4 @@ msg = sys.argv[1] if len(sys.argv) > 1 else 'Update site'
 commit = req('POST', '/git/commits', {'message': msg, 'tree': tree['sha'], 'parents': [head]})
 req('PATCH', '/git/refs/heads/main', {'sha': commit['sha'], 'force': True})
 print('pushed', len(entries), 'files ->', commit['sha'][:10])
-print('site: https://sahab-web-technology.pages.dev/')
+print('site: https://mostafaaoucom2.github.io/sahab-web-technology/')

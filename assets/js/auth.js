@@ -1,6 +1,11 @@
 /* Login / signup page. */
 (function () {
   var S = window.Sahab, sb = S.sb;
+  // Password-recovery token: read it before supabase-js clears the hash, and keep it
+  // around because the session check below resolves later and would hide the form.
+  var HASH = (window.__SAHAB_HASH !== undefined ? window.__SAHAB_HASH : (location.hash || ""));
+  var RECOVERY = HASH.indexOf("type=recovery") !== -1 || /[#&]access_token=/.test(HASH);
+  var RECOVERY_ERR = /error_code=otp_expired|error=access_denied|error_description=/.test(HASH);
   var tabs = document.querySelectorAll("[data-tab]");
   var signinForm = document.getElementById("signinForm");
   var signupForm = document.getElementById("signupForm");
@@ -30,9 +35,10 @@
     else if (btn.dataset.label) btn.textContent = btn.dataset.label;
   }
 
-  // Already signed in? Say so instead of showing the forms.
+  // Already signed in? Say so instead of showing the forms — except on a recovery
+  // link, where that session is exactly what lets the user set a new password.
   S.session().then(function (session) {
-    if (!session) return;
+    if (!session || RECOVERY) return;
     signinForm.hidden = true;
     signupForm.hidden = true;
     done.hidden = false;
@@ -88,10 +94,18 @@
   });
 
   // the recovery link comes back with the session in the URL hash
-  (function () {
-    var h = location.hash || "";
-    if (h.indexOf("type=recovery") !== -1 || /[#&]access_token=/.test(h)) { showOnly("reset"); }
-  })();
+  if (RECOVERY_ERR) {
+    showOnly("forgot");
+    var fpmsg = document.getElementById("fp-msg");
+    if (fpmsg) S.say(fpmsg, L("اللينك ده انتهى أو اتستخدم قبل كده. اطلب لينك جديد من تحت.", "This link expired or was already used. Request a new one below."), "err");
+  } else if (RECOVERY) {
+    showOnly("reset");
+  }
+  try {
+    sb.auth.onAuthStateChange(function (ev) {
+      if (ev === "PASSWORD_RECOVERY") showOnly("reset");
+    });
+  } catch (e) {}
 
   resetForm.addEventListener("submit", async function (e) {
     e.preventDefault();

@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 const OUT="/downloads/sahab-proof", PORT=9391;
-const BASE=process.env.BASE||"https://sahab-web-technology.pages.dev";
+const BASE=process.env.BASE||"https://mostafaaoucom2.github.io/sahab-web-technology";
 const EMAIL=process.env.EMAIL, PASS=process.env.PASS, NEXT=process.env.NEXT||"account";
 const W=Number(process.env.W||1440), H=Number(process.env.H||900), TAG=process.env.TAG||NEXT;
 fs.mkdirSync(OUT,{recursive:true});

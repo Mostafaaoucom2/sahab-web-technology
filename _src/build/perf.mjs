@@ -16,7 +16,7 @@ for (const v of [{tag:"390-4x",w:390,h:844,m:true},{tag:"1440",w:1440,h:900,m:fa
   await sess.send("Page.enable");
   await sess.send("Emulation.setDeviceMetricsOverride",{width:v.w,height:v.h,deviceScaleFactor:v.m?2:1,mobile:v.m});
   if (v.m) await sess.send("Emulation.setCPUThrottlingRate",{rate:4});
-  await sess.send("Page.navigate",{url:"https://sahab-web-technology.pages.dev/"});
+  await sess.send("Page.navigate",{url:"https://mostafaaoucom2.github.io/sahab-web-technology/"});
   for(let i=0;i<120;i++){const r=await sess.send("Runtime.evaluate",{expression:"document.readyState",returnByValue:true});if(r.result.value==="complete")break;await sleep(100);}
   await sleep(2500);
   const r=await sess.send("Runtime.evaluate",{expression:`(async()=>{

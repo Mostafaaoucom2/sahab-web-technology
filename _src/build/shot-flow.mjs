@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 const OUT="/downloads/sahab-proof", PORT=9393;
-const BASE=process.env.BASE||"https://sahab-web-technology.pages.dev";
+const BASE=process.env.BASE||"https://mostafaaoucom2.github.io/sahab-web-technology";
 const EMAIL=process.env.EMAIL, PASS=process.env.PASS;
 const SVC=process.env.SVC||"landing-page";
 const NEED=process.env.NEED||"عندي محل ملابس وعايز صفحة تعريفية بسيطة فيها صور الشغل ورقم الواتساب.";
