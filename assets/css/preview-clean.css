@@ -24,21 +24,29 @@ body.pv .band__glow{display:none}
 body.pv .card{background:#FFFCF5}
 body.pv .whero__grain{opacity:.4}
 
-/* 1. service cards: real variety in size and shape, not just colour */
+/* 1. service cards: one clear grid the eye can read
+   row 1: featured card (2 columns) + two normal cards
+   row 2: four normal cards
+   row 3: the eighth card (2 columns) + the "all services" link (2 columns) */
 body.pv .bento{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-body.pv .bento .card:nth-child(1){grid-column:span 2;grid-row:span 2;padding:26px}
-body.pv .bento .card:nth-child(1) h3{font-size:1.3rem}
-body.pv .bento .card:nth-child(1) p{font-size:1.02rem}
-body.pv .bento .card:nth-child(6){grid-column:span 2}
-body.pv .bento .card:nth-child(6) p{max-width:56ch}
-body.pv .bento .bento__wide{grid-column:span 2}
+body.pv .bento>.card{min-height:196px}
+body.pv .bento>.card:first-child{grid-column:span 2;grid-row:auto;min-height:0;padding:26px}
+body.pv .bento>.card:first-child h3{font-size:1.26rem}
+body.pv .bento>.card:first-child p{font-size:1.02rem}
+body.pv .bento>.card:first-child .bento__inc{margin-top:14px;gap:10px}
+body.pv .bento>.card:first-child .bento__inc li{font-size:13.5px}
+body.pv .bento>.card:nth-child(8){grid-column:span 2}
+body.pv .bento>.bento__all{grid-column:span 2;align-self:stretch}
 @media (max-width:900px){
-  body.pv .bento{grid-template-columns:minmax(0,1fr);align-items:start}
-  body.pv .bento>.card{min-height:0}
-  body.pv .bento>.card:first-child{grid-row:auto;min-height:0}
-  body.pv .bento .card:nth-child(1),
-  body.pv .bento .card:nth-child(6),
-  body.pv .bento .bento__wide{grid-column:auto;grid-row:auto}
-  body.pv .bento .card:nth-child(1){padding:22px}
-  body.pv .bento .card:nth-child(1) h3{font-size:1.14rem}
+  body.pv .bento{grid-template-columns:minmax(0,1fr)!important;align-items:start}
+  body.pv .bento>*{grid-column:auto!important;grid-row:auto!important;min-height:0!important}
+  body.pv .bento>.card{min-height:0!important;padding:20px}
+  body.pv .bento>.card:first-child{padding:22px}
+  body.pv .bento>.card:first-child h3{font-size:1.14rem}
 }
+
+/* price gets its own line on the service cards, so the price and the buttons never collide */
+body.pv .bento>.card .card__foot{flex-wrap:wrap;row-gap:10px}
+body.pv .bento>.card .card__foot .price{flex:1 1 100%;font-size:1.14rem}
+body.pv .bento>.card .card__foot .card__go{order:0}
+body.pv .bento>.card .card__foot .add{order:1}
