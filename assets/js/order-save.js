@@ -55,6 +55,51 @@
     }
   })();
 
+  // ---- add-ons: checkboxes for the selected service, live total ----
+  var addWrap = document.getElementById("addonWrap");
+  var addBox = document.getElementById("addonBox");
+  var addTotal = document.getElementById("addonTotal");
+  var AD = window.SAHAB_ADDONS || {};
+  function addOnPicked() {
+    if (!addBox) return [];
+    return [].slice.call(addBox.querySelectorAll("input:checked")).map(function (i) {
+      return { id: i.value, ar: i.getAttribute("data-ar"), en: i.getAttribute("data-en"), price: parseInt(i.getAttribute("data-price"), 10) || 0 };
+    });
+  }
+  function addOnSum() { return addOnPicked().reduce(function (n, a) { return n + a.price; }, 0); }
+  function addOnPaint() {
+    if (!addBox) return;
+    var svcSel = document.getElementById("svc");
+    var list = (svcSel && AD[svcSel.value]) || [];
+    if (!list.length) { if (addWrap) addWrap.hidden = true; return; }
+    if (addWrap) addWrap.hidden = false;
+    addBox.innerHTML = list.map(function (a) {
+      var label = AR ? a.ar : a.en;
+      return '<label class="addon"><input type="checkbox" value="' + a.id + '" data-price="' + a.price +
+        '" data-ar="' + String(a.ar).replace(/"/g, "&quot;") + '" data-en="' + String(a.en).replace(/"/g, "&quot;") + '">' +
+        '<span>' + label + '</span><b>' + a.price.toLocaleString("en-US") + '</b></label>';
+    }).join("");
+    addOnTotal();
+  }
+  function addOnTotal() {
+    var sum = addOnSum();
+    var base = 0;
+    var svcSel = document.getElementById("svc");
+    if (svcSel && svcSel.selectedIndex >= 0) {
+      var opt = svcSel.options[svcSel.selectedIndex];
+      base = parseInt(opt.getAttribute("data-price") || "", 10) || 0;
+    }
+    if (addTotal) addTotal.textContent = sum ? ((AR ? "الإضافات: +" : "Add-ons: +") + sum.toLocaleString("en-US") + (AR ? " جنيه" : " EGP")) : "";
+    var sp = document.getElementById("sumPrice");
+    if (sp && base) sp.textContent = (base + sum).toLocaleString("en-US") + (AR ? " جنيه" : " EGP");
+  }
+  if (addBox) {
+    addBox.addEventListener("change", addOnTotal);
+    var svcEl = document.getElementById("svc");
+    if (svcEl) svcEl.addEventListener("change", addOnPaint);
+    addOnPaint();
+  }
+
   var sending = false;
   form.addEventListener("submit", async function () {
     if (!session || sending) return;
@@ -83,17 +128,20 @@
     var unit = item && typeof item.price === "number" ? item.price : null;
     var optPrice = opt ? parseInt(opt.getAttribute("data-price") || "", 10) : NaN;
     if (!isNaN(optPrice)) unit = optPrice;
+    var picks = addOnPicked();
+    var addTxt = picks.length ? picks.map(function (a) { return (AR ? a.ar : a.en) + " (+" + a.price + ")"; }).join("، ") : "";
     var payload = {
       service_slug: slug,
       service_name: serviceName(slug),
-      details: need.value.trim(),
+      details: need.value.trim() + (addTxt ? "\n" + (AR ? "خدمات إضافية: " : "Add-ons: ") + addTxt : ""),
       phone: phone,
       deadline: deadline,
     };
-    var withValue = Object.assign({ total_price: unit, qty: 1 }, payload);
+    var withValue = Object.assign({ total_price: (unit || 0) + addOnSum(), qty: 1 }, payload);
+    withValue.addons = picks.length ? JSON.stringify(picks) : null;
     var res = await sb.from("orders").insert(withValue).select("id");
     // The value columns are optional: never lose an order because they are missing.
-    if (res.error && /total_price|qty|column/i.test(res.error.message || "")) {
+    if (res.error && /total_price|qty|addons|column/i.test(res.error.message || "")) {
       res = await sb.from("orders").insert(payload).select("id");
     }
     sending = false;

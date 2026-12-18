@@ -5,6 +5,7 @@ import { authPages } from "./auth.mjs";
 
 const ROOT = process.env.SAHAB_ROOT || "/downloads/sahab-site";
 const SITE = "https://mostafaaoucom2.github.io/sahab-web-technology/";
+const ADDONS = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "addons.json"), "utf8"));
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "services.json"), "utf8"));
 const CATS = DATA.categories;
 const SERVICES = DATA.services;
@@ -522,6 +523,7 @@ ${band2(c, `<span class="kicker">${T.order.kicker}</span><h1 class="huge lines">
 <form class="form-card reveal" id="orderForm" novalidate>
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:0;width:1px;height:1px;opacity:0;pointer-events:none">
 <div class="field"><label for="svc">${T.order.svcLabel} <span>${T.order.required}</span></label><select id="svc" required>${opts}</select></div>
+<div class="field" id="addonWrap" style="margin-top:16px" hidden><label>${c.lang === "ar" ? "خدمات إضافية (اختياري)" : "Add-ons (optional)"}</label><div id="addonBox" class="addonbox"></div><p class="tiny muted" id="addonTotal" role="status" aria-live="polite"></p></div>
 <div class="field" style="margin-top:16px"><label for="need">${T.order.needLabel} <span>${T.order.required}</span></label><textarea id="need" required placeholder="${T.order.needPlaceholder}"></textarea></div>
 <div class="field" style="margin-top:16px"><label for="name">${T.order.nameLabel} <span>${T.order.optional}</span></label><input id="name" type="text" placeholder="${T.order.namePlaceholder}" autocomplete="name"></div>
 <div class="field" style="margin-top:16px"><label for="phone">${T.order.phoneLabel} <span>${T.order.required}</span></label><input id="phone" type="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel" inputmode="tel" required></div>
@@ -534,6 +536,7 @@ ${band2(c, `<span class="kicker">${T.order.kicker}</span><h1 class="huge lines">
 <p class="tiny muted" style="margin-top:6px;text-align:center">${T.order.emailNote} <a href="mailto:${T.order.email}" style="font-weight:700"><bdi dir="ltr">${T.order.email}</bdi></a></p>
 </form>
 <script>window.SAHAB_SUPABASE=${JSON.stringify({url:"https://toqxoobcldvwksmjotus.supabase.co",key:"sb_publishable_GE58Hh7bO_fU0qb2gfAHrw__u0EPD5e"})};</script>
+<script>window.SAHAB_ADDONS=${JSON.stringify(ADDONS)};</script>
 <script src="${c.a("assets/js/vendor/supabase.js")}" defer></script>
 <script src="${c.a("assets/js/order-save.js")}" defer></script>
 <div class="reveal">

@@ -1521,3 +1521,16 @@ html:not(.js) .reveal{opacity:1;transform:none}
 [data-theme="light"] .bento>.card:first-child h3,[data-theme="light"] .bento>.card:first-child h3 a,[data-theme="light"] .bento>.card:first-child .price{color:var(--bg-2)}
 [data-theme="light"] .bento>.card:first-child p,[data-theme="light"] .bento>.card:first-child .bento__inc li,[data-theme="light"] .bento>.card:first-child .card__delivery{color:var(--fg-muted)}
 [data-theme="light"] .bento>.card:first-child .add{background:var(--rg-14-30-54-a50);color:var(--bg-2);border-color:var(--rg-14-30-54-a180)}
+
+/* order page: add-ons */
+.addonbox{display:grid;gap:8px;margin-top:6px}
+.addon{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--line);border-radius:14px;
+  background:var(--rg-255-255-255-a40);cursor:pointer;font-size:14px;transition:border-color .16s,background .16s}
+.addon:hover{border-color:var(--rg-255-255-255-a280)}
+.addon input{width:18px;height:18px;accent-color:var(--coral);flex:0 0 auto}
+.addon span{flex:1 1 auto;min-width:0}
+.addon b{font-weight:700;white-space:nowrap;color:var(--coral-soft);font-variant-numeric:tabular-nums}
+.addon:has(input:checked){border-color:var(--coral);background:var(--rg-238-106-76-a120)}
+[data-theme="light"] .addon{background:var(--white);border-color:var(--rg-14-30-54-a120);color:var(--bg-2)}
+[data-theme="light"] .addon b{color:var(--coral-deep)}
+[data-theme="light"] .addon:has(input:checked){border-color:var(--coral);background:var(--rg-238-106-76-a120)}
