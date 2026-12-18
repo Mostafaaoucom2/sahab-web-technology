@@ -28,6 +28,8 @@ for(const s of shots){
   await sleep(1800);
   // scroll through so every reveal fires, then back to top
   await c.send("Runtime.evaluate",{expression:`(async()=>{const H=document.documentElement.scrollHeight;for(let y=0;y<H;y+=400){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,60));}window.scrollTo(0,0);await new Promise(r=>setTimeout(r,400));return H;})()`,awaitPromise:true,returnByValue:true});
+  await c.send("Runtime.evaluate",{expression:"document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));'ok'",returnByValue:true});
+  await sleep(700);
   const dim=await c.send("Runtime.evaluate",{expression:"JSON.stringify({h:document.documentElement.scrollHeight})",returnByValue:true});
   const h=JSON.parse(dim.result.value).h;
   const res=await c.send("Page.captureScreenshot",{format:"png",fromSurface:true,captureBeyondViewport:true,clip:{x:0,y:0,width:s.w,height:Math.min(h,7000),scale:1}});

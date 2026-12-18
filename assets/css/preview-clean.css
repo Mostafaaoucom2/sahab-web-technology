@@ -25,23 +25,18 @@ body.pv .card{background:#FFFCF5}
 body.pv .whero__grain{opacity:.4}
 
 /* 1. service cards: real variety in size and shape, not just colour */
-body.pv .bento{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-body.pv .bento .card{grid-column:span 2}
-body.pv .bento .card:nth-child(1){grid-column:span 3;min-height:240px;padding:26px}
-body.pv .bento .card:nth-child(2){grid-column:span 3;min-height:240px}
+body.pv .bento{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+body.pv .bento .card:nth-child(1){grid-column:span 2;grid-row:span 2;padding:26px}
 body.pv .bento .card:nth-child(1) h3{font-size:1.3rem}
-body.pv .bento .card:nth-child(5){grid-column:span 4}
-body.pv .bento .card:nth-child(5) p{max-width:56ch}
-body.pv .bento .bento__wide{grid-column:span 6}
+body.pv .bento .card:nth-child(1) p{font-size:1.02rem}
+body.pv .bento .card:nth-child(6){grid-column:span 2}
+body.pv .bento .card:nth-child(6) p{max-width:56ch}
+body.pv .bento .bento__wide{grid-column:span 2}
 @media (max-width:900px){
-  body.pv .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
-  body.pv .bento .card{grid-column:span 1;min-height:0;padding:20px}
+  body.pv .bento{grid-template-columns:minmax(0,1fr)}
   body.pv .bento .card:nth-child(1),
-  body.pv .bento .bento__wide{grid-column:span 2}
-  body.pv .bento .card:nth-child(1){min-height:0}
+  body.pv .bento .card:nth-child(6),
+  body.pv .bento .bento__wide{grid-column:auto;grid-row:auto}
+  body.pv .bento .card:nth-child(1){padding:22px}
+  body.pv .bento .card:nth-child(1) h3{font-size:1.14rem}
 }
-
-/* 6. calmer motion: only the first two sections animate, and only 6px */
-body.pv .reveal{opacity:1;transform:none;transition:none}
-body.pv .section:nth-of-type(-n+2) .reveal{opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease}
-body.pv .section:nth-of-type(-n+2) .reveal.in{opacity:1;transform:none}
