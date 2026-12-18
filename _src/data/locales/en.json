@@ -39,14 +39,15 @@
   "footer": {
     "about": "We build websites, online stores and visual identities for companies, shops and individuals. Clean work, mobile first, and every file stays yours.",
     "site": "Site",
-    "workLink": "Work samples",
     "contact": "Contact",
     "wa": "WhatsApp:",
     "orderLink": "Order a service",
     "priceNote": "Prices are in Egyptian pounds. We confirm the price and the delivery time on WhatsApp before any work starts.",
     "rights": "All rights reserved.",
     "made": "Made carefully in Egypt",
-    "faqLink": "FAQ"
+    "faqLink": "FAQ",
+    "privacyLink": "Privacy Policy",
+    "refundLink": "Refund Policy"
   },
   "actionbar": {
     "services": "Services",
@@ -277,19 +278,6 @@
     "deposit": "50% up front, the rest on delivery",
     "guaranteeLabel": "Guarantee",
     "guarantee": "30-day warranty on defects in the work — details in the terms"
-  },
-  "work": {
-    "kicker": "Work",
-    "title": "Real work, and samples that say they are samples.",
-    "lead": "Real work carries the client's name and a link. Everything else is marked \"sample\": pieces made for display so you can see the kind of look we can build for you.",
-    "chips": [
-      "Real work",
-      "Client work",
-      "Sample"
-    ],
-    "note": "The logo and identity for \"Wesh El Sobh\" were made for the Wesh El Sobh brand; the images here show the official colours. LAVON is a project we built and it is live online.",
-    "metaTitle": "Work and samples — Sahab Web Technology",
-    "metaDesc": "Sample websites, stores, reels and visual identities from Sahab, with a clear line between real work and display samples."
   },
   "videos": {
     "kicker": "Videos",
@@ -612,5 +600,109 @@
     "signOutAllOk": "Signed out of all devices.",
     "exportCsv": "Export CSV",
     "exportEmpty": "No orders to export."
+  },
+  "privacy": {
+    "kicker": "Privacy",
+    "title": "Privacy Policy",
+    "lead": "What data reaches us, what never does, and how to have it deleted. No payment data is collected on this site.",
+    "sections": [
+      [
+        "Who is responsible",
+        "Sahab Web Technology, a sole proprietorship (not a registered company) owned by Mostafa Mohamed Mostafa Ahmed Amer, Qalyubia, Egypt. For anything in this policy: WhatsApp <bdi dir=\"ltr\">+20 101 329 3027</bdi> or email <bdi dir=\"ltr\">mustafaamer686@gmail.com</bdi>."
+      ],
+      [
+        "No payment data on the site",
+        "The site never asks for or stores card or wallet details, and there is no online payment. Payment happens on WhatsApp (Vodafone Cash, InstaPay, Etisalat Cash); we do not request or keep wallet numbers or card numbers."
+      ],
+      [
+        "Your cart lives on your device",
+        "Services you add to the cart are stored in your own browser (localStorage) and are not sent to us. Clearing site data or pressing \"empty cart\" removes them. Language and light/dark mode work the same way."
+      ],
+      [
+        "If you create an account",
+        "We store your name, email, phone, optional company name and your orders with a database provider (Supabase) so you can sign in and track your orders. Your password is stored hashed by the auth provider and we never see it."
+      ],
+      [
+        "WhatsApp",
+        "Messages you send us on WhatsApp pass through WhatsApp (Meta) under its own privacy policy. We see the messages and files you send so we can reply and do the work, and keep them until the job is done."
+      ],
+      [
+        "Visit statistics",
+        "We use GoatCounter to count visits: no cookies, no idea who you are, no ad tracking, and no data sold to anyone."
+      ],
+      [
+        "Who sees your data",
+        "Only us. No selling, renting or sharing with third parties for advertising. We would only share if the law requires it or you ask us to."
+      ],
+      [
+        "Your rights",
+        "You can ask for a copy of your data, correct it, or delete your account and everything in it at any time. Message us on WhatsApp or email and we do it within 7 working days."
+      ],
+      [
+        "How long we keep it",
+        "Account and order data stays while the account is active, then records are kept for one year for accounting and deleted after that. WhatsApp messages are cleared a reasonable time after delivery."
+      ],
+      [
+        "Cookies",
+        "No tracking cookies and no ads. We use local storage for the cart, language and theme, and it stays on your device."
+      ],
+      [
+        "Changes",
+        "If anything in this policy changes we update the date here. Last updated: 18 December 2026."
+      ]
+    ],
+    "cta": "A question about your data?",
+    "ask": "Ask on WhatsApp",
+    "orderBtn": "Order a service",
+    "metaTitle": "Privacy Policy | Sahab Web Technology",
+    "metaDesc": "What data the Sahab Web Technology site collects, how it is stored, and how to have it deleted. No payment data is collected on the site."
+  },
+  "refund": {
+    "kicker": "Refunds",
+    "title": "Refund and Cancellation Policy",
+    "lead": "When your money comes back, and when work already done is deducted. Written out so there are no surprises.",
+    "sections": [
+      [
+        "Deposit",
+        "A 50% deposit of the job value before work starts, and the remaining 50% on delivery."
+      ],
+      [
+        "Before work starts",
+        "Cancel before we actually begin and the deposit is refunded in full, with no deduction."
+      ],
+      [
+        "After work starts",
+        "If you cancel after work has begun, we charge only for the work done up to that point at its hourly rate, and the rest of the deposit comes back to you."
+      ],
+      [
+        "After delivery",
+        "Delivery happens with your approval, and the agreed revisions in the service page are done before we close the order. Once accepted, there is no refund for work delivered and accepted."
+      ],
+      [
+        "Defects",
+        "If something is wrong in our own work you have a 30-day warranty after delivery: we fix it free of charge, and if we cannot fix it we refund what was paid for the defective part. Details are in the terms."
+      ],
+      [
+        "What is not refundable",
+        "Additions and changes you requested after the agreement (quoted before any work), anything outside the service page scope, and work done with materials you supplied."
+      ],
+      [
+        "Cancellation by us",
+        "If we cannot finish the job, we refund everything paid for the part not done and tell you immediately."
+      ],
+      [
+        "How and when refunds are paid",
+        "By the same method you paid with, within 5 working days of agreeing the amount."
+      ],
+      [
+        "How to request a refund",
+        "Message us on WhatsApp with the order number and the reason, and we reply the same working day."
+      ]
+    ],
+    "cta": "Need to cancel or ask for a refund?",
+    "ask": "Message us on WhatsApp",
+    "orderBtn": "Order a service",
+    "metaTitle": "Refund and Cancellation Policy | Sahab Web Technology",
+    "metaDesc": "Refund and cancellation policy for Sahab Web Technology: the deposit, cancelling before and after work starts, defects, and refund times."
   }
 }

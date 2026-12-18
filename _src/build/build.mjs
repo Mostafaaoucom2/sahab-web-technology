@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { BRAND, WORK, HOME_SERVICES, VIDEOS, CATS_EN, WORK_EN, VIDEOS_EN, UNITS_EN } from "./data.mjs";
+import { BRAND, HOME_SERVICES, VIDEOS, CATS_EN, VIDEOS_EN, UNITS_EN } from "./data.mjs";
 import { authPages } from "./auth.mjs";
 
 const ROOT = process.env.SAHAB_ROOT || "/downloads/sahab-site";
@@ -47,7 +47,6 @@ const searchText = (s, lang) => {
   const v = svcView(s, lang);
   return [v.name, v.short, catTitle(s.cat, lang), (v.includes || []).join(" ")].join(" ").replace(/\s+/g, " ");
 };
-const workView = (w, lang) => (lang === "ar" ? { title: w.title, text: w.text, badgeText: w.badgeText, linkText: w.linkText } : { ...(WORK_EN[w.id] || {}), linkText: (WORK_EN[w.id] || {}).linkText || "" });
 const videoView = (v, lang) => (lang === "ar" ? { title: v.title, text: v.text } : VIDEOS_EN[v.id] || { title: v.title, text: v.text });
 
 const VEIL = (() => {
@@ -106,13 +105,6 @@ const ICONS = {
   video: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5v-5Z"/></svg>`,
 };
 
-const SAMPLES = {
-  web: ["landing", "five-page", "mobile-landing"],
-  store: ["lavon", "store", "product"],
-  care: ["mobile-landing", "landing", "retouch"],
-  brand: ["wesh", "identity", "card"],
-  video: ["reel", "social", "landing"],
-};
 
 const OFFERS = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data", "offers.json"), "utf8")).offers || []; }
@@ -182,9 +174,9 @@ ld.classList.add('on');setTimeout(function(){ld.classList.add('off')},540);setTi
 <a class="lang-btn" href="${c.switchHref}" hreflang="${c.switchLang}" lang="${c.switchLang}" aria-label="${T.header.langSwitchAria}" title="${T.header.langSwitchAria}"><span class="lang-btn__full">${T.header.langSwitch}</span><span class="lang-btn__short">${T.header.langSwitchShort}</span></a>
 <a class="cart-btn" id="cartBtn" href="${c.p("cart.html")}" aria-label="${T.header.cart}">${CARTICON}<span class="cart-btn__n" id="cartCount">0</span></a>
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="${T.header.themeAria}" title="${T.header.themeTitle}">${THEME_ICONS}</button>
-<a class="btn btn--coral btn--sm header__cta" href="${c.plain}" target="_blank" rel="noopener">${T.header.cta}</a>
+<a class="btn btn--coral btn--sm header__cta" href="${c.plain}" target="_blank" rel="noopener noreferrer">${T.header.cta}</a>
 <details class="header__menu"><summary aria-label="${T.header.menu}"><span class="menu-i">${MENU}</span><span class="menu-x">${MENUX}</span></summary>
-<div class="panel"><div class="panel__links">${navPanel}</div><a class="panel-wa" href="${c.plain}" target="_blank" rel="noopener">${T.footer.wa} <bdi>${BRAND.waUser}</bdi></a><div class="panel__tools"><button class="theme-toggle theme-toggle--panel" id="themeTogglePanel" type="button">${THEME_ICONS}<span>${T.header.themeTitle}</span></button><a class="lang-btn lang-btn--panel" href="${c.switchHref}" hreflang="${c.switchLang}" lang="${c.switchLang}">${T.header.langSwitch}</a></div></div></details>
+<div class="panel"><div class="panel__links">${navPanel}</div><a class="panel-wa" href="${c.plain}" target="_blank" rel="noopener noreferrer">${T.footer.wa} <bdi>${BRAND.waUser}</bdi></a><div class="panel__tools"><button class="theme-toggle theme-toggle--panel" id="themeTogglePanel" type="button">${THEME_ICONS}<span>${T.header.themeTitle}</span></button><a class="lang-btn lang-btn--panel" href="${c.switchHref}" hreflang="${c.switchLang}" lang="${c.switchLang}">${T.header.langSwitch}</a></div></div></details>
 </div>
 </div></header>
 <main id="main">`;
@@ -201,19 +193,19 @@ function foot(c, waHref, ctaLabel, priceInfo) {
 <div class="footer__brand">${MARK.replace('class="brand__mark"', 'class="brand__mark" style="width:44px;height:44px"')}
 <div class="brand__name" style="margin-top:10px">${c.brand}</div>
 <p>${T.footer.about}</p></div>
-<div><h4>${T.footer.site}</h4><div class="footer__links">${T.nav.filter((n) => n.href !== "offers.html" || HAS_OFFERS).map((n) => `<a href="${c.p(n.href)}">${n.label}</a>`).join("")}<a href="${c.p("faq.html")}">${T.footer.faqLink}</a><a href="${c.p("terms.html")}">${T.terms.title}</a><a href="${c.p("account.html")}">${T.auth.footLogin}</a></div></div>
+<div><h4>${T.footer.site}</h4><div class="footer__links">${T.nav.filter((n) => n.href !== "offers.html" || HAS_OFFERS).map((n) => `<a href="${c.p(n.href)}">${n.label}</a>`).join("")}<a href="${c.p("faq.html")}">${T.footer.faqLink}</a><a href="${c.p("terms.html")}">${T.terms.title}</a><a href="${c.p("privacy.html")}">${T.footer.privacyLink}</a><a href="${c.p("refund.html")}">${T.footer.refundLink}</a><a href="${c.p("account.html")}">${T.auth.footLogin}</a></div></div>
 <div><h4>${T.footer.contact}</h4><div class="footer__links">
-<a href="${c.plain}" target="_blank" rel="noopener">${T.footer.wa} <bdi>${BRAND.waUser}</bdi></a>
-<a href="${c.plain}" target="_blank" rel="noopener">${T.footer.orderLink}</a>
+<a href="${c.plain}" target="_blank" rel="noopener noreferrer">${T.footer.wa} <bdi>${BRAND.waUser}</bdi></a>
+<a href="${c.plain}" target="_blank" rel="noopener noreferrer">${T.footer.orderLink}</a>
 <span class="tiny muted">${T.footer.priceNote}</span>
 </div></div>
 </div>
 <div class="footer__bottom"><span>© ${year} ${c.brand} — ${T.footer.rights}</span><span>${T.footer.made}</span></div>
 </div></footer>
-<a class="wa-float" href="${c.plain}" target="_blank" rel="noopener" aria-label="${T.header.cta}">${WAICON}<span>${T.header.cta}</span></a>
+<a class="wa-float" href="${c.plain}" target="_blank" rel="noopener noreferrer" aria-label="${T.header.cta}">${WAICON}<span>${T.header.cta}</span></a>
 ${priceInfo
-  ? `<div class="actionbar actionbar--price"><div class="actionbar__price"><b>${priceInfo.price}</b><span>${T.actionbar.deliveryPrefix} ${priceInfo.delivery}</span></div><a class="btn btn--wa" href="${href}" target="_blank" rel="noopener">${WAICON} ${label}</a></div>`
-  : `<div class="actionbar actionbar--home"><a class="btn btn--wa" href="${href}" target="_blank" rel="noopener">${WAICON} ${label}</a><a class="btn btn--ghost" href="${c.p("services.html")}">${T.actionbar.services}</a></div>`}
+  ? `<div class="actionbar actionbar--price"><div class="actionbar__price"><b>${priceInfo.price}</b><span>${T.actionbar.deliveryPrefix} ${priceInfo.delivery}</span></div><a class="btn btn--wa" href="${href}" target="_blank" rel="noopener noreferrer">${WAICON} ${label}</a></div>`
+  : `<div class="actionbar actionbar--home"><a class="btn btn--wa" href="${href}" target="_blank" rel="noopener noreferrer">${WAICON} ${label}</a><a class="btn btn--ghost" href="${c.p("services.html")}">${T.actionbar.services}</a></div>`}
 <script>window.SAHAB_LANG=${JSON.stringify(c.lang)};window.SAHAB_I18N=${JSON.stringify(T.js)};window.SAHAB_WA=${JSON.stringify(BRAND.wa)};</script>
 <script src="${c.a("assets/js/catalog.js")}?v=${ASSET_V}" defer></script>
 <script src="${c.a("assets/js/site.js")}?v=${ASSET_V}" defer></script>
@@ -234,40 +226,15 @@ function serviceCard(s, c, opts) {
 </div>`;
 }
 
-function workArt(kind, lang) {
-  const AR = lang !== "en";
-  if (kind === "dash") return `<div class="art-dash"><div class="art-dash__top"><i></i><i></i><i></i></div><div class="art-dash__body"><div class="art-dash__side"><span></span><span></span><span></span><span></span></div><div class="art-dash__main"><b>${AR ? "الطلبات" : "Orders"}</b><u></u><u></u><u></u><div class="art-dash__chart"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:65%"></i></div></div></div></div>`;
-  if (kind === "palette") return `<div class="art-palette"><i style="background:#450526"></i><i style="background:#DB9D3C"></i><i style="background:#FCF5E4"></i><div class="cap">${AR ? "وش الصبح — هوية" : "Wajh El Sobh — identity"}</div></div>`;
-  if (kind === "reel") return `<div class="art-reel"><div class="ph"><i></i><b>${AR ? "صفحة واحدة<br>بتقفل البيعة" : "One page<br>that closes the sale"}</b></div></div>`;
-  if (kind === "landing") return `<div class="art-landing"><div class="top"><i></i><span><u></u><u></u><u></u></span></div><div class="h"></div><div class="h2"></div><div class="cta"></div><div class="cards"><i></i><i></i><i></i></div></div>`;
-  if (kind === "store") return `<div class="art-store"><i></i><i></i><i></i><i></i><i></i></div>`;
-  if (kind === "social") return `<div class="art-social"><div></div><div></div><div></div><div></div></div>`;
-  return `<div class="art-biz"><div class="c"><b>Sahab</b></div></div>`;
-}
 
-function artOf(w, c) {
-  const v = workView(w, c.lang);
-  return w.img
-    ? `<img class="work__img" src="${c.a("assets/img/work/" + w.img)}" alt="${v.title}" loading="lazy" decoding="async">`
-    : workArt(w.art, c.lang);
-}
 
-function workCard(w, c) {
-  const v = workView(w, c.lang);
-  const badge = w.badge === "real" ? "work__badge--real" : w.badge === "demo" ? "work__badge--demo" : "";
-  return `<article class="work">
-<div class="work__art"><span class="work__badge ${badge}">${v.badgeText}</span>${artOf(w, c)}</div>
-<div class="work__body"><h3>${v.title}</h3><p>${v.text}</p>
-${w.link ? `<a class="work__link" href="${w.link}" target="_blank" rel="noopener">${v.linkText} ${ARROW}</a>` : ""}
-</div></article>`;
-}
 
 function band(c) {
   const T = c.T;
   return `<section class="section"><div class="wrap"><div class="band reveal"><div class="band__glow"></div>
 <h2>${T.band.title}</h2>
 <p>${T.band.text}</p>
-<a class="btn btn--coral" href="${c.plain}" target="_blank" rel="noopener">${WAICON} ${T.band.cta}</a>
+<a class="btn btn--coral" href="${c.plain}" target="_blank" rel="noopener noreferrer">${WAICON} ${T.band.cta}</a>
 <div class="band__note">${T.band.chips.map((x) => `<span class="chip">${x}</span>`).join("")}</div>
 </div></div></section>`;
 }
@@ -290,7 +257,7 @@ ${band2(c, `<span class="kicker">${T.faqPage.kicker}</span><h1 class="huge lines
 <div class="faq2" style="margin-top:26px">${faqBlock(c, T.faq.slice(0, 6))}${faqBlock(c, T.faq.slice(6))}</div>
 <div class="terms__cta reveal" style="margin-top:26px">
 <p><b>${T.faqPage.ctaTitle}</b> ${T.faqPage.ctaText}</p>
-<a class="btn btn--coral" href="${c.plain}" target="_blank" rel="noopener">${WAICON} ${T.header.cta}</a>
+<a class="btn btn--coral" href="${c.plain}" target="_blank" rel="noopener noreferrer">${WAICON} ${T.header.cta}</a>
 <a class="btn btn--ghost" href="${c.p("order.html")}">${T.actionbar.services} ${ARROW}</a>
 </div>
 </div></section>${faqLd(T.faq)}`;
@@ -331,7 +298,7 @@ function homePage(c) {
   const note = c.lang === "ar" ? cat.note : CAT_NOTE_EN[id] || "";
   return `<a class="v2c" style="--i:${i}" href="${c.p("services.html")}"><b>${t}</b><span>${note}</span></a>`;
 }).join("")}</div>
-<div class="v2hero__foot"><span>${T.home.sameDay}</span><a href="${WORK[0].link}" target="_blank" rel="noopener">${T.home.shotCap}</a></div>
+<div class="v2hero__foot"><span>${T.home.sameDay}</span></div>
 </div>
 <script src="${c.a("assets/js/hero-shader.js")}?v=${ASSET_V}" defer></script>
 </section>
@@ -342,7 +309,6 @@ function homePage(c) {
 <div><b>${T.home.stat3}</b><span>${T.home.stat3Note}</span></div>
 </div>
 <ul class="trustrow reveal">
-<li class="trustrow--link"><a href="${WORK[0].link}" target="_blank" rel="noopener">${T.home.proofLive}</a></li>
 <li class="trustrow--link"><a href="${c.p("agreement.html")}">${T.home.proofAgree}</a></li>
 <li>${T.home.trustPay}</li>
 <li>${T.home.trustNoOnline}</li>
@@ -381,7 +347,7 @@ ${CATS.map((k) => { const cnt = heroServices.filter((s2) => s2.cat === k.id).len
 <span class="chip chip--offer">${T.home.offerChip}</span>
 <h2>${T.home.offerTitle}</h2>
 <p>${T.home.offerText}</p>
-<a class="btn btn--coral" href="${c.plain}" target="_blank" rel="noopener">${WAICON} ${T.home.offerCta}</a>
+<a class="btn btn--coral" href="${c.plain}" target="_blank" rel="noopener noreferrer">${WAICON} ${T.home.offerCta}</a>
 <ul class="band__list">${T.home.bandNotes.map((x) => `<li>${x}</li>`).join("")}</ul>
 </div></div></section>
 
@@ -409,12 +375,31 @@ ${T.terms.sections.map(([h, t], i) => `<div class="terms__item reveal"><span cla
 </div>
 <div class="terms__cta reveal">
 <p>${T.terms.cta}</p>
-<a class="btn btn--coral" href="${c.plain}" target="_blank" rel="noopener">${WAICON} ${T.terms.ask}</a>
+<a class="btn btn--coral" href="${c.plain}" target="_blank" rel="noopener noreferrer">${WAICON} ${T.terms.ask}</a>
 <a class="btn btn--ghost" href="${c.p("order.html")}">${T.terms.orderBtn} ${ARROW}</a>
 </div>
 </div></section>`;
   return head(c, { title: T.terms.metaTitle, desc: T.terms.metaDesc, active: "terms.html" }) + body + foot(c);
 }
+
+function legalPage(c, key, file) {
+  const T = c.T, L = T[key];
+  const body = `
+${band2(c, `<span class="kicker">${L.kicker}</span><h1 class="huge lines"><span class="ln"><span style="--i:0">${L.title}</span></span></h1><p class="lead v2hero__lead">${L.lead}</p>`)}
+<section class="section"><div class="wrap wrap--narrow">
+<div class="terms" style="margin-top:26px">
+${L.sections.map(([h, t], i) => `<div class="terms__item reveal"><span class="terms__n">${i + 1}</span><div><h2>${h}</h2><p>${t}</p></div></div>`).join("")}
+</div>
+<div class="terms__cta reveal">
+<p>${L.cta}</p>
+<a class="btn btn--coral" href="${c.plain}" target="_blank" rel="noopener noreferrer">${WAICON} ${L.ask}</a>
+<a class="btn btn--ghost" href="${c.p("order.html")}">${L.orderBtn} ${ARROW}</a>
+</div>
+</div></section>`;
+  return head(c, { title: L.metaTitle, desc: L.metaDesc, active: file }) + body + foot(c);
+}
+const privacyPage = (c) => legalPage(c, "privacy", "privacy.html");
+const refundPage = (c) => legalPage(c, "refund", "refund.html");
 
 function offersPage(c) {
   const T = c.T;
@@ -439,7 +424,7 @@ ${live.length
   ? `<div class="offers" style="margin-top:24px">${rows}</div>`
   : `<div class="offers-empty reveal"><h2 class="h2">${T.offers.emptyTitle}</h2>
 <p class="lead" style="margin-top:12px">${T.offers.emptyText}</p>
-<div class="hero__actions" style="max-width:420px;margin-top:20px"><a class="btn btn--coral" href="${c.p("services.html")}">${T.offers.cta1}</a><a class="btn btn--ghost" href="${c.plain}" target="_blank" rel="noopener">${WAICON} ${T.offers.cta2}</a></div></div>`}
+<div class="hero__actions" style="max-width:420px;margin-top:20px"><a class="btn btn--coral" href="${c.p("services.html")}">${T.offers.cta1}</a><a class="btn btn--ghost" href="${c.plain}" target="_blank" rel="noopener noreferrer">${WAICON} ${T.offers.cta2}</a></div></div>`}
 </div></section>`;
   return head(c, { title: T.offers.metaTitle, desc: T.offers.metaDesc, active: "offers.html" }) + body + foot(c);
 }
@@ -489,7 +474,7 @@ ${band2(c, `<span class="kicker">${T.cart.kicker}</span><h1 class="huge lines"><
 <div class="cart-accept" id="cartAccept" hidden><label class="accept" for="acceptTerms"><input type="checkbox" id="acceptTerms"><span>${fill(T.cart.accept, { terms: c.p("terms.html") })}</span></label></div>
 <div class="cart-foot" id="cartFoot" hidden>
 <div class="cart-total"><span>${T.cart.total}</span><b id="cartTotal">0 ${T.js.currency}</b><span class="tiny muted" id="cartNote"></span></div>
-<a class="btn btn--wa btn--block" id="cartOrder" href="${c.plain}" target="_blank" rel="noopener" data-gate="accept">${WAICON} ${T.cart.orderBtn}</a>
+<a class="btn btn--wa btn--block" id="cartOrder" href="${c.plain}" target="_blank" rel="noopener noreferrer" data-gate="accept">${WAICON} ${T.cart.orderBtn}</a>
 <a class="btn btn--ghost btn--block" href="${c.p("agreement.html")}">${T.cart.agreementBtn}</a>
 </div>
 <p class="payline">${T.cart.payline}</p>
@@ -522,22 +507,11 @@ ${chips}
 </div>
 <p class="results" id="svcCount" aria-live="polite">${fill(T.services.results, { n })}</p>
 <div class="svc-list" id="svcList">${rows}</div>
-<div class="empty" id="svcEmpty" hidden><b>${T.services.emptyTitle}</b><p>${T.services.emptyText}</p><a class="btn btn--coral btn--sm" href="${c.plain}" target="_blank" rel="noopener">${WAICON} ${T.services.emptyCta}</a></div>
+<div class="empty" id="svcEmpty" hidden><b>${T.services.emptyTitle}</b><p>${T.services.emptyText}</p><a class="btn btn--coral btn--sm" href="${c.plain}" target="_blank" rel="noopener noreferrer">${WAICON} ${T.services.emptyCta}</a></div>
 </div></section>
 <section class="section"><div class="wrap"><div class="reveal"><span class="kicker">${T.services.faqKicker}</span><h2 class="h2">${T.services.faqTitle}</h2></div><div style="margin-top:18px">${faqBlock(c, T.faq)}</div></div></section>
 ${band(c)}`;
   return head(c, { title: T.services.metaTitle, desc: T.services.metaDesc, active: "services.html" }) + body + foot(c);
-}
-
-function workPage(c) {
-  const T = c.T;
-  const body = `
-${band2(c, `<span class="kicker">${T.work.kicker}</span><h1 class="huge lines"><span class="ln"><span style="--i:0">${T.work.title}</span></span></h1><p class="lead v2hero__lead">${T.work.lead}</p><div class="v2hero__chipsrow"><span class="chip chip--green">${T.work.chips[0]}</span><span class="chip">${T.work.chips[1]}</span><span class="chip chip--coral">${T.work.chips[2]}</span></div>`)}
-<section class="section--tight"><div class="wrap"><div class="grid grid--3">${WORK.map((w) => `<div class="reveal">${workCard(w, c)}</div>`).join("")}</div>
-<p class="small muted" style="margin-top:18px">${T.work.note}</p>
-</div></section>
-${band(c)}`;
-  return head(c, { title: T.work.metaTitle, desc: T.work.metaDesc, active: "work.html" }) + body + foot(c);
 }
 
 function orderPage(c) {
@@ -589,9 +563,6 @@ function servicePage(s, c) {
   const cat = CATS.find((k) => k.id === s.cat);
   const related = SERVICES.filter((x) => x.cat === s.cat && x.slug !== s.slug).slice(0, 3);
   const msg = fill(T.servicePage.waMsg, { name: v.name, price: priceOf(s, c.lang), delivery: v.delivery });
-  const sample = WORK.filter((x) => (SAMPLES[s.cat] || []).includes(x.id))[0];
-  const sampleView = sample ? workView(sample, c.lang) : null;
-  const items = WORK.filter((w) => (SAMPLES[s.cat] || []).includes(w.id));
   const body = `
 ${band2(c, `<div class="crumb"><a href="${c.p("index.html")}">${T.servicePage.crumbHome}</a><span>/</span><a href="${c.p("services.html")}">${T.servicePage.crumbServices}</a><span>/</span><span class="crumb__now">${v.name}</span></div><h1 class="huge lines"><span class="ln"><span style="--i:0">${v.name}</span></span></h1><p class="lead v2hero__lead">${v.short}</p><div class="v2hero__chipsrow"><span class="chip chip--green">${fill(T.servicePage.deliveryChip, { d: v.delivery })}</span><span class="chip">${catTitle(s.cat, c.lang)}</span><span class="chip">${fill(T.servicePage.numChip, { n: s.n })}</span></div>`)}
 <section class="svc-hero"><div class="wrap svc-hero__in">
@@ -611,7 +582,7 @@ ${band2(c, `<div class="crumb"><a href="${c.p("index.html")}">${T.servicePage.cr
 <div class="summary__row" style="padding:0"><span class="muted small">${T.servicePage.guaranteeLabel}</span><b>${T.servicePage.guarantee}</b></div>
 <hr>
 <button class="btn btn--coral btn--block" type="button" data-add="${s.slug}" style="margin-top:2px">${CARTICON} ${T.servicePage.addToCart}</button>
-<a class="btn btn--wa" style="margin-top:10px" href="${waLink(msg)}" target="_blank" rel="noopener">${WAICON} ${T.servicePage.waOrder}</a>
+<a class="btn btn--wa" style="margin-top:10px" href="${waLink(msg)}" target="_blank" rel="noopener noreferrer">${WAICON} ${T.servicePage.waOrder}</a>
 <a class="btn btn--ghost" style="margin-top:10px" href="${c.p("order.html")}">${T.servicePage.moreDetails}</a>
 <p class="tiny muted" style="margin-top:12px">${T.servicePage.priceNote}</p>
 </div>
@@ -627,7 +598,6 @@ ${T.servicePage.steps.map(([h, p], i) => `<div class="step"><span class="step__n
 <section class="section--tight"><div class="wrap"><div class="reveal"><span class="kicker">${T.servicePage.faqKicker}</span><h2 class="h2" style="font-size:1.5rem">${T.servicePage.faqTitle}</h2></div>
 <div style="margin-top:16px">${faqBlock(c, T.faq.slice(0, 3))}</div></div></section>
 
-${items.length ? `<section class="section--tight"><div class="wrap"><div class="reveal"><span class="kicker">${T.servicePage.samplesKicker}</span><h2 class="h2" style="font-size:1.5rem">${T.servicePage.samplesTitle}</h2><p class="small muted" style="margin-top:8px">${T.servicePage.samplesNote}</p></div><div class="grid grid--3" style="margin-top:18px">${items.map((w) => `<div>${workCard(w, c)}</div>`).join("")}</div></div></section>` : ""}
 ${related.length ? `<section class="section--tight"><div class="wrap"><div class="reveal"><span class="kicker">${T.servicePage.relatedKicker}</span><h2 class="h2" style="font-size:1.5rem">${T.servicePage.relatedTitle}</h2></div>
 <div class="grid grid--3" style="margin-top:18px">${related.map((x) => serviceCard(x, c)).join("")}</div></div></section>` : ""}
 ${band(c)}`;
@@ -730,7 +700,7 @@ ${band2(c, `<span class="kicker">${P.kicker}</span><h1 class="huge lines"><span 
 <div style="margin-top:16px">${faqBlock(c, T.faq.slice(0, 3))}</div></div></section>
 <section class="section--tight"><div class="wrap"><div class="reveal"><h2 class="h2" style="font-size:1.4rem">${P.citiesTitle}</h2></div>
 <div class="grid grid--3" style="margin-top:16px">${Object.keys(CITIES).map((k) => `<a class="panel" href="${c.p(k + ".html")}"><b>${CITIES[k][c.lang].title}</b><p class="small muted" style="margin-top:6px">${CITIES[k][c.lang].lead}</p></a>`).join("")}</div>
-<div class="terms__cta reveal" style="margin-top:22px"><p><b>${P.ctaTitle}</b> ${P.ctaText}</p><a class="btn btn--coral" href="${c.plain}" target="_blank" rel="noopener">${WAICON} ${T.header.cta}</a></div>
+<div class="terms__cta reveal" style="margin-top:22px"><p><b>${P.ctaTitle}</b> ${P.ctaText}</p><a class="btn btn--coral" href="${c.plain}" target="_blank" rel="noopener noreferrer">${WAICON} ${T.header.cta}</a></div>
 </div></section>`;
   return head(c, { title: P.metaTitle, desc: P.metaDesc, active: "prices.html" }) + body + foot(c);
 }
@@ -749,7 +719,7 @@ ${band2(c, `<span class="kicker">${C.name}</span><h1 class="huge lines"><span cl
 <section class="section--tight"><div class="wrap"><div class="grid grid--2">${picks.map((s) => serviceCard(s, c)).join("")}</div></div></section>
 <section class="section--tight"><div class="wrap"><div class="reveal"><span class="kicker">${T.servicePage.faqKicker}</span><h2 class="h2" style="font-size:1.3rem">${T.servicePage.faqTitle}</h2></div>
 <div style="margin-top:14px">${faqBlock(c, T.faq.slice(0, 3))}</div>
-<div class="terms__cta reveal" style="margin-top:20px"><p><b>${c.lang === "ar" ? "شغلك في " + C.name + "؟" : "Your business is in " + C.name + "?"}</b> ${c.lang === "ar" ? "ابعتلنا على واتساب وقولنا محتاج إيه." : "Message us on WhatsApp and tell us what you need."}</p><a class="btn btn--coral" href="${c.plain}" target="_blank" rel="noopener">${WAICON} ${T.header.cta}</a><a class="btn btn--ghost" href="${c.p("prices.html")}">${PRICE_T[c.lang].title} ${ARROW}</a></div>
+<div class="terms__cta reveal" style="margin-top:20px"><p><b>${c.lang === "ar" ? "شغلك في " + C.name + "؟" : "Your business is in " + C.name + "?"}</b> ${c.lang === "ar" ? "ابعتلنا على واتساب وقولنا محتاج إيه." : "Message us on WhatsApp and tell us what you need."}</p><a class="btn btn--coral" href="${c.plain}" target="_blank" rel="noopener noreferrer">${WAICON} ${T.header.cta}</a><a class="btn btn--ghost" href="${c.p("prices.html")}">${PRICE_T[c.lang].title} ${ARROW}</a></div>
 </div></section>`;
   return head(c, {
     title: `${C.title} | ${c.brand}`,
@@ -777,6 +747,8 @@ const PAGES = [
   ["order.html", orderPage],
   ["cart.html", cartPage],
   ["terms.html", termsPage],
+  ["privacy.html", privacyPage],
+  ["refund.html", refundPage],
   ["faq.html", faqPage],
   ["agreement.html", agreementPage],
   ["prices.html", pricesPage],
@@ -800,7 +772,7 @@ ${band2(c, `<h1 class="huge lines"><span class="ln"><span style="--i:0">${ar ? "
 <a class="btn btn--coral" href="${c.p("index.html")}">${ar ? "الرئيسية" : "Home"}</a>
 <a class="btn btn--ghost" href="${c.p("services.html")}">${ar ? "الخدمات والأسعار" : "Services and prices"}</a>
 <a class="btn btn--ghost" href="${c.p("order.html")}">${ar ? "اطلب خدمة" : "Order a service"}</a>
-<a class="btn btn--wa" href="${c.plain}" target="_blank" rel="noopener">${ar ? "كلّمنا على واتساب" : "Talk to us on WhatsApp"}</a>
+<a class="btn btn--wa" href="${c.plain}" target="_blank" rel="noopener noreferrer">${ar ? "كلّمنا على واتساب" : "Talk to us on WhatsApp"}</a>
 </div>
 </div></section>`;
   return head(c, { title: (ar ? "الصفحة مش موجودة | " : "Page not found | ") + c.brand, desc: ar ? "الرابط ده مش موجود." : "This link does not exist.", active: "" }) + body + foot(c);

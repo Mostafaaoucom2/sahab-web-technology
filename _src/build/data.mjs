@@ -263,12 +263,7 @@ export const SERVICES = [
 ];
 
 export const WORK = [
-  {
-    id: "lavon", art: "dash", badge: "real", badgeText: "شغل حقيقي — شغال دلوقتي",
-    title: "LAVON — متجر مجوهرات",
-    text: "متجر كامل عربي/إنجليزي: منتجات وأقسام، سلة وطلب، ولوحة إدارة للطلبات والمخزون. من تطويرنا.",
-    link: "https://lavon-19bfd.containers.snapdeploy.app", linkText: "شوف المشروع",
-  },
+
   {
     id: "wesh", art: "palette", badge: "client", badgeText: "شغل عميل",
     title: "وش الصبح — هوية بصرية",
