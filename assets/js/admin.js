@@ -23,6 +23,8 @@
       countries: "الزوار منين", devices: "الأجهزة", noStats: "مفيش بيانات كفاية لسه.",
       gcOff: "محتاج مفتاح GoatCounter — هيتظبط من الإعدادات.", gcErr: "مش عارف أقرأ إحصائيات GoatCounter.", gcPart: "فيه {n} قسم إحصائيات مش راضي ييجي دلوقتي، جرّب تحديث بعد شوية.",
       ratio: "من كل {v} زيارة، {o} طلب",
+      older: "هات الأقدم", olderLoad: "بنجيب الأقدم…", loadedTxt: "محمّل {n} من {m} طلب",
+      emptyMore: "مفيش نتايج في الطلبات المحمّلة — اضغط «هات الأقدم» عشان نوسّع البحث.",
     }
     : {
       loading: "Loading orders…", empty: "No orders match this filter.", all: "All orders",
@@ -35,11 +37,29 @@
       countries: "Where visitors are", devices: "Devices", noStats: "Not enough data yet.",
       gcOff: "Needs a GoatCounter key in settings.", gcErr: "Could not read GoatCounter stats.", gcPart: "{n} stats block(s) did not load, try refresh in a moment.",
       ratio: "{o} orders out of {v} visits",
+      older: "Load older", olderLoad: "Loading older…", loadedTxt: "{n} of {m} orders loaded",
+      emptyMore: "No match in the orders loaded so far — press Load older to widen the search.",
     };
 
-  var all = [];
+  var PAGE = (function () {
+    var n = parseInt((new URLSearchParams(location.search)).get("per"), 10);
+    return n >= 1 && n <= 100 ? n : 20;
+  })();
+  var COLS = "id,user_id,service_slug,service_name,details,phone,deadline,status,created_at,profiles(full_name,email,phone)";
+  var all = [], total = 0, shown = PAGE, busy = false;
   var filter = "all";
   var query = "";
+
+  function filtered() {
+    return all.filter(function (o) {
+      if (filter !== "all" && o.status !== filter) return false;
+      if (!query) return true;
+      var p = o.profiles || {};
+      var hay = [p.full_name, p.email, o.phone, o.details, S.serviceName(o.service_slug, o.service_name), o.service_slug]
+        .join(" ").toLowerCase();
+      return hay.indexOf(query) !== -1;
+    });
+  }
 
   function card(o) {
     var p = o.profiles || {};
@@ -68,40 +88,68 @@
   }
 
   function render() {
-    var rows = all.filter(function (o) {
-      if (filter !== "all" && o.status !== filter) return false;
-      if (!query) return true;
-      var p = o.profiles || {};
-      var hay = [p.full_name, p.email, o.phone, o.details, S.serviceName(o.service_slug, o.service_name), o.service_slug]
-        .join(" ").toLowerCase();
-      return hay.indexOf(query) !== -1;
-    });
-    wrap.innerHTML = rows.length ? rows.map(card).join("") : '<div class="panel"><p>' + T.empty + '</p></div>';
-    note.textContent = rows.length + " / " + all.length;
+    var rows = filtered();
+    var visible = rows.slice(0, shown);
+    var more = rows.length > shown || all.length < total;
+    var html = visible.length
+      ? visible.map(card).join("")
+      : '<div class="panel"><p>' + (all.length < total && (query || filter !== "all") ? T.emptyMore : T.empty) + '</p></div>';
+    if (more) html += '<div class="admpager"><button class="btn btn--ghost" id="olderBtn" type="button">' + T.older + '</button></div>';
+    wrap.innerHTML = html;
+    note.textContent = visible.length + " / " + rows.length + (all.length < total ? " · " + T.loadedTxt.replace("{n}", all.length).replace("{m}", total) : "");
+    var btn = document.getElementById("olderBtn");
+    if (btn) btn.addEventListener("click", older);
   }
 
-  function stats() {
+  async function older() {
+    if (busy) return;
+    if (filtered().length > shown) { shown += PAGE; render(); return; }
+    if (all.length >= total) return;
+    busy = true;
+    var btn = document.getElementById("olderBtn");
+    if (btn) { btn.disabled = true; btn.textContent = T.olderLoad; }
+    var r = await sb.from("orders").select(COLS, { count: "exact" })
+      .order("created_at", { ascending: false })
+      .range(all.length, all.length + PAGE - 1);
+    busy = false;
+    if (r.error) { note.textContent = S.errorText(r.error); render(); return; }
+    all = all.concat(r.data || []);
+    if (typeof r.count === "number") total = r.count;
+    shown = all.length;
+    render();
+  }
+
+  function countOf(table, tweak) {
+    var q = sb.from(table).select("id", { count: "exact", head: true });
+    if (tweak) q = tweak(q);
+    return q.then(function (r) { return r && typeof r.count === "number" ? r.count : null; })
+      .catch(function () { return null; });
+  }
+
+  async function stats() {
     var today = new Date(); today.setHours(0, 0, 0, 0);
-    var t = all.filter(function (o) { return new Date(o.created_at) >= today; }).length;
-    var fresh = all.filter(function (o) { return o.status === "new"; }).length;
-    var clients = {};
-    all.forEach(function (o) { clients[o.user_id] = 1; });
-    var items = [
-      [T.total, all.length], [T.fresh, fresh], [T.today, t], [T.clients, Object.keys(clients).length],
-    ];
+    var res = await Promise.all([
+      countOf("orders"),
+      countOf("orders", function (q) { return q.eq("status", "new"); }),
+      countOf("orders", function (q) { return q.gte("created_at", today.toISOString()); }),
+      countOf("profiles"),
+    ]);
+    var items = [[T.total, res[0]], [T.fresh, res[1]], [T.today, res[2]], [T.clients, res[3]]];
     statGrid.innerHTML = items.map(function (x) {
-      return '<div class="statcard"><b>' + x[1] + '</b><span>' + x[0] + '</span></div>';
+      return '<div class="statcard"><b>' + (x[1] == null ? "—" : x[1]) + '</b><span>' + x[0] + '</span></div>';
     }).join("");
   }
 
   async function load() {
     note.textContent = T.loading;
     var r = await sb.from("orders")
-      .select("id,user_id,service_slug,service_name,details,phone,deadline,status,created_at,profiles(full_name,email,phone)")
+      .select(COLS, { count: "exact" })
       .order("created_at", { ascending: false })
-      .limit(300);
+      .range(0, PAGE - 1);
     if (r.error) { note.textContent = S.errorText(r.error); return; }
     all = r.data || [];
+    total = typeof r.count === "number" ? r.count : all.length;
+    shown = PAGE;
     stats();
     render();
   }

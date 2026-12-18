@@ -20,6 +20,7 @@ const sess=await connect(ver.webSocketDebuggerUrl.replace(/\/devtools\/browser\/
 const ev=async(e)=>(await sess.send("Runtime.evaluate",{expression:e,returnByValue:true,awaitPromise:true})).result.value;
 await sess.send("Page.enable");
 await sess.send("Network.enable");
+await sess.send("Network.enable");
 await sess.send("Network.setCacheDisabled",{cacheDisabled:true});
 await sess.send("Emulation.setDeviceMetricsOverride",{width:W,height:H,deviceScaleFactor:2,mobile:W<800});
 await sess.send("Page.navigate",{url:`${BASE}/login.html?next=${NEXT}`});
@@ -30,6 +31,16 @@ await ev(`(()=>{document.querySelector('[data-tab="signin"]')&&document.querySel
  p.value=${JSON.stringify(PASS)};p.dispatchEvent(new Event('input',{bubbles:true}));
  document.getElementById('signinForm').requestSubmit();return 1})()`);
 await sleep(6000);
+if(process.env.THROTTLE){
+  await sess.send("Network.emulateNetworkConditions",{offline:false,latency:1600,downloadThroughput:45000,uploadThroughput:30000});
+  await sess.send("Page.navigate",{url:`${BASE}/account.html?t=${Date.now()}`});
+  await sleep(1100);
+  const sk=await sess.send("Page.captureScreenshot",{format:"png",fromSurface:true,captureBeyondViewport:false});
+  fs.writeFileSync(`${OUT}/skel-${process.env.TAG}.png`,Buffer.from(sk.data,"base64"));
+  console.log("skel shot saved");
+  await sess.send("Network.emulateNetworkConditions",{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+  await sleep(3500);
+}
 const state=await ev(`JSON.stringify({url:location.pathname,guard:document.getElementById('authGuard')?document.getElementById('authGuard').hidden:null,body:document.getElementById('accountBody')?document.getElementById('accountBody').hidden:null,note:(document.getElementById('ordersNote')||{}).textContent,cards:document.querySelectorAll('.ordercard').length,msg:(document.getElementById('si-msg')||{}).textContent})`);
 console.log(TAG,state);
 if(process.env.SCROLL){await ev("window.scrollTo(0,"+Number(process.env.SCROLL)+")");await sleep(900);}
