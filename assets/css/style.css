@@ -1450,3 +1450,21 @@ html:not(.js) .reveal{opacity:1;transform:none}
 /* kicker on the cream bands must stay readable */
 .section--sand .kicker,.band .kicker{color:#9C331A}
 [data-theme="light"] .section--sand .kicker,[data-theme="light"] .band .kicker{color:#9C331A}
+
+/* a11y pass: small text sitting on the light (cream) cards needs dark ink in both themes */
+.svc__n{color:#55637A}
+.svc__body p,.svc__desc,.svc__cat{color:#4E5B70}
+.card__delivery{color:#4E5B70}
+.chip--offer{color:#9C331A}
+
+/* keep the floating WhatsApp button clear of the footer's last line on desktop */
+@media(min-width:900px){.footer__bottom{padding-inline-end:158px}}
+
+/* services: sort control next to the result count */
+.svc-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:14px}
+.svc-sort{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--text-2)}
+.svc-sort select{font-family:inherit;font-size:12.5px;font-weight:700;color:var(--text);background:rgba(255,255,255,.06);
+ border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+.svc-sort select:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+[data-theme="light"] .svc-sort select{background:#fff;border-color:rgba(14,30,54,.18);color:#22303F}
+@media(max-width:559px){.svc-tools{gap:8px}.svc-sort{width:100%}.svc-sort select{flex:1}}

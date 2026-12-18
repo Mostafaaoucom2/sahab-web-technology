@@ -229,7 +229,12 @@
     "faqKicker": "Before you order",
     "faqTitle": "Questions that come up",
     "metaTitle": "Services and prices — Sahab Web Technology",
-    "metaDesc": "32 services: websites, stores, hosting and maintenance, visual identity, social designs and reels. Search, pick, and every service shows its price and timing."
+    "metaDesc": "32 services: websites, stores, hosting and maintenance, visual identity, social designs and reels. Search, pick, and every service shows its price and timing.",
+    "sortLabel": "Sort",
+    "sortDefault": "Default",
+    "sortCheap": "Lowest price",
+    "sortExpensive": "Highest price",
+    "sortFast": "Fastest delivery"
   },
   "servicePage": {
     "crumbHome": "Home",

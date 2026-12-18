@@ -486,12 +486,19 @@ ${band2(c, `<span class="kicker">${T.cart.kicker}</span><h1 class="huge lines"><
   return head(c, { title: T.cart.metaTitle, desc: T.cart.metaDesc, active: "cart.html" }) + body + foot(c);
 }
 
+function deliveryDays(t) {
+  const m = String(t || "").match(/[0-9\u0660-\u0669]+/);
+  if (!m) return 999;
+  const map = { "\u0660": "0", "\u0661": "1", "\u0662": "2", "\u0663": "3", "\u0664": "4", "\u0665": "5", "\u0666": "6", "\u0667": "7", "\u0668": "8", "\u0669": "9" };
+  return Number(m[0].replace(/[\u0660-\u0669]/g, (d) => map[d]));
+}
+
 function servicesPage(c) {
   const T = c.T;
   const n = SERVICES.length;
   const rows = SERVICES.map((s) => {
     const v = svcView(s, c.lang);
-    return `<a class="svc" href="${c.p("services/" + s.slug + ".html")}" data-cat="${s.cat}" data-search="${searchText(s, c.lang)}">
+    return `<a class="svc" href="${c.p("services/" + s.slug + ".html")}" data-cat="${s.cat}" data-price="${s.price}" data-days="${deliveryDays(v.delivery)}" data-idx="${s.n}" data-search="${searchText(s, c.lang)}">
 <span class="svc__body"><h3>${v.name}</h3><p>${v.short}</p><span class="svc__cat">${catTitle(s.cat, c.lang)}</span></span>
 <span class="svc__side"><span class="svc__n">${s.n}</span><span class="svc__price">${priceOf(s, c.lang)}</span><span class="svc__time">${v.delivery}</span></span>
 </a>`;
@@ -509,7 +516,16 @@ ${band2(c, `<span class="kicker">${T.services.kicker}</span><h1 class="huge line
 <button type="button" class="chip chip--filter is-on" data-filter="all">${T.services.all} <b>${n}</b></button>
 ${chips}
 </div>
+<div class="svc-tools">
+<label class="svc-sort"><span>${T.services.sortLabel}</span>
+<select id="svcSort" aria-label="${T.services.sortLabel}">
+<option value="default">${T.services.sortDefault}</option>
+<option value="cheap">${T.services.sortCheap}</option>
+<option value="expensive">${T.services.sortExpensive}</option>
+<option value="fast">${T.services.sortFast}</option>
+</select></label>
 <p class="results" id="svcCount" aria-live="polite">${fill(T.services.results, { n })}</p>
+</div>
 <div class="svc-list" id="svcList">${rows}</div>
 <div class="empty" id="svcEmpty" hidden><b>${T.services.emptyTitle}</b><p>${T.services.emptyText}</p><a class="btn btn--coral btn--sm" href="${c.plain}" target="_blank" rel="noopener noreferrer">${WAICON} ${T.services.emptyCta}</a></div>
 </div></section>
