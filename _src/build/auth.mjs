@@ -51,6 +51,8 @@ ${band2(c, `<span class="kicker">${t.kicker}</span><h1 class="huge lines"><span 
       + body + foot(c) + pageScripts(c, ["auth.js"]);
   }
 
+  const SK_ORDER = (n) => Array.from({ length: n }, () => '<div class="skel"><i class="w40"></i><i class="w80"></i><i class="w60"></i><i class="w30"></i></div>').join("");
+  const SK_STAT = (n) => Array.from({ length: n }, () => '<div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div>').join("");
   function accountPage(c) {
     const t = S(c);
     const body = `
@@ -75,7 +77,7 @@ ${band2(c, `<span class="kicker">${t.accKicker}</span><h1 class="huge lines"><sp
     <div class="acctop__orders">
       <div class="acchead"><h2 class="authh2">${t.ordersTitle}</h2><a class="btn btn--coral btn--sm" href="${c.p("order.html")}">${t.newOrder}</a></div>
       <p class="tiny muted" id="ordersNote"></p>
-      <div id="ordersList" class="orders"></div>
+      <div id="ordersList" class="orders">${SK_ORDER(3)}</div>
     </div>
   </div>
 </div>
@@ -94,7 +96,7 @@ ${band2(c, `<span class="kicker">${t.admKicker}</span><h1 class="huge lines"><sp
 </div>
 <div id="adminBody" hidden>
   <p id="liveAlert" role="status" aria-live="polite" hidden></p>
-  <div class="statgrid" id="statGrid"></div>
+  <div class="statgrid" id="statGrid">${SK_STAT(4)}</div>
   <div class="admhead">
     <h2 class="authh2">${t.ordersTitle}</h2>
     <div class="admhead__acts">
@@ -104,7 +106,7 @@ ${band2(c, `<span class="kicker">${t.admKicker}</span><h1 class="huge lines"><sp
     </div>
   </div>
   <p class="tiny muted" id="adminNote"></p>
-  <div id="adminOrders" class="orders orders--admin"></div>
+  <div id="adminOrders" class="orders orders--admin">${SK_ORDER(3)}</div>
 
   <div class="admhead" style="margin-top:34px"><h2 class="authh2">${t.analyticsTitle}</h2><span class="chip chip--green" id="gcStatus">GoatCounter</span></div>
   <div id="analytics" class="anwrap"><p class="tiny muted">${t.analyticsLoading}</p></div>

@@ -472,7 +472,7 @@ function cartPage(c) {
   const body = `
 ${band2(c, `<span class="kicker">${T.cart.kicker}</span><h1 class="huge lines"><span class="ln"><span style="--i:0">${T.cart.title}</span></span></h1><div class="v2hero__actions"><a class="btn btn--ghost btn--sm" href="${c.p("services.html")}">${T.cart.addMore} ${ARROW}</a></div>`)}
 <section class="section"><div class="wrap">
-<div class="cart" id="cartList"></div>
+<div class="cart" id="cartList"><div class="skel"><i class="w40"></i><i class="w80"></i><i class="w30"></i></div><div class="skel"><i class="w40"></i><i class="w60"></i><i class="w30"></i></div></div>
 <div class="cart-empty" id="cartEmpty" hidden>
 <p class="lead">${T.cart.empty}</p>
 <a class="btn btn--coral" href="${c.p("services.html")}" style="margin-top:16px">${T.cart.emptyCta}</a>

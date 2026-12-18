@@ -99,3 +99,18 @@
 [data-theme="light"] .badge--in_progress{background:rgba(37,99,235,.12);border-color:rgba(37,99,235,.35);color:#1D4ED8}
 [data-theme="light"] .badge--done{background:rgba(47,163,107,.14);border-color:rgba(47,163,107,.4);color:#157048}
 [data-theme="light"] .badge--cancelled{background:rgba(14,30,54,.06);border-color:rgba(14,30,54,.16);color:#5B6A81}
+
+/* ---------- skeleton placeholders (shown until data arrives) ---------- */
+.skel{position:relative;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.skel i{display:block;height:12px;border-radius:6px;background:rgba(255,255,255,.10);margin-bottom:10px}
+.skel i:last-child{margin-bottom:0}
+.skel i.w30{width:30%}.skel i.w40{width:40%}.skel i.w60{width:60%}.skel i.w80{width:80%}.skel i.w100{width:100%}
+.skel i.big{height:26px;border-radius:8px;margin-bottom:12px}
+.skel--stat{padding:14px 16px;border-radius:18px}
+.skel--stat i.big{width:46%}
+.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.09) 50%,transparent 80%);transform:translateX(-100%);animation:skelShimmer 1.4s linear infinite}
+@keyframes skelShimmer{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion: reduce){.skel::after{animation:none;display:none}}
+[data-theme="light"] .skel{background:#fff;border-color:rgba(14,30,54,.10)}
+[data-theme="light"] .skel i{background:rgba(14,30,54,.10)}
+[data-theme="light"] .skel::after{background:linear-gradient(100deg,transparent 20%,rgba(14,30,54,.07) 50%,transparent 80%)}
