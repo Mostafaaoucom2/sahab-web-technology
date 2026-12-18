@@ -81,6 +81,8 @@
     var CAT = CATALOG[AR ? "ar" : "en"] || CATALOG.ar || {};
     var item = CAT[slug] || null;
     var unit = item && typeof item.price === "number" ? item.price : null;
+    var optPrice = opt ? parseInt(opt.getAttribute("data-price") || "", 10) : NaN;
+    if (!isNaN(optPrice)) unit = optPrice;
     var payload = {
       service_slug: slug,
       service_name: serviceName(slug),
