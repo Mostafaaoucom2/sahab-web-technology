@@ -160,7 +160,22 @@ ${o.noindex ? '<meta name="robots" content="noindex,follow">' : ""}
 <link rel="stylesheet" href="${c.a("assets/fonts/tajawal.css")}">
 <link rel="stylesheet" href="${c.a("assets/css/tokens.css")}?v=${ASSET_V}">
 <link rel="stylesheet" href="${c.a("assets/css/style.css")}?v=${ASSET_V}">
-${o.noGC ? "" : '<script data-goatcounter="https://sahab-web.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'}
+${o.noGC ? "" : `<script>
+window.goatcounter={path:function(p){try{
+if(localStorage.getItem('sahab-nostats')==='1')return null;
+if(/[?&]nostats=1(&|$)/.test(location.search)){localStorage.setItem('sahab-nostats','1');return null}
+for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+if(k&&k.indexOf('sb-')===0&&k.indexOf('-auth-token')>0){
+var j=null;try{j=JSON.parse(localStorage.getItem(k))}catch(e){}
+var tok=j&&(j.access_token||j);if(typeof tok!=='string')continue;
+var b=tok.split('.')[1];if(!b)continue;
+b=b.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+var pl=null;try{pl=JSON.parse(atob(b))}catch(e){}
+if(pl&&pl.email==='mustafaamer686@gmail.com')return null}}
+}catch(e){}
+return p}};
+</script>
+<script data-goatcounter="https://sahab-web.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`}
 ${o.jsonld ? `<script type="application/ld+json">${JSON.stringify({ ...o.jsonld, inLanguage: c.htmlLang })}</script>` : ""}
 </head><body>
 <div class="ld" id="ld" aria-hidden="true"><span class="ld__w">${[...(c.lang === "ar" ? BRAND.name : "Sahab")].map((ch) => `<i>${ch}</i>`).join("")}</span></div>
@@ -828,7 +843,7 @@ ${band2(c, `<h1 class="huge lines"><span class="ln"><span style="--i:0">${ar ? "
 {
   const cAr = ctx("ar", "404.html");
   fs.writeFileSync(path.join(ROOT, "404.html"), fixDigits(notFoundPage(cAr)));
-  const cEn = ctx("en", "en/404.html");
+  const cEn = ctx("en", "404.html");
   fs.writeFileSync(path.join(ROOT, "en", "404.html"), fixDigits(notFoundPage(cEn)));
 }
 
