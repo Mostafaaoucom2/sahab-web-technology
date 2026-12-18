@@ -43,15 +43,15 @@
     body.hidden = false;
     var price = S.servicePrice(o.service_slug);
     var wa = "https://wa.me/201101329027?text=" + encodeURIComponent(
-      L("السلام عليكم سحاب\nبستفسر عن طلبي رقم " + o.id.slice(0, 8), "Hello Sahab, asking about my order " + o.id.slice(0, 8)));
+      L("السلام عليكم سحاب\nبستفسر عن طلبي رقم " + S.orderNo(o.id), "Hello Sahab, asking about my order " + S.orderNo(o.id)));
     wrap.innerHTML =
       '<div class="ordercard__top"><b>' + S.esc(S.serviceName(o.service_slug, o.service_name)) + "</b>" +
         '<span class="badge badge--' + S.esc(o.status) + '">' + S.esc(S.statusLabel(o.status)) + "</span></div>" +
-      '<p class="ordercard__meta" style="margin-top:8px">' + S.esc(S.fmtDate(o.created_at)) + (price ? " · " + S.esc(price) : "") + "</p>" +
+      '<p class="ordercard__meta" style="margin-top:8px"><bdi dir="ltr">' + S.esc(S.fmtDate(o.created_at)) + '</bdi>' + (price ? " · " + S.esc(price) : "") + "</p>" +
       timeline(o.status) +
       '<div class="box"><h2>' + L("نص الطلب", "Your message") + "</h2><p>" + S.esc(o.details) + "</p></div>" +
       (o.deadline ? '<p class="ordercard__meta"><b>' + L("وقت التسليم:", "Delivery:") + "</b> " + S.esc(o.deadline) + "</p>" : "") +
-      '<p class="ordercard__meta"><b>' + L("رقم الطلب:", "Order number:") + '</b> <bdi dir="ltr">' + S.esc(o.id.slice(0, 8)) + "</bdi></p>" +
+      '<p class="ordercard__meta"><b>' + L("رقم الطلب:", "Order number:") + '</b> <bdi dir="ltr">' + S.esc(S.orderNo(o.id)) + "</bdi></p>" +
       '<div class="ordercard__acts">' +
         '<a class="btn btn--wa btn--sm" href="' + wa + '" target="_blank" rel="noopener">' + L("كلّمنا عن الطلب", "Talk to us about it") + "</a>" +
         '<a class="btn btn--ghost btn--sm" href="order-print.html?order=' + encodeURIComponent(o.id) + '">' + L("تحميل PDF", "Download PDF") + "</a>" +

@@ -35,7 +35,12 @@
     var s = catalog()[slug];
     if (!s) return "";
     var n = String(Number(s.price || 0)); // ASCII digits, same as the catalogue
-    return (s.from ? (L === "ar" ? "من " : "from ") : "") + n + " " + (L === "ar" ? "ج.م" : "EGP") + (s.unit || "");
+    return (s.from ? (L === "ar" ? "من " : "from ") : "") + n + " " + (L === "ar" ? "جنيه" : "EGP") + (s.unit || "");
+  }
+
+  // One readable order number everywhere: SAH- + first 6 characters of the id.
+  function orderNo(id) {
+    return "SAH-" + String(id == null ? "" : id).replace(/[^0-9a-zA-Z]/g, "").slice(0, 6).toUpperCase();
   }
 
   function statusLabel(s) {
@@ -48,7 +53,8 @@
       var d = new Date(iso);
       var day = d.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" });
       var time = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false });
-      return day + (L === "ar" ? "، " : ", ") + time;
+      // date first, then time, always in this order (callers wrap it in dir="ltr")
+      return day + " · " + time;
     } catch (e) { return iso || ""; }
   }
 
@@ -85,7 +91,7 @@
   window.Sahab = {
     sb: sb, cfg: cfg, lang: L,
     esc: esc, serviceName: serviceName, servicePrice: servicePrice,
-    statusLabel: statusLabel, fmtDate: fmtDate, say: say, errorText: errorText,
+    statusLabel: statusLabel, fmtDate: fmtDate, orderNo: orderNo, say: say, errorText: errorText,
     STATUS: STATUS,
     async session() {
       var r = await sb.auth.getSession();

@@ -71,11 +71,12 @@
     return '<article class="ordercard ordercard--admin" data-id="' + S.esc(o.id) + '" data-status="' + S.esc(o.status) + '">' +
       '<div class="ordercard__top"><b>' + S.esc(S.serviceName(o.service_slug, o.service_name)) + '</b>' +
       '<span class="badge badge--' + S.esc(o.status) + '">' + S.esc(S.statusLabel(o.status)) + '</span></div>' +
+      '<p class="ordercard__meta"><bdi dir="ltr">' + S.esc(S.orderNo(o.id)) + '</bdi></p>' +
       '<div class="orderclient">' +
         '<span><i>' + T.client + '</i><b>' + S.esc(name) + '</b></span>' +
         '<span><i>' + T.email + '</i><b dir="ltr">' + S.esc(p.email || "—") + '</b></span>' +
         '<span><i>' + T.phone + '</i><b dir="ltr">' + S.esc(o.phone || p.phone || "—") + '</b></span>' +
-        '<span><i>' + T.when + '</i><b>' + S.esc(S.fmtDate(o.created_at)) + '</b></span>' +
+        '<span><i>' + T.when + '</i><b><bdi dir="ltr">' + S.esc(S.fmtDate(o.created_at)) + '</bdi></b></span>' +
       '</div>' +
       '<p class="ordercard__details">' + S.esc(o.details) + '</p>' +
       (o.deadline ? '<p class="ordercard__meta"><b>' + T.dl + '</b> ' + S.esc(o.deadline) + '</p>' : '') +
@@ -202,7 +203,7 @@
     rows.forEach(function (o) {
       var p = o.profiles || {};
       lines.push([
-        String(o.id || "").slice(0, 8).toUpperCase(),
+        S.orderNo(o.id),
         S.fmtDate(o.created_at),
         S.statusLabel(o.status),
         p.full_name || T.noName,

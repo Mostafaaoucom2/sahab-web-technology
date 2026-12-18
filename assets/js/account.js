@@ -60,8 +60,8 @@
   }
 
   function waLink(o) {
-    var text = L("السلام عليكم سحاب\nبستفسر عن طلبي رقم " + String(o.id).slice(0, 8),
-                 "Hello Sahab, asking about my order " + String(o.id).slice(0, 8));
+    var text = L("السلام عليكم سحاب\nبستفسر عن طلبي رقم " + S.orderNo(o.id),
+                 "Hello Sahab, asking about my order " + S.orderNo(o.id));
     return "https://wa.me/201101329027?text=" + encodeURIComponent(text);
   }
 
@@ -71,12 +71,12 @@
     return '<article class="ordercard" data-status="' + S.esc(st) + '">' +
       '<div class="ordercard__top"><b>' + S.esc(S.serviceName(o.service_slug, o.service_name)) + '</b>' +
       '<span class="badge badge--' + S.esc(st) + '">' + S.esc(S.statusLabel(st)) + '</span></div>' +
-      '<p class="ordercard__meta">' + S.esc(S.fmtDate(o.created_at)) + (price ? " · " + S.esc(price) : "") + '</p>' +
+      '<p class="ordercard__meta"><bdi dir="ltr">' + S.esc(S.fmtDate(o.created_at)) + '</bdi>' + (price ? " · " + S.esc(price) : "") + '</p>' +
       timeline(st) +
       '<p class="ordercard__details">' + S.esc(o.details) + '</p>' +
       '<p class="ordercard__next"><b>' + T.next + '</b> ' + S.esc(nextNote(st)) + '</p>' +
       (o.deadline ? '<p class="ordercard__meta"><b>' + T.dl + '</b> ' + S.esc(o.deadline) + '</p>' : '') +
-      '<p class="ordercard__meta"><b>' + T.orderNo + '</b> <bdi dir="ltr">' + S.esc(String(o.id).slice(0, 8)) + '</bdi></p>' +
+      '<p class="ordercard__meta"><b>' + T.orderNo + '</b> <bdi dir="ltr">' + S.esc(S.orderNo(o.id)) + '</bdi></p>' +
       '<div class="ordercard__acts">' +
         '<a class="btn btn--ghost btn--sm" href="order-detail.html?order=' + encodeURIComponent(o.id) + '">' + T.detail + '</a>' +
         '<a class="btn btn--ghost btn--sm" href="order-print.html?order=' + encodeURIComponent(o.id) + '">' + T.pdf + '</a>' +
@@ -104,7 +104,7 @@
     return '<div class="notif" data-id="' + S.esc(n.id) + '"' + (unread ? ' data-unread="1"' : "") + '>' +
       (unread ? '<span class="notif__dot" aria-hidden="true"></span>' : '<span class="notif__dot" style="background:transparent" aria-hidden="true"></span>') +
       '<div><b>' + S.esc(n.title || "") + (n.body ? " — " + S.esc(n.body) : "") + '</b>' +
-      '<span>' + S.esc(S.fmtDate(n.created_at)) + '</span>' +
+      '<span><bdi dir="ltr">' + S.esc(S.fmtDate(n.created_at)) + '</bdi></span>' +
       (unread ? '<button class="authlink" type="button" data-read="' + S.esc(n.id) + '" style="width:auto;text-align:start;padding:4px 0 0">' + T.notifRead + '</button>' : "") +
       '</div></div>';
   }

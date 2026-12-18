@@ -33,8 +33,8 @@ function svcView(s, lang) {
 }
 function priceOf(s, lang) {
   if (lang === "ar") {
-    if (s.priceMax) return "من " + s.price + " إلى " + s.priceMax + " ج.م" + (s.unit || "");
-    return (s.priceFrom ? "من " : "") + s.price + " ج.م" + (s.unit || "");
+    if (s.priceMax) return "من " + s.price + " إلى " + s.priceMax + " جنيه" + (s.unit || "");
+    return (s.priceFrom ? "من " : "") + s.price + " جنيه" + (s.unit || "");
   }
   if (s.priceMax) return s.price.toLocaleString("en-US") + "\u2013" + s.priceMax.toLocaleString("en-US") + " EGP" + (UNITS_EN[s.unit] || "");
   return (s.priceFrom ? "from " : "") + s.price.toLocaleString("en-US") + " EGP" + (UNITS_EN[s.unit] || "");
