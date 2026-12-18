@@ -592,7 +592,13 @@
     "signOutAll": "Sign out of all devices",
     "signOutAllOk": "Signed out of all devices.",
     "exportCsv": "Export CSV",
-    "exportEmpty": "No orders to export."
+    "exportEmpty": "No orders to export.",
+    "avaPick": "Upload a photo",
+    "avaHint": "Square crop, automatic. JPG or PNG up to 5 MB.",
+    "avaInitials": "S",
+    "avaSaved": "Your photo is saved.",
+    "avaFail": "Could not upload the photo right now, try again.",
+    "avaBig": "That image is too large — pick one under 5 MB."
   },
   "privacy": {
     "kicker": "Privacy",

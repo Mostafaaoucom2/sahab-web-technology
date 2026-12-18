@@ -37,7 +37,7 @@
 <link rel="preload" href="assets/fonts/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="stylesheet" href="assets/fonts/almarai.css">
 <link rel="stylesheet" href="assets/fonts/tajawal.css">
-<link rel="stylesheet" href="assets/css/style.min.css?v=1be0cd8f">
+<link rel="stylesheet" href="assets/css/style.min.css?v=6b0ead05">
 <script data-goatcounter="https://sahab-web.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
 </head><body>
@@ -94,6 +94,14 @@ ld.classList.add('on');setTimeout(function(){ld.classList.add('off')},540);setTi
     <div>
       <div class="form-card">
         <h2 class="authh2">بياناتي</h2>
+        <div class="acctava" id="avaBlock">
+          <div class="acctava__pic" id="avaPic" aria-hidden="true">ص</div>
+          <div class="acctava__side">
+            <button class="btn btn--ghost btn--sm" type="button" id="avaBtn">ارفع صورة</button>
+            <p class="tiny muted" id="avaMsg" role="status" aria-live="polite">صورة مربعة، بتتقص تلقائيًا. JPG أو PNG لحد 5 ميجا.</p>
+            <input id="avaInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          </div>
+        </div>
         <form id="profileForm" novalidate>
           <div class="field"><label for="pf-name">اسمك</label><input id="pf-name" name="full_name" type="text" maxlength="80" required></div>
           <div class="field" style="margin-top:14px"><label for="pf-phone">رقم الموبايل (واتساب)</label><input id="pf-phone" name="phone" type="tel" dir="ltr" maxlength="25"></div>
@@ -143,6 +151,6 @@ ld.classList.add('on');setTimeout(function(){ld.classList.add('off')},540);setTi
 </body></html>
 <script>window.SAHAB_SUPABASE={"url":"https://toqxoobcldvwksmjotus.supabase.co","key":"sb_publishable_GE58Hh7bO_fU0qb2gfAHrw__u0EPD5e","gc":"https://sahab-web.goatcounter.com"};window.SAHAB_LANG="ar";</script>
 <link rel="stylesheet" href="assets/css/account.min.css?v=23931bf5">
-<script src="assets/js/vendor/supabase.js?v=1797605979" defer></script>
-<script src="assets/js/sahab-auth.js?v=1797605979" defer></script>
-<script src="assets/js/account.js?v=1797605979" defer></script>
+<script src="assets/js/vendor/supabase.js?v=1797606203" defer></script>
+<script src="assets/js/sahab-auth.js?v=1797606203" defer></script>
+<script src="assets/js/account.js?v=1797606203" defer></script>

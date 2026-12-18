@@ -267,4 +267,75 @@
     if (!notifRes.error) { notifs = notifRes.data || []; paintNotifs(); }
     else { notifCard.hidden = true; }   // table not there yet
   })();
+
+  /* ---- profile photo: square crop in the browser, stored in Supabase Storage ---- */
+  (function () {
+    var btn = document.getElementById("avaBtn");
+    var input = document.getElementById("avaInput");
+    var pic = document.getElementById("avaPic");
+    var msg = document.getElementById("avaMsg");
+    if (!btn || !input || !pic) return;
+    var MAX = 5 * 1024 * 1024;
+
+    function show(url) {
+      if (!url) return;
+      pic.textContent = "";
+      pic.style.backgroundImage = 'url("' + url + '")';
+      var head = document.getElementById("acctBtn");
+      if (head && !head.querySelector("img")) {
+        var img = document.createElement("img");
+        img.src = url; img.alt = "";
+        head.innerHTML = "";
+        head.appendChild(img);
+      }
+    }
+
+    (async function loadAva() {
+      var r = await sb.auth.getUser();
+      var u = r.data && r.data.user;
+      if (!u) return;
+      var p = await sb.from("profiles").select("*").maybeSingle();
+      if (p.data && p.data.avatar_url) show(p.data.avatar_url);
+      else pic.textContent = ((p.data && p.data.full_name) || "S").trim().charAt(0);
+    })();
+
+    function square(file) {
+      return new Promise(function (resolve) {
+        var img = new Image();
+        img.onload = function () {
+          var side = Math.min(img.width, img.height);
+          var c = document.createElement("canvas");
+          c.width = 400; c.height = 400;
+          var ctx = c.getContext("2d");
+          ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 400, 400);
+          c.toBlob(function (b) { resolve(b); }, "image/jpeg", 0.88);
+        };
+        img.onerror = function () { resolve(null); };
+        img.src = URL.createObjectURL(file);
+      });
+    }
+
+    btn.addEventListener("click", function () { input.click(); });
+    input.addEventListener("change", async function () {
+      var f = input.files && input.files[0];
+      if (!f) return;
+      if (f.size > MAX) { msg.textContent = T.avaBig; input.value = ""; return; }
+      msg.textContent = T.loading;
+      var blob = await square(f);
+      if (!blob) { msg.textContent = T.avaFail; return; }
+      var r = await sb.auth.getUser();
+      var u = r.data && r.data.user;
+      if (!u) { msg.textContent = T.avaFail; return; }
+      var path = u.id + "/avatar-" + Date.now() + ".jpg";
+      var up = await sb.storage.from("avatars").upload(path, blob, { upsert: true, contentType: "image/jpeg" });
+      if (up.error) { msg.textContent = T.avaFail; return; }
+      var pub = sb.storage.from("avatars").getPublicUrl(path);
+      var url = pub.data && pub.data.publicUrl;
+      var patch = await sb.from("profiles").update({ avatar_url: url }).eq("id", u.id);
+      if (patch.error) { msg.textContent = T.avaFail; return; }
+      show(url);
+      msg.textContent = T.avaSaved;
+      input.value = "";
+    });
+  })();
 })();

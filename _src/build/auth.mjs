@@ -102,6 +102,14 @@ ${band2(c, `<span class="kicker">${t.accKicker}</span><h1 class="huge lines"><sp
     <div>
       <div class="form-card">
         <h2 class="authh2">${t.profileTitle}</h2>
+        <div class="acctava" id="avaBlock">
+          <div class="acctava__pic" id="avaPic" aria-hidden="true">${t.avaInitials}</div>
+          <div class="acctava__side">
+            <button class="btn btn--ghost btn--sm" type="button" id="avaBtn">${t.avaPick}</button>
+            <p class="tiny muted" id="avaMsg" role="status" aria-live="polite">${t.avaHint}</p>
+            <input id="avaInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          </div>
+        </div>
         <form id="profileForm" novalidate>
           <div class="field"><label for="pf-name">${t.nameLabel}</label><input id="pf-name" name="full_name" type="text" maxlength="80" required></div>
           <div class="field" style="margin-top:14px"><label for="pf-phone">${t.phoneLabel}</label><input id="pf-phone" name="phone" type="tel" dir="ltr" maxlength="25"></div>
