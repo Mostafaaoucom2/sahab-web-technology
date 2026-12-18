@@ -65,7 +65,7 @@
       "Invalid login credentials": L === "ar" ? "الإيميل أو الباسورد غلط." : "Wrong email or password.",
       "Email not confirmed": L === "ar" ? "الإيميل مش متفعل." : "Email not confirmed.",
       "User already registered": L === "ar" ? "الإيميل ده متسجل بالفعل. جرّب تسجيل الدخول." : "This email is already registered.",
-      "Password should be at least 6 characters": L === "ar" ? "الباسورد لازم ٨ حروف على الأقل." : "Password must be at least 8 characters.",
+      "Password should be at least 6 characters": L === "ar" ? "الباسورد لازم 8 حروف على الأقل." : "Password must be at least 8 characters.",
       "Unable to validate email address: invalid format": L === "ar" ? "صيغة الإيميل غلط." : "That email address is not valid.",
       "Email rate limit exceeded": L === "ar" ? "محاولات كتير، استنى شوية." : "Too many attempts, wait a bit.",
     };
