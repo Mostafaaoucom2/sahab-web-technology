@@ -133,11 +133,15 @@ ${o.noindex ? '<meta name="robots" content="noindex,follow">' : ""}
 <meta property="og:title" content="${o.title}">
 <meta property="og:description" content="${o.desc}">
 <meta property="og:site_name" content="${c.brand}">
-<meta property="og:image" content="${c.a("assets/img/og.png")}">
+<meta property="og:image" content="${SITE}assets/img/og.png">
+<meta property="og:image:secure_url" content="${SITE}assets/img/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${c.brand} — ${c.lang === "ar" ? "مواقع ومتاجر وهويات بصرية" : "websites, stores and brand identities"}">
 <meta property="og:locale" content="${T.ogLocale}">
 <meta property="og:locale:alternate" content="${c.lang === "ar" ? "en_US" : "ar_EG"}">
 <meta property="og:url" content="${canon}">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${o.title}">
 <meta name="twitter:description" content="${o.desc}">
@@ -509,7 +513,7 @@ ${chips}
 <div class="svc-list" id="svcList">${rows}</div>
 <div class="empty" id="svcEmpty" hidden><b>${T.services.emptyTitle}</b><p>${T.services.emptyText}</p><a class="btn btn--coral btn--sm" href="${c.plain}" target="_blank" rel="noopener noreferrer">${WAICON} ${T.services.emptyCta}</a></div>
 </div></section>
-<section class="section"><div class="wrap"><div class="reveal"><span class="kicker">${T.services.faqKicker}</span><h2 class="h2">${T.services.faqTitle}</h2></div><div style="margin-top:18px">${faqBlock(c, T.faq)}</div></div></section>
+<section class="section"><div class="wrap"><div class="reveal"><span class="kicker">${T.services.faqKicker}</span><h2 class="h2">${T.services.faqTitle}</h2></div><div style="margin-top:18px">${faqBlock(c, T.faq)}</div></div></section>${faqLd(T.faq)}
 ${band(c)}`;
   return head(c, { title: T.services.metaTitle, desc: T.services.metaDesc, active: "services.html" }) + body + foot(c);
 }
@@ -606,10 +610,25 @@ ${band(c)}`;
     desc: fill(T.servicePage.metaDesc, { short: v.short, price: priceOf(s, c.lang), delivery: v.delivery }),
     active: "services.html",
     jsonld: {
-      "@context": "https://schema.org", "@type": "Service", name: v.name, description: v.short,
-      serviceType: catTitle(s.cat, c.lang), provider: { "@type": "Organization", name: c.brand, url: SITE },
-      areaServed: { "@type": "Country", name: "EG" },
-      offers: { "@type": "Offer", price: String(s.price), priceCurrency: "EGP", availability: "https://schema.org/InStock", url: c.abs }
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service", name: v.name, description: v.short, url: c.abs,
+          serviceType: catTitle(s.cat, c.lang), provider: { "@type": "Organization", name: c.brand, url: SITE, telephone: "+201101329027" },
+          areaServed: { "@type": "Country", name: "EG" },
+          offers: s.priceMax
+            ? { "@type": "AggregateOffer", lowPrice: String(s.price), highPrice: String(s.priceMax), priceCurrency: "EGP", availability: "https://schema.org/InStock" }
+            : { "@type": "Offer", price: String(s.price), priceCurrency: "EGP", availability: "https://schema.org/InStock", url: c.abs }
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: T.servicePage.crumbHome, item: c.lang === "ar" ? SITE : SITE + "en/" },
+            { "@type": "ListItem", position: 2, name: T.servicePage.crumbServices, item: c.p("services.html") },
+            { "@type": "ListItem", position: 3, name: v.name, item: c.abs }
+          ]
+        }
+      ]
     }
   }) + body + foot(c, waLink(msg), T.servicePage.waOrder, { price: priceOf(s, c.lang), delivery: v.delivery });
 }
@@ -718,7 +737,7 @@ ${band2(c, `<span class="kicker">${C.name}</span><h1 class="huge lines"><span cl
 </div></section>
 <section class="section--tight"><div class="wrap"><div class="grid grid--2">${picks.map((s) => serviceCard(s, c)).join("")}</div></div></section>
 <section class="section--tight"><div class="wrap"><div class="reveal"><span class="kicker">${T.servicePage.faqKicker}</span><h2 class="h2" style="font-size:1.3rem">${T.servicePage.faqTitle}</h2></div>
-<div style="margin-top:14px">${faqBlock(c, T.faq.slice(0, 3))}</div>
+<div style="margin-top:14px">${faqBlock(c, T.faq.slice(0, 3))}</div>${faqLd(T.faq.slice(0, 3))}
 <div class="terms__cta reveal" style="margin-top:20px"><p><b>${c.lang === "ar" ? "شغلك في " + C.name + "؟" : "Your business is in " + C.name + "?"}</b> ${c.lang === "ar" ? "ابعتلنا على واتساب وقولنا محتاج إيه." : "Message us on WhatsApp and tell us what you need."}</p><a class="btn btn--coral" href="${c.plain}" target="_blank" rel="noopener noreferrer">${WAICON} ${T.header.cta}</a><a class="btn btn--ghost" href="${c.p("prices.html")}">${PRICE_T[c.lang].title} ${ARROW}</a></div>
 </div></section>`;
   return head(c, {
@@ -726,10 +745,29 @@ ${band2(c, `<span class="kicker">${C.name}</span><h1 class="huge lines"><span cl
     desc: C.lead,
     active: key + ".html",
     jsonld: {
-      "@context": "https://schema.org", "@type": "Service", name: C.title, description: C.body,
-      provider: { "@type": "Organization", name: c.brand, url: SITE },
-      areaServed: { "@type": "City", name: C.name },
-      offers: { "@type": "AggregateOffer", lowPrice: "2000", highPrice: "35000", priceCurrency: "EGP" }
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service", name: C.title, description: C.body, url: c.abs,
+          serviceType: T.servicePage.metaServiceType || undefined,
+          provider: { "@type": "Organization", name: c.brand, url: SITE, telephone: "+201101329027" },
+          areaServed: { "@type": "Country", name: "EG" },
+          offers: {
+            "@type": "AggregateOffer",
+            lowPrice: Math.min(...SERVICES.map((x) => x.price)),
+            highPrice: Math.max(...SERVICES.map((x) => x.priceMax || x.price)),
+            priceCurrency: "EGP"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: T.servicePage.crumbHome, item: c.lang === "ar" ? SITE : SITE + "en/" },
+            { "@type": "ListItem", position: 2, name: PRICE_T[c.lang].title, item: c.p("prices.html") },
+            { "@type": "ListItem", position: 3, name: C.name, item: c.abs }
+          ]
+        }
+      ]
     }
   }) + body + foot(c);
 }
