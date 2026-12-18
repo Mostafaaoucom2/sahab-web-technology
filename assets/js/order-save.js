@@ -77,13 +77,23 @@
     var svcTime = opt ? (opt.getAttribute("data-time") || "") : "";
     var deadline = [clientWhen, svcTime ? (AR ? "مدة الخدمة على الموقع: " + svcTime : "Site delivery window: " + svcTime) : ""]
       .filter(Boolean).join(" · ") || null;
-    var res = await sb.from("orders").insert({
+    var CATALOG = window.SAHAB_CATALOG || {};
+    var CAT = CATALOG[AR ? "ar" : "en"] || CATALOG.ar || {};
+    var item = CAT[slug] || null;
+    var unit = item && typeof item.price === "number" ? item.price : null;
+    var payload = {
       service_slug: slug,
       service_name: serviceName(slug),
       details: need.value.trim(),
       phone: phone,
       deadline: deadline,
-    }).select("id");
+    };
+    var withValue = Object.assign({ total_price: unit, qty: 1 }, payload);
+    var res = await sb.from("orders").insert(withValue).select("id");
+    // The value columns are optional: never lose an order because they are missing.
+    if (res.error && /total_price|qty|column/i.test(res.error.message || "")) {
+      res = await sb.from("orders").insert(payload).select("id");
+    }
     sending = false;
     if (res.error) {
       // Saving to the account can fail (database not accepting writes yet).

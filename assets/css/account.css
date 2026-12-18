@@ -180,3 +180,19 @@
 [data-theme="light"] .ordercard .box{background:var(--rg-14-30-54-a30)}
 [data-theme="light"] .ordercard .box h2{color:var(--c-6b7890)}
 [data-theme="light"] .ordercard .box p{color:var(--c-22303f)}
+
+/* ===== admin dashboard: stats, filters, 390 ===== */
+.statgrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:900px){.statgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.statgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .statcard{padding:11px 12px;border-radius:14px}
+  .statcard b{font-size:1.25rem}
+  .statcard span{font-size:11.5px}}
+.admdate{display:inline-flex;align-items:center;gap:6px;background:var(--c-122544);border:1px solid var(--line);
+  border-radius:12px;padding:6px 10px;color:var(--text-2);font-size:12px;font-weight:700}
+.admdate input{border:0;background:none;color:var(--white);font:inherit;font-size:12.5px;padding:2px 0;min-width:118px}
+.admdate input::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.6}
+[data-theme="light"] .admdate{background:var(--white);border-color:var(--rg-14-30-54-a180);color:var(--fg-muted)}
+[data-theme="light"] .admdate input{color:var(--bg-2)}
+[data-theme="light"] .admdate input::-webkit-calendar-picker-indicator{filter:none;opacity:.55}
+@media(max-width:560px){.admhead__acts{width:100%}.admhead__acts>*{flex:1 1 auto}.admsearch{min-width:0;width:100%}}

@@ -41,7 +41,7 @@
       ratio: "{o} orders out of {v} visits",
       older: "Load older", olderLoad: "Loading older…", loadedTxt: "{n} of {m} orders loaded",
       emptyMore: "No match in the orders loaded so far — press Load older to widen the search.",
-      pdf: "Download PDF", details: "Order details", csv: "Export CSV", csvBusy: "Building the file…",
+      working: "قيد التنفيذ", doneS: "مكتملة", value: "إجمالي القيمة", pdf: "Download PDF", details: "Order details", csv: "Export CSV", csvBusy: "Building the file…",
       csvEmpty: "No orders to export.", csvDone: "Downloaded: {n} orders.", csvFail: "Could not build the file, try again.",
     };
 
@@ -49,14 +49,22 @@
     var n = parseInt((new URLSearchParams(location.search)).get("per"), 10);
     return n >= 1 && n <= 100 ? n : 20;
   })();
-  var COLS = "id,user_id,service_slug,service_name,details,phone,deadline,status,created_at,profiles(full_name,email,phone)";
+  var COLS = "*,profiles(full_name,email,phone)";
   var all = [], total = 0, shown = PAGE, busy = false;
   var filter = "all";
   var query = "";
 
   function filtered() {
+    var df = document.getElementById("dateFrom"), dt = document.getElementById("dateTo");
+    var from = df && df.value ? new Date(df.value + "T00:00:00").getTime() : null;
+    var to = dt && dt.value ? new Date(dt.value + "T23:59:59").getTime() : null;
     return all.filter(function (o) {
       if (filter !== "all" && o.status !== filter) return false;
+      if (from || to) {
+        var t = new Date(o.created_at).getTime();
+        if (from && t < from) return false;
+        if (to && t > to) return false;
+      }
       if (!query) return true;
       var p = o.profiles || {};
       var hay = [p.full_name, p.email, o.phone, o.details, S.serviceName(o.service_slug, o.service_name), o.service_slug]
@@ -134,18 +142,32 @@
   }
 
   async function stats() {
-    var today = new Date(); today.setHours(0, 0, 0, 0);
     var res = await Promise.all([
       countOf("orders"),
       countOf("orders", function (q) { return q.eq("status", "new"); }),
-      countOf("orders", function (q) { return q.gte("created_at", today.toISOString()); }),
-      countOf("profiles"),
+      countOf("orders", function (q) { return q.eq("status", "in_progress"); }),
+      countOf("orders", function (q) { return q.eq("status", "done"); }),
+      valueOf(),
     ]);
-    var items = [[T.total, res[0]], [T.fresh, res[1]], [T.today, res[2]], [T.clients, res[3]]];
+    var items = [[T.total, res[0]], [T.fresh, res[1]], [T.working, res[2]], [T.doneS, res[3]],
+      [T.value, res[4] == null ? "—" : money(res[4])]];
     statGrid.innerHTML = items.map(function (x) {
       return '<div class="statcard"><b>' + (x[1] == null ? "—" : x[1]) + '</b><span>' + x[0] + '</span></div>';
     }).join("");
   }
+
+  function money(n) { return Number(n).toLocaleString("en-US") + (AR ? " جنيه" : " EGP"); }
+
+  async function valueOf() {
+    try {
+      var r = await sb.from("orders").select("total_price.sum()");
+      if (r.error) return null;
+      var row = (r.data && r.data[0]) || {};
+      var v = row.sum != null ? row.sum : (row.total_price_sum != null ? row.total_price_sum : null);
+      return v == null ? null : Number(v);
+    } catch (e) { return null; }
+  }
+
 
   async function load() {
     note.textContent = T.loading;
@@ -243,6 +265,10 @@
 
   document.getElementById("statusFilter").addEventListener("change", function (e) {
     filter = e.target.value; render();
+  });
+  ["dateFrom", "dateTo"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("change", function () { shown = PAGE; render(); });
   });
   document.getElementById("orderSearch").addEventListener("input", function (e) {
     query = e.target.value.trim().toLowerCase(); render();
