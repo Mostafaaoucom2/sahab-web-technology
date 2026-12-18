@@ -37,7 +37,7 @@ open(os.path.join(STAGE, '.nojekyll'), 'w').close()
 # keep the generator and its data in the repo: the sandbox is not a backup
 SRCB = os.path.join(STAGE, '_src')
 os.makedirs(SRCB, exist_ok=True)
-for sub in ('build', 'data'):
+for sub in ('build', 'data', 'db'):
     s = os.path.join(SRC, sub)
     d = os.path.join(SRCB, sub)
     shutil.copytree(s, d, ignore=shutil.ignore_patterns('node_modules', '__pycache__', '*.pyc'))

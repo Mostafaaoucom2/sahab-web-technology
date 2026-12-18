@@ -554,7 +554,7 @@
     "metaDesc": "Sign in to your Sahab Web Technology account and follow your orders.",
     "accKicker": "My account",
     "accTitle": "My orders and details.",
-    "accLead": "Every order you sent from the site is here with its status and date. You can also update your name or phone.",
+    "accLead": "Every order you sent, its status and details, plus your profile and account security in one place.",
     "guardText": "Sign in first to see your orders.",
     "guardBtn": "Sign in",
     "profileTitle": "My details",
@@ -600,6 +600,18 @@
     "savePass": "Change password",
     "pwChanged": "Password changed.",
     "pwWrongCur": "Current password is wrong.",
-    "emailLocked": "The email cannot be changed here because it is tied to your account and orders. Contact us on WhatsApp if you need it changed."
+    "emailLocked": "The email cannot be changed here because it is tied to your account and orders. Contact us on WhatsApp if you need it changed.",
+    "stTotal": "All orders",
+    "stActive": "Active now",
+    "notifTitle": "Notifications",
+    "notifEmpty": "No notifications yet.",
+    "notifRead": "Mark read",
+    "notifReadAll": "Mark all as read",
+    "companyLabel": "Company / business",
+    "companyHint": "Optional — if you work under a company or shop name.",
+    "signOutAll": "Sign out of all devices",
+    "signOutAllOk": "Signed out of all devices.",
+    "exportCsv": "Export CSV",
+    "exportEmpty": "No orders to export."
   }
 }

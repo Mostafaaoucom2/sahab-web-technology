@@ -27,11 +27,16 @@
     var session = await S.session();
     if (!session) { document.getElementById("p-title").textContent = L("لازم تسجل دخول الأول.", "Sign in first."); return; }
     var prof = await S.profile();
+    // The customer's own profile comes with the order, so an admin printing a
+    // customer's sheet sees the customer's name and email, not their own.
     var r = await sb.from("orders")
-      .select("id,service_slug,service_name,details,phone,deadline,status,created_at")
+      .select("id,service_slug,service_name,details,phone,deadline,status,created_at,user_id,profiles(full_name,email)")
       .eq("id", id).maybeSingle();
     if (r.error || !r.data) { document.getElementById("p-title").textContent = L("الطلب مش موجود.", "Order not found."); return; }
-    fill(r.data, (session.user && session.user.email) || "", (prof && prof.full_name) || "");
+    var o = r.data, op = o.profiles || {};
+    var email = op.email || (session.user && session.user.email) || "";
+    var name = op.full_name || (prof && prof.full_name) || "";
+    fill(o, email, name);
     await document.fonts.ready;
     setTimeout(function () { window.print(); }, 400);
   })();

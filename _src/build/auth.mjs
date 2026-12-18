@@ -83,34 +83,48 @@ ${band2(c, `<span class="kicker">${t.accKicker}</span><h1 class="huge lines"><sp
   <div class="panel"><p>${t.guardText}</p><div class="authdone__acts"><a class="btn btn--coral" href="${c.p("login.html")}?next=account">${t.guardBtn}</a></div></div>
 </div>
 <div id="accountBody" hidden>
-  <div class="acctop">
-    <div class="form-card">
-      <h2 class="authh2">${t.profileTitle}</h2>
-      <form id="profileForm" novalidate>
-        <div class="field"><label for="pf-name">${t.nameLabel}</label><input id="pf-name" name="full_name" type="text" maxlength="80" required></div>
-        <div class="field" style="margin-top:14px"><label for="pf-phone">${t.phoneLabel}</label><input id="pf-phone" name="phone" type="tel" dir="ltr" maxlength="25"></div>
-        <div class="field" style="margin-top:14px"><label>${t.emailLabel}</label><div class="readonly" id="pf-email" dir="ltr"></div></div>
-        <p class="tiny muted" style="margin-top:6px">${t.emailLocked}</p>
-        <p class="authmsg" id="pf-msg" role="status" aria-live="polite"></p>
-        <button class="btn btn--ghost btn--block" type="submit" style="margin-top:12px">${t.saveProfile}</button>
-      </form>
-      <button class="btn btn--ghost btn--block" type="button" id="signOutBtn" style="margin-top:10px">${t.signOut}</button>
-    </div>
-    <div class="form-card" style="margin-top:14px">
-      <h2 class="authh2">${t.secTitle}</h2>
-      <p class="tiny muted" style="margin:6px 0 14px">${t.secLead}</p>
-      <form id="pwForm" novalidate>
-        <div class="field"><label for="pw-cur">${t.curPass}</label><input id="pw-cur" name="current" type="password" autocomplete="current-password" required minlength="8" dir="ltr"></div>
-        <div class="field" style="margin-top:14px"><label for="pw-new">${t.newPass}</label><input id="pw-new" name="password" type="password" autocomplete="new-password" required minlength="8" dir="ltr"></div>
-        <div class="field" style="margin-top:14px"><label for="pw-rep">${t.repPass}</label><input id="pw-rep" name="password2" type="password" autocomplete="new-password" required minlength="8" dir="ltr"></div>
-        <p class="authmsg" id="pw-msg" role="status" aria-live="polite"></p>
-        <button class="btn btn--ghost btn--block" type="submit" style="margin-top:12px">${t.savePass}</button>
-      </form>
-    </div>
-    <div class="acctop__orders">
-      <div class="acchead"><h2 class="authh2">${t.ordersTitle}</h2><a class="btn btn--coral btn--sm" href="${c.p("order.html")}">${t.newOrder}</a></div>
+  <div class="acctats">
+    <div class="statcard"><b id="st-total">—</b><span>${t.stTotal}</span></div>
+    <div class="statcard"><b id="st-active">—</b><span>${t.stActive}</span></div>
+    <div class="statcard"><b id="st-done">—</b><span>${t.stDone}</span></div>
+  </div>
+  <div class="acccols">
+    <div>
+      <div class="form-card" id="notifCard" hidden>
+        <h2 class="authh2">${t.notifTitle}</h2>
+        <div id="notifList" style="margin-top:12px"></div>
+        <button class="authlink" type="button" id="notifReadAll" hidden>${t.notifReadAll}</button>
+      </div>
+      <div class="acchead" style="margin-top:22px"><h2 class="authh2">${t.ordersTitle}</h2><a class="btn btn--coral btn--sm" href="${c.p("order.html")}">${t.newOrder}</a></div>
       <p class="tiny muted" id="ordersNote"></p>
       <div id="ordersList" class="orders">${SK_ORDER(3)}</div>
+    </div>
+    <div>
+      <div class="form-card">
+        <h2 class="authh2">${t.profileTitle}</h2>
+        <form id="profileForm" novalidate>
+          <div class="field"><label for="pf-name">${t.nameLabel}</label><input id="pf-name" name="full_name" type="text" maxlength="80" required></div>
+          <div class="field" style="margin-top:14px"><label for="pf-phone">${t.phoneLabel}</label><input id="pf-phone" name="phone" type="tel" dir="ltr" maxlength="25"></div>
+          <div class="field" id="pf-company-wrap" style="margin-top:14px" hidden><label for="pf-company">${t.companyLabel}</label><input id="pf-company" name="company" type="text" maxlength="120"><p class="tiny muted" style="margin-top:6px">${t.companyHint}</p></div>
+          <div class="field" style="margin-top:14px"><label>${t.emailLabel}</label><div class="readonly" id="pf-email" dir="ltr"></div></div>
+          <p class="tiny muted" style="margin-top:6px">${t.emailLocked}</p>
+          <p class="authmsg" id="pf-msg" role="status" aria-live="polite"></p>
+          <button class="btn btn--ghost btn--block" type="submit" style="margin-top:12px">${t.saveProfile}</button>
+        </form>
+        <button class="btn btn--ghost btn--block" type="button" id="signOutBtn" style="margin-top:10px">${t.signOut}</button>
+      </div>
+      <div class="form-card" style="margin-top:14px">
+        <h2 class="authh2">${t.secTitle}</h2>
+        <p class="tiny muted" style="margin:6px 0 14px">${t.secLead}</p>
+        <form id="pwForm" novalidate>
+          <div class="field"><label for="pw-cur">${t.curPass}</label><input id="pw-cur" name="current" type="password" autocomplete="current-password" required minlength="8" dir="ltr"></div>
+          <div class="field" style="margin-top:14px"><label for="pw-new">${t.newPass}</label><input id="pw-new" name="password" type="password" autocomplete="new-password" required minlength="8" dir="ltr"></div>
+          <div class="field" style="margin-top:14px"><label for="pw-rep">${t.repPass}</label><input id="pw-rep" name="password2" type="password" autocomplete="new-password" required minlength="8" dir="ltr"></div>
+          <p class="authmsg" id="pw-msg" role="status" aria-live="polite"></p>
+          <button class="btn btn--ghost btn--block" type="submit" style="margin-top:12px">${t.savePass}</button>
+        </form>
+        <button class="btn btn--ghost btn--block" type="button" id="signOutAllBtn" style="margin-top:10px">${t.signOutAll}</button>
+      </div>
     </div>
   </div>
 </div>
@@ -135,6 +149,7 @@ ${band2(c, `<span class="kicker">${t.admKicker}</span><h1 class="huge lines"><sp
     <div class="admhead__acts">
       <select id="statusFilter" class="admselect"><option value="all">${t.allStatuses}</option><option value="new">${t.stNew}</option><option value="contacted">${t.stContacted}</option><option value="in_progress">${t.stProgress}</option><option value="done">${t.stDone}</option><option value="cancelled">${t.stCancelled}</option></select>
       <input id="orderSearch" class="admsearch" type="search" placeholder="${t.searchPlaceholder}">
+      <button class="btn btn--ghost btn--sm" type="button" id="csvBtn">${t.exportCsv}</button>
       <button class="btn btn--ghost btn--sm" type="button" id="refreshBtn">${t.refresh}</button>
     </div>
   </div>

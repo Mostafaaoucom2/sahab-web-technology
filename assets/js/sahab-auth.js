@@ -95,7 +95,8 @@
       var uid = id;
       if (!uid) { var s = await sb.auth.getSession(); uid = s && s.data && s.data.session && s.data.session.user.id; }
       if (!uid) return null;
-      var r = await sb.from("profiles").select("id,email,full_name,phone,role").eq("id", uid).maybeSingle();
+      // select("*") so optional columns (company) arrive once the DB upgrade runs
+      var r = await sb.from("profiles").select("*").eq("id", uid).maybeSingle();
       return r.data || null;
     },
     async signOut(redirect) {
