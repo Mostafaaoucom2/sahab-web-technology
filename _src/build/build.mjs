@@ -302,8 +302,10 @@ const PLAY = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><p
 function videoCard(v, c) {
   const d = videoView(v, c.lang);
   return `<figure class="vid">
-<video class="vid__v" id="vid-${v.id}" data-poster="${c.a("assets/video/" + v.poster)}" preload="none" playsinline muted data-src="${c.a("assets/video/" + v.file)}"></video>
+<div class="vid__stage">
+<video class="vid__v" id="vid-${v.id}" poster="${c.a("assets/video/" + v.poster)}" data-poster="${c.a("assets/video/" + v.poster)}" preload="none" playsinline muted data-src="${c.a("assets/video/" + v.file)}"></video>
 <button class="vid__play" type="button" data-play="vid-${v.id}" aria-label="${fill(c.T.videos.playAria, { title: d.title })}">${PLAY}</button>
+</div>
 <figcaption><b>${d.title}</b><span>${d.text}</span></figcaption>
 </figure>`;
 }

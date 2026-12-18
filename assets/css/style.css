@@ -769,7 +769,9 @@ a.card{display:block;color:inherit}
 @media(min-width:700px){.vids{grid-template-columns:repeat(3,1fr)}}
 .vid{position:relative;margin:0;background:#0A1626;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--sh-sm)}
 .vid__v{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#0A1626}
-.vid__play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:linear-gradient(180deg,rgba(11,24,41,.05),rgba(11,24,41,.55));cursor:pointer;color:#fff;transition:opacity .2s}
+.vid__stage{position:relative;display:block;line-height:0}
+/* the play button sits on the video only: it used to cover the reel title */
+.vid__play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:linear-gradient(180deg,rgba(11,24,41,.04),rgba(11,24,41,.35));cursor:pointer;color:#fff;transition:opacity .2s}
 .vid__play svg{width:64px;height:64px;padding:14px;border-radius:50%;background:rgba(238,106,76,.95);box-shadow:0 18px 34px -18px rgba(238,106,76,.95)}
 .vid__play:hover svg{background:var(--coral-2)}
 .vid__play.is-hidden{opacity:0;pointer-events:none}
