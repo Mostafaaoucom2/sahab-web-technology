@@ -77,11 +77,12 @@ ld.classList.add('on');setTimeout(function(){ld.classList.add('off')},540);setTi
 </div>
 <div id="adminBody" hidden>
   <p id="liveAlert" role="status" aria-live="polite" hidden></p>
-  <div class="statgrid" id="statGrid"><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div></div>
+  <div class="statgrid" id="statGrid"><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div></div>
   <div class="admhead">
     <h2 class="authh2">طلباتي</h2>
     <div class="admhead__acts">
       <select id="statusFilter" class="admselect"><option value="all">كل الحالات</option><option value="new">جديد</option><option value="contacted">اتكلمنا</option><option value="in_progress">شغال</option><option value="done">خلص</option><option value="cancelled">ملغي</option></select>
+      <label class="admdate"><span>من</span><input id="dateFrom" type="date" aria-label="من تاريخ"></label><label class="admdate"><span>إلى</span><input id="dateTo" type="date" aria-label="إلى تاريخ"></label>
       <input id="orderSearch" class="admsearch" type="search" placeholder="دوّر باسم أو إيميل أو خدمة…">
       <button class="btn btn--ghost btn--sm" type="button" id="csvBtn">تصدير CSV</button>
       <button class="btn btn--ghost btn--sm" type="button" id="refreshBtn">تحديث</button>

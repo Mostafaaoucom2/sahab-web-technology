@@ -77,11 +77,12 @@ ld.classList.add('on');setTimeout(function(){ld.classList.add('off')},540);setTi
 </div>
 <div id="adminBody" hidden>
   <p id="liveAlert" role="status" aria-live="polite" hidden></p>
-  <div class="statgrid" id="statGrid"><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div></div>
+  <div class="statgrid" id="statGrid"><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div></div>
   <div class="admhead">
     <h2 class="authh2">My orders</h2>
     <div class="admhead__acts">
       <select id="statusFilter" class="admselect"><option value="all">All statuses</option><option value="new">New</option><option value="contacted">Contacted</option><option value="in_progress">In progress</option><option value="done">Done</option><option value="cancelled">Cancelled</option></select>
+      <label class="admdate"><span>From</span><input id="dateFrom" type="date" aria-label="From date"></label><label class="admdate"><span>To</span><input id="dateTo" type="date" aria-label="To date"></label>
       <input id="orderSearch" class="admsearch" type="search" placeholder="Search name, email or service…">
       <button class="btn btn--ghost btn--sm" type="button" id="csvBtn">Export CSV</button>
       <button class="btn btn--ghost btn--sm" type="button" id="refreshBtn">Refresh</button>

@@ -151,11 +151,12 @@ ${band2(c, `<span class="kicker">${t.admKicker}</span><h1 class="huge lines"><sp
 </div>
 <div id="adminBody" hidden>
   <p id="liveAlert" role="status" aria-live="polite" hidden></p>
-  <div class="statgrid" id="statGrid">${SK_STAT(4)}</div>
+  <div class="statgrid" id="statGrid">${SK_STAT(5)}</div>
   <div class="admhead">
     <h2 class="authh2">${t.ordersTitle}</h2>
     <div class="admhead__acts">
       <select id="statusFilter" class="admselect"><option value="all">${t.allStatuses}</option><option value="new">${t.stNew}</option><option value="contacted">${t.stContacted}</option><option value="in_progress">${t.stProgress}</option><option value="done">${t.stDone}</option><option value="cancelled">${t.stCancelled}</option></select>
+      <label class="admdate"><span>${c.lang === "ar" ? "من" : "From"}</span><input id="dateFrom" type="date" aria-label="${c.lang === "ar" ? "من تاريخ" : "From date"}"></label><label class="admdate"><span>${c.lang === "ar" ? "إلى" : "To"}</span><input id="dateTo" type="date" aria-label="${c.lang === "ar" ? "إلى تاريخ" : "To date"}"></label>
       <input id="orderSearch" class="admsearch" type="search" placeholder="${t.searchPlaceholder}">
       <button class="btn btn--ghost btn--sm" type="button" id="csvBtn">${t.exportCsv}</button>
       <button class="btn btn--ghost btn--sm" type="button" id="refreshBtn">${t.refresh}</button>
