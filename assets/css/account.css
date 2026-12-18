@@ -165,3 +165,10 @@
 [data-theme="light"] .tl__step.is-done:before{background:#1E8F5E;border-color:#1E8F5E}
 [data-theme="light"] .tl__step.is-now{color:#0E1E36}
 [data-theme="light"] .tl__step.is-now:before{background:#EE6A4C;border-color:#EE6A4C;box-shadow:0 0 0 4px rgba(238,106,76,.18)}
+
+/* timeline: done = all green with a tick, cancelled = all grey */
+.tl__tick{color:#1E8F5E;font-weight:800;margin-inline-start:4px}
+.tl__step.is-off{color:#6B7890}
+.tl__step.is-off:before{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22)}
+[data-theme="light"] .tl__step.is-off{color:#8B97A8}
+[data-theme="light"] .tl__step.is-off:before{background:#E4DCCC;border-color:#D6CBB8}

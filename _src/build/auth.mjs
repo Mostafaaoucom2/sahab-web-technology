@@ -163,10 +163,16 @@ ${band2(c, `<span class="kicker">${t.admKicker}</span><h1 class="huge lines"><sp
     const active = ORDERS.filter((o) => o.st === "new" || o.st === "contacted" || o.st === "in_progress").length;
     const done = ORDERS.filter((o) => o.st === "done").length;
     function timeline(st) {
+      // done: every step green with a tick, no coral anywhere. cancelled: all grey.
+      if (st === "cancelled") {
+        return `<div class="tl">${STEPS.map((step) => `<span class="tl__step is-off">${LABEL[step]}</span>`).join("")}</div>`;
+      }
       const at = STEPS.indexOf(st);
+      const finished = st === "done";
       return `<div class="tl">${STEPS.map((step, i) => {
-        const state = i < at ? "is-done" : i === at ? "is-now" : "";
-        return `<span class="tl__step ${state}">${LABEL[step]}</span>`;
+        const state = finished ? "is-done" : i < at ? "is-done" : i === at ? "is-now" : "";
+        const tick = finished && i === STEPS.length - 1 ? '<span class="tl__tick" aria-hidden="true">✓</span>' : "";
+        return `<span class="tl__step ${state}">${LABEL[step]}${tick}</span>`;
       }).join("")}</div>`;
     }
     const order = (o) => `
