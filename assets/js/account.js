@@ -34,6 +34,10 @@
     noteProgress: L("شغالين على طلبك دلوقتي.", "We are working on your order now."),
     noteDone: L("طلبك خلص.", "Your order is done."),
     noteCancelled: L("الطلب اتلغى.", "This order was cancelled."),
+    avaSaved: L("اتحفظت صورتك.", "Your photo is saved."),
+    avaFail: L("مش قادرين نرفع الصورة دلوقتي، جرّب تاني.", "Could not upload the photo right now, try again."),
+    avaBig: L("الصورة كبيرة — اختار صورة أقل من 5 ميجا.", "That image is too large — pick one under 5 MB."),
+    avaUp: L("بنرفع الصورة…", "Uploading…"),
   };
 
   var STEPS = ["new", "contacted", "in_progress", "done"];
@@ -320,7 +324,7 @@
       var f = input.files && input.files[0];
       if (!f) return;
       if (f.size > MAX) { msg.textContent = T.avaBig; input.value = ""; return; }
-      msg.textContent = T.loading;
+      msg.textContent = T.avaUp;
       var blob = await square(f);
       if (!blob) { msg.textContent = T.avaFail; return; }
       var r = await sb.auth.getUser();
@@ -328,11 +332,11 @@
       if (!u) { msg.textContent = T.avaFail; return; }
       var path = u.id + "/avatar-" + Date.now() + ".jpg";
       var up = await sb.storage.from("avatars").upload(path, blob, { upsert: true, contentType: "image/jpeg" });
-      if (up.error) { msg.textContent = T.avaFail; return; }
+      if (up.error) { console.warn("avatar upload", up.error); msg.textContent = T.avaFail; return; }
       var pub = sb.storage.from("avatars").getPublicUrl(path);
       var url = pub.data && pub.data.publicUrl;
       var patch = await sb.from("profiles").update({ avatar_url: url }).eq("id", u.id);
-      if (patch.error) { msg.textContent = T.avaFail; return; }
+      if (patch.error) { console.warn("avatar save", patch.error); msg.textContent = T.avaFail; return; }
       show(url);
       msg.textContent = T.avaSaved;
       input.value = "";
