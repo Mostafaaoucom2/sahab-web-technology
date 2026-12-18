@@ -25,6 +25,8 @@
       ratio: "من كل {v} زيارة، {o} طلب",
       older: "هات الأقدم", olderLoad: "بنجيب الأقدم…", loadedTxt: "محمّل {n} من {m} طلب",
       emptyMore: "مفيش نتايج في الطلبات المحمّلة — اضغط «هات الأقدم» عشان نوسّع البحث.",
+      pdf: "تحميل PDF", details: "تفاصيل الطلب", csv: "تصدير CSV", csvBusy: "بنجهّز الملف…",
+      csvEmpty: "مفيش طلبات تتصدّر.", csvDone: "الملف اتنزّل: {n} طلب.", csvFail: "مش عارف أجهّز الملف، جرّب تاني.",
     }
     : {
       loading: "Loading orders…", empty: "No orders match this filter.", all: "All orders",
@@ -39,6 +41,8 @@
       ratio: "{o} orders out of {v} visits",
       older: "Load older", olderLoad: "Loading older…", loadedTxt: "{n} of {m} orders loaded",
       emptyMore: "No match in the orders loaded so far — press Load older to widen the search.",
+      pdf: "Download PDF", details: "Order details", csv: "Export CSV", csvBusy: "Building the file…",
+      csvEmpty: "No orders to export.", csvDone: "Downloaded: {n} orders.", csvFail: "Could not build the file, try again.",
     };
 
   var PAGE = (function () {
@@ -67,15 +71,18 @@
     return '<article class="ordercard ordercard--admin" data-id="' + S.esc(o.id) + '" data-status="' + S.esc(o.status) + '">' +
       '<div class="ordercard__top"><b>' + S.esc(S.serviceName(o.service_slug, o.service_name)) + '</b>' +
       '<span class="badge badge--' + S.esc(o.status) + '">' + S.esc(S.statusLabel(o.status)) + '</span></div>' +
+      '<p class="ordercard__meta"><bdi dir="ltr">' + S.esc(S.orderNo(o.id)) + '</bdi></p>' +
       '<div class="orderclient">' +
         '<span><i>' + T.client + '</i><b>' + S.esc(name) + '</b></span>' +
         '<span><i>' + T.email + '</i><b dir="ltr">' + S.esc(p.email || "—") + '</b></span>' +
         '<span><i>' + T.phone + '</i><b dir="ltr">' + S.esc(o.phone || p.phone || "—") + '</b></span>' +
-        '<span><i>' + T.when + '</i><b>' + S.esc(S.fmtDate(o.created_at)) + '</b></span>' +
+        '<span><i>' + T.when + '</i><b><bdi dir="ltr">' + S.esc(S.fmtDate(o.created_at)) + '</bdi></b></span>' +
       '</div>' +
       '<p class="ordercard__details">' + S.esc(o.details) + '</p>' +
       (o.deadline ? '<p class="ordercard__meta"><b>' + T.dl + '</b> ' + S.esc(o.deadline) + '</p>' : '') +
       '<div class="orderacts">' +
+        '<a class="btn btn--ghost btn--sm" href="order-detail.html?order=' + encodeURIComponent(o.id) + '">' + T.details + '</a>' +
+        '<a class="btn btn--ghost btn--sm" href="order-print.html?order=' + encodeURIComponent(o.id) + '">' + T.pdf + '</a>' +
         '<a class="btn btn--wa btn--sm" href="https://wa.me/' + S.esc((o.phone || p.phone || "").replace(/[^0-9]/g, "").replace(/^0/, "20")) + '" target="_blank" rel="noopener">WhatsApp</a>' +
         '<a class="btn btn--ghost btn--sm" href="mailto:' + S.esc(p.email || "") + '">' + T.email + '</a>' +
         '<select class="admselect statusSel" data-id="' + S.esc(o.id) + '">' +
@@ -165,6 +172,74 @@
     stats(); render();
     note.textContent = T.saved;
   });
+
+  // ---- CSV export (P6): every order, not only the page on screen ----
+  function csvCell(v) {
+    var t = String(v == null ? "" : v);
+    return '"' + t.replace(/"/g, '""') + '"';
+  }
+
+  async function fetchAllOrders() {
+    var out = [], step = 1000, from = 0;
+    while (true) {
+      var r = await sb.from("orders").select(COLS)
+        .order("created_at", { ascending: false })
+        .range(from, from + step - 1);
+      if (r.error) return { error: r.error };
+      var rows = r.data || [];
+      out = out.concat(rows);
+      if (rows.length < step) break;
+      from += step;
+      if (out.length >= 20000) break;
+    }
+    return { rows: out };
+  }
+
+  function csvDownload(rows) {
+    var head = AR
+      ? ["رقم الطلب", "التاريخ", "الحالة", "العميل", "الإيميل", "التليفون", "الخدمة", "وقت التسليم", "الرسالة"]
+      : ["Order", "Date", "Status", "Client", "Email", "Phone", "Service", "Deadline", "Message"];
+    var lines = [head.map(csvCell).join(",")];
+    rows.forEach(function (o) {
+      var p = o.profiles || {};
+      lines.push([
+        S.orderNo(o.id),
+        S.fmtDate(o.created_at),
+        S.statusLabel(o.status),
+        p.full_name || T.noName,
+        p.email || "",
+        o.phone || p.phone || "",
+        S.serviceName(o.service_slug, o.service_name),
+        o.deadline || "",
+        o.details || "",
+      ].map(csvCell).join(","));
+    });
+    var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    var d = new Date();
+    var name = "sahab-orders-" + d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") + ".csv";
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  }
+
+  async function exportCsv() {
+    var btn = document.getElementById("csvBtn");
+    var label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = T.csvBusy;
+    var res = await fetchAllOrders();
+    btn.disabled = false;
+    btn.textContent = label;
+    if (res.error) { note.textContent = T.csvFail; return; }
+    if (!res.rows.length) { note.textContent = T.csvEmpty; return; }
+    csvDownload(res.rows);
+    note.textContent = T.csvDone.replace("{n}", res.rows.length);
+  }
+
+  document.getElementById("csvBtn").addEventListener("click", exportCsv);
 
   document.getElementById("statusFilter").addEventListener("change", function (e) {
     filter = e.target.value; render();

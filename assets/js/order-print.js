@@ -9,8 +9,8 @@
   function fill(o, email, name) {
     var price = S.servicePrice(o.service_slug) || "—";
     document.getElementById("p-title").textContent = (AR ? "طلب خدمة: " : "Order: ") + S.serviceName(o.service_slug, o.service_name);
-    document.getElementById("p-num").textContent = o.id.slice(0, 8).toUpperCase();
-    document.getElementById("p-date").textContent = S.fmtDate(o.created_at);
+    document.getElementById("p-num").textContent = S.orderNo(o.id);
+    document.getElementById("p-date").innerHTML = '<bdi dir="ltr">' + S.esc(S.fmtDate(o.created_at)) + "</bdi>";
     document.getElementById("p-name").textContent = name || "—";
     document.getElementById("p-phone").textContent = o.phone || "—";
     document.getElementById("p-email").textContent = email || "—";
@@ -19,19 +19,24 @@
     var pTxt = String(price).replace(/ج\.م/g, AR ? "جنيه" : "EGP");
     document.getElementById("p-price").innerHTML = pTxt.replace(/([0-9][0-9,]*)/g, '<bdi dir="ltr">$1</bdi>');
     document.getElementById("p-deadline").textContent = o.deadline || "—";
-    document.getElementById("p-when").textContent = S.fmtDate(o.created_at);
+    document.getElementById("p-when").innerHTML = '<bdi dir="ltr">' + S.esc(S.fmtDate(o.created_at)) + "</bdi>";
     document.getElementById("p-status").textContent = STEP[o.status] || o.status;
-    document.getElementById("p-foot-num").textContent = o.id.slice(0, 8).toUpperCase();
+    document.getElementById("p-foot-num").textContent = S.orderNo(o.id);
   }
   (async function () {
     var session = await S.session();
     if (!session) { document.getElementById("p-title").textContent = L("لازم تسجل دخول الأول.", "Sign in first."); return; }
     var prof = await S.profile();
+    // The customer's own profile comes with the order, so an admin printing a
+    // customer's sheet sees the customer's name and email, not their own.
     var r = await sb.from("orders")
-      .select("id,service_slug,service_name,details,phone,deadline,status,created_at")
+      .select("id,service_slug,service_name,details,phone,deadline,status,created_at,user_id,profiles(full_name,email)")
       .eq("id", id).maybeSingle();
     if (r.error || !r.data) { document.getElementById("p-title").textContent = L("الطلب مش موجود.", "Order not found."); return; }
-    fill(r.data, (session.user && session.user.email) || "", (prof && prof.full_name) || "");
+    var o = r.data, op = o.profiles || {};
+    var email = op.email || (session.user && session.user.email) || "";
+    var name = op.full_name || (prof && prof.full_name) || "";
+    fill(o, email, name);
     await document.fonts.ready;
     setTimeout(function () { window.print(); }, 400);
   })();

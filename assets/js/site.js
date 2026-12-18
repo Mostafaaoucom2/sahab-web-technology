@@ -7,6 +7,21 @@
     return str;
   }
   function numFmt(n) { return LANG === "ar" ? String(n) : Number(n).toLocaleString("en-US"); }
+  // shared by the order form and the cart: the terms message lives here so both pages have it
+  function warnTerms(acc) {
+    var box = acc.closest(".accept") || acc.parentElement;
+    var msg = box && box.parentElement ? box.parentElement.querySelector(".acceptmsg") : null;
+    if (!msg && box) {
+      msg = document.createElement("p");
+      msg.className = "acceptmsg";
+      msg.setAttribute("role", "alert");
+      box.parentElement.insertBefore(msg, box.nextSibling);
+    }
+    if (msg) msg.textContent = L.acceptNeeded || "لازم توافق على شروط الخدمة الأول عشان نكمّل.";
+    acc.focus();
+    if (box && box.scrollIntoView) box.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+
   // reveal on scroll
   var els = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
@@ -20,16 +35,6 @@
     els.forEach(function (el) { el.classList.add("in"); });
   }
 
-  // video posters load only when the row is near the viewport
-  var posters=document.querySelectorAll('video[data-poster]');
-  if(posters.length){
-    if('IntersectionObserver' in window){
-      var pio=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ var v=e.target; v.setAttribute('poster',v.getAttribute('data-poster')); pio.unobserve(v); } });},{rootMargin:'400px'});
-      posters.forEach(function(v){ pio.observe(v); });
-    } else {
-      posters.forEach(function(v){ v.setAttribute('poster',v.getAttribute('data-poster')); });
-    }
-  }
 
   // close mobile menu when a link is clicked
   var menu = document.querySelector(".header__menu");
@@ -49,6 +54,17 @@
     var countEl = document.getElementById("svcCount");
     var empty = document.getElementById("svcEmpty");
     var rows = [].slice.call(list.querySelectorAll(".svc"));
+    var sortEl = document.getElementById("svcSort");
+    function applySort() {
+      if (!sortEl) return;
+      var mode = sortEl.value, arr = rows.slice();
+      if (mode === "cheap") arr.sort(function (a, b) { return (+a.dataset.price) - (+b.dataset.price); });
+      else if (mode === "expensive") arr.sort(function (a, b) { return (+b.dataset.price) - (+a.dataset.price); });
+      else if (mode === "fast") arr.sort(function (a, b) { return (+a.dataset.days) - (+b.dataset.days); });
+      else arr.sort(function (a, b) { return (+a.dataset.idx) - (+b.dataset.idx); });
+      arr.forEach(function (el) { list.appendChild(el); });
+    }
+    if (sortEl) sortEl.addEventListener("change", applySort);
     var activeCat = "all";
     var ARD = ["\u0660","\u0661","\u0662","\u0663","\u0664","\u0665","\u0666","\u0667","\u0668","\u0669"];
     function norm(t) {
@@ -157,6 +173,7 @@
   if (accEl) accEl.addEventListener("change", render);
   render();
 
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!need.value.trim()) {
@@ -172,7 +189,7 @@
       return;
     }
     var acc = document.getElementById("acceptTerms");
-    if (acc && !acc.checked) return;
+    if (acc && !acc.checked) { warnTerms(acc); return; }
     window.open(WA + encodeURIComponent(message() + acceptLine()), "_blank", "noopener");
 
     btn.textContent = L.btnOpened;
@@ -322,7 +339,7 @@
           if (!el.getAttribute("data-href")) el.setAttribute("data-href", el.getAttribute("href") || "");
           if (ok) el.setAttribute("href", el.getAttribute("data-href"));
           else el.removeAttribute("href");
-        } else { el.disabled = !ok; }
+        } else { el.disabled = false; el.setAttribute("aria-disabled", ok ? "false" : "true"); }
         el.classList.toggle("is-gated", !ok);
       });
       var ca = document.getElementById("cartAccept");
@@ -331,6 +348,10 @@
     }
     acceptBox.addEventListener("change", gate);
     gate();
+    document.addEventListener("click", function (ev) {
+      var g = ev.target.closest ? ev.target.closest('[data-gate="accept"]') : null;
+      if (g && !acceptBox.checked) { ev.preventDefault(); warnTerms(acceptBox); }
+    }, true);
   }
 
   // ---- agreement from the cart ----
@@ -373,6 +394,7 @@
       '</tbody></table>' +
       '<h2>' + L.docDeliveryTitle + '</h2><p>' + L.docDeliveryBody + '</p>' +
       '<h2>' + L.docEditsTitle + '</h2><p>' + L.docEditsBody + '</p>' +
+      '<h2>' + (L.docWarrantyTitle || 'الضمان') + '</h2><p>' + (L.docWarrantyBody || '') + '</p>' +
       '<h2>' + L.docPayTitle + '</h2><p>' + L.docPayBody + '</p>' +
       '<h2>' + L.docCancelTitle + '</h2><p>' + L.docCancelBody + '</p>' +
       '<h2>' + L.docOwnTitle + '</h2><p>' + L.docOwnBody + '</p>' +
@@ -386,19 +408,6 @@
   if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
   renderAgreement();
 
-  // ---- video cards: tap to play, muted first ----
-  document.addEventListener("click", function (ev) {
-    var b = ev.target.closest ? ev.target.closest("[data-play]") : null;
-    if (!b) return;
-    var v = document.getElementById(b.getAttribute("data-play"));
-    if (!v) return;
-    if (!v.getAttribute("src")) v.setAttribute("src", v.getAttribute("data-src"));
-    v.muted = true;
-    v.controls = true;
-    var p = v.play();
-    if (p && p.then) p.then(function () { b.classList.add("is-hidden"); }).catch(function () { b.classList.remove("is-hidden"); });
-    else b.classList.add("is-hidden");
-  });
 })();
 
 /* pointer ring + masked reveals */
@@ -422,6 +431,11 @@
     for(var i=0;i<left.length;i++){ var r=left[i].getBoundingClientRect(); if(r.top<innerHeight&&r.bottom>0) left[i].classList.add('in'); }
     if(!document.documentElement.classList.contains('v2play')) document.documentElement.classList.add('v2play');
   },1200);
+  /* last resort: if anything is still hidden after 3s, show it. Content must never depend on an observer. */
+  setTimeout(function(){
+    var left=document.querySelectorAll('.reveal:not(.in)');
+    for(var i=0;i<left.length;i++) left[i].classList.add('in');
+  },3000);
   var items=document.querySelectorAll('.reveal');
   if(!items.length) return;
   if(reduce||!('IntersectionObserver' in window)){

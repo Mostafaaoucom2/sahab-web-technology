@@ -35,7 +35,12 @@
     var s = catalog()[slug];
     if (!s) return "";
     var n = String(Number(s.price || 0)); // ASCII digits, same as the catalogue
-    return (s.from ? (L === "ar" ? "من " : "from ") : "") + n + " " + (L === "ar" ? "ج.م" : "EGP") + (s.unit || "");
+    return (s.from ? (L === "ar" ? "من " : "from ") : "") + n + " " + (L === "ar" ? "جنيه" : "EGP") + (s.unit || "");
+  }
+
+  // One readable order number everywhere: SAH- + first 6 characters of the id.
+  function orderNo(id) {
+    return "SAH-" + String(id == null ? "" : id).replace(/[^0-9a-zA-Z]/g, "").slice(0, 6).toUpperCase();
   }
 
   function statusLabel(s) {
@@ -48,7 +53,8 @@
       var d = new Date(iso);
       var day = d.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" });
       var time = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false });
-      return day + (L === "ar" ? "، " : ", ") + time;
+      // date first, then time, always in this order (callers wrap it in dir="ltr")
+      return day + " · " + time;
     } catch (e) { return iso || ""; }
   }
 
@@ -65,11 +71,17 @@
       "Invalid login credentials": L === "ar" ? "الإيميل أو الباسورد غلط." : "Wrong email or password.",
       "Email not confirmed": L === "ar" ? "الإيميل مش متفعل." : "Email not confirmed.",
       "User already registered": L === "ar" ? "الإيميل ده متسجل بالفعل. جرّب تسجيل الدخول." : "This email is already registered.",
-      "Password should be at least 6 characters": L === "ar" ? "الباسورد لازم 8 حروف على الأقل." : "Password must be at least 8 characters.",
+      "Password should be at least 6 characters": L === "ar" ? "الباسورد لازم 10 حروف على الأقل، وفيه حرف كبير وصغير ورقم ورمز." : "Password must be at least 10 characters, with upper and lower case, a digit and a symbol.",
+      "Password should be at least 10 characters.": L === "ar" ? "الباسورد لازم 10 حروف على الأقل، وفيه حرف كبير وصغير ورقم ورمز." : "Password must be at least 10 characters, with upper and lower case, a digit and a symbol.",
       "Unable to validate email address: invalid format": L === "ar" ? "صيغة الإيميل غلط." : "That email address is not valid.",
       "Email rate limit exceeded": L === "ar" ? "محاولات كتير، استنى شوية." : "Too many attempts, wait a bit.",
     };
     if (map[m]) return map[m];
+    if (/password/i.test(m) && /(weak|character|least|symbol|strength)/i.test(m)) {
+      return L === "ar"
+        ? "الباسورد لازم 10 حروف على الأقل، وفيه حرف كبير وصغير ورقم ورمز (زي Sahab!2026x)."
+        : "The password needs 10+ characters with upper and lower case, a digit and a symbol (like Sahab!2026x).";
+    }
     if (/rate limit/i.test(m)) return L === "ar" ? "محاولات كتير، استنى شوية." : "Too many attempts, wait a bit.";
     if (/is invalid|unable to validate email|invalid format/i.test(m)) return L === "ar" ? "الإيميل ده مش صالح — اتأكد منه وجرب تاني." : "That email address is not valid, check it and try again.";
     if (/for security purposes/i.test(m)) {
@@ -85,7 +97,7 @@
   window.Sahab = {
     sb: sb, cfg: cfg, lang: L,
     esc: esc, serviceName: serviceName, servicePrice: servicePrice,
-    statusLabel: statusLabel, fmtDate: fmtDate, say: say, errorText: errorText,
+    statusLabel: statusLabel, fmtDate: fmtDate, orderNo: orderNo, say: say, errorText: errorText,
     STATUS: STATUS,
     async session() {
       var r = await sb.auth.getSession();
@@ -95,7 +107,8 @@
       var uid = id;
       if (!uid) { var s = await sb.auth.getSession(); uid = s && s.data && s.data.session && s.data.session.user.id; }
       if (!uid) return null;
-      var r = await sb.from("profiles").select("id,email,full_name,phone,role").eq("id", uid).maybeSingle();
+      // select("*") so optional columns (company) arrive once the DB upgrade runs
+      var r = await sb.from("profiles").select("*").eq("id", uid).maybeSingle();
       return r.data || null;
     },
     async signOut(redirect) {

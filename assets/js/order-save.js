@@ -11,11 +11,13 @@
   var AR = (window.SAHAB_LANG || "ar") === "ar";
   var T = AR
     ? { saved: "طلبك اتحفظ في حسابك ✓ هتلاقيه في «طلباتي».", saving: "بنحفظ طلبك في حسابك…",
-        fail: "الطلب مش اتحفظ في حسابك (واتساب شغال عادي).", inAcc: "الطلب ده هيتحفظ في حسابك كمان، وتقدر تتابعه من «طلباتي».",
-        guest: "عندك حساب؟ ", signin: "سجّل دخول", guest2: "عشان طلبك يتحفظ وتتابعه." }
+        fail: "الطلب مش اتحفظ في حسابك دلوقتي.", failCta: "ابعته على واتساب دلوقتي", inAcc: "الطلب ده هيتحفظ في حسابك كمان، وتقدر تتابعه من «طلباتي».",
+        guest: "عندك حساب؟ ", signin: "سجّل دخول", guest2: "عشان طلبك يتحفظ وتتابعه.",
+        pdf: "تحميل ملف الطلب PDF", acc: "افتح الطلب في حسابي" }
     : { saved: "Saved to your account ✓ — see it in “My orders”.", saving: "Saving to your account…",
-        fail: "Could not save to your account (WhatsApp still works).", inAcc: "This order is also saved to your account, so you can follow it.",
-        guest: "Have an account? ", signin: "Sign in", guest2: "so your order is saved and you can follow it." };
+        fail: "Could not save this order to your account.", failCta: "Send it on WhatsApp now", inAcc: "This order is also saved to your account, so you can follow it.",
+        guest: "Have an account? ", signin: "Sign in", guest2: "so your order is saved and you can follow it.",
+        pdf: "Download the order PDF", acc: "Open it in my account" };
 
   var bar = document.createElement("p");
   bar.className = "wa-note orderbar";
@@ -83,7 +85,29 @@
       deadline: deadline,
     }).select("id");
     sending = false;
-    if (res.error) { note(T.fail); return; }
-    note(T.saved);
+    if (res.error) {
+      // Saving to the account can fail (database not accepting writes yet).
+      // The order must never be lost: hand it straight to WhatsApp instead.
+      var wa = (window.SAHAB_WA || "") || "";
+      var lines = [
+        AR ? "طلب جديد من الموقع" : "New order from the site",
+        (AR ? "الخدمة: " : "Service: ") + serviceName(slug),
+        (AR ? "الاسم: " : "Name: ") + ((nameField() && nameField().value.trim()) || "—"),
+        (AR ? "الموبايل: " : "Phone: ") + phone,
+        (AR ? "المطلوب: " : "Details: ") + need.value.trim(),
+      ];
+      if (deadline) lines.push((AR ? "التوقيت: " : "Timing: ") + deadline);
+      var url = "https://wa.me/" + wa + "?text=" + encodeURIComponent(lines.join("\n"));
+      bar.innerHTML = T.fail + ' <a href="' + url + '" target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:underline">' + T.failCta + "</a>";
+      return;
+    }
+    var oid = res.data && res.data[0] && res.data[0].id;
+    if (oid) {
+      // straight from the order to the printable sheet (print-to-PDF)
+      bar.innerHTML = T.saved + ' <a href="order-print.html?order=' + encodeURIComponent(oid) + '" style="font-weight:700;text-decoration:underline">' + T.pdf + '</a>' +
+        ' · <a href="order-detail.html?order=' + encodeURIComponent(oid) + '" style="font-weight:700;text-decoration:underline">' + T.acc + '</a>';
+    } else {
+      note(T.saved);
+    }
   });
 })();
