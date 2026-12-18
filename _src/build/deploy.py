@@ -17,6 +17,14 @@ def req(m, p, b=None):
         data=json.dumps(b).encode() if b is not None else None, headers=H)
     with urllib.request.urlopen(r, timeout=60) as resp:
         return json.load(resp)
+# pre-deploy gate: a real browser checks every page before anything is pushed
+import subprocess
+if os.environ.get('SKIP_CHECK') != '1':
+    r = subprocess.run(['node', os.path.join(SRC, 'build', 'predeploy.mjs')], cwd=SRC)
+    if r.returncode != 0:
+        print('pre-deploy checks FAILED — nothing was pushed')
+        sys.exit(1)
+
 if os.path.isdir(STAGE):
     shutil.rmtree(STAGE)
 shutil.copytree(SRC, STAGE, ignore=shutil.ignore_patterns('*.zip', *SKIP_TOP))
