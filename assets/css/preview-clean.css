@@ -33,7 +33,9 @@ body.pv .bento .card:nth-child(6){grid-column:span 2}
 body.pv .bento .card:nth-child(6) p{max-width:56ch}
 body.pv .bento .bento__wide{grid-column:span 2}
 @media (max-width:900px){
-  body.pv .bento{grid-template-columns:minmax(0,1fr)}
+  body.pv .bento{grid-template-columns:minmax(0,1fr);align-items:start}
+  body.pv .bento>.card{min-height:0}
+  body.pv .bento>.card:first-child{grid-row:auto;min-height:0}
   body.pv .bento .card:nth-child(1),
   body.pv .bento .card:nth-child(6),
   body.pv .bento .bento__wide{grid-column:auto;grid-row:auto}
