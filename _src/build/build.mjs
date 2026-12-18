@@ -201,7 +201,7 @@ function foot(c, waHref, ctaLabel, priceInfo) {
 <div class="footer__brand">${MARK.replace('class="brand__mark"', 'class="brand__mark" style="width:44px;height:44px"')}
 <div class="brand__name" style="margin-top:10px">${c.brand}</div>
 <p>${T.footer.about}</p></div>
-<div><h4>${T.footer.site}</h4><div class="footer__links">${T.nav.filter((n) => n.href !== "offers.html" || HAS_OFFERS).map((n) => `<a href="${c.p(n.href)}">${n.label}</a>`).join("")}<a href="${c.p("faq.html")}">${T.footer.faqLink}</a><a href="${c.p("terms.html")}">${T.terms.title}</a><a href="${c.p("login.html")}">${T.auth.footLogin}</a></div></div>
+<div><h4>${T.footer.site}</h4><div class="footer__links">${T.nav.filter((n) => n.href !== "offers.html" || HAS_OFFERS).map((n) => `<a href="${c.p(n.href)}">${n.label}</a>`).join("")}<a href="${c.p("faq.html")}">${T.footer.faqLink}</a><a href="${c.p("terms.html")}">${T.terms.title}</a><a href="${c.p("account.html")}">${T.auth.footLogin}</a></div></div>
 <div><h4>${T.footer.contact}</h4><div class="footer__links">
 <a href="${c.plain}" target="_blank" rel="noopener">${T.footer.wa} <bdi>${BRAND.waUser}</bdi></a>
 <a href="${c.plain}" target="_blank" rel="noopener">${T.footer.orderLink}</a>

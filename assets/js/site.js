@@ -7,6 +7,21 @@
     return str;
   }
   function numFmt(n) { return LANG === "ar" ? String(n) : Number(n).toLocaleString("en-US"); }
+  // shared by the order form and the cart: the terms message lives here so both pages have it
+  function warnTerms(acc) {
+    var box = acc.closest(".accept") || acc.parentElement;
+    var msg = box && box.parentElement ? box.parentElement.querySelector(".acceptmsg") : null;
+    if (!msg && box) {
+      msg = document.createElement("p");
+      msg.className = "acceptmsg";
+      msg.setAttribute("role", "alert");
+      box.parentElement.insertBefore(msg, box.nextSibling);
+    }
+    if (msg) msg.textContent = L.acceptNeeded || "لازم توافق على شروط الخدمة الأول عشان نكمّل.";
+    acc.focus();
+    if (box && box.scrollIntoView) box.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+
   // reveal on scroll
   var els = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
@@ -157,19 +172,6 @@
   if (accEl) accEl.addEventListener("change", render);
   render();
 
-  function warnTerms(acc) {
-    var box = acc.closest(".accept") || acc.parentElement;
-    var msg = box && box.parentElement ? box.parentElement.querySelector(".acceptmsg") : null;
-    if (!msg && box) {
-      msg = document.createElement("p");
-      msg.className = "acceptmsg";
-      msg.setAttribute("role", "alert");
-      box.parentElement.insertBefore(msg, box.nextSibling);
-    }
-    if (msg) msg.textContent = L.acceptNeeded || "لازم توافق على شروط الخدمة الأول عشان نكمّل.";
-    acc.focus();
-    if (box && box.scrollIntoView) box.scrollIntoView({ block: "center", behavior: "smooth" });
-  }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();

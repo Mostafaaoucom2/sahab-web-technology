@@ -645,7 +645,7 @@ a.card{display:block;color:inherit}
 .cart-btn__n{position:absolute;top:-6px;inset-inline-end:-6px;min-width:19px;height:19px;padding:0 4px;border-radius:999px;background:var(--coral-btn);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;line-height:1}
 [data-theme="light"] .header .cart-btn{background:#fff;border-color:rgba(14,30,54,.16);color:#0E1E36}
 .card__acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.add{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(14,30,54,.18);background:rgba(14,30,54,.05);color:var(--ink);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;transition:background .15s,transform .15s}
+.add{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(14,30,54,.18);background:rgba(14,30,54,.05);color:var(--ink);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;transition:background .15s,transform .15s}
 .add:hover{background:rgba(238,106,76,.14);border-color:rgba(238,106,76,.4)}
 .add svg{width:13px;height:13px}
 .add.is-added{background:rgba(30,143,94,.16);border-color:rgba(30,143,94,.4)}
@@ -771,8 +771,8 @@ a.card{display:block;color:inherit}
 .vid__v{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#0A1626}
 .vid__stage{position:relative;display:block;line-height:0}
 /* the play button sits on the video only: it used to cover the reel title */
-.vid__play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:linear-gradient(180deg,rgba(11,24,41,.04),rgba(11,24,41,.35));cursor:pointer;color:#fff;transition:opacity .2s}
-.vid__play svg{width:64px;height:64px;padding:14px;border-radius:50%;background:rgba(238,106,76,.95);box-shadow:0 18px 34px -18px rgba(238,106,76,.95)}
+.vid__play{position:absolute;inset-block-end:16px;inset-inline-start:16px;display:grid;place-items:center;border:0;background:rgba(11,24,41,.35);border-radius:999px;padding:0;width:60px;height:60px;cursor:pointer;color:#fff;transition:opacity .2s,background .2s}
+.vid__play svg{width:44px;height:44px;border-radius:50%;background:rgba(238,106,76,.98);box-shadow:0 18px 34px -18px rgba(238,106,76,.95)}
 .vid__play:hover svg{background:var(--coral-2)}
 .vid__play.is-hidden{opacity:0;pointer-events:none}
 .vid figcaption{padding:12px 16px 16px;display:grid;gap:3px}
@@ -1447,3 +1447,6 @@ body{animation:pageIn .4s ease both}
 [data-theme="light"] .acceptmsg{color:#B8422A}
 /* no-JS fallback: reveal blocks are visible unless the script marks the page as js */
 html:not(.js) .reveal{opacity:1;transform:none}
+/* kicker on the cream bands must stay readable */
+.section--sand .kicker,.band .kicker{color:#9C331A}
+[data-theme="light"] .section--sand .kicker,[data-theme="light"] .band .kicker{color:#9C331A}
