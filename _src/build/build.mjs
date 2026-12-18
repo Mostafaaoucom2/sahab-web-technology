@@ -157,6 +157,7 @@ ${o.noindex ? '<meta name="robots" content="noindex,follow">' : ""}
 <link rel="preload" href="${c.a("assets/fonts/tajawal-arabic-400.woff2")}" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="stylesheet" href="${c.a("assets/fonts/almarai.css")}">
 <link rel="stylesheet" href="${c.a("assets/fonts/tajawal.css")}">
+<link rel="stylesheet" href="${c.a("assets/css/tokens.css")}?v=${ASSET_V}">
 <link rel="stylesheet" href="${c.a("assets/css/style.css")}?v=${ASSET_V}">
 ${o.noGC ? "" : '<script data-goatcounter="https://sahab-web.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'}
 ${o.jsonld ? `<script type="application/ld+json">${JSON.stringify({ ...o.jsonld, inLanguage: c.htmlLang })}</script>` : ""}
@@ -352,7 +353,7 @@ ${CATS.map((k) => { const cnt = heroServices.filter((s2) => s2.cat === k.id).len
     name: c.brand, alternateName: c.lang === "ar" ? BRAND.latin : BRAND.full, url: c.abs, image: SITE + "assets/img/og.png",
     description: T.home.ldDesc,
     areaServed: { "@type": "Country", name: "EG" }, priceRange: "EGP 50 - 35000",
-    telephone: "+201101329027", sameAs: ["https://wa.me/201101329027"]
+    sameAs: ["https://wa.me/201101329027"]
   } }) + body + foot(c);
 }
 
@@ -605,7 +606,7 @@ ${band(c)}`;
       "@graph": [
         {
           "@type": "Service", name: v.name, description: v.short, url: c.abs,
-          serviceType: catTitle(s.cat, c.lang), provider: { "@type": "Organization", name: c.brand, url: SITE, telephone: "+201101329027" },
+          serviceType: catTitle(s.cat, c.lang), provider: { "@type": "Organization", name: c.brand, url: SITE },
           areaServed: { "@type": "Country", name: "EG" },
           offers: s.priceMax
             ? { "@type": "AggregateOffer", lowPrice: String(s.price), highPrice: String(s.priceMax), priceCurrency: "EGP", availability: "https://schema.org/InStock" }
@@ -741,7 +742,7 @@ ${band2(c, `<span class="kicker">${C.name}</span><h1 class="huge lines"><span cl
         {
           "@type": "Service", name: C.title, description: C.body, url: c.abs,
           serviceType: T.servicePage.metaServiceType || undefined,
-          provider: { "@type": "Organization", name: c.brand, url: SITE, telephone: "+201101329027" },
+          provider: { "@type": "Organization", name: c.brand, url: SITE },
           areaServed: { "@type": "Country", name: "EG" },
           offers: {
             "@type": "AggregateOffer",

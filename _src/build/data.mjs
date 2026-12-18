@@ -4,7 +4,7 @@ export const BRAND = {
   full: "سحاب ويب تكنولوجي",
   latin: "Sahab Web Technology",
   wa: "201101329027",
-  waUser: "+20 101 329 3027",
+  waUser: "@Desha_3093939",
   year: "٢٠٢٦",
 };
 

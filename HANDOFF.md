@@ -158,3 +158,10 @@ mv .github /tmp/gh && python3 build/deploy.py "رسالة" && mv /tmp/gh .github
 | `test-order.mjs` | اختبار صفحة التفاصيل + توليد PDF بحساب وطلب حقيقي (بياخد TE/TP/OID) |
 
 اللقطات كلها في `/downloads/sahab-proof/`.
+
+## Design tokens + review pass (18 Dec, evening)
+- `assets/css/tokens.css` is now the only file with colour values: palette + semantic names, dark in `:root`, light overrides in `[data-theme="light"]`. `style.css`, `account.css`, `order-print.css`, `preview-clean.css` contain **zero** colour literals (all `var(--token)`).
+- Rule for future work: never write a hex/rgba in a component file — add a token.
+- Light theme: `.section--teal` is now a light surface; the floating WhatsApp button no longer overlaps `.footer__bottom`; the featured service card is navy in dark and white in light.
+- Cart quantity: every item can go 1→99 (the old code pinned "من" priced services to 1).
+- Phone number is no longer printed anywhere: the visible contact is `@Desha_3093939`; the number survives only inside `wa.me/...` hrefs.

@@ -259,7 +259,7 @@
     var it = catOf(slug);
     if (!it) return;
     var c = readCart();
-    c[slug] = it.from ? 1 : (c[slug] || 0) + 1;
+    c[slug] = (c[slug] || 0) + 1;
     writeCart(c);
     var lbl = t.querySelector("span");
     if (lbl) { var old = lbl.textContent; lbl.textContent = T("added"); setTimeout(function () { lbl.textContent = old; }, 1400); }
@@ -310,7 +310,7 @@
       else {
         var slug = t.getAttribute("data-s"), d = parseInt(t.getAttribute("data-q"), 10);
         var it = catOf(slug);
-        c[slug] = Math.max(1, Math.min(it && it.from ? 1 : 99, (c[slug] || 1) + d));
+        c[slug] = Math.max(1, Math.min(99, (c[slug] || 1) + d));
       }
       writeCart(c); renderCart();
     });
@@ -380,7 +380,7 @@
       '<div class="doc__title">' + L.docTitle + '</div>' +
       '<p class="doc__meta">' + T("docDate", { date: today, ref: "SAHAB-" + Date.now().toString().slice(-6) }) + '</p>' +
       '<h2>' + L.docParties + '</h2>' +
-      '<p><b>' + L.docProvider + '</b> ' + L.docProviderVal + ' <bdi dir="ltr">+20 101 329 3027</bdi>.</p>' +
+      '<p><b>' + L.docProvider + '</b> ' + L.docProviderVal + ' <bdi dir="ltr">@Desha_3093939</bdi>.</p>' +
       '<p><b>' + L.docClient + '</b> ' + (nm ? nm : "____________________") + '</p>' +
       '<p><b>' + L.docClientId + '</b> ____________________ ' + L.docWriteOnSign + '</p>' +
       '<p><b>' + L.docClientAddr + '</b> ____________________ ' + L.docWriteOnSign + '</p>' +

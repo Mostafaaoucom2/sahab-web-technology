@@ -13,15 +13,15 @@ body.pv .card,
 body.pv .svc,
 body.pv .work,
 body.pv .band,
-body.pv .v2c{box-shadow:0 1px 2px rgba(8,20,34,.05)}
+body.pv .v2c{box-shadow:0 1px 2px var(--rg-8-20-34-a50)}
 body.pv .card:hover,
-body.pv .svc:hover{box-shadow:0 10px 22px -18px rgba(8,20,34,.45);transform:translateY(-2px)}
+body.pv .svc:hover{box-shadow:0 10px 22px -18px var(--rg-8-20-34-a450);transform:translateY(-2px)}
 
 /* 3. fewer decorative gradients */
-body.pv::after{background:radial-gradient(700px 700px at 88% -8%,rgba(238,106,76,.10),transparent 62%)}
-[data-theme="light"] body.pv::after{background:radial-gradient(700px 700px at 88% -8%,rgba(238,106,76,.07),transparent 62%)}
+body.pv::after{background:radial-gradient(700px 700px at 88% -8%,var(--rg-238-106-76-a100),transparent 62%)}
+[data-theme="light"] body.pv::after{background:radial-gradient(700px 700px at 88% -8%,var(--rg-238-106-76-a70),transparent 62%)}
 body.pv .band__glow{display:none}
-body.pv .card{background:#FFFCF5}
+body.pv .card{background:var(--c-fffcf5)}
 body.pv .whero__grain{opacity:.4}
 
 /* 1. service cards: one clear grid the eye can read

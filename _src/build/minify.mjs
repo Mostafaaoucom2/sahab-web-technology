@@ -22,6 +22,7 @@ function minJs(src) {
 }
 
 const jobs = [
+  ["assets/css/tokens.css", "assets/css/tokens.min.css", minCss],
   ["assets/css/style.css", "assets/css/style.min.css", minCss],
   ["assets/css/account.css", "assets/css/account.min.css", minCss],
   ["assets/js/site.js", "assets/js/site.min.js", minJs],
@@ -46,6 +47,7 @@ for (const f of walk(ROOT)) {
   let html = fs.readFileSync(f, "utf8");
   const before = html;
   html = html
+    .replace(/assets\/css\/tokens\.css\?v=[^"]*/g, "assets/css/tokens.min.css?v=" + version["tokens.css"])
     .replace(/assets\/css\/style\.css\?v=[^"]*/g, "assets/css/style.min.css?v=" + version["style.css"])
     .replace(/assets\/css\/account\.css\?v=[^"]*/g, "assets/css/account.min.css?v=" + version["account.css"])
     .replace(/assets\/js\/site\.js\?v=[^"]*/g, "assets/js/site.min.js?v=" + version["site.js"])

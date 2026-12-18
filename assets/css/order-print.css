@@ -1,33 +1,33 @@
 /* print layout for one order: order-print.html */
-@page { size: A4; margin: 0; }
+@page { size:A4; margin:0; }
 *,*:before,*:after{box-sizing:border-box}
-body.pv-print{margin:0;background:#fff;color:#0E1E36;font-family:"Tajawal","Almarai",sans-serif}
+body.pv-print{margin:0;background:var(--white);color:var(--bg-2);font-family:"Tajawal","Almarai",sans-serif}
 .sheet{width:210mm;min-height:297mm;padding:16mm 14mm;display:flex;flex-direction:column;margin:0 auto}
-.sheet .top{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #0E1E36;padding-bottom:12px}
+.sheet .top{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--bg-2);padding-bottom:12px}
 .sheet .brand{display:flex;align-items:center;gap:12px}
-.sheet .mark{width:46px;height:46px;border-radius:50%;background:#0E1E36;color:#FAF4E9;display:grid;place-items:center;font-family:"Almarai",sans-serif;font-weight:800;font-size:22px}
+.sheet .mark{width:46px;height:46px;border-radius:50%;background:var(--bg-2);color:var(--cream);display:grid;place-items:center;font-family:"Almarai",sans-serif;font-weight:800;font-size:22px}
 .sheet .brand b{display:block;font-size:19px;font-weight:800}
-.sheet .brand span{display:block;font-size:10.5px;color:#5B6A81;letter-spacing:.5px}
+.sheet .brand span{display:block;font-size:10.5px;color:var(--fg-muted);letter-spacing:.5px}
 .sheet .doc{text-align:left}
 .sheet .doc b{display:block;font-size:15px;font-weight:800}
-.sheet .doc span{display:block;font-size:11px;color:#5B6A81;margin-top:3px}
+.sheet .doc span{display:block;font-size:11px;color:var(--fg-muted);margin-top:3px}
 .sheet h1{font-size:22px;margin:18px 0 4px;font-weight:800}
-.sheet .sub{font-size:12px;color:#5B6A81;margin:0 0 16px}
+.sheet .sub{font-size:12px;color:var(--fg-muted);margin:0 0 16px}
 .sheet .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-bottom:14px}
-.sheet .cell{border:1px solid #E4DCCC;border-radius:10px;padding:9px 12px}
-.sheet .cell i{display:block;font-style:normal;font-size:10px;color:#7A879B;margin-bottom:3px}
+.sheet .cell{border:1px solid var(--sand-3);border-radius:10px;padding:9px 12px}
+.sheet .cell i{display:block;font-style:normal;font-size:10px;color:var(--c-7a879b);margin-bottom:3px}
 .sheet .cell b{display:block;font-size:13px;font-weight:700}
 .sheet .cell b.ltr{direction:ltr;text-align:right;unicode-bidi:plaintext}
-.sheet .box{border:1px solid #E4DCCC;border-radius:10px;padding:12px 14px;margin-bottom:14px}
-.sheet .box h2{font-size:12px;color:#7A879B;margin:0 0 6px;font-weight:700}
+.sheet .box{border:1px solid var(--sand-3);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.sheet .box h2{font-size:12px;color:var(--c-7a879b);margin:0 0 6px;font-weight:700}
 .sheet .box p{margin:0;font-size:13px;line-height:1.8}
-.sheet .price{background:#0E1E36;color:#FAF4E9;border-radius:12px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sheet .price{background:var(--bg-2);color:var(--cream);border-radius:12px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .sheet .price i{font-style:normal;font-size:11px;opacity:.8;display:block}
 .sheet .price b{font-size:24px;font-weight:800}
 .sheet .price .note{font-size:11px;opacity:.8;max-width:52%;text-align:left;line-height:1.6}
 .sheet table{width:100%;border-collapse:collapse;font-size:12px}
-.sheet th,.sheet td{text-align:right;padding:8px 10px;border-bottom:1px solid #EFE8DA}
-.sheet th{color:#7A879B;font-weight:700;font-size:10.5px}
-.sheet .foot{margin-top:auto;border-top:1px solid #E4DCCC;padding-top:10px;display:flex;justify-content:space-between;font-size:10.5px;color:#5B6A81}
-.sheet .stamp{display:inline-block;border:1px solid #EE6A4C;color:#B8412A;border-radius:999px;padding:3px 10px;font-size:10.5px;font-weight:700}
-@media print{ body.pv-print{background:#fff} .sheet{box-shadow:none} }
+.sheet th,.sheet td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--c-efe8da)}
+.sheet th{color:var(--c-7a879b);font-weight:700;font-size:10.5px}
+.sheet .foot{margin-top:auto;border-top:1px solid var(--sand-3);padding-top:10px;display:flex;justify-content:space-between;font-size:10.5px;color:var(--fg-muted)}
+.sheet .stamp{display:inline-block;border:1px solid var(--coral);color:var(--c-b8412a);border-radius:999px;padding:3px 10px;font-size:10.5px;font-weight:700}
+@media print{ body.pv-print{background:var(--white)} .sheet{box-shadow:none} }
