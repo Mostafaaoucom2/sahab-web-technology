@@ -159,3 +159,9 @@
 
 /* honeypot: invisible to people, filled by bots */
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;opacity:0}
+
+/* light theme: the timeline states must stay readable (green done, coral current) */
+[data-theme="light"] .tl__step.is-done{color:#3B4A63}
+[data-theme="light"] .tl__step.is-done:before{background:#1E8F5E;border-color:#1E8F5E}
+[data-theme="light"] .tl__step.is-now{color:#0E1E36}
+[data-theme="light"] .tl__step.is-now:before{background:#EE6A4C;border-color:#EE6A4C;box-shadow:0 0 0 4px rgba(238,106,76,.18)}

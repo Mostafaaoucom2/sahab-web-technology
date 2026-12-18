@@ -152,13 +152,28 @@ ${band2(c, `<span class="kicker">${t.admKicker}</span><h1 class="huge lines"><sp
 
   // Static prototype of the full customer page (preview only, sample data).
   function previewAccountPage(c) {
-    const t = S(c);
-    const step = (label, state) => `<span class="tl__step ${state}">${label}</span>`;
-    const order = (name, price, when, status, st) => `
+    const STEPS = ["new", "contacted", "in_progress", "done"];
+    const LABEL = { new: "جديد", contacted: "اتكلمنا", in_progress: "شغال", done: "خلص", cancelled: "ملغي" };
+    const ORDERS = [
+      { name: "صفحة هبوط", price: "6,500 جنيه", when: "التسليم من 3 إلى 5 أيام", st: "in_progress" },
+      { name: "متجر إلكتروني", price: "19,000 جنيه", when: "اتسلّم في 20 يوم", st: "done" },
+    ];
+    // the three numbers come from the same orders list, so they can never disagree
+    const total = ORDERS.length;
+    const active = ORDERS.filter((o) => o.st === "new" || o.st === "contacted" || o.st === "in_progress").length;
+    const done = ORDERS.filter((o) => o.st === "done").length;
+    function timeline(st) {
+      const at = STEPS.indexOf(st);
+      return `<div class="tl">${STEPS.map((step, i) => {
+        const state = i < at ? "is-done" : i === at ? "is-now" : "";
+        return `<span class="tl__step ${state}">${LABEL[step]}</span>`;
+      }).join("")}</div>`;
+    }
+    const order = (o) => `
 <article class="ordercard ordercard--admin">
-  <div class="ordercard__top"><b>${name}</b><span class="badge badge--${st}">${status}</span></div>
-  <div class="ordercard__meta" style="margin-top:8px"><b>${price}</b> · ${when}</div>
-  <div class="tl">${step("جديد","is-done")}${step("اتكلمنا","is-done")}${step("شغال",st==="in_progress"?"is-now":"is-done")}${step("خلص",st==="done"?"is-now":"")}</div>
+  <div class="ordercard__top"><b>${o.name}</b><span class="badge badge--${o.st}">${LABEL[o.st]}</span></div>
+  <div class="ordercard__meta" style="margin-top:8px"><b>${o.price}</b> · ${o.when}</div>
+  ${timeline(o.st)}
   <div class="ordercard__acts">
     <a class="btn btn--ghost btn--sm" href="#">تفاصيل الطلب</a>
     <a class="btn btn--wa btn--sm" href="#">كلّمنا عن الطلب</a>
@@ -171,9 +186,9 @@ ${band2(c, `<h1 class="huge lines"><span class="ln"><span style="--i:0">حساب
 <section class="section--tight"><div class="wrap">
   <p class="tiny muted" style="margin-bottom:10px">نموذج توضيحي — بيانات عينة للعرض فقط.</p>
   <div class="acctats">
-    <div class="statcard"><b>4</b><span>كل الطلبات</span></div>
-    <div class="statcard"><b>2</b><span>شغال دلوقتي</span></div>
-    <div class="statcard"><b>2</b><span>خلص</span></div>
+    <div class="statcard"><b>${total}</b><span>كل الطلبات</span></div>
+    <div class="statcard"><b>${active}</b><span>شغال دلوقتي</span></div>
+    <div class="statcard"><b>${done}</b><span>خلص</span></div>
   </div>
   <div class="acccols">
     <div>
@@ -181,13 +196,11 @@ ${band2(c, `<h1 class="huge lines"><span class="ln"><span style="--i:0">حساب
         <h2 class="authh2">الإشعارات</h2>
         <div style="margin-top:12px">
           ${notif("شغالين على طلبك: صفحة هبوط", "النهاردة 10:20")}
-          ${notif("اتكلمنا معاك لتأكيد التفاصيل: متجر إلكتروني", "أمس 17:40")}
-          ${notif("طلبك خلص: هوية بصرية", "12/12/2026 · 14:05")}
+          ${notif("طلبك خلص: متجر إلكتروني", "أمس 17:40")}
         </div>
       </div>
       <h2 class="authh2" style="margin:22px 0 10px">طلباتي</h2>
-      ${order("صفحة هبوط", "6,500 جنيه", "التسليم من 3 إلى 5 أيام", "شغال", "in_progress")}
-      ${order("متجر إلكتروني", "19,000 جنيه", "التسليم من 15 إلى 20 يوم", "اتكلمنا", "contacted")}
+      ${ORDERS.map(order).join("")}
     </div>
     <div>
       <div class="form-card">
