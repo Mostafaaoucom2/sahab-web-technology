@@ -95,6 +95,7 @@ const TICK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const MENU = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width:20px;height:20px"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`;
 const MENUX = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width:20px;height:20px"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
 const CARTICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>`;
+const ACCICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20c.9-3.6 3.9-5.6 7.5-5.6s6.6 2 7.5 5.6"/></svg>`;
 const THEME_ICONS = `<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>`;
 const ICONS = {
   web: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="15" rx="2.5"/><path d="M3 9h18M7 6.5h.01"/></svg>`,
@@ -175,11 +176,12 @@ ld.classList.add('on');setTimeout(function(){ld.classList.add('off')},540);setTi
 <nav class="nav">${nav}</nav>
 <div class="header__acts">
 <a class="lang-btn" href="${c.switchHref}" hreflang="${c.switchLang}" lang="${c.switchLang}" aria-label="${T.header.langSwitchAria}" title="${T.header.langSwitchAria}"><span class="lang-btn__full">${T.header.langSwitch}</span><span class="lang-btn__short">${T.header.langSwitchShort}</span></a>
+<a class="cart-btn" id="acctBtn" href="${c.p("account.html")}" aria-label="${T.header.account}" title="${T.header.account}">${ACCICON}</a>
 <a class="cart-btn" id="cartBtn" href="${c.p("cart.html")}" aria-label="${T.header.cart}">${CARTICON}<span class="cart-btn__n" id="cartCount">0</span></a>
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="${T.header.themeAria}" title="${T.header.themeTitle}">${THEME_ICONS}</button>
 <a class="btn btn--coral btn--sm header__cta" href="${c.plain}" target="_blank" rel="noopener noreferrer">${T.header.cta}</a>
 <details class="header__menu"><summary aria-label="${T.header.menu}"><span class="menu-i">${MENU}</span><span class="menu-x">${MENUX}</span></summary>
-<div class="panel"><div class="panel__links">${navPanel}</div><a class="panel-wa" href="${c.plain}" target="_blank" rel="noopener noreferrer">${T.footer.wa} <bdi>${BRAND.waUser}</bdi></a><div class="panel__tools"><button class="theme-toggle theme-toggle--panel" id="themeTogglePanel" type="button">${THEME_ICONS}<span>${T.header.themeTitle}</span></button><a class="lang-btn lang-btn--panel" href="${c.switchHref}" hreflang="${c.switchLang}" lang="${c.switchLang}">${T.header.langSwitch}</a></div></div></details>
+<div class="panel"><div class="panel__links">${navPanel}<a href="${c.p("account.html")}">${T.header.account}</a></div><a class="panel-wa" href="${c.plain}" target="_blank" rel="noopener noreferrer">${T.footer.wa} <bdi>${BRAND.waUser}</bdi></a><div class="panel__tools"><button class="theme-toggle theme-toggle--panel" id="themeTogglePanel" type="button">${THEME_ICONS}<span>${T.header.themeTitle}</span></button><a class="lang-btn lang-btn--panel" href="${c.switchHref}" hreflang="${c.switchLang}" lang="${c.switchLang}">${T.header.langSwitch}</a></div></div></details>
 </div>
 </div></header>
 <main id="main">`;
@@ -196,7 +198,7 @@ function foot(c, waHref, ctaLabel, priceInfo) {
 <div class="footer__brand">${MARK.replace('class="brand__mark"', 'class="brand__mark" style="width:44px;height:44px"')}
 <div class="brand__name" style="margin-top:10px">${c.brand}</div>
 <p>${T.footer.about}</p></div>
-<div><h4>${T.footer.site}</h4><div class="footer__links">${T.nav.filter((n) => n.href !== "offers.html" || HAS_OFFERS).map((n) => `<a href="${c.p(n.href)}">${n.label}</a>`).join("")}<a href="${c.p("faq.html")}">${T.footer.faqLink}</a><a href="${c.p("terms.html")}">${T.terms.title}</a><a href="${c.p("privacy.html")}">${T.footer.privacyLink}</a><a href="${c.p("refund.html")}">${T.footer.refundLink}</a><a href="${c.p("cart.html")}">${T.footer.cartLink}</a></div></div>
+<div><h4>${T.footer.site}</h4><div class="footer__links">${T.nav.filter((n) => n.href !== "offers.html" || HAS_OFFERS).map((n) => `<a href="${c.p(n.href)}">${n.label}</a>`).join("")}<a href="${c.p("faq.html")}">${T.footer.faqLink}</a><a href="${c.p("terms.html")}">${T.terms.title}</a><a href="${c.p("privacy.html")}">${T.footer.privacyLink}</a><a href="${c.p("refund.html")}">${T.footer.refundLink}</a><a href="${c.p("cart.html")}">${T.footer.cartLink}</a><a href="${c.p("account.html")}">${T.auth.footLogin}</a></div></div>
 <div><h4>${T.footer.contact}</h4><div class="footer__links">
 <a href="${c.plain}" target="_blank" rel="noopener noreferrer">${T.footer.wa} <bdi>${BRAND.waUser}</bdi></a>
 <a href="${c.plain}" target="_blank" rel="noopener noreferrer">${T.footer.orderLink}</a>

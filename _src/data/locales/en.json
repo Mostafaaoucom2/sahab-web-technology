@@ -34,7 +34,8 @@
     "menu": "Menu",
     "langSwitch": "العربي",
     "langSwitchAria": "Switch the site to Arabic",
-    "langSwitchShort": "ع"
+    "langSwitchShort": "ع",
+    "account": "My account"
   },
   "footer": {
     "about": "We build websites, online stores and visual identities for companies, shops and individuals. Clean work, mobile first, and every file stays yours.",

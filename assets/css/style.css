@@ -1449,3 +1449,6 @@ html:not(.js) .reveal{opacity:1;transform:none}
 .svc-sort select:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
 [data-theme="light"] .svc-sort select{background:#fff;border-color:rgba(14,30,54,.18);color:#22303F}
 @media(max-width:559px){.svc-tools{gap:8px}.svc-sort{width:100%}.svc-sort select{flex:1}}
+
+/* account entry: icon on desktop, a plain link inside the phone menu */
+@media(max-width:700px){#acctBtn{display:none}}
