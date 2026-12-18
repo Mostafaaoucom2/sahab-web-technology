@@ -106,6 +106,24 @@
       if (ev === "PASSWORD_RECOVERY") showOnly("reset");
     });
   } catch (e) {}
+  // The client is created with detectSessionInUrl:false, so the recovery token in the
+  // hash never becomes a session by itself — build it here or updateUser() fails.
+  if (RECOVERY && !RECOVERY_ERR) {
+    var q = {};
+    HASH.replace(/^#/, "").split("&").forEach(function (kv) {
+      var i = kv.indexOf("=");
+      if (i < 0) return;
+      q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1));
+    });
+    if (q.access_token && q.refresh_token) {
+      sb.auth.setSession({ access_token: q.access_token, refresh_token: q.refresh_token }).then(function (r) {
+        if (!r || !r.error) return;
+        showOnly("forgot");
+        var m2 = document.getElementById("fp-msg");
+        if (m2) S.say(m2, L("اللينك ده انتهى أو اتستخدم قبل كده. اطلب لينك جديد من تحت.", "This link expired or was already used. Request a new one below."), "err");
+      });
+    }
+  }
 
   resetForm.addEventListener("submit", async function (e) {
     e.preventDefault();
@@ -116,6 +134,12 @@
     if (p1.length < 8) return S.say(msg, L("الباسورد لازم 8 حروف على الأقل.", "Password must be at least 8 characters."), "err");
     if (p1 !== p2) return S.say(msg, L("الباسوردين مش زي بعض.", "The two passwords do not match."), "err");
     busy(btn, true, L("بنحفظ…", "Saving…"));
+    var cur = null;
+    try { cur = (await sb.auth.getSession()).data.session; } catch (e2) { cur = null; }
+    if (!cur) {
+      busy(btn, false);
+      return S.say(msg, L("اللينك ده انتهى أو اتستخدم قبل كده. اطلب لينك جديد من فوق.", "This link expired or was already used. Request a new one above."), "err");
+    }
     var r = await sb.auth.updateUser({ password: p1 });
     busy(btn, false);
     if (r.error) return S.say(msg, S.errorText(r.error), "err");
