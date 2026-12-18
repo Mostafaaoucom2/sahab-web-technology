@@ -1,0 +1,16 @@
+# dependencies and build noise
+node_modules/
+*.log
+
+# local secrets — never commit an env file
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

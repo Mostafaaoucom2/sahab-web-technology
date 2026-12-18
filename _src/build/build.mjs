@@ -142,6 +142,7 @@ ${o.noindex ? '<meta name="robots" content="noindex,follow">' : ""}
 <meta property="og:locale" content="${T.ogLocale}">
 <meta property="og:locale:alternate" content="${c.lang === "ar" ? "en_US" : "ar_EG"}">
 <meta property="og:url" content="${canon}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${o.title}">
 <meta name="twitter:description" content="${o.desc}">
