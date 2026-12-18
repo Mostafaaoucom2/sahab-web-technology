@@ -790,6 +790,16 @@ const PAGES = [
   ["admin.html", AUTH.adminPage],
 ];
 
+// preview: design-clean copy of the homepage. Not linked from any live page.
+{
+  const c = ctx("ar", "preview/clean.html");
+  let html = homePage(c);
+  html = html.replace("<body>", '<body class="pv">');
+  html = html.replace("</head>", '<link rel="stylesheet" href="../assets/css/preview-clean.css">\n<meta name="robots" content="noindex,nofollow">\n</head>');
+  fs.mkdirSync(path.join(ROOT, "preview"), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, "preview", "clean.html"), fixDigits(html));
+}
+
 const written = [];
 for (const lang of LANGS) {
   const outRoot = lang === "ar" ? ROOT : path.join(ROOT, "en");

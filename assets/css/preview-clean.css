@@ -1,0 +1,47 @@
+/* Preview-only design pass for preview/clean.html.
+   Nothing in this file is linked from the live pages: it loads on the preview copy only.
+   Six changes, each marked with its number. */
+
+/* 4. hero: no coloured word — same background and typography, colour only */
+body.pv .accent{color:inherit}
+
+/* 5. the small word above headings: gone everywhere, so it is consistent */
+body.pv .kicker{display:none}
+
+/* 2. lighter, cleaner shadows */
+body.pv .card,
+body.pv .svc,
+body.pv .work,
+body.pv .band,
+body.pv .v2c{box-shadow:0 1px 2px rgba(8,20,34,.05)}
+body.pv .card:hover,
+body.pv .svc:hover{box-shadow:0 10px 22px -18px rgba(8,20,34,.45);transform:translateY(-2px)}
+
+/* 3. fewer decorative gradients */
+body.pv::after{background:radial-gradient(700px 700px at 88% -8%,rgba(238,106,76,.10),transparent 62%)}
+[data-theme="light"] body.pv::after{background:radial-gradient(700px 700px at 88% -8%,rgba(238,106,76,.07),transparent 62%)}
+body.pv .band__glow{display:none}
+body.pv .card{background:#FFFCF5}
+body.pv .whero__grain{opacity:.4}
+
+/* 1. service cards: real variety in size and shape, not just colour */
+body.pv .bento{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+body.pv .bento .card{grid-column:span 2}
+body.pv .bento .card:nth-child(1){grid-column:span 3;min-height:240px;padding:26px}
+body.pv .bento .card:nth-child(2){grid-column:span 3;min-height:240px}
+body.pv .bento .card:nth-child(1) h3{font-size:1.3rem}
+body.pv .bento .card:nth-child(5){grid-column:span 4}
+body.pv .bento .card:nth-child(5) p{max-width:56ch}
+body.pv .bento .bento__wide{grid-column:span 6}
+@media (max-width:900px){
+  body.pv .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.pv .bento .card{grid-column:span 1;min-height:0;padding:20px}
+  body.pv .bento .card:nth-child(1),
+  body.pv .bento .bento__wide{grid-column:span 2}
+  body.pv .bento .card:nth-child(1){min-height:0}
+}
+
+/* 6. calmer motion: only the first two sections animate, and only 6px */
+body.pv .reveal{opacity:1;transform:none;transition:none}
+body.pv .section:nth-of-type(-n+2) .reveal{opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease}
+body.pv .section:nth-of-type(-n+2) .reveal.in{opacity:1;transform:none}
