@@ -73,6 +73,19 @@
     });
   }
 
+  function addonLines(o) {
+    var a = o.addons;
+    if (typeof a === "string") { try { a = JSON.parse(a); } catch (e) { a = null; } }
+    if (!a || !a.length) return "";
+    var sum = a.reduce(function (n, x) { return n + (parseInt(x.price, 10) || 0); }, 0);
+    return '<ul class="ordercard__addons">' + a.map(function (x) {
+      return '<li><span>' + S.esc(AR ? (x.ar || x.en) : (x.en || x.ar)) + '</span><b><bdi dir="ltr">+' +
+        (parseInt(x.price, 10) || 0).toLocaleString("en-US") + '</bdi></b></li>';
+    }).join("") + '</ul>' +
+      '<p class="ordercard__meta"><b>' + (AR ? "إجمالي الإضافات" : "Add-ons total") + '</b> <bdi dir="ltr">+' +
+      sum.toLocaleString("en-US") + '</bdi></p>';
+  }
+
   function card(o) {
     var p = o.profiles || {};
     var name = p.full_name || T.noName;
@@ -87,6 +100,7 @@
         '<span><i>' + T.when + '</i><b><bdi dir="ltr">' + S.esc(S.fmtDate(o.created_at)) + '</bdi></b></span>' +
       '</div>' +
       '<p class="ordercard__details">' + S.esc(o.details) + '</p>' +
+      addonLines(o) +
       (o.deadline ? '<p class="ordercard__meta"><b>' + T.dl + '</b> ' + S.esc(o.deadline) + '</p>' : '') +
       '<div class="orderacts">' +
         '<a class="btn btn--ghost btn--sm" href="order-detail.html?order=' + encodeURIComponent(o.id) + '">' + T.details + '</a>' +

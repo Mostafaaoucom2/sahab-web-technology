@@ -15,8 +15,16 @@
     document.getElementById("p-phone").textContent = o.phone || "—";
     document.getElementById("p-email").textContent = email || "—";
     document.getElementById("p-service").textContent = S.serviceName(o.service_slug, o.service_name);
-    document.getElementById("p-details").textContent = o.details || "—";
-    var pTxt = String(price).replace(/ج\.م/g, AR ? "جنيه" : "EGP");
+    var adds = o.addons;
+    if (typeof adds === "string") { try { adds = JSON.parse(adds); } catch (e) { adds = null; } }
+    var det = o.details || "—";
+    document.getElementById("p-details").innerHTML = S.esc(det) + (adds && adds.length
+      ? '<br><br><b>' + (AR ? "خدمات إضافية:" : "Add-ons:") + '</b><br>' +
+        adds.map(function (x) {
+          return "• " + S.esc(AR ? (x.ar || x.en) : (x.en || x.ar)) + " — +" + (parseInt(x.price, 10) || 0).toLocaleString("en-US");
+        }).join("<br>")
+      : "");
+    var pTxt = (o.total_price != null && o.total_price !== "" ? String(o.total_price) : String(price)).replace(/ج\.م/g, AR ? "جنيه" : "EGP");
     document.getElementById("p-price").innerHTML = pTxt.replace(/([0-9][0-9,]*)/g, '<bdi dir="ltr">$1</bdi>');
     document.getElementById("p-deadline").textContent = o.deadline || "—";
     document.getElementById("p-when").innerHTML = '<bdi dir="ltr">' + S.esc(S.fmtDate(o.created_at)) + "</bdi>";
@@ -30,7 +38,7 @@
     // The customer's own profile comes with the order, so an admin printing a
     // customer's sheet sees the customer's name and email, not their own.
     var r = await sb.from("orders")
-      .select("id,service_slug,service_name,details,phone,deadline,status,created_at,user_id,profiles(full_name,email)")
+      .select("id,service_slug,service_name,details,phone,deadline,status,created_at,user_id,total_price,addons,profiles(full_name,email)")
       .eq("id", id).maybeSingle();
     if (r.error || !r.data) { document.getElementById("p-title").textContent = L("الطلب مش موجود.", "Order not found."); return; }
     var o = r.data, op = o.profiles || {};

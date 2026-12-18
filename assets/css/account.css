@@ -243,3 +243,8 @@
   .accthead__meta{margin-top:9px}
 }
 [data-theme="light"] .readonly{background:var(--rg-14-30-54-a40);border-color:var(--rg-14-30-54-a120);color:var(--bg-2)}
+.ordercard__addons{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
+.ordercard__addons li{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--text);border-bottom:1px dashed var(--line-2);padding-bottom:4px}
+.ordercard__addons li b{color:var(--white);font-weight:700}
+[data-theme="light"] .ordercard__addons li{color:var(--fg-ink-soft)}
+[data-theme="light"] .ordercard__addons li b{color:var(--bg-2)}
