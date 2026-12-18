@@ -10,7 +10,15 @@ const CATS = DATA.categories;
 const SERVICES = DATA.services;
 const EN_SVC = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "services.en.json"), "utf8")).en;
 const LANGS = ["ar", "en"];
-const ASSET_V = (() => { try { const m = ["style.css", "account.css"].map((f) => fs.statSync(path.join(ROOT, "assets", "css", f)).mtimeMs); return String(Math.floor(Math.max(...m) / 1000)); } catch (e) { return "1"; } })();
+const ASSET_V = (() => {
+  try {
+    const css = ["style.css", "account.css"].map((f) => fs.statSync(path.join(ROOT, "assets", "css", f)).mtimeMs);
+    const jsDir = path.join(ROOT, "assets", "js");
+    const js = fs.readdirSync(jsDir).filter((f) => f.endsWith(".js"))
+      .map((f) => fs.statSync(path.join(jsDir, f)).mtimeMs);
+    return String(Math.floor(Math.max(...css, ...js) / 1000));
+  } catch (e) { return "1"; }
+})();
 const T_ = {};
 for (const l of LANGS) T_[l] = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "locales", l + ".json"), "utf8"));
 

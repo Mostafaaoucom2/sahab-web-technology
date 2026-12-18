@@ -125,9 +125,9 @@ function pageScripts(c, files) {
   return `
 <script>window.SAHAB_SUPABASE=${JSON.stringify(ui_conf())};window.SAHAB_LANG=${JSON.stringify(c.lang)};</script>
 <link rel="stylesheet" href="${a("assets/css/account.css")}?v=${CSSV}">
-<script src="${a("assets/js/vendor/supabase.js")}" defer></script>
-<script src="${a("assets/js/sahab-auth.js")}" defer></script>
-${files.map((f) => `<script src="${a("assets/js/" + f)}" defer></script>`).join("")}`;
+<script src="${a("assets/js/vendor/supabase.js")}?v=${CSSV}" defer></script>
+<script src="${a("assets/js/sahab-auth.js")}?v=${CSSV}" defer></script>
+${files.map((f) => `<script src="${a("assets/js/" + f)}?v=${CSSV}" defer></script>`).join("")}`;
 }
 
 // Public by design: the publishable key only works through RLS.
