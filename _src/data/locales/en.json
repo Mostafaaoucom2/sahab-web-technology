@@ -47,7 +47,8 @@
     "made": "Made carefully in Egypt",
     "faqLink": "FAQ",
     "privacyLink": "Privacy Policy",
-    "refundLink": "Refund Policy"
+    "refundLink": "Refund Policy",
+    "cartLink": "My cart"
   },
   "actionbar": {
     "services": "Services",
@@ -608,7 +609,7 @@
     "sections": [
       [
         "Who is responsible",
-        "Sahab Web Technology, a sole proprietorship (not a registered company) owned by Mostafa Mohamed Mostafa Ahmed Amer, Qalyubia, Egypt. For anything in this policy: WhatsApp <bdi dir=\"ltr\">+20 101 329 3027</bdi> or email <bdi dir=\"ltr\">mustafaamer686@gmail.com</bdi>."
+        "Sahab Web Technology, a sole proprietorship owned by Mostafa Mohamed Mostafa Ahmed Amer, Qalyubia, Egypt. For anything in this policy: WhatsApp <bdi dir=\"ltr\">+20 101 329 3027</bdi> or email <bdi dir=\"ltr\">mustafaamer686@gmail.com</bdi>."
       ],
       [
         "No payment data on the site",
