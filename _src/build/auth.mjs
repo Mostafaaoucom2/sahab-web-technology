@@ -24,6 +24,25 @@ ${band2(c, `<span class="kicker">${t.kicker}</span><h1 class="huge lines"><span 
     <div class="field" style="margin-top:14px"><label for="si-pass">${t.passLabel}</label><input id="si-pass" name="password" type="password" autocomplete="current-password" required minlength="8" dir="ltr"></div>
     <p class="authmsg" id="si-msg" role="status" aria-live="polite"></p>
     <button class="btn btn--coral btn--block" type="submit" style="margin-top:14px">${t.btnSignin}</button>
+    <button class="authlink" type="button" id="forgotOpen" style="margin-top:12px">${t.forgotLink}</button>
+  </form>
+
+  <form class="form-card" id="forgotForm" novalidate hidden autocomplete="on">
+    <h2 class="authh2">${t.forgotTitle}</h2>
+    <p class="tiny muted" style="margin:6px 0 14px">${t.forgotLead}</p>
+    <div class="field"><label for="fp-email">${t.emailLabel}</label><input id="fp-email" name="email" type="email" autocomplete="email" required dir="ltr"></div>
+    <p class="authmsg" id="fp-msg" role="status" aria-live="polite"></p>
+    <button class="btn btn--coral btn--block" type="submit" style="margin-top:14px">${t.forgotBtn}</button>
+    <button class="authlink" type="button" id="forgotBack" style="margin-top:12px">${t.forgotBack}</button>
+  </form>
+
+  <form class="form-card" id="resetForm" novalidate hidden autocomplete="on">
+    <h2 class="authh2">${t.resetTitle}</h2>
+    <p class="tiny muted" style="margin:6px 0 14px">${t.resetLead}</p>
+    <div class="field"><label for="rp-pass">${t.newPass}</label><input id="rp-pass" name="password" type="password" autocomplete="new-password" required minlength="8" dir="ltr"></div>
+    <div class="field" style="margin-top:14px"><label for="rp-rep">${t.repPass}</label><input id="rp-rep" name="password2" type="password" autocomplete="new-password" required minlength="8" dir="ltr"></div>
+    <p class="authmsg" id="rp-msg" role="status" aria-live="polite"></p>
+    <button class="btn btn--coral btn--block" type="submit" style="margin-top:14px">${t.resetBtn}</button>
   </form>
 
   <form class="form-card" id="signupForm" novalidate hidden autocomplete="on">
@@ -68,11 +87,23 @@ ${band2(c, `<span class="kicker">${t.accKicker}</span><h1 class="huge lines"><sp
       <form id="profileForm" novalidate>
         <div class="field"><label for="pf-name">${t.nameLabel}</label><input id="pf-name" name="full_name" type="text" maxlength="80" required></div>
         <div class="field" style="margin-top:14px"><label for="pf-phone">${t.phoneLabel}</label><input id="pf-phone" name="phone" type="tel" dir="ltr" maxlength="25"></div>
-        <div class="field" style="margin-top:14px"><label>${t.emailLabel}</label><input id="pf-email" type="email" dir="ltr" disabled></div>
+        <div class="field" style="margin-top:14px"><label>${t.emailLabel}</label><div class="readonly" id="pf-email" dir="ltr"></div></div>
+        <p class="tiny muted" style="margin-top:6px">${t.emailLocked}</p>
         <p class="authmsg" id="pf-msg" role="status" aria-live="polite"></p>
         <button class="btn btn--ghost btn--block" type="submit" style="margin-top:12px">${t.saveProfile}</button>
       </form>
       <button class="btn btn--ghost btn--block" type="button" id="signOutBtn" style="margin-top:10px">${t.signOut}</button>
+    </div>
+    <div class="form-card" style="margin-top:14px">
+      <h2 class="authh2">${t.secTitle}</h2>
+      <p class="tiny muted" style="margin:6px 0 14px">${t.secLead}</p>
+      <form id="pwForm" novalidate>
+        <div class="field"><label for="pw-cur">${t.curPass}</label><input id="pw-cur" name="current" type="password" autocomplete="current-password" required minlength="8" dir="ltr"></div>
+        <div class="field" style="margin-top:14px"><label for="pw-new">${t.newPass}</label><input id="pw-new" name="password" type="password" autocomplete="new-password" required minlength="8" dir="ltr"></div>
+        <div class="field" style="margin-top:14px"><label for="pw-rep">${t.repPass}</label><input id="pw-rep" name="password2" type="password" autocomplete="new-password" required minlength="8" dir="ltr"></div>
+        <p class="authmsg" id="pw-msg" role="status" aria-live="polite"></p>
+        <button class="btn btn--ghost btn--block" type="submit" style="margin-top:12px">${t.savePass}</button>
+      </form>
     </div>
     <div class="acctop__orders">
       <div class="acchead"><h2 class="authh2">${t.ordersTitle}</h2><a class="btn btn--coral btn--sm" href="${c.p("order.html")}">${t.newOrder}</a></div>

@@ -35,10 +35,38 @@
     var email = (session.user && session.user.email) || "";
     document.getElementById("pf-name").value = (prof && prof.full_name) || "";
     document.getElementById("pf-phone").value = (prof && prof.phone) || "";
-    document.getElementById("pf-email").value = email;
+    var emEl = document.getElementById("pf-email"); if (emEl) { if ("value" in emEl) emEl.value = email; else emEl.textContent = email; }
 
     document.getElementById("signOutBtn").addEventListener("click", function () {
       S.signOut("index.html");
+    });
+
+    var pwForm = document.getElementById("pwForm");
+    if (pwForm) pwForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var msg = document.getElementById("pw-msg");
+      var btn = pwForm.querySelector("button[type=submit]");
+      var L = function (a, b) { return S.lang === "ar" ? a : b; };
+      var cur = document.getElementById("pw-cur").value;
+      var p1 = document.getElementById("pw-new").value;
+      var p2 = document.getElementById("pw-rep").value;
+      if (p1.length < 8) return S.say(msg, L("الباسورد الجديد لازم 8 حروف على الأقل.", "The new password must be at least 8 characters."), "err");
+      if (p1 !== p2) return S.say(msg, L("الباسوردين الجدد مش زي بعض.", "The two new passwords do not match."), "err");
+      if (p1 === cur) return S.say(msg, L("الباسورد الجديد زي القديم. اختار واحد مختلف.", "The new password is the same as the old one."), "err");
+      var u = await sb.auth.getUser();
+      var email = (u.data && u.data.user && u.data.user.email) || (document.getElementById("pf-email") || {}).textContent || (document.getElementById("pf-email") || {}).value;
+      if (!email) return S.say(msg, L("مش عارف أقرا إيميلك، حدّث الصفحة.", "Could not read your email, refresh the page."), "err");
+      btn.disabled = true;
+      var label = btn.textContent;
+      btn.textContent = L("بنتأكد…", "Checking…");
+      var re = await sb.auth.signInWithPassword({ email: email, password: cur });
+      if (re.error) { btn.disabled = false; btn.textContent = label; return S.say(msg, L("الباسورد الحالي غلط.", "The current password is wrong."), "err"); }
+      btn.textContent = L("بنحفظ…", "Saving…");
+      var up = await sb.auth.updateUser({ password: p1 });
+      btn.disabled = false; btn.textContent = label;
+      if (up.error) return S.say(msg, S.errorText(up.error), "err");
+      pwForm.reset();
+      S.say(msg, L("اتغيّر الباسورد. استخدم الجديد في الدخول الجاي.", "Password changed. Use the new one next time you sign in."), "ok");
     });
 
     document.getElementById("profileForm").addEventListener("submit", async function (e) {

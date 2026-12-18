@@ -579,6 +579,27 @@
     "analyticsLoading": "Loading stats…",
     "admMetaTitle": "Orders board | Sahab",
     "admMetaDesc": "Manage Sahab orders.",
-    "footLogin": "My account"
+    "footLogin": "My account",
+    "forgotLink": "Forgot password?",
+    "forgotTitle": "Reset your password",
+    "forgotLead": "Enter your email and we will send you a link to set a new password.",
+    "forgotBtn": "Send the reset link",
+    "forgotSent": "If that email is registered, the link is on its way. Check your inbox and spam.",
+    "forgotBack": "Back to sign in",
+    "resetTitle": "New password",
+    "resetLead": "Enter the new password twice.",
+    "resetBtn": "Save the password",
+    "resetDone": "Password changed. You can sign in with it now.",
+    "pwMismatch": "The two passwords do not match.",
+    "pwShort": "Password must be at least 8 characters.",
+    "secTitle": "Security",
+    "secLead": "You can change your password here at any time.",
+    "curPass": "Current password",
+    "newPass": "New password",
+    "repPass": "Repeat the new password",
+    "savePass": "Change password",
+    "pwChanged": "Password changed.",
+    "pwWrongCur": "Current password is wrong.",
+    "emailLocked": "The email cannot be changed here because it is tied to your account and orders. Contact us on WhatsApp if you need it changed."
   }
 }

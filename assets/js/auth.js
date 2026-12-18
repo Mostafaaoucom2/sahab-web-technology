@@ -57,6 +57,57 @@
     location.href = dest;
   });
 
+  // ---- forgot / reset password ----
+  var forgotForm = document.getElementById("forgotForm");
+  var resetForm = document.getElementById("resetForm");
+  var tabsBox = document.querySelector(".authtabs");
+  function L(a, b) { return S.lang === "ar" ? a : b; }
+  function showOnly(which) {
+    if (tabsBox) tabsBox.hidden = which === "forgot" || which === "reset";
+    signinForm.hidden = which !== "signin";
+    signupForm.hidden = which !== "signup";
+    forgotForm.hidden = which !== "forgot";
+    resetForm.hidden = which !== "reset";
+    done.hidden = which !== "done";
+  }
+  document.getElementById("forgotOpen").addEventListener("click", function () { showOnly("forgot"); });
+  document.getElementById("forgotBack").addEventListener("click", function () { showOnly("signin"); });
+
+  forgotForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var msg = document.getElementById("fp-msg");
+    var btn = forgotForm.querySelector("button[type=submit]");
+    var email = document.getElementById("fp-email").value.trim();
+    if (!email) return S.say(msg, L("اكتب إيميلك.", "Enter your email."), "err");
+    busy(btn, true, L("بنبعت…", "Sending…"));
+    var r = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+    busy(btn, false);
+    if (r.error) return S.say(msg, S.errorText(r.error), "err");
+    S.say(msg, L("لو الإيميل ده مسجل عندنا، اللينك في طريقه لإيميلك. راجع الوارد والسبام كمان.", "If that email is registered, the link is on its way. Check your inbox and spam."), "ok");
+  });
+
+  // the recovery link comes back with the session in the URL hash
+  (function () {
+    var h = location.hash || "";
+    if (h.indexOf("type=recovery") !== -1 || /[#&]access_token=/.test(h)) { showOnly("reset"); }
+  })();
+
+  resetForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var msg = document.getElementById("rp-msg");
+    var btn = resetForm.querySelector("button[type=submit]");
+    var p1 = document.getElementById("rp-pass").value;
+    var p2 = document.getElementById("rp-rep").value;
+    if (p1.length < 8) return S.say(msg, L("الباسورد لازم 8 حروف على الأقل.", "Password must be at least 8 characters."), "err");
+    if (p1 !== p2) return S.say(msg, L("الباسوردين مش زي بعض.", "The two passwords do not match."), "err");
+    busy(btn, true, L("بنحفظ…", "Saving…"));
+    var r = await sb.auth.updateUser({ password: p1 });
+    busy(btn, false);
+    if (r.error) return S.say(msg, S.errorText(r.error), "err");
+    S.say(msg, L("اتغيّر الباسورد. تقدر تدخل بيه دلوقتي.", "Password changed. You can sign in with it now."), "ok");
+    setTimeout(function () { location.href = "account.html"; }, 1400);
+  });
+
   signupForm.addEventListener("submit", async function (e) {
     e.preventDefault();
     var msg = document.getElementById("su-msg");

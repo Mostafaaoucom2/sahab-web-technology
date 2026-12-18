@@ -71,6 +71,13 @@
     };
     if (map[m]) return map[m];
     if (/rate limit/i.test(m)) return L === "ar" ? "محاولات كتير، استنى شوية." : "Too many attempts, wait a bit.";
+    if (/is invalid|unable to validate email|invalid format/i.test(m)) return L === "ar" ? "الإيميل ده مش صالح — اتأكد منه وجرب تاني." : "That email address is not valid, check it and try again.";
+    if (/for security purposes/i.test(m)) {
+      var sec = m.match(/(\d+)\s*second/i);
+      return L === "ar"
+        ? (sec ? "استنى " + sec[1] + " ثانية قبل ما تجرب تاني." : "استنى شوية قبل ما تجرب تاني.")
+        : (sec ? "Wait " + sec[1] + " seconds before trying again." : "Wait a moment before trying again.");
+    }
     if (/duplicate key|already exists/i.test(m)) return L === "ar" ? "الإيميل ده متسجل بالفعل." : "This email is already registered.";
     return m || (L === "ar" ? "حصلت مشكلة، جرّب تاني." : "Something went wrong, try again.");
   }
