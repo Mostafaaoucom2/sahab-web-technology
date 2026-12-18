@@ -326,7 +326,7 @@ a.card{display:block;color:inherit}
 /* ---------- steps ---------- */
 .steps{display:grid;gap:12px}
 .step{display:flex;gap:14px;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
-.step__n{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:rgba(238,106,76,.3);border:1px solid rgba(238,106,76,.65);color:#FFF1EC;display:grid;place-items:center;font-weight:700;font-size:14px}
+.step__n{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--coral-btn);border:1px solid var(--coral-btn);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
 .step h3{font-size:1rem;margin-bottom:2px;color:#fff}
 .step p{font-size:13.5px;color:var(--text-2);line-height:1.75}
 
@@ -490,10 +490,10 @@ a.card{display:block;color:inherit}
 .filters::-webkit-scrollbar{display:none}
 .chip--filter{cursor:pointer;background:rgba(255,255,255,.05);white-space:nowrap;font-family:inherit;
   font-size:13px;color:#DCE4EE;border:1px solid var(--line);transition:background .16s,color .16s,border-color .16s}
-.chip--filter b{font-weight:700;font-size:11px;color:#FFD9CC;margin-inline-start:3px}
+.chip--filter b{font-weight:700;font-size:12px;color:#FFD9CC;margin-inline-start:3px}
 .chip--filter:hover{background:rgba(255,255,255,.11)}
 .chip--filter.is-on{background:#fff;color:var(--ink);border-color:#fff}
-.chip--filter.is-on b{color:var(--coral-2)}
+.chip--filter.is-on b{color:#9C331A}
 .results{font-size:12.5px;font-weight:700;color:var(--text-2);margin-top:16px}
 .svc-list{display:grid;gap:12px;margin-top:10px}
 .svc__cat{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;color:#5B6A81;
@@ -719,7 +719,7 @@ a.card{display:block;color:inherit}
 [data-theme="light"] .accept{background:#fff;border-color:rgba(14,30,54,.12)}
 [data-theme="light"] .accept span{color:#4A5670}
 [data-theme="light"] .accept a{color:#157048}
-.is-gated{opacity:.45;pointer-events:none;filter:grayscale(.35)}
+.is-gated{opacity:.55;filter:grayscale(.2)}
 .cart-accept{margin-top:16px}
 
 /* agreement document — always paper white, print clean */
@@ -936,7 +936,7 @@ a.header__cta{margin-inline-start:0}
 .pstep{display:block;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:20px;padding:20px}
 .pstep__top{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .pstep__top h3{margin:0;font-size:1rem;line-height:1.45}
-.pstep__n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(238,106,76,.34);border:1px solid rgba(238,106,76,.75);color:#FFF3EF;font-weight:700;font-size:14px}
+.pstep__n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--coral-btn);border:1px solid var(--coral-btn);color:#fff;font-weight:700;font-size:14px}
 .pstep p{color:var(--text-2);font-size:13px;margin-top:10px;line-height:1.7}
 [data-theme="light"] .pstep{background:#fff;border-color:rgba(14,30,54,.1)}
 [data-theme="light"] .pstep h3{color:#0E1E36}
@@ -1076,7 +1076,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[
 .svc-list{grid-template-columns:1fr}
 .svc{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:22px;min-height:196px;position:relative;overflow:hidden}
 .svc__side{order:-1;align-items:flex-start;gap:4px;margin:0}
-.svc__price{font-size:clamp(1.7rem,5.2vw,2rem);letter-spacing:-1px;line-height:1}
+.svc__price{font-size:clamp(1.3rem,3.6vw,1.65rem);letter-spacing:-.5px;line-height:1.15;white-space:normal;overflow-wrap:break-word}
+.svc__side{min-width:0}
+.svc__body{min-width:0}
 .svc__time{margin:0;padding:3px 10px;font-size:11.5px}
 .svc__body h3{font-size:1.08rem;margin-bottom:5px}
 .svc__body p{font-size:13.5px}
@@ -1091,7 +1093,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[
 @media(min-width:1000px){
   .svc-list{grid-template-columns:repeat(3,1fr);gap:16px}
   .svc-list .svc:nth-child(1){grid-column:span 2;min-height:220px}
-  .svc-list .svc:nth-child(1) .svc__price{font-size:2.5rem}
+  .svc-list .svc:nth-child(1) .svc__price{font-size:clamp(1.5rem,3.4vw,2rem)}
 }
 
 /* ---------- identity: display face + one fixed scale ---------- */
@@ -1443,3 +1445,5 @@ body{animation:pageIn .4s ease both}
 /* terms not accepted yet: a visible reason instead of a dead button */
 .acceptmsg{color:#FFB4A2;font-size:13px;font-weight:700;margin-top:8px;line-height:1.6}
 [data-theme="light"] .acceptmsg{color:#B8422A}
+/* no-JS fallback: reveal blocks are visible unless the script marks the page as js */
+html:not(.js) .reveal{opacity:1;transform:none}

@@ -558,7 +558,7 @@ ${band2(c, `<span class="kicker">${T.order.kicker}</span><h1 class="huge lines">
 <div class="field" style="margin-top:16px"><label for="phone">${T.order.phoneLabel} <span>${T.order.required}</span></label><input id="phone" type="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel" inputmode="tel" required></div>
 <div class="field" style="margin-top:16px"><label for="when">${T.order.whenLabel} <span>${T.order.optional}</span></label><input id="when" type="text" placeholder="${T.order.whenPlaceholder}"></div>
 <p class="wa-note">${T.order.waNote}</p>
-<button class="btn btn--wa btn--block" type="submit" style="margin-top:20px" data-gate="accept" disabled>${WAICON} ${T.order.submit}</button>
+<button class="btn btn--wa btn--block" type="submit" style="margin-top:20px" data-gate="accept" aria-disabled="true">${WAICON} ${T.order.submit}</button>
 <label class="accept" for="acceptTerms"><input type="checkbox" id="acceptTerms"><span>${fill(T.order.accept, { terms: c.p("terms.html") })}</span></label>
 <p class="payline payline--tight">${T.order.payline}</p>
 <p class="tiny muted" style="margin-top:10px;text-align:center">${fill(T.order.fallback, { wa: `<bdi dir="ltr">${BRAND.waUser}</bdi>` })}</p>

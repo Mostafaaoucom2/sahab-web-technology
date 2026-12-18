@@ -336,7 +336,7 @@
           if (!el.getAttribute("data-href")) el.setAttribute("data-href", el.getAttribute("href") || "");
           if (ok) el.setAttribute("href", el.getAttribute("data-href"));
           else el.removeAttribute("href");
-        } else { el.disabled = !ok; }
+        } else { el.disabled = false; el.setAttribute("aria-disabled", ok ? "false" : "true"); }
         el.classList.toggle("is-gated", !ok);
       });
       var ca = document.getElementById("cartAccept");
@@ -440,6 +440,11 @@
     for(var i=0;i<left.length;i++){ var r=left[i].getBoundingClientRect(); if(r.top<innerHeight&&r.bottom>0) left[i].classList.add('in'); }
     if(!document.documentElement.classList.contains('v2play')) document.documentElement.classList.add('v2play');
   },1200);
+  /* last resort: if anything is still hidden after 3s, show it. Content must never depend on an observer. */
+  setTimeout(function(){
+    var left=document.querySelectorAll('.reveal:not(.in)');
+    for(var i=0;i<left.length;i++) left[i].classList.add('in');
+  },3000);
   var items=document.querySelectorAll('.reveal');
   if(!items.length) return;
   if(reduce||!('IntersectionObserver' in window)){
