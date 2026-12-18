@@ -226,3 +226,20 @@
 [data-theme="light"] .accthead__name{color:var(--bg-2)}
 [data-theme="light"] .acctava--lg .acctava__pic{border-color:var(--rg-14-30-54-a120)}
 [data-theme="light"] .acctava__cam{border-color:var(--white)}
+
+/* ===== account polish ===== */
+.accthead__id{min-width:0;text-align:start}
+.accthead__name{overflow-wrap:anywhere}
+.accthead__mail bdi{overflow-wrap:anywhere}
+.readonly{overflow-wrap:anywhere;word-break:break-word}
+.acccols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:900px){.acccols{grid-template-columns:minmax(0,1fr)}}
+.acchead{margin-top:0!important}
+.acccols > div > .form-card + .form-card{margin-top:14px}
+#ordersList .panel,#ordersList .orders__empty{min-height:150px;display:grid;place-items:center;text-align:center}
+@media(min-width:901px){
+  .accthead{padding:22px 26px}
+  .accthead__name{font-size:1.5rem}
+  .accthead__meta{margin-top:9px}
+}
+[data-theme="light"] .readonly{background:var(--rg-14-30-54-a40);border-color:var(--rg-14-30-54-a120);color:var(--bg-2)}
