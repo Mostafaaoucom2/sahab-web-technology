@@ -791,6 +791,22 @@ const PAGES = [
   ["admin.html", AUTH.adminPage],
 ];
 
+function notFoundPage(c) {
+  const T = c.T;
+  const ar = c.lang === "ar";
+  const body = `
+${band2(c, `<h1 class="huge lines"><span class="ln"><span style="--i:0">${ar ? "الصفحة مش موجودة." : "Page not found."}</span></span></h1><p class="lead v2hero__lead">${ar ? "الرابط ده مش موجود أو اتنقل. من هنا تقدر تكمل:" : "This link does not exist or has moved. Pick up from here:"}</p>`)}
+<section class="section"><div class="wrap wrap--narrow">
+<div class="terms__cta" style="margin-top:8px">
+<a class="btn btn--coral" href="${c.p("index.html")}">${ar ? "الرئيسية" : "Home"}</a>
+<a class="btn btn--ghost" href="${c.p("services.html")}">${ar ? "الخدمات والأسعار" : "Services and prices"}</a>
+<a class="btn btn--ghost" href="${c.p("order.html")}">${ar ? "اطلب خدمة" : "Order a service"}</a>
+<a class="btn btn--ghost" href="${c.p("contact.html")}">${ar ? "كلّمنا" : "Contact"}</a>
+</div>
+</div></section>`;
+  return head(c, { title: (ar ? "الصفحة مش موجودة | " : "Page not found | ") + c.brand, desc: ar ? "الرابط ده مش موجود." : "This link does not exist.", active: "" }) + body + foot(c);
+}
+
 // preview: design-clean copy of the homepage. Not linked from any live page.
 {
   const c = ctx("ar", "preview/clean.html");
@@ -799,6 +815,13 @@ const PAGES = [
   html = html.replace("</head>", '<link rel="stylesheet" href="../assets/css/preview-clean.css">\n<meta name="robots" content="noindex,nofollow">\n</head>');
   fs.mkdirSync(path.join(ROOT, "preview"), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "preview", "clean.html"), fixDigits(html));
+}
+
+{
+  const cAr = ctx("ar", "404.html");
+  fs.writeFileSync(path.join(ROOT, "404.html"), fixDigits(notFoundPage(cAr)));
+  const cEn = ctx("en", "en/404.html");
+  fs.writeFileSync(path.join(ROOT, "en", "404.html"), fixDigits(notFoundPage(cEn)));
 }
 
 const written = [];
