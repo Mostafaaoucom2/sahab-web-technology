@@ -467,9 +467,9 @@
 /* pointer-only card tilt: no touch, no reduced motion, no library */
 (function(){
   try{
-    var fine=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    var coarse=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches;
     var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(!fine||reduce) return;
+    if(coarse||reduce) return;
     var cards=document.querySelectorAll('.card');
     for(var i=0;i<cards.length;i++){
       (function(c){
