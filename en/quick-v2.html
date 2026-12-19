@@ -85,7 +85,7 @@
 <link rel="apple-touch-icon" href="../assets/img/favicon.svg">
 <link rel="stylesheet" href="../assets/css/theme-dark.css">
 <link rel="stylesheet" href="../assets/css/theme-light.css">
-<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-sVL6lWigzYkGtRQERg1cAYrmRQiuGr0Nm4LCvrtNVpI=' 'sha256-wnIyQy4B0CkOOhc64Qf3wqtqUw4/NCfJ8I7bHIyHm1I=' 'sha256-pPgL3wikqYYEyG/V+4jX3G+D5qHfxMovjA/QIi8hDrE=' 'sha256-pfhHvBI4YlnlttNkSd62QKMxCM54g4WOnLHb4M5F9VQ=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4=' 'sha256-+/3Iwt61tunwMvzjYWPDrQYc8mxX9dA3aGj971zyse0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co wss://wmpdgigfbzqkdnlenshl.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-sVL6lWigzYkGtRQERg1cAYrmRQiuGr0Nm4LCvrtNVpI=' 'sha256-kP2N29jGsoP0htnzy3mUYLmQ0ciz20LcE390NMxbMK8=' 'sha256-wnIyQy4B0CkOOhc64Qf3wqtqUw4/NCfJ8I7bHIyHm1I=' 'sha256-pPgL3wikqYYEyG/V+4jX3G+D5qHfxMovjA/QIi8hDrE=' 'sha256-pfhHvBI4YlnlttNkSd62QKMxCM54g4WOnLHb4M5F9VQ=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4=' 'sha256-+/3Iwt61tunwMvzjYWPDrQYc8mxX9dA3aGj971zyse0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co wss://wmpdgigfbzqkdnlenshl.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="description" content="Order in a minute: pick a package, sign with your finger, send it. 50% upfront, the rest on delivery.">
 <link rel="canonical" href="https://sahab-web-technology.pages.dev/en/quick-v2">
 <meta property="og:title" content="Order in a minute | Sahab">
@@ -184,6 +184,18 @@
 
 <script>window.SAHAB_SUPABASE={"url":"https://wmpdgigfbzqkdnlenshl.supabase.co","key":"sb_publishable_ehSEvtYbe-Ks9pmqgLrQQg_KosfyqDZ"};</script>
 <script src="../assets/js/v2-config.js"></script>
+<script>/* English labels for this page */
+(function(){
+  var P=window.SAHAB_PACKAGES||{};
+  var pk={"pkg-starter":["Starter","Landing page","One page that turns a visitor into a customer: your service, your work and a contact button."],
+          "pkg-growth":["Growth","Multi-page site","A complete site that explains what you do and brings you enquiries."],
+          "pkg-pro":["Advanced","Store or system","A store or a system you run your work from, built to grow."]};
+  Object.keys(P).forEach(function(k){if(pk[k]){P[k].name=pk[k][0];P[k].tag=pk[k][1];if(pk[k][2])P[k].desc=pk[k][2];}});
+  var A=window.SAHAB_ADDONS||{};
+  Object.keys(A).forEach(function(slug){A[slug].forEach(function(a){if(a.en)a.ar=a.en;});});
+  var PA=window.SAHAB_PKG_ADDONS||[];
+  PA.forEach(function(a){if(a.en)a.ar=a.en;});
+})();</script>
 <script>/* English package names for this page */
 (function(){var P=window.SAHAB_PACKAGES||{};var en={"pkg-starter":["Starter","Landing page"],"pkg-growth":["Growth","Multi-page site"],"pkg-pro":["Advanced","Store or system"]};
 Object.keys(P).forEach(function(k){if(en[k]){P[k].name=en[k][0];P[k].tag=en[k][1];}});})();</script>
