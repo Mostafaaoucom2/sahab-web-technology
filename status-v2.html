@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
+  .m--system{align-self:center;max-width:92%;background:rgba(242,112,75,.10);border:1px solid rgba(242,112,75,.35);border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.8;color:#F6D9CF}
   .row--dep b{color:var(--coral-soft,#F2704B);font-weight:800}
   body{background:var(--bg);color:var(--text);font-family:Tajawal,system-ui,sans-serif}
   .v2{max-width:600px;margin:0 auto;padding:18px 16px 130px}
@@ -257,8 +258,8 @@
     lastMsgCount=list.length;
     var box=$('msgs');
     box.innerHTML=list.length?list.map(function(m){
-      var cls=m.sender==='admin'?'m--admin':'m--customer';
-      var who=m.sender==='admin'?'سحاب':'إنت';
+      var cls=m.sender==='admin'?'m--admin':(m.sender==='system'?'m--system':'m--customer');
+      var who=m.sender==='admin'?'سحاب':(m.sender==='system'?'رسالة من سحاب':'إنت');
       return '<div class="m '+cls+'">'+esc(m.body)+'<time>'+who+' · '+stamp(m.at)+'</time></div>';
     }).join(''):'<p class="note" style="margin:0">لسه مفيش رسائل. اكتب أي سؤال وهيرد عليك سحاب.</p>';
     box.scrollTop=box.scrollHeight;
