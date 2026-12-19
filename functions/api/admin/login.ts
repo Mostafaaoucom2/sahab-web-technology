@@ -1,8 +1,9 @@
-import { type Env, rpc, rand, sha256, cookie, json } from "./_lib.ts";
+import { type Env, sameOrigin, rpc, rand, sha256, cookie, json } from "./_lib.ts";
 
 // الدخول: يتحقق من إيميل/باسورد عند Supabase، يتأكد إنه أدمن، يعمل جلسة بتوكن عشوائي ٣٢ بايت،
 // ويحط الكوكي first-party. التوكن الخام بيتحط في الكوكي بس؛ القاعدة بتشوف الـhash فقط.
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+  if (!sameOrigin(request)) return json({ error: "bad_origin" }, 403);
   const { email, password } = await request.json().catch(() => ({}));
   if (!email || !password) return json({ error: "missing" }, 400);
 

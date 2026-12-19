@@ -29,6 +29,16 @@ export const readCookie = (req: Request) => {
   const m = c.match(new RegExp(`(?:^|;\\s*)${cookieName}=([^;]+)`));
   return m ? m[1] : null;
 };
+// الطلب لازم ييجي من نفس الدومين: بنقارن Origin بالـorigin بتاع الطلب نفسه،
+// وبنشترط Sec-Fetch-Site: same-origin. بنعمل ده قبل ما نقرا أي كوكي.
+export const sameOrigin = (req: Request) => {
+  const origin = req.headers.get("Origin");
+  if (origin && origin !== new URL(req.url).origin) return false;
+  const sfs = req.headers.get("Sec-Fetch-Site");
+  if (sfs && sfs !== "same-origin") return false;
+  return true;
+};
+
 export const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), {
     status,
