@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,system-ui,sans-serif;background:#0B1524;color:#E7EDF5;font-size:13px}
+.top{height:56px;display:flex;align-items:center;gap:16px;padding:0 20px;background:#0E1B2E;border-bottom:1px solid #1B2C45}
+.top b{font-size:15px}
+.kpis{display:flex;gap:10px;margin-inline-start:auto;font-size:11.5px;color:#8FA3BC}
+.kpis div{background:#101E31;border:1px solid #1B2C45;border-radius:10px;padding:7px 12px}
+.kpis b{display:block;color:#fff;font-size:15px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 20px}
+.col{background:#0E1B2E;border:1px solid #1B2C45;border-radius:14px;padding:12px;min-height:640px}
+.col h4{font-size:12.5px;color:#A9BACD;display:flex;justify-content:space-between;margin-bottom:10px}
+.card{background:#101E31;border:1px solid #1B2C45;border-radius:12px;padding:11px;margin-bottom:9px}
+.card b{font-size:12.5px}
+.card small{display:block;color:#8FA3BC;font-size:11px;margin-top:4px}
+.card .money{color:#7FD8CE;font-weight:700;font-size:13px;margin-top:7px;display:block}
+.tag{font-size:10.5px;padding:2px 8px;border-radius:999px;background:#16273D;color:#9DC4FF;margin-inline-start:auto}
+.empty{border:1px dashed #1F3550;border-radius:12px;padding:18px;text-align:center;color:#5F7591;font-size:11.5px}
+</style></head><body>
+<div class="top"><b>لوحة الطلبات</b><span style="color:#8FA3BC">عرض بالحالة</span>
+<div class="kpis"><div>جديد <b>12</b></div><div>مراجعة <b>5</b></div><div>جاري <b>23</b></div><div>خلص <b>10</b></div><div>مقبوض <b>86,500</b></div></div></div>
+<div class="board">
+<div class="col"><h4><span>جديد</span><span>12</span></h4>
+<div class="card"><b>محمود سيد</b><small>صفحة هبوط · 19/12 18:40</small><span class="money">5,000 جنيه</span></div>
+<div class="card"><b>نور حسن</b><small>موقع 5 صفحات · 17/12 22:31</small><span class="money">9,000 جنيه</span></div>
+<div class="card"><b>هدى كمال</b><small>هوية بصرية · 17/12 14:12</small><span class="money">16,000 جنيه</span></div></div>
+<div class="col"><h4><span>مستني تحويل / مراجعة</span><span>5</span></h4>
+<div class="card"><b>اختبار</b><small>باقة النمو · 19/12 20:13</small><span class="money">12,000 جنيه</span></div>
+<div class="card"><b>أحمد فتحي</b><small>هوية بصرية · 18/12 09:15</small><span class="money">16,000 جنيه</span></div>
+<div class="empty">اسحب طلب هنا</div></div>
+<div class="col"><h4><span>جاري</span><span>23</span></h4>
+<div class="card"><b>كريم منير</b><small>إدارة إعلانات · 17/12 16:08</small><span class="money">6,500 جنيه</span></div>
+<div class="card"><b>سارة علي</b><small>متجر إلكتروني · 16/12 10:00</small><span class="money">20,000 جنيه</span></div></div>
+<div class="col"><h4><span>مكتمل</span><span>10</span></h4>
+<div class="card"><b>سارة علي</b><small>متجر إلكتروني · 18/12 11:02</small><span class="money">20,000 جنيه</span></div>
+<div class="empty">مفيش طلبات مكتملة النهاردة</div></div>
+</div></body></html>

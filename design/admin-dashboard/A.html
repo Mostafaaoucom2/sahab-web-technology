@@ -1,0 +1,63 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,system-ui,sans-serif;background:#0B1524;color:#E7EDF5;font-size:13px}
+.bar{height:52px;display:flex;align-items:center;gap:18px;padding:0 20px;background:#0E1B2E;border-bottom:1px solid #1B2C45}
+.logo{width:30px;height:30px;border-radius:50%;background:#123;display:grid;place-items:center;font-weight:700;color:#7FD8CE}
+.bar b{font-size:15px}
+.tabs{display:flex;gap:4px;margin-inline-start:16px}
+.tab{padding:7px 12px;border-radius:8px;color:#8FA3BC}
+.tab.on{background:#16273D;color:#fff}
+.wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 20px 16px 400px}
+.kpi{background:#101E31;border:1px solid #1B2C45;border-radius:14px;padding:14px}
+.kpi small{color:#8FA3BC;font-size:11.5px}
+.kpi b{display:block;font-size:24px;margin-top:6px}
+.kpi span{font-size:11px;color:#7FD8CE}
+.filters{display:flex;gap:8px;padding:4px 20px 12px 400px;align-items:center}
+.inp{background:#101E31;border:1px solid #1B2C45;border-radius:10px;padding:8px 12px;color:#8FA3BC;min-width:220px}
+.chip{padding:6px 12px;border-radius:999px;background:#101E31;border:1px solid #1B2C45;color:#A9BACD}
+.chip.on{background:#1B3A5C;border-color:#2C5A86;color:#fff}
+table{width:calc(100% - 440px);margin:0 20px 0 400px;border-collapse:collapse;background:#101E31;border:1px solid #1B2C45;border-radius:14px;overflow:hidden}
+th{text-align:right;font-size:11px;color:#8FA3BC;font-weight:600;padding:10px 12px;background:#0E1B2E;border-bottom:1px solid #1B2C45}
+td{padding:11px 12px;border-bottom:1px solid #16273D}
+tr:last-child td{border-bottom:0}
+tr.on td{background:#152B44}
+.pill{font-size:11px;padding:3px 9px;border-radius:999px}
+.p-new{background:#1E3350;color:#9DC4FF}.p-prog{background:#3A2E12;color:#F2C97D}.p-done{background:#12352B;color:#7FE0B4}.p-paid{background:#12352B;color:#7FE0B4}
+.money{font-variant-numeric:tabular-nums}
+.drawer{position:fixed;top:52px;left:0;bottom:0;width:380px;background:#0E1B2E;border-inline-end:1px solid #1B2C45;padding:16px}
+.drawer h3{font-size:15px;margin-bottom:2px}
+.drawer .sub{color:#8FA3BC;font-size:11.5px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #16273D;font-size:12.5px}
+.row span{color:#8FA3BC}
+.btn{margin-top:12px;width:100%;padding:10px;border-radius:10px;background:#1B6E5F;color:#fff;border:0;font-weight:700}
+.btn2{background:#16273D;color:#CBD8E6;margin-top:8px}
+</style></head><body>
+<div class="bar"><div class="logo">S</div><b>سحاب</b><span style="color:#8FA3BC">لوحة الطلبات</span>
+<div class="tabs"><span class="tab on">الطلبات</span><span class="tab">الأسعار</span><span class="tab">التقييمات</span><span class="tab">الإعدادات</span></div>
+<div style="margin-inline-start:auto;color:#8FA3BC">admin@sahab · خروج</div></div>
+<div class="wrap">
+<div class="kpi"><small>طلبات جديدة</small><b>12</b><span>+3 النهاردة</span></div>
+<div class="kpi"><small>مستني مراجعة إيصال</small><b>5</b><span>أقدمها من 6 ساعات</span></div>
+<div class="kpi"><small>شغل جاري</small><b>23</b><span>8 مستحقة هذا الأسبوع</span></div>
+<div class="kpi"><small>مقبوض الشهر</small><b class="money">86,500</b><span>جنيه · 18 طلب</span></div>
+</div>
+<div class="filters"><div class="inp">ابحث برقم الطلب أو الاسم أو الموبايل…</div>
+<span class="chip on">الكل 50</span><span class="chip">جديد 12</span><span class="chip">مستني مراجعة 5</span><span class="chip">جاري 23</span><span class="chip">خلص 10</span></div>
+<table><thead><tr><th>رقم الطلب</th><th>العميل</th><th>الخدمة</th><th>التقدير</th><th>الحالة</th><th>التاريخ</th><th>رسائل</th></tr></thead><tbody>
+<tr class="on"><td>SAH-B38714</td><td>اختبار</td><td>باقة النمو</td><td class="money">12,000</td><td><span class="pill p-prog">مستني تحويل</span></td><td>19/12 · 20:13</td><td>2</td></tr>
+<tr><td>SAH-8A2C11</td><td>محمود سيد</td><td>صفحة هبوط</td><td class="money">5,000</td><td><span class="pill p-new">جديد</span></td><td>19/12 · 18:40</td><td>0</td></tr>
+<tr><td>SAH-91F0D3</td><td>سارة علي</td><td>متجر إلكتروني</td><td class="money">20,000</td><td><span class="pill p-done">مكتمل</span></td><td>18/12 · 11:02</td><td>7</td></tr>
+<tr><td>SAH-77B2E9</td><td>أحمد فتحي</td><td>هوية بصرية</td><td class="money">16,000</td><td><span class="pill p-paid">مدفوع</span></td><td>18/12 · 09:15</td><td>1</td></tr>
+<tr><td>SAH-5C10AA</td><td>نور حسن</td><td>موقع 5 صفحات</td><td class="money">9,000</td><td><span class="pill p-new">جديد</span></td><td>17/12 · 22:31</td><td>0</td></tr>
+<tr><td>SAH-3E8B71</td><td>كريم منير</td><td>إدارة إعلانات</td><td class="money">6,500</td><td><span class="pill p-prog">جاري</span></td><td>17/12 · 16:08</td><td>4</td></tr>
+</tbody></table>
+<div class="drawer"><h3>اختبار</h3><div class="sub">SAH-B38714 · باقة النمو · 19/12/2026 20:13</div>
+<div class="row"><span>الحالة</span><b><span class="pill p-prog">مستني تحويل</span></b></div>
+<div class="row"><span>التقدير المبدئي</span><b class="money">12,000 جنيه</b></div>
+<div class="row"><span>المدفوع</span><b class="money">0 جنيه</b></div>
+<div class="row"><span>الموبايل</span><b dir="ltr">01099993055</b></div>
+<div class="row"><span>الإيصال</span><b>—</b></div>
+<div class="row"><span>الإضافات</span><b>استضافة سنة</b></div>
+<button class="btn">أكّد استلام الدفعة</button>
+<button class="btn btn2">افتح صفحة العميل</button>
+</div></body></html>
