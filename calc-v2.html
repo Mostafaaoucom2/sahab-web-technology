@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
+  /* bar-fix: body transform في site.css بيخلي position:fixed يتحسب جوّه الصفحة */
+  body{transform:none!important}
   body{background:var(--bg);color:var(--text);font-family:Tajawal,system-ui,sans-serif}
   .v2{max-width:600px;margin:0 auto;padding:18px 16px 160px}
   .v2__badge{display:inline-flex;gap:6px;font-size:12px;font-weight:700;color:var(--coral);border:1px dashed var(--coral);border-radius:999px;padding:4px 10px;margin-bottom:14px}
