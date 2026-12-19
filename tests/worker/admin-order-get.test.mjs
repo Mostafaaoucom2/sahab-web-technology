@@ -8,7 +8,7 @@ const tmp = path.join(ROOT, "functions/api/admin/.tmp-test2");
 fs.mkdirSync(path.join(tmp, "orders"), { recursive: true });
 fs.writeFileSync(path.join(tmp, "orders/[id].ts"), fix(fs.readFileSync(path.join(ROOT, "functions/api/admin/orders/[id].ts"), "utf8")));
 fs.copyFileSync(path.join(ROOT, "functions/api/admin/_lib.ts"), path.join(tmp, "_lib.ts"));
-const { onRequestGet } = await import(path.join(tmp, "orders/[id].ts"));
+const { onRequestGet, onRequestPatch } = await import(path.join(tmp, "orders/[id].ts"));
 
 const env = { SUPABASE_URL: "https://example.supabase.co", SUPABASE_ANON_KEY: "k", ADMIN_RPC_SECRET: "s" };
 const ORIGIN = "https://site.example";
@@ -20,7 +20,7 @@ function stub({ row = { id: UUID, total_price: 12000 } } = {}) {
   global.fetch = async (url) => {
     const u = String(url);
     if (u.includes("admin_session_check")) return new Response(JSON.stringify({ ok: true, user_id: "u", csrf_hash: await sha(CSRF) }), { status: 200 });
-    if (u.includes("admin_order_get")) return new Response(JSON.stringify(row), { status: 200 });
+    if (u.includes("admin_order_get") || u.includes("admin_order_update")) return new Response(JSON.stringify(row), { status: 200 });
     throw new Error("unexpected " + u);
   };
 }
@@ -46,6 +46,23 @@ stub();
 const r = await onRequestGet({ request: req(UUID), env, params: { id: UUID } });
 const body = await r.json();
 check("طلب موجود → 200 بالبيانات", r.status === 200 && body.order.id === UUID);
+
+// PATCH — تغيير الحالة
+const preq = (id, body, { csrf = CSRF, origin = ORIGIN } = {}) =>
+  new Request(`${ORIGIN}/api/admin/orders/${id}`, { method: "PATCH", headers: { Origin: origin, "x-csrf": csrf, "Content-Type": "application/json", Cookie: "__Host-sah_admin=tok" }, body: JSON.stringify(body) });
+
+stub();
+check("PATCH حالة غير مسموحة → 400", (await onRequestPatch({ request: preq(UUID, { status: "hacked" }), env, params: { id: UUID } })).status === 400);
+
+stub();
+check("PATCH من غير CSRF → 403", (await onRequestPatch({ request: preq(UUID, { status: "done" }, { csrf: "" }), env, params: { id: UUID } })).status === 403);
+
+stub();
+check("PATCH معرّف غلط → 404", (await onRequestPatch({ request: preq("abc", { status: "done" }), env, params: { id: "abc" } })).status === 404);
+
+stub();
+const pr = await onRequestPatch({ request: preq(UUID, { status: "done" }), env, params: { id: UUID } });
+check("PATCH سليم → 200", pr.status === 200);
 
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`\n${pass} نجح · ${fail} فشل`);
