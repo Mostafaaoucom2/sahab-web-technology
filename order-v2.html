@@ -247,14 +247,7 @@
     window.scrollTo(0,0);
     setTimeout(size,60);
   });
-  var lastW=0;
-  window.addEventListener('resize',function(){
-    if($('step2').classList.contains('hide')) return;
-    var w=cv.getBoundingClientRect().width;
-    if(Math.abs(w-lastW)<2) return;
-    lastW=w; size();
-    if(snap){ ctx.drawImage(snap,0,0,cv.width,cv.height); hasInk=true; $('sigWrap').classList.add('is-signed'); exportSig(); }
-  });
+  // ملاحظة: مش بنعيد ضبط الكانفس مع تغيّر المقاس — الرسمة تتشد بالـ CSS وتفضل زي ما هي.
 
   function orderNo(id){return 'SAH-'+String(id||'').slice(0,6).toUpperCase()}
   function stamp(d){function p(n){return n<10?'0'+n:''+n}return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' · '+p(d.getHours())+':'+p(d.getMinutes())}
