@@ -106,8 +106,14 @@
   function stamp(iso){if(!iso)return '—';var d=new Date(iso);function p(n){return n<10?'0'+n:''+n}return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' · '+p(d.getHours())+':'+p(d.getMinutes())}
 
   async function boot(){
-    var s=await sb.auth.getSession();
-    if(!s.data.session){ $('loginBox').classList.remove('hide'); return; }
+    var s=null;
+    try { s=await sb.auth.getSession(); } catch(e){}
+    if(!s || !s.data || !s.data.session){
+      // ممكن الجلسة لسه بتتحمّل من التخزين — نستنى لحظة ونجرب تاني قبل ما نعرض الدخول
+      await new Promise(function(r){setTimeout(r,600)});
+      try { s=await sb.auth.getSession(); } catch(e){}
+    }
+    if(!s || !s.data || !s.data.session){ $('loginBox').classList.remove('hide'); return; }
     await enter();
   }
 
@@ -119,8 +125,16 @@
   });
 
   async function enter(){
-    var p=await sb.from('profiles').select('role').maybeSingle();
-    if(p.error||!p.data||p.data.role!=='admin'){
+    // التحقق من الأدمن بيتم من الدالة الآمنة (SECURITY DEFINER) مش بقراءة الجدول مباشرة،
+    // لأن سياسات RLS على profiles بتمنع القراءة المباشرة فكانت بتطرد الأدمن وتلغي جلسته.
+    var a=await sb.rpc('v2_is_admin');
+    if(a.error){
+      $('loginBox').classList.remove('hide');
+      $('loginErr').textContent='مش قادر أتحقق من الحساب دلوقتي. جرّب تحديث الصفحة.';
+      $('loginErr').classList.remove('hide');
+      return; // خطأ مؤقت — ممنوع نلغي الجلسة
+    }
+    if(a.data!==true){
       $('loginBox').classList.remove('hide');
       $('loginErr').textContent='الحساب ده مش أدمن.';
       $('loginErr').classList.remove('hide');
