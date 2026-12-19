@@ -11,6 +11,8 @@ create table if not exists public.admin_sessions (
   created_at   timestamptz not null default now(),
   last_seen_at timestamptz not null default now(),
   expires_at   timestamptz not null,
+  -- سقف مطلق: الجلسة بتموت بعد ٨ ساعات مهما استُخدمت. التمديد بيتحرك في حدود السقف ده بس.
+  absolute_expires_at timestamptz not null default now() + interval '8 hours',
   revoked_at   timestamptz
 );
 create index if not exists admin_sessions_expires_idx on public.admin_sessions (expires_at);
@@ -50,14 +52,20 @@ begin
   end if;
 end $$;
 
-create or replace function public.admin_session_create(p_key_hash text, p_token_hash text, p_csrf_hash text, p_user uuid, p_ttl int default 1800)
-returns json language plpgsql security definer set search_path = public, extensions as $$
+create or replace function public.admin_session_create(
+  p_key_hash text, p_token_hash text, p_csrf_hash text, p_user uuid,
+  p_ttl int default 1800, p_absolute_ttl int default 28800
+) returns json language plpgsql security definer set search_path = public, extensions as $$
+declare v_abs timestamptz;
 begin
   perform public.admin_guard(p_key_hash);
+  -- السقف المطلق ٨ ساعات بحد أقصى، ومينفعش أي حد يطلبه أكبر من كده
+  v_abs := now() + make_interval(secs => least(greatest(coalesce(p_absolute_ttl, 28800), 60), 28800));
   delete from public.admin_sessions where expires_at < now() or revoked_at < now() - interval '1 day';
-  insert into public.admin_sessions(user_id, token_hash, csrf_hash, expires_at)
-  values (p_user, decode(p_token_hash,'hex'), decode(p_csrf_hash,'hex'), now() + make_interval(secs => p_ttl));
-  return json_build_object('ok', true);
+  insert into public.admin_sessions(user_id, token_hash, csrf_hash, expires_at, absolute_expires_at)
+  values (p_user, decode(p_token_hash,'hex'), decode(p_csrf_hash,'hex'),
+          least(now() + make_interval(secs => p_ttl), v_abs), v_abs);
+  return json_build_object('ok', true, 'absolute_expires_at', v_abs);
 end $$;
 
 create or replace function public.admin_session_check(p_key_hash text, p_token_hash text)
@@ -66,10 +74,15 @@ declare r public.admin_sessions;
 begin
   perform public.admin_guard(p_key_hash);
   select * into r from public.admin_sessions
-   where token_hash = decode(p_token_hash,'hex') and revoked_at is null and expires_at > now();
+   where token_hash = decode(p_token_hash,'hex')
+     and revoked_at is null
+     and expires_at > now()
+     and absolute_expires_at > now();
   if r.id is null then return json_build_object('ok', false); end if;
+  -- التمديد بيتوقف عند السقف المطلق، فالجلسة عمرها ما بتعيش أكتر من ٨ ساعات
   update public.admin_sessions
-     set last_seen_at = now(), expires_at = now() + interval '30 minutes'
+     set last_seen_at = now(),
+         expires_at = least(now() + interval '30 minutes', absolute_expires_at)
    where id = r.id;
   return json_build_object('ok', true, 'user_id', r.user_id, 'csrf_hash', encode(r.csrf_hash,'hex'));
 end $$;
@@ -112,14 +125,14 @@ begin
 end $$;
 
 revoke all on function public.admin_guard(text) from public, anon, authenticated;
-revoke all on function public.admin_session_create(text,text,text,uuid,int) from public, anon, authenticated;
+revoke all on function public.admin_session_create(text,text,text,uuid,int,int) from public, anon, authenticated;
 revoke all on function public.admin_session_check(text,text) from public, anon, authenticated;
 revoke all on function public.admin_session_revoke(text,text) from public, anon, authenticated;
 revoke all on function public.admin_login_check(text,text,int,int) from public, anon, authenticated;
 revoke all on function public.admin_login_fail(text,text) from public, anon, authenticated;
 revoke all on function public.admin_login_clear(text,text) from public, anon, authenticated;
 
-grant execute on function public.admin_session_create(text,text,text,uuid,int) to anon;
+grant execute on function public.admin_session_create(text,text,text,uuid,int,int) to anon;
 grant execute on function public.admin_session_check(text,text) to anon;
 grant execute on function public.admin_session_revoke(text,text) to anon;
 grant execute on function public.admin_login_check(text,text,int,int) to anon;
