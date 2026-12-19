@@ -85,7 +85,7 @@
 <link rel="apple-touch-icon" href="assets/img/favicon.svg">
 <link rel="stylesheet" href="assets/css/theme-dark.css">
 <link rel="stylesheet" href="assets/css/theme-light.css">
-<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-ANQf1XX/8PgsMtGKHcxMI4NScoRPed3b+hGkfLl3law=' 'sha256-0ewIhe7X5GIp+g/3OedQzXU3mF3vAeDEhpEqIYeQPkc=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-ANQf1XX/8PgsMtGKHcxMI4NScoRPed3b+hGkfLl3law=' 'sha256-YeB3cHKGUZFyl1h7b6XLgoJ19lE/yPwUxhENbPIuPtk=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="description" content="أكمل بيانات طلبك ووقّع الاتفاقية إلكترونيًا، وشوف الإجمالي والمقدم قبل التأكيد.">
 <link rel="canonical" href="https://sahab-web-technology.pages.dev/order-v2">
 <meta property="og:title" content="طلب جديد — بياناتك والتوقيع | سحاب">
@@ -227,6 +227,7 @@
   var order=null, sigData=null, sending=false;
 
   function money(n){return Number(n||0).toLocaleString('en-US')}
+  function setBdi(el,txt,after){if(!el)return;el.textContent='';var b=document.createElement('bdi');b.setAttribute('dir','ltr');b.textContent=txt;el.appendChild(b);if(after)el.appendChild(document.createTextNode(after));}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
   // services
@@ -349,13 +350,13 @@
     $('r-svc').textContent=(typeof PKG!=='undefined'&&PKG[sel.value])?PKG[sel.value].name:(CAT[sel.value]?CAT[sel.value].name:sel.value);
     $('r-need').textContent=$('f-need').value.trim();
     var p=picked();
-    $('r-add').innerHTML=p.length?p.map(function(a){return esc(a.ar)+' (<bdi dir="ltr">+'+money(a.price)+'</bdi>)'}).join('، '):'—';
+    (function(){var el=$('r-add');if(!el)return;el.textContent='';if(!p.length){el.textContent='—';return;}p.forEach(function(a,i){if(i)el.appendChild(document.createTextNode('، '));el.appendChild(document.createTextNode(a.ar+' (+'+money(a.price)+')'));});})();
     $('r-due').textContent=deliveryText()||'—';
     $('r-urgRow').style.display=fee()?'flex':'none';
-    $('r-urg').innerHTML='<bdi dir="ltr">+'+money(fee())+'</bdi> جنيه';
+    setBdi($('r-urg'),'+'+money(fee()),' جنيه');
     $('r-total').textContent=money(total())+' جنيه';
     var dep=Math.ceil(total()/2), rem=total()-dep;
-    $('r-dep').innerHTML=money(dep)+' جنيه <span class="muted" style="font-weight:600;font-size:11.5px">(من إجمالي '+money(total())+' — تقدر تحوّل أكتر)</span>';
+    (function(){var el=$('r-dep');if(!el)return;el.textContent=money(dep)+' جنيه (من إجمالي '+money(total())+' — تقدر تحوّل أكتر)';})();
     $('r-rem').textContent=money(rem)+' جنيه';
     $('step1').classList.add('hide'); $('step2').classList.remove('hide');
     $('s1').classList.add('on'); $('s2').classList.add('on');

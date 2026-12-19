@@ -85,7 +85,7 @@
 <link rel="apple-touch-icon" href="assets/img/favicon.svg">
 <link rel="stylesheet" href="assets/css/theme-dark.css">
 <link rel="stylesheet" href="assets/css/theme-light.css">
-<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-ANQf1XX/8PgsMtGKHcxMI4NScoRPed3b+hGkfLl3law=' 'sha256-XI3cZswMyMouBGHMtQPR+8/DMO4BrV8koTelwiMu9S4=' 'sha256-tNVen9jowsKwhjBkf2QJl27LVxCqZdefkEfrcOSYLZM=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-ANQf1XX/8PgsMtGKHcxMI4NScoRPed3b+hGkfLl3law=' 'sha256-x/Jkx4RJCcMf4YLkNSYGGFPy5IjIp035GovLmA8dUHM=' 'sha256-tNVen9jowsKwhjBkf2QJl27LVxCqZdefkEfrcOSYLZM=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="description" content="اطلب موقعك في دقيقة: اختار الباقة، امضي بإصبعك، وابعته. المقدم ٥٠٪ والباقي عند التسليم.">
 <link rel="canonical" href="https://sahab-web-technology.pages.dev/quick-v2">
 <meta property="og:title" content="اطلب موقعك في دقيقة | سحاب">
@@ -187,6 +187,8 @@
 <script src="assets/js/vendor/jspdf.umd.min.js"></script>
 <script>
 (function(){
+  function setBdi(el,txt,after){if(!el)return;el.textContent='';var b=document.createElement('bdi');b.setAttribute('dir','ltr');b.textContent=txt;el.appendChild(b);if(after)el.appendChild(document.createTextNode(after));}
+
   var $=function(i){return document.getElementById(i)};
   var PR=window.SAHAB_PRICING, PKG=window.SAHAB_PACKAGES, ADD=window.SAHAB_PKG_ADDONS, money=PR.money, esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
   var cfg=window.SAHAB_SUPABASE||{};
@@ -196,14 +198,14 @@
   var pb=$('pkgBox');
   ['pkg-starter','pkg-growth','pkg-pro'].forEach(function(k){
     var p=PKG[k], l=document.createElement('label'); l.className='pkg'; l.setAttribute('data-k',k);
-    l.innerHTML='<div class="pkg__top"><span class="pkg__name">'+esc(p.name)+'</span><span class="pkg__tag">'+esc(p.tag)+'</span><span class="pkg__price">'+money(p.price)+' جنيه</span></div>';
+    (function(){l.textContent='';var top=document.createElement('div');top.className='pkg__top';var n=document.createElement('span');n.className='pkg__name';n.textContent=p.name;var t=document.createElement('span');t.className='pkg__tag';t.textContent=p.tag;var pr=document.createElement('span');pr.className='pkg__price';pr.textContent=money(p.price)+' جنيه';top.appendChild(n);top.appendChild(t);top.appendChild(pr);l.appendChild(top);})();
     l.addEventListener('click',function(){cur=k;paint()});
     pb.appendChild(l);
   });
   var ab=$('addBox');
   ADD.forEach(function(a,i){
     var l=document.createElement('label'); l.className='addon';
-    l.innerHTML='<input type="checkbox" data-i="'+i+'"><span>'+esc(a.ar)+'</span><b><bdi dir="ltr">+'+money(a.price)+'</bdi></b>';
+    (function(){l.textContent='';var cb=document.createElement('input');cb.type='checkbox';cb.setAttribute('data-i',i);var sp=document.createElement('span');sp.textContent=a.ar;var bb=document.createElement('b');var bd=document.createElement('bdi');bd.setAttribute('dir','ltr');bd.textContent='+'+money(a.price);bb.appendChild(bd);l.appendChild(cb);l.appendChild(sp);l.appendChild(bb);})();
     l.querySelector('input').addEventListener('change',function(e){picked[a.id]=e.target.checked;paint()});
     ab.appendChild(l);
   });
@@ -219,10 +221,10 @@
     $('s-base').textContent=money(x.base)+' جنيه — '+PKG[cur].name;
     $('s-add').textContent=x.addons?money(x.addons)+' جنيه':'—';
     $('s-feeRow').style.display=urgent?'flex':'none';
-    $('s-fee').innerHTML='<bdi dir="ltr">+'+money(x.urgentFee)+'</bdi> جنيه';
+    setBdi($('s-fee'),'+'+money(x.urgentFee),' جنيه');
     $('s-total').textContent=money(x.total)+' جنيه';
     $('s-due').textContent='التسليم: '+x.days+' أيام عمل'+(urgent?' (مستعجل)':' (عادي)');
-    $('b-total').innerHTML=money(x.total)+' <small>جنيه</small>';
+    (function(){var el=$('b-total');if(!el)return;el.textContent=money(x.total)+' جنيه';})();
     $('b-urg').textContent=urgent?'(مستعجل +30%)':'';
   }
 
