@@ -568,7 +568,15 @@ ${T.order.after.map((x) => `<li>${TICK}<span>${x}</span></li>`).join("")}
 </ul></div>
 </div>
 </div></div></section>`;
-  return head(c, { title: T.order.metaTitle, desc: T.order.metaDesc, active: "order.html" }) + body + foot(c);
+  return head(c, { title: T.order.metaTitle, desc: T.order.metaDesc, active: "order.html", jsonld: {
+    "@context": "https://schema.org", "@type": "WebPage",
+    name: T.order.metaTitle, description: T.order.metaDesc,
+    url: c.p("order.html"),
+    breadcrumb: { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: c.lang === "ar" ? "الرئيسية" : "Home", item: SITE + (c.lang === "ar" ? "" : "en/") },
+      { "@type": "ListItem", position: 2, name: c.lang === "ar" ? "اطلب خدمة" : "Order a service", item: c.p("order.html") }
+    ] }
+  } }) + body + foot(c);
 }
 
 function servicePage(s, c) {
@@ -731,7 +739,17 @@ ${band2(c, `<span class="kicker">${P.kicker}</span><h1 class="huge lines"><span 
 <div class="grid grid--3" style="margin-top:16px">${Object.keys(CITIES).map((k) => `<a class="panel" href="${c.p(k + ".html")}"><b>${CITIES[k][c.lang].title}</b><p class="small muted" style="margin-top:6px">${CITIES[k][c.lang].lead}</p></a>`).join("")}</div>
 <div class="terms__cta reveal" style="margin-top:22px"><p><b>${P.ctaTitle}</b> ${P.ctaText}</p><a class="btn btn--coral" href="${c.plain}" target="_blank" rel="noopener noreferrer">${WAICON} ${T.header.cta}</a></div>
 </div></section>`;
-  return head(c, { title: P.metaTitle, desc: P.metaDesc, active: "prices.html" }) + body + foot(c);
+  return head(c, { title: P.metaTitle, desc: P.metaDesc, active: "prices.html", jsonld: {
+    "@context": "https://schema.org", "@type": "ItemList",
+    name: P.metaTitle, description: P.metaDesc,
+    numberOfItems: SERVICES.length,
+    itemListElement: SERVICES.map((sv, i) => ({
+      "@type": "ListItem", position: i + 1,
+      item: { "@type": "Service", name: svcView(sv, c.lang).name, serviceType: catTitle(sv.cat, c.lang),
+              url: c.p("services/" + sv.slug + ".html"),
+              offers: { "@type": "Offer", price: String(sv.price), priceCurrency: "EGP", availability: "https://schema.org/InStock" } }
+    }))
+  } }) + body + foot(c);
 }
 
 function cityPage(c, key) {
