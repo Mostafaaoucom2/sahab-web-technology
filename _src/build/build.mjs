@@ -840,11 +840,30 @@ const PAGES = [
   ["order-print.html", AUTH.orderPrintPage],
 ];
 
+const NF3D = `<style>
+/* 3D cloud, 404 page only: CSS transforms, no images, no JS, no library */
+.nf3d{width:min(240px,64vw);aspect-ratio:2/1;margin:12px auto 2px;perspective:640px;pointer-events:none}
+.nf3d__s{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:nf3d 26s linear infinite}
+.nf3d__s i{position:absolute;left:50%;top:50%;width:54%;height:56%;margin:-28% 0 0 -27%;border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,rgba(255,255,255,.92),rgba(255,255,255,.10) 72%);
+  filter:blur(9px);opacity:.55;transform-style:preserve-3d}
+.nf3d__s i:nth-child(1){transform:translate3d(-46%,10%,40px) scale(1.05)}
+.nf3d__s i:nth-child(2){transform:translate3d(30%,6%,20px) scale(.92)}
+.nf3d__s i:nth-child(3){transform:translate3d(-8%,-26%,-10px) scale(1.12)}
+.nf3d__s i:nth-child(4){transform:translate3d(-30%,20%,-40px) scale(.86)}
+.nf3d__s i:nth-child(5){transform:translate3d(36%,-14%,-60px) scale(.78)}
+.nf3d__s i:nth-child(6){transform:translate3d(0,24%,60px) scale(1)}
+@keyframes nf3d{from{transform:rotateX(-14deg) rotateY(0)}to{transform:rotateX(-14deg) rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.nf3d__s{animation:none;transform:rotateX(-14deg) rotateY(-22deg)}}
+@media (max-width:420px){.nf3d{width:min(190px,60vw)}}
+</style>
+<div class="nf3d" aria-hidden="true"><div class="nf3d__s"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>`;
+
 function notFoundPage(c) {
   const T = c.T;
   const ar = c.lang === "ar";
   const body = `
-${band2(c, `<h1 class="huge lines"><span class="ln"><span style="--i:0">${ar ? "الصفحة مش موجودة." : "Page not found."}</span></span></h1><p class="lead v2hero__lead">${ar ? "الرابط ده مش موجود أو اتنقل. من هنا تقدر تكمل:" : "This link does not exist or has moved. Pick up from here:"}</p>`)}
+${band2(c, `<h1 class="huge lines"><span class="ln"><span style="--i:0">${ar ? "الصفحة مش موجودة." : "Page not found."}</span></span></h1><p class="lead v2hero__lead">${ar ? "الرابط ده مش موجود أو اتنقل. من هنا تقدر تكمل:" : "This link does not exist or has moved. Pick up from here:"}</p>${NF3D}`)}
 <section class="section"><div class="wrap wrap--narrow">
 <div class="terms__cta" style="margin-top:8px">
 <a class="btn btn--coral" href="${c.p("index.html")}">${ar ? "الرئيسية" : "Home"}</a>
