@@ -42,8 +42,15 @@
 | زائر يقرأ الجداول | `permission denied` |
 | أدمن: قائمة، رد، تأكيد | نجح |
 
+## الإيميل (متظبّط، مستني مفتاح بس)
+- المستلم المعتمد: `mustafaamer686@gmail.com` — في `template.mjs` (الافتراضي) وفي `app_config.order_email`.
+- القوالب: طلب جديد (بالـ PDF)، رسالة جديدة من العميل، وصلنا إيصالك، تم تأكيد الدفع.
+- الدالة: `supabase/functions/notify-order/index.ts` — Resend أو Brevo حسب `EMAIL_PROVIDER` والمفتاح.
+- `db/orders-v2-email.sql` (متشغّل): جدول `order_notifications` + `app_config` + تريجرات على الطلب/الرسالة/حالة الدفع. لحد ما `app_config.notify_url` يتحدد، كل إشعار بيتسجل `queued / no notify_url` ومفيش إرسال. التريجرات ملفوفة بـ exception فما بتوقفش الطلب أبدًا.
+- التفعيل: (1) مفتاح المزود في Secrets، (2) نشر الدالة، (3) `insert into app_config(key,value) values ('notify_url','https://<project>.functions.supabase.co/notify-order') on conflict (key) do update set value=excluded.value;`
+
 ## اللي لسه
-1. **إرسال الإيميل** — محتاج مزود (Resend/Brevo) ومفتاحه في الخزنة + إيميل المستلم. الدالة `api_order_create` بترجّع التوكن، فالإرسال يتضاف بعدها.
+1. **مفتاح مزود الإرسال** — من غير دومين موثّق، Resend بيسمح من `onboarding@resend.dev` لإيميل صاحب الحساب بس.
 2. **دخول الأدمن من الشاشة** — الدوال متأكدة على مستوى قاعدة البيانات بجلسة الأدمن الحقيقي، لكن الشاشة نفسها محتاجة كلمة السر للتجربة الكاملة.
 3. **النشر** — مشروع Cloudflare Pages منفصل (`sahab-staging`) بأمر `wrangler pages deploy` من نفس `build/deploy.py` بعد ما يتبني من الفرع. مش اتعمل.
 4. **أرقام التحويل والنص القانوني** — من المستخدم.
