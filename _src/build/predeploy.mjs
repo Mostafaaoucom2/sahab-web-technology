@@ -15,6 +15,11 @@ function connect(url){return new Promise((res,rej)=>{const ws=new WebSocket(url)
   ws.addEventListener("message",ev=>{const msg=JSON.parse(ev.data);if(msg.id&&p.has(msg.id)){const q=p.get(msg.id);p.delete(msg.id);msg.error?q.no(new Error(JSON.stringify(msg.error))):q.ok(msg.result);}});});}
 const IGNORE = [/favicon/i, /goatcounter/i, /gc\.zgo\.at/i, /ERR_FILE_NOT_FOUND.*fonts/i, /supabase\.co\/auth/i, /Failed to load resource: the server responded with a status of 401/i, /net::ERR_INTERNET_DISCONNECTED/i];
 const ver = await waitPort();
+// فحص أرقام الواتساب: كل رقم معروض لازم يطابق لينك wa.me
+{const { spawnSync } = await import("node:child_process");
+ const r = spawnSync(process.execPath, [ROOT + "/_src/build/check-phones.mjs"], { cwd: ROOT, encoding: "utf8" });
+ process.stdout.write(r.stdout || ""); if (r.status !== 0) { process.stderr.write(r.stderr || ""); console.error("✗ فحص الأرقام فشل — البناء متوقف"); process.exit(1); }}
+
 const fails = [];
 for (const page of PAGES) {
   const { targetId } = await (await connect(ver.webSocketDebuggerUrl)).send("Target.createTarget", { url: "about:blank" });
