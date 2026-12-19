@@ -11,3 +11,7 @@
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# معاينات الفروع: ممنوع الفهرسة
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
