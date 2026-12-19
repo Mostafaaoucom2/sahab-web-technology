@@ -51,7 +51,10 @@ begin
            o.customer_name, o.customer_email, o.phone, o.addons,
            o.total_price, o.client_total, o.paid_amount, o.status, o.pay_status,
            o.receipt_path, o.receipt_uploaded_at, o.payment_confirmed_at,
-           o.created_at, o.updated_at
+           o.created_at, o.updated_at,
+           -- الرسائل: اللوحة بتعرضها جوه تفاصيل الطلب، فبترجع مع الصف نفسه
+           (select coalesce(json_agg(json_build_object('id',m.id,'sender',m.sender,'body',m.body,'at',m.created_at) order by m.created_at), '[]'::json)
+              from public.orders_v2_messages m where m.order_id = o.id) as messages
       from public.orders_v2 o where o.id = p_id
   ) t;
   return out;
