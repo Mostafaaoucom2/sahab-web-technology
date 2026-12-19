@@ -24,6 +24,16 @@ const ver = await waitPort();
  const r = spawnSync(process.execPath, [ROOT + "/_src/build/check-env.mjs"], { cwd: ROOT, encoding: "utf8" });
  process.stdout.write(r.stdout || ""); if (r.status !== 0) { process.stderr.write(r.stderr || ""); process.exit(1); }}
 
+// اختبارات أمان الطلبات (سعر/توكن/حدود) — بتشتغل على قاعدة المعاينة
+if (process.env.SAHAB_SB_URL && process.env.SAHAB_SB_KEY) {
+  const { spawnSync } = await import("node:child_process");
+  const r = spawnSync(process.execPath, [ROOT + "/tests/security/check-orders.mjs"], { cwd: ROOT, encoding: "utf8" });
+  process.stdout.write(r.stdout || "");
+  if (r.status !== 0) { process.stderr.write(r.stderr || ""); console.error("✗ اختبارات أمان الطلبات فشلت — البناء متوقف"); process.exit(1); }
+} else {
+  console.log("… اختبارات أمان الطلبات متخطاة (SAHAB_SB_URL/KEY مش متظبطين)");
+}
+
 const fails = [];
 for (const page of PAGES) {
   const { targetId } = await (await connect(ver.webSocketDebuggerUrl)).send("Target.createTarget", { url: "about:blank" });
