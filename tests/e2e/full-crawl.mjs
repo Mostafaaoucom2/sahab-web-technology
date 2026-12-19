@@ -21,7 +21,7 @@ while (queue.length && pages < 90) {
     const h1 = document.querySelectorAll("h1").length;
     const imgs = [...document.querySelectorAll("img")].filter(i => !i.hasAttribute("alt"));
     const inputs = [...document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=submit]),select,textarea")]
-      .filter(i => !(i.labels?.length || i.getAttribute("aria-label") || i.getAttribute("aria-labelledby") || i.placeholder || i.getAttribute("aria-hidden") === "true" || i.tabIndex < 0));
+      .filter(i => !(i.labels?.length || i.getAttribute("aria-label") || i.getAttribute("aria-labelledby") || i.placeholder || i.closest("[aria-hidden=\"true\"]") || i.tabIndex < 0));
     const btns = [...document.querySelectorAll("button")].filter(x => !(x.innerText || "").trim() && !x.getAttribute("aria-label"));
     const html = document.documentElement.outerHTML;
     const wa = new Set([...html.matchAll(/wa\.me\/(\d{10,15})/g)].map(m => m[1]));
