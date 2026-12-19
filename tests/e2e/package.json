@@ -1,0 +1,7 @@
+{
+  "name": "sahab-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "playwright test", "test:preview": "SAHAB_URL=https://review-phase-1.sahab-web-technology.pages.dev playwright test" },
+  "devDependencies": { "@playwright/test": "1.49.0" }
+}
