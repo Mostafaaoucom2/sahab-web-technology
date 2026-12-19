@@ -1553,3 +1553,11 @@ html:not(.js) .reveal{opacity:1;transform:none}
 .v2hero__fx .b1{animation:sahabCloudA 28s ease-in-out infinite}
 .v2hero__fx .b2{animation:sahabCloudB 36s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.v2hero__fx i{animation:none!important;transform:none!important}}
+
+/* ===== idea 3: pointer-only 3D tilt on service cards ===== */
+@media (hover:hover) and (pointer:fine){
+  .card{--tx:0deg;--ty:0deg}
+  .card.tilt{transform:perspective(900px) rotateX(var(--tx)) rotateY(var(--ty))}
+  .card.tilt:hover{transform:perspective(900px) translateY(-4px) rotateX(var(--tx)) rotateY(var(--ty))}
+}
+@media (prefers-reduced-motion:reduce){.card.tilt,.card.tilt:hover{transform:none!important}}
