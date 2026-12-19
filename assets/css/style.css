@@ -1546,3 +1546,10 @@ html:not(.js) .reveal{opacity:1;transform:none}
 
 /* fallback: المحتوى مايفضلش مخفي لو JS وقع أو الـobserver ماشتغلش */
 @media (scripting: none){.reveal,.js .reveal,.js .reveal>*{opacity:1!important;translate:none!important;transform:none!important}}
+
+/* ===== idea 1: hero cloud drift, CSS only, no JS, no extra requests ===== */
+@keyframes sahabCloudA{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-3vw,2vw,0) scale(1.06)}100%{transform:translate3d(0,0,0) scale(1)}}
+@keyframes sahabCloudB{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(2.5vw,-2vw,0) scale(1.08)}100%{transform:translate3d(0,0,0) scale(1)}}
+.v2hero__fx .b1{animation:sahabCloudA 28s ease-in-out infinite}
+.v2hero__fx .b2{animation:sahabCloudB 36s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.v2hero__fx i{animation:none!important;transform:none!important}}
