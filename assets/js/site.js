@@ -396,7 +396,7 @@
       '<div class="doc__title">' + L.docTitle + '</div>' +
       '<p class="doc__meta">' + T("docDate", { date: today, ref: "SAHAB-" + Date.now().toString().slice(-6) }) + '</p>' +
       '<h2>' + L.docParties + '</h2>' +
-      '<p><b>' + L.docProvider + '</b> ' + L.docProviderVal + ' <bdi dir="ltr">@Desha_3093939</bdi>.</p>' +
+      '<p><b>' + L.docProvider + '</b> ' + L.docProviderVal + ' <bdi dir="ltr">+20 110 132 9027</bdi>.</p>' +
       '<p><b>' + L.docClient + '</b> ' + (nm ? nm : "____________________") + '</p>' +
       '<p><b>' + L.docClientId + '</b> ____________________ ' + L.docWriteOnSign + '</p>' +
       '<p><b>' + L.docClientAddr + '</b> ____________________ ' + L.docWriteOnSign + '</p>' +

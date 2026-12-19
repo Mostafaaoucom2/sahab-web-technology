@@ -324,7 +324,7 @@ ${band2(c, `<h1 class="huge lines"><span class="ln"><span style="--i:0">${ar ? "
     <tr><td id="p-deadline"></td><td id="p-when"></td><td><span class="stamp" id="p-status"></span></td></tr>
   </table>
   <div class="foot">
-    <span>${ar ? "سحاب ويب تكنولوجي — واتساب @Desha_3093939" : "Sahab Web Technology — WhatsApp @Desha_3093939"}</span>
+    <span>${ar ? "سحاب ويب تكنولوجي — واتساب +20 110 132 9027" : "Sahab Web Technology — WhatsApp +20 110 132 9027"}</span>
     <span>${ar ? "رقم الطلب" : "Order"} <span id="p-foot-num"></span></span>
   </div>
 </div>
