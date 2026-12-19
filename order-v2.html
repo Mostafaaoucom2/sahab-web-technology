@@ -87,6 +87,11 @@
       <div class="field"><label for="f-svc">الخدمة</label><select id="f-svc"></select></div>
       <div class="field"><label for="f-need">إيه اللي محتاجه بالظبط؟</label><textarea id="f-need" placeholder="اكتب فكرتك في سطرين…"></textarea></div>
       <div id="addonWrap" class="hide" style="margin-top:12px"><label style="font-size:12.5px;color:#A6B6CB">خدمات إضافية (اختياري)</label><div id="addonBox"></div></div>
+      <div id="urgWrap" class="hide" style="margin-top:12px">
+        <label class="addon" style="border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;background:rgba(255,255,255,.03)">
+          <input type="checkbox" id="urgent"><span>تسليم مستعجل: التسليم في 3 أيام بدل 5 — بزيادة 30% على الإجمالي</span>
+        </label>
+      </div>
       <div class="err" id="err1"></div>
       <button class="btn btn--coral btn--full" id="toStep2" type="button">راجع الورقة</button>
     </div>
@@ -102,6 +107,8 @@
       <div class="row"><span>الخدمة</span><b id="r-svc">—</b></div>
       <div class="row"><span>الطلب</span><b id="r-need" style="font-weight:600;text-align:left;max-width:60%">—</b></div>
       <div class="row"><span>الإضافات</span><b id="r-add" style="font-weight:600;text-align:left;max-width:60%">—</b></div>
+      <div class="row"><span>التسليم</span><b id="r-due">—</b></div>
+      <div class="row" id="r-urgRow" style="display:none"><span>زيادة التسليم المستعجل 30%</span><b id="r-urg">—</b></div>
       <div class="row row--total"><span>الإجمالي</span><b id="r-total">—</b></div>
     </div>
     <div class="card">
@@ -148,6 +155,7 @@
     <tr><th>خدمات إضافية</th><td id="sh-add">—</td></tr>
     <tr><th>الإجمالي</th><td id="sh-total"></td></tr>
     <tr><th>وقت التسليم</th><td id="sh-due">—</td></tr>
+    <tr id="sh-urgRow" style="display:none"><th>تسليم مستعجل</th><td id="sh-urg">—</td></tr>
   </table>
   <div class="s-terms">
     <b>شروط الخدمة</b>
@@ -169,6 +177,7 @@
 <script>window.SAHAB_SUPABASE={"url":"https://toqxoobcldvwksmjotus.supabase.co","key":"sb_publishable_GE58Hh7bO_fU0qb2gfAHrw__u0EPD5e"};</script>
 <script src="assets/js/catalog.js"></script>
 <script src="assets/js/v2-config.js"></script>
+<script src="assets/js/v2-pricing.js"></script>
 <script src="assets/js/vendor/supabase.js"></script>
 <script src="assets/js/vendor/html2canvas.min.js"></script>
 <script src="assets/js/vendor/jspdf.umd.min.js"></script>
@@ -186,32 +195,70 @@
 
   // services
   var sel=$('f-svc');
+  var PR=window.SAHAB_PRICING, PKG=window.SAHAB_PACKAGES||{};
+  function isPkg(s){return !!(PKG[s]&&PR)}
+  var og=document.createElement('optgroup'); og.label='باقات سحاب';
+  ['pkg-starter','pkg-growth','pkg-pro'].forEach(function(k){
+    if(!PKG[k]) return;
+    var o=document.createElement('option'); o.value=k;
+    o.textContent=PKG[k].name+' — '+money(PKG[k].price)+' جنيه ('+PKG[k].tag+')';
+    og.appendChild(o);
+  });
+  sel.appendChild(og);
   Object.keys(CAT).forEach(function(k){
     var o=document.createElement('option'); o.value=k;
     o.textContent=CAT[k].name+(CAT[k].price?(' — من '+money(CAT[k].price)+' جنيه'):'');
     sel.appendChild(o);
   });
-  sel.value='online-store' in CAT ? 'online-store' : sel.options[0].value;
-
-  function addons(){return AD[sel.value]||[]}
+  function addons(){ if(isPkg(sel.value)) return window.SAHAB_PKG_ADDONS||[]; return AD[sel.value]||[] }
   function picked(){return [].slice.call(document.querySelectorAll('#addonBox input:checked')).map(function(i){
-    var a=addons()[+i.getAttribute('data-i')]; return {ar:a.ar,price:a.price};})}
-  function unit(){return CAT[sel.value]&&CAT[sel.value].price||0}
-  function total(){return picked().reduce(function(s,a){return s+Number(a.price||0)},0)+Number(unit())}
+    var a=addons()[+i.getAttribute('data-i')]; return {id:a.id||a.ar,ar:a.ar,price:a.price};})}
+  function unit(){ if(isPkg(sel.value)) return PKG[sel.value].price; return CAT[sel.value]&&CAT[sel.value].price||0 }
+  function urgentOn(){ var u=$('urgent'); return !!(u&&u.checked&&isPkg(sel.value)) }
+  function fee(){ return urgentOn()? Math.round((unit()+picked().reduce(function(s,a){return s+Number(a.price||0)},0))*PR.urgent.pct) : 0 }
+  function total(){return picked().reduce(function(s,a){return s+Number(a.price||0)},0)+Number(unit())+fee()}
+  function deliveryText(){
+    if(isPkg(sel.value)) return urgentOn()? ('تسليم مستعجل — '+PR.urgent.urgentDays+' أيام عمل') : ('تسليم عادي — '+PR.urgent.normalDays+' أيام عمل');
+    return (CAT[sel.value]&&CAT[sel.value].delivery)||'';
+  }
+  function extraAddons(){
+    var p=picked();
+    if(fee()) p=p.concat([{id:'urgent',ar:'تسليم مستعجل ('+PR.urgent.urgentDays+' أيام بدل '+PR.urgent.normalDays+')',price:fee()}]);
+    return p;
+  }
 
   function updateTotals(){var t=$('r-total'); if(t&&!$('step2').classList.contains('hide')) t.textContent=money(total())+' جنيه';}
   function paintAddons(){
     var box=$('addonBox'); box.innerHTML='';
     var list=addons();
     $('addonWrap').classList.toggle('hide',!list.length);
+    $('urgWrap').classList.toggle('hide',!isPkg(sel.value));
+    if(!isPkg(sel.value)) $('urgent').checked=false;
     list.forEach(function(a,i){
       var l=document.createElement('label'); l.className='addon';
-      l.innerHTML='<input type="checkbox" data-i="'+i+'"><span>'+esc(a.ar)+'</span><b>+'+money(a.price)+'</b>';
+      l.innerHTML='<input type="checkbox" data-i="'+i+'" data-id="'+esc(a.id||a.ar)+'"><span>'+esc(a.ar)+'</span><b><bdi dir="ltr">+'+money(a.price)+'</bdi></b>';
       box.appendChild(l);
     });
     box.querySelectorAll('input').forEach(function(i){i.addEventListener('change',updateTotals)});
   }
-  sel.addEventListener('change',paintAddons); paintAddons();
+  sel.addEventListener('change',paintAddons);
+  $('urgent').addEventListener('change',updateTotals);
+
+  // prefill من الحاسبة: ?pkg=pkg-growth&addons=id1,id2&urgent=1
+  (function prefill(){
+    var q=new URLSearchParams(location.search), want=q.get('pkg');
+    if(want&&PKG[want]) sel.value=want;
+    else sel.value='online-store' in CAT ? 'online-store' : sel.options[0].value;
+    paintAddons();
+    var ids=(q.get('addons')||'').split(',').filter(Boolean);
+    if(ids.length){
+      [].forEach.call(document.querySelectorAll('#addonBox input'),function(i){
+        if(ids.indexOf(i.getAttribute('data-id'))>=0) i.checked=true;
+      });
+    }
+    if(q.get('urgent')==='1'&&isPkg(sel.value)) $('urgent').checked=true;
+    updateTotals();
+  })();
 
   // signature canvas
   var cv=$('sig'), ctx=cv.getContext('2d'), drawing=false, hasInk=false, snap=null;
@@ -263,10 +310,13 @@
     $('r-name').textContent=$('f-name').value.trim();
     $('r-phone').textContent=$('f-phone').value.trim();
     $('r-mail').textContent=$('f-mail').value.trim()||'—';
-    $('r-svc').textContent=CAT[sel.value]?CAT[sel.value].name:sel.value;
+    $('r-svc').textContent=(typeof PKG!=='undefined'&&PKG[sel.value])?PKG[sel.value].name:(CAT[sel.value]?CAT[sel.value].name:sel.value);
     $('r-need').textContent=$('f-need').value.trim();
     var p=picked();
-    $('r-add').textContent=p.length?p.map(function(a){return a.ar+' (+'+money(a.price)+')'}).join('، '):'—';
+    $('r-add').innerHTML=p.length?p.map(function(a){return esc(a.ar)+' (<bdi dir="ltr">+'+money(a.price)+'</bdi>)'}).join('، '):'—';
+    $('r-due').textContent=deliveryText()||'—';
+    $('r-urgRow').style.display=fee()?'flex':'none';
+    $('r-urg').innerHTML='<bdi dir="ltr">+'+money(fee())+'</bdi> جنيه';
     $('r-total').textContent=money(total())+' جنيه';
     $('step1').classList.add('hide'); $('step2').classList.remove('hide');
     $('s1').classList.add('on'); $('s2').classList.add('on');
@@ -291,8 +341,9 @@
     var p=picked();
     $('sh-add').textContent=p.length?p.map(function(a){return a.ar+' — '+money(a.price)}).join(' · '):'—';
     $('sh-total').textContent=money(total())+' جنيه';
-    var due=CAT[sel.value]&&CAT[sel.value].delivery||'';
-    $('sh-due').textContent=due||'—';
+    $('sh-due').textContent=deliveryText()||'—';
+    $('sh-urgRow').style.display=fee()?'table-row':'none';
+    $('sh-urg').innerHTML=fee()?('<bdi dir="ltr">+'+money(fee())+'</bdi> جنيه — زيادة 30% على '+money(unit()+picked().reduce(function(s,a){return s+Number(a.price||0)},0))+' جنيه'):'—';
     $('sh-sigdate').textContent=stamp(now);
     if(sigData) $('sh-sig').src=sigData;
   }
@@ -314,16 +365,16 @@
     if(!hasInk) return fail('err2','امضي في الخانة الأول.');
     if(!$('agree').checked) return fail('err2','لازم توافق على الشروط.');
     sending=true; this.disabled=true; this.textContent='بنحفظ طلبك…';
-    var p=picked();
+    var p=extraAddons();
     var r=await sb.rpc('api_order_create',{
       p_service_slug:sel.value,
-      p_service_name:CAT[sel.value]?CAT[sel.value].name:sel.value,
+      p_service_name:(typeof PKG!=='undefined'&&PKG[sel.value])?PKG[sel.value].name:(CAT[sel.value]?CAT[sel.value].name:sel.value),
       p_details:$('f-need').value.trim(),
       p_phone:$('f-phone').value.trim(),
       p_name:$('f-name').value.trim(),
       p_email:$('f-mail').value.trim(),
       p_total:total(),
-      p_deadline:(CAT[sel.value]&&CAT[sel.value].delivery)||'',
+      p_deadline:deliveryText()||'',
       p_addons:p
     });
     if(r.error||!r.data||!r.data.token){

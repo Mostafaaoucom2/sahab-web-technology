@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اطلب في دقيقة — سحاب</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="assets/fonts/almarai.css">
+<link rel="stylesheet" href="assets/fonts/tajawal.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  body{background:var(--bg);color:var(--text);font-family:Tajawal,system-ui,sans-serif}
+  .v2{max-width:600px;margin:0 auto;padding:18px 16px 160px}
+  .v2__badge{display:inline-flex;gap:6px;font-size:12px;font-weight:700;color:var(--coral);border:1px dashed var(--coral);border-radius:999px;padding:4px 10px;margin-bottom:14px}
+  h1{font-size:1.35rem;margin:0 0 4px;color:var(--white)}
+  p.lead{font-size:13.5px;color:#A6B6CB;margin:0 0 16px;line-height:1.7}
+  .card{background:var(--rg-255-255-255-a40);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:14px}
+  .card h2{font-size:15px;margin:0 0 12px;color:var(--white)}
+  .pkg{display:block;border:1.5px solid var(--line);border-radius:16px;padding:11px 13px;margin-bottom:9px;cursor:pointer;background:rgba(255,255,255,.03)}
+  .pkg.on{border-color:var(--coral);background:rgba(238,106,76,.10)}
+  .pkg__top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .pkg__name{font-weight:800;font-size:14.5px;color:#fff}
+  .pkg__tag{font-size:11.5px;color:#A6B6CB}
+  .pkg__price{margin-inline-start:auto;font-weight:800;color:var(--green-light);font-size:14.5px;white-space:nowrap}
+  .field{margin-top:10px}
+  .field label{display:block;font-size:12.5px;color:#A6B6CB;margin-bottom:6px}
+  .field input,.field textarea{width:100%;background:var(--rg-255-255-255-a40);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:#fff;font:inherit;font-size:14px}
+  .addon{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#EAF0F8;padding:7px 0;border-bottom:1px dashed var(--line-2)}
+  .addon:last-child{border-bottom:0}
+  .addon input{width:18px;height:18px;accent-color:var(--coral);flex:none}
+  .addon b{margin-inline-start:auto;color:#fff;white-space:nowrap}
+  .urg{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.03);cursor:pointer;margin-top:10px}
+  .urg.on{border-color:var(--coral);background:rgba(238,106,76,.10)}
+  .urg input{width:20px;height:20px;accent-color:var(--coral);flex:none}
+  .urg__t{font-size:14px;font-weight:700;color:#fff}
+  .urg__s{font-size:12px;color:#A6B6CB;margin-top:2px;line-height:1.6}
+  details.more{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px;background:rgba(255,255,255,.03)}
+  details.more summary{font-size:13.5px;color:#DCE5F0;cursor:pointer}
+  .sigwrap{position:relative;border:1.5px dashed rgba(255,255,255,.2);border-radius:16px;background:var(--rg-255-255-255-a30);overflow:hidden}
+  .sigwrap canvas{display:block;width:100%;height:160px;touch-action:none}
+  .sigwrap .hint{position:absolute;inset:0;display:grid;place-items:center;color:#A6B6CB;font-size:13px;pointer-events:none;transition:.15s}
+  .sigwrap.is-signed .hint{opacity:0}
+  .sigbar{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  .sigbar button{background:none;border:1px solid rgba(255,255,255,.18);color:#C7D3E3;border-radius:10px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.7;margin:12px 0 0;color:#EAF0F8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:11px 13px}
+  .consent input{margin-top:4px;width:18px;height:18px;accent-color:var(--coral);flex:none}
+  .sum .row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:6px 0;border-bottom:1px dashed var(--line-2)}
+  .sum .row:last-child{border-bottom:0}
+  .sum .row span{color:#A6B6CB}.sum .row b{color:#fff}
+  .sum .row--total b{color:var(--green-light);font-size:16px}
+  .sum .row--fee b{color:var(--coral-soft)}
+  .bar{position:fixed;inset-inline:0;bottom:0;background:rgba(11,24,41,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px 14px;z-index:5}
+  .bar__in{max-width:600px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .bar__t{font-size:12px;color:#A6B6CB}
+  .bar__p{font-size:19px;font-weight:800;color:#fff}
+  .bar__p small{font-size:12px;font-weight:600;color:#A6B6CB}
+  .bar .btn{flex:none;padding-inline:18px}
+  .err{display:none;background:rgba(238,106,76,.18);border:1px solid rgba(238,106,76,.45);color:var(--coral-soft);border-radius:14px;padding:11px 13px;font-size:13px;margin-top:12px}
+  .err.on{display:block}
+  .done{display:none;text-align:center;padding:10px 4px}
+  .done.on{display:block}
+  .done .ic{width:56px;height:56px;border-radius:50%;background:rgba(47,163,107,.18);border:1px solid rgba(47,163,107,.45);color:var(--green-light);display:grid;place-items:center;margin:0 auto 14px;font-size:26px}
+  .done h2{font-size:1.1rem;margin:0 0 8px;color:#fff}
+  .done p{font-size:13.5px;color:#B7C5D8;line-height:1.8;margin:0 0 12px}
+  .pay{text-align:right;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0;background:rgba(255,255,255,.04)}
+  .pay .row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0;border-bottom:1px dashed var(--line-2)}
+  .pay .row:last-child{border-bottom:0}
+  .pay .row span{color:#A6B6CB}.pay .row b{color:#fff;direction:ltr}
+  .note{font-size:12px;color:#A6B6CB;line-height:1.7;margin-top:8px}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="v2">
+  <span class="v2__badge">نسخة تجريبية — بيانات وهمية، مفيش دفع حقيقي</span>
+  <h1 id="ttl">اطلب في دقيقة</h1>
+  <p class="lead" id="sub">اختار الباقة، امضي بإصبعك، وخلاص. صفحة واحدة ومن غير خطوات زيادة.</p>
+
+  <div id="form">
+    <div class="card">
+      <h2>الباقة</h2>
+      <div id="pkgBox"></div>
+      <label class="urg" id="urgWrap"><input type="checkbox" id="urgent">
+        <span><span class="urg__t">تسليم مستعجل</span><span class="urg__s">التسليم في 3 أيام عمل بدل 5 — بزيادة 30% على الإجمالي</span></span>
+      </label>
+      <details class="more"><summary>عايز إضافات؟ (اختياري)</summary><div id="addBox" style="margin-top:8px"></div></details>
+    </div>
+
+    <div class="card">
+      <h2>بياناتك</h2>
+      <div class="field"><label for="f-name">الاسم</label><input id="f-name" autocomplete="name" placeholder="اسمك الكامل"></div>
+      <div class="field"><label for="f-phone">الموبايل</label><input id="f-phone" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label for="f-mail">الإيميل (اختياري)</label><input id="f-mail" dir="ltr" inputmode="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="f-need">سطر عن شغلك (اختياري)</label><input id="f-need" placeholder="مثال: متجر ملابس، عايز أبدأ أبيع"></div>
+    </div>
+
+    <div class="card">
+      <h2>التوقيع</h2>
+      <div class="sigwrap" id="sigWrap"><canvas id="sig"></canvas><span class="hint">امضي هنا بإصبعك</span></div>
+      <div class="sigbar"><button type="button" id="clearSig">امسح التوقيع</button></div>
+      <label class="consent"><input type="checkbox" id="agree"><span>قريت وموافق على <a href="order-v2.html" style="color:var(--coral-soft);font-weight:700">شروط الخدمة</a>: السعر نهائي للباقة والإضافات المكتوبة، الدفع تحويل والشغل بيبدأ بعد تأكيد المبلغ، والتسليم حسب المكتوب فوق.</span></label>
+      <div class="err" id="err"></div>
+    </div>
+
+    <div class="card sum">
+      <h2>الحساب</h2>
+      <div class="row"><span>الباقة</span><b id="s-base">—</b></div>
+      <div class="row"><span>الإضافات</span><b id="s-add">—</b></div>
+      <div class="row row--fee" id="s-feeRow" style="display:none"><span>زيادة الاستعجال (30%)</span><b id="s-fee">—</b></div>
+      <div class="row row--total"><span>الإجمالي</span><b id="s-total">—</b></div>
+      <p class="note" id="s-due">التسليم: 5 أيام عمل.</p>
+    </div>
+  </div>
+
+  <div class="card done" id="done">
+    <div class="ic">✓</div>
+    <h2>تم — طلبك اتسجل</h2>
+    <p>رقم طلبك <b id="doneNo">—</b>. حوّل المبلغ على أي رقم من دول، وارفع الإيصال من صفحة الطلب.</p>
+    <div class="pay">
+      <div class="row"><span>إنستاباي</span><b id="p-insta">—</b></div>
+      <div class="row"><span>فودافون كاش</span><b id="p-voda">—</b></div>
+      <div class="row"><span>اسم المستلم</span><b id="p-holder" style="direction:rtl">—</b></div>
+      <div class="row"><span>المبلغ</span><b id="p-total">—</b></div>
+    </div>
+    <p class="note" id="p-note">أرقام وهمية للمعاينة — النسخة النهائية بأرقام سحاب الحقيقية.</p>
+    <a class="btn btn--coral" id="doneLink" href="#" style="display:block;text-align:center;text-decoration:none">افتح صفحة الطلب وارفع الإيصال</a>
+  </div>
+</div>
+
+<div class="bar" id="bar"><div class="bar__in">
+  <div><div class="bar__t">الإجمالي <span id="b-urg" style="color:var(--coral-soft)"></span></div><div class="bar__p" id="b-total">6,500 <small>جنيه</small></div></div>
+  <button class="btn btn--coral" id="submit" type="button">أكّد الطلب</button>
+</div></div>
+
+<script>window.SAHAB_SUPABASE={"url":"https://toqxoobcldvwksmjotus.supabase.co","key":"sb_publishable_GE58Hh7bO_fU0qb2gfAHrw__u0EPD5e"};</script>
+<script src="assets/js/v2-config.js"></script>
+<script src="assets/js/v2-pricing.js"></script>
+<script src="assets/js/vendor/supabase.js"></script>
+<script src="assets/js/vendor/html2canvas.min.js"></script>
+<script src="assets/js/vendor/jspdf.umd.min.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var PR=window.SAHAB_PRICING, PKG=window.SAHAB_PACKAGES, ADD=window.SAHAB_PKG_ADDONS, money=PR.money, esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var cfg=window.SAHAB_SUPABASE||{};
+  var sb=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:false,detectSessionInUrl:false}});
+  var cur='pkg-growth', picked={}, urgent=false, hasInk=false, sigData=null, sending=false, order=null;
+
+  var pb=$('pkgBox');
+  ['pkg-starter','pkg-growth','pkg-pro'].forEach(function(k){
+    var p=PKG[k], l=document.createElement('label'); l.className='pkg'; l.setAttribute('data-k',k);
+    l.innerHTML='<div class="pkg__top"><span class="pkg__name">'+esc(p.name)+'</span><span class="pkg__tag">'+esc(p.tag)+'</span><span class="pkg__price">'+money(p.price)+' جنيه</span></div>';
+    l.addEventListener('click',function(){cur=k;paint()});
+    pb.appendChild(l);
+  });
+  var ab=$('addBox');
+  ADD.forEach(function(a,i){
+    var l=document.createElement('label'); l.className='addon';
+    l.innerHTML='<input type="checkbox" data-i="'+i+'"><span>'+esc(a.ar)+'</span><b><bdi dir="ltr">+'+money(a.price)+'</bdi></b>';
+    l.querySelector('input').addEventListener('change',function(e){picked[a.id]=e.target.checked;paint()});
+    ab.appendChild(l);
+  });
+  $('urgent').addEventListener('change',function(e){urgent=e.target.checked;paint()});
+
+  function list(){return ADD.filter(function(a){return picked[a.id]})}
+  function q(){return PR.quote({base:PKG[cur].price,addons:list(),urgent:urgent})}
+
+  function paint(){
+    [].forEach.call(pb.children,function(l){l.classList.toggle('on',l.getAttribute('data-k')===cur)});
+    $('urgWrap').classList.toggle('on',urgent);
+    var x=q();
+    $('s-base').textContent=money(x.base)+' جنيه — '+PKG[cur].name;
+    $('s-add').textContent=x.addons?money(x.addons)+' جنيه':'—';
+    $('s-feeRow').style.display=urgent?'flex':'none';
+    $('s-fee').innerHTML='<bdi dir="ltr">+'+money(x.urgentFee)+'</bdi> جنيه';
+    $('s-total').textContent=money(x.total)+' جنيه';
+    $('s-due').textContent='التسليم: '+x.days+' أيام عمل'+(urgent?' (مستعجل)':' (عادي)');
+    $('b-total').innerHTML=money(x.total)+' <small>جنيه</small>';
+    $('b-urg').textContent=urgent?'(مستعجل +30%)':'';
+  }
+
+  // signature
+  var cv=$('sig'), ctx=cv.getContext('2d'), drawing=false;
+  function size(){var r=cv.getBoundingClientRect(); if(!r.width)return; var dpr=window.devicePixelRatio||1;
+    cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.lineWidth=2.2; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#EAF0F8';
+    hasInk=false; sigData=null; $('sigWrap').classList.remove('is-signed');}
+  function pos(e){var r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+  cv.addEventListener('pointerdown',function(e){drawing=true;var p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);try{cv.setPointerCapture(e.pointerId)}catch(err){}});
+  cv.addEventListener('pointermove',function(e){if(!drawing)return;var p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();hasInk=true;$('sigWrap').classList.add('is-signed')});
+  cv.addEventListener('pointerup',function(){drawing=false;exportSig()});
+  cv.addEventListener('pointercancel',function(){drawing=false});
+  $('clearSig').addEventListener('click',size);
+  function exportSig(){
+    if(!hasInk) return;
+    var w=cv.width,h=cv.height,out=document.createElement('canvas');out.width=w;out.height=h;
+    var o=out.getContext('2d');o.fillStyle='#fff';o.fillRect(0,0,w,h);
+    var src=ctx.getImageData(0,0,w,h).data,dst=o.getImageData(0,0,w,h);
+    for(var i=0;i<src.length;i+=4){if(src[i+3]>20){dst.data[i]=20;dst.data[i+1]=32;dst.data[i+2]=47;dst.data[i+3]=255}}
+    o.putImageData(dst,0,0); sigData=out.toDataURL('image/png');
+  }
+  setTimeout(size,80);
+  window.addEventListener('resize',function(){ if(!hasInk) size(); });
+
+  function fail(m){var e=$('err');e.textContent=m;e.classList.add('on')}
+  function orderNo(id){return 'SAH-'+String(id||'').slice(0,6).toUpperCase()}
+
+  $('submit').addEventListener('click',async function(){
+    $('err').classList.remove('on');
+    if(sending) return;
+    if(!$('f-name').value.trim()) return fail('اكتب اسمك.');
+    var ph=$('f-phone').value.replace(/\s/g,'');
+    if(!/^0?1[0-9]{9}$/.test(ph)) return fail('رقم الموبايل مش مظبوط.');
+    if($('f-mail').value && !/^\S+@\S+\.\S+$/.test($('f-mail').value)) return fail('الإيميل مش مظبوط.');
+    if(!hasInk) return fail('امضي في الخانة الأول.');
+    if(!$('agree').checked) return fail('لازم توافق على الشروط.');
+    sending=true; this.disabled=true; this.textContent='بنحفظ…';
+    var x=q(), note=$('f-need').value.trim();
+    var details=(note?note+' — ':'')+PKG[cur].name+' ('+PKG[cur].tag+')، '+x.deadline+
+      (list().length?('، إضافات: '+list().map(function(a){return a.ar}).join(' + ')):'');
+    var addons=list().map(function(a){return {id:a.id,ar:a.ar,price:a.price}});
+    if(x.urgentFee) addons.push({id:'urgent',ar:'تسليم مستعجل (3 أيام بدل 5)',price:x.urgentFee});
+    var r=await sb.rpc('api_order_create',{
+      p_service_slug:cur, p_service_name:PKG[cur].name, p_details:details,
+      p_phone:$('f-phone').value.trim(), p_name:$('f-name').value.trim(),
+      p_email:$('f-mail').value.trim(), p_total:x.total, p_deadline:x.deadline, p_addons:addons
+    });
+    if(r.error||!r.data||!r.data.token){
+      sending=false; this.disabled=false; this.textContent='أكّد الطلب';
+      return fail('مش قادرين نحفظ الطلب دلوقتي. جرّب تاني.');
+    }
+    order=r.data;
+    // ورقة PDF بالتوقيع (best effort)
+    try{
+      if(sigData){
+        var blob=await (async function(){
+          var jsPDF=(window.jspdf||{}).jsPDF; if(!jsPDF) return null;
+          var wrap=document.createElement('div');
+          wrap.style.cssText='width:794px;background:#fff;color:#14202f;padding:40px;font-family:Tajawal,sans-serif;direction:rtl';
+          wrap.innerHTML='<div style="display:flex;justify-content:space-between;border-bottom:2px solid #14202f;padding-bottom:10px;margin-bottom:14px"><div style="font-weight:800;font-size:18px">سحاب ويب تكنولوجي<small style="display:block;font-weight:600;font-size:10px;color:#5a6a80">SAHAB WEB TECHNOLOGY</small></div><div style="text-align:left;font-size:11.5px;color:#42506a">ملف طلب<br><b>'+orderNo(order.id)+'</b></div></div>'+
+            '<table style="width:100%;border-collapse:collapse;font-size:13px">'+
+            '<tr><th style="text-align:right;padding:7px;color:#5a6a80;width:30%">الاسم</th><td style="padding:7px">'+esc($('f-name').value.trim())+'</td></tr>'+
+            '<tr><th style="text-align:right;padding:7px;color:#5a6a80">الموبايل</th><td style="padding:7px">'+esc($('f-phone').value.trim())+'</td></tr>'+
+            '<tr><th style="text-align:right;padding:7px;color:#5a6a80">الباقة</th><td style="padding:7px">'+esc(PKG[cur].name)+'</td></tr>'+
+            '<tr><th style="text-align:right;padding:7px;color:#5a6a80">الإضافات</th><td style="padding:7px">'+esc(addons.map(function(a){return a.ar+' — '+money(a.price)}).join(' · ')||'—')+'</td></tr>'+
+            '<tr><th style="text-align:right;padding:7px;color:#5a6a80">التسليم</th><td style="padding:7px">'+esc(x.deadline)+'</td></tr>'+
+            '<tr><th style="text-align:right;padding:7px;color:#5a6a80">الإجمالي</th><td style="padding:7px"><b>'+money(x.total)+' جنيه</b></td></tr></table>'+
+            '<div style="margin-top:14px;font-size:11px;color:#42506a;border-top:1px solid #dfe5ee;padding-top:10px"><b>شروط الخدمة</b><ol style="margin:6px 0 0;padding-inline-start:16px;line-height:1.7"><li>السعر المكتوب نهائي للباقة والإضافات المذكورة.</li><li>الدفع تحويل إنستاباي أو فودافون كاش، والشغل بيبدأ بعد تأكيد المبلغ.</li><li>مدة التسليم المكتوبة فوق هي المتفق عليها.</li><li>أي شغل زيادة بيتسعّر لوحده ويتفق عليه قبل التنفيذ.</li><li>التوقيع معناه موافقة على الشغل والسعر.</li></ol></div>'+
+            '<div style="margin-top:18px;text-align:center"><img src="'+sigData+'" style="height:70px;border-bottom:1px solid #14202f"><div style="font-size:11px;color:#42506a;margin-top:4px">توقيع العميل</div></div>';
+          document.body.appendChild(wrap);
+          var canvas=await window.html2canvas(wrap,{scale:2,backgroundColor:'#ffffff',logging:false});
+          wrap.remove();
+          var img=canvas.toDataURL('image/jpeg',0.92);
+          var pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+          pdf.addImage(img,'JPEG',0,0,210,Math.min(canvas.height*(210/canvas.width),297));
+          return pdf.output('blob');
+        })();
+        if(blob){
+          var path=order.token+'/order-'+Date.now()+'.pdf';
+          var up=await sb.storage.from('signed').upload(path,blob,{contentType:'application/pdf'});
+          if(!up.error){ await sb.rpc('api_order_pdf',{p_token:order.token,p_pdf:path,p_sig:null}); }
+        }
+      }
+    }catch(e){ window.__pdfErr=String(e&&e.message||e); }
+    $('form').classList.add('hide'); $('bar').classList.add('hide');
+    $('done').classList.add('on');
+    $('ttl').textContent='تم'; $('sub').textContent='';
+    $('doneNo').textContent=orderNo(order.id);
+    var pay=window.SAHAB_PAY||{};
+    $('p-insta').textContent=pay.instapay||'—'; $('p-voda').textContent=pay.vodafone||'—';
+    $('p-holder').textContent=pay.holder||'—'; $('p-total').textContent=money(x.total)+' جنيه';
+    $('p-note').textContent=pay.demo?'أرقام وهمية للمعاينة — النسخة النهائية بأرقام سحاب الحقيقية.':'';
+    $('doneLink').href='status-v2.html?t='+order.token;
+    window.scrollTo(0,0);
+  });
+
+  paint();
+})();
+</script>
+</body>
+</html>

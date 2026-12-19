@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>احسب سعرك — سحاب</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="assets/fonts/almarai.css">
+<link rel="stylesheet" href="assets/fonts/tajawal.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  body{background:var(--bg);color:var(--text);font-family:Tajawal,system-ui,sans-serif}
+  .v2{max-width:600px;margin:0 auto;padding:18px 16px 160px}
+  .v2__badge{display:inline-flex;gap:6px;font-size:12px;font-weight:700;color:var(--coral);border:1px dashed var(--coral);border-radius:999px;padding:4px 10px;margin-bottom:14px}
+  h1{font-size:1.35rem;margin:0 0 4px;color:var(--white)}
+  p.lead{font-size:13.5px;color:#A6B6CB;margin:0 0 18px;line-height:1.7}
+  .card{background:var(--rg-255-255-255-a40);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:14px}
+  .card h2{font-size:15px;margin:0 0 4px;color:var(--white)}
+  .card .sub{font-size:12.5px;color:#A6B6CB;margin:0 0 14px;line-height:1.7}
+  .field{margin-top:10px}
+  .field label{display:block;font-size:12.5px;color:#A6B6CB;margin-bottom:6px}
+  .field select{width:100%;background:var(--rg-255-255-255-a40);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:#fff;font:inherit;font-size:14px}
+  .pkg{display:block;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;cursor:pointer;background:rgba(255,255,255,.03)}
+  .pkg.on{border-color:var(--coral);background:rgba(238,106,76,.10)}
+  .pkg__top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .pkg__name{font-weight:800;font-size:15px;color:#fff}
+  .pkg__tag{font-size:11.5px;color:#A6B6CB}
+  .pkg__price{margin-inline-start:auto;font-weight:800;color:var(--green-light);font-size:15px;white-space:nowrap}
+  .pkg__desc{font-size:12.5px;color:#B7C5D8;line-height:1.7;margin:6px 0 0}
+  .addon{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#EAF0F8;padding:8px 0;border-bottom:1px dashed var(--line-2)}
+  .addon:last-child{border-bottom:0}
+  .addon input{width:18px;height:18px;accent-color:var(--coral);flex:none}
+  .addon b{margin-inline-start:auto;color:#fff;white-space:nowrap}
+  .urg{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.03);cursor:pointer}
+  .urg.on{border-color:var(--coral);background:rgba(238,106,76,.10)}
+  .urg input{width:20px;height:20px;accent-color:var(--coral);flex:none}
+  .urg__t{font-size:14px;font-weight:700;color:#fff}
+  .urg__s{font-size:12px;color:#A6B6CB;margin-top:2px;line-height:1.6}
+  .sum{margin-top:6px}
+  .sum .row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:7px 0;border-bottom:1px dashed var(--line-2)}
+  .sum .row:last-child{border-bottom:0}
+  .sum .row span{color:#A6B6CB}.sum .row b{color:#fff}
+  .sum .row--total b{color:var(--green-light);font-size:17px}
+  .sum .row--fee b{color:var(--coral-soft)}
+  .bar{position:fixed;inset-inline:0;bottom:0;background:rgba(11,24,41,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px 14px;z-index:5}
+  .bar__in{max-width:600px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .bar__t{font-size:12px;color:#A6B6CB;line-height:1.4}
+  .bar__p{font-size:19px;font-weight:800;color:#fff}
+  .bar__p small{font-size:12px;font-weight:600;color:#A6B6CB}
+  .btn--full{width:100%}
+  .bar .btn{flex:none;padding-inline:20px}
+  .rec{display:none;border:1.5px solid var(--coral);border-radius:16px;padding:14px;margin-top:12px;background:rgba(238,106,76,.10)}
+  .rec.on{display:block}
+  .rec h3{margin:0 0 6px;font-size:15px;color:#fff}
+  .rec p{margin:0;font-size:13px;color:#DCE5F0;line-height:1.8}
+  .rec .note2{font-size:12px;color:#A6B6CB;margin-top:8px}
+  .rec button{margin-top:12px;width:100%}
+  .note{font-size:12px;color:#A6B6CB;line-height:1.7;margin-top:10px}
+  .btn--ghost{background:none;border:1px solid rgba(255,255,255,.2);color:#DCE5F0;border-radius:12px;padding:11px 14px;font:inherit;font-size:13.5px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="v2">
+  <span class="v2__badge">نسخة تجريبية — أسعار الباقات للمعاينة</span>
+  <h1>احسب سعرك في ثانية</h1>
+  <p class="lead">اختار الباقة والإضافات، وشوف السعر بيتحدّث فورًا. لو مش عارف تختار، جاوب 3 أسئلة وإحنا نرشّحلك.</p>
+
+  <div class="card" id="recCard">
+    <h2>مش عارف تختار؟ 3 أسئلة</h2>
+    <p class="sub">جاوب بسرعة وهنرشّحلك باقة واحدة بسبابها.</p>
+    <div class="field"><label for="q-biz">نوع الشغل</label>
+      <select id="q-biz">
+        <option value="">اختار…</option>
+        <option value="store">متجر / بيع أونلاين</option>
+        <option value="services">خدمات أو عيادة أو مطعم</option>
+        <option value="personal">شخصي / بورتفوليو</option>
+        <option value="company">شركة أو مؤسسة</option>
+      </select>
+    </div>
+    <div class="field"><label for="q-goal">هدفك الأساسي</label>
+      <select id="q-goal">
+        <option value="">اختار…</option>
+        <option value="sell">أبيع وأجيب طلبات</option>
+        <option value="leads">أعرض خدماتي وأجيب تواصل</option>
+        <option value="trust">أبني حضور وثقة</option>
+      </select>
+    </div>
+    <div class="field"><label for="q-budget">ميزانيتك</label>
+      <select id="q-budget">
+        <option value="">اختار…</option>
+        <option value="low">لحد 7,000 جنيه</option>
+        <option value="mid">من 7,000 لـ 15,000 جنيه</option>
+        <option value="high">أكتر من 15,000 جنيه</option>
+      </select>
+    </div>
+    <button class="btn btn--coral btn--full" id="recBtn" type="button" style="margin-top:14px">رشّحلي باقة</button>
+    <div class="rec" id="recOut">
+      <h3 id="recName">—</h3>
+      <p id="recWhy">—</p>
+      <div class="note2" id="recExtra"></div>
+      <button class="btn btn--coral btn--full" id="recPick" type="button">اختار الباقة دي</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>الباقات</h2>
+    <p class="sub">الأسعار نهائية للباقة زي ما هي موضّحة، والإضافات بتتضاف فوقها.</p>
+    <div id="pkgBox"></div>
+  </div>
+
+  <div class="card">
+    <h2>خدمات إضافية (اختياري)</h2>
+    <p class="sub">اختار اللي محتاجه، والسعر بيتحدّث فورًا.</p>
+    <div id="addBox"></div>
+  </div>
+
+  <div class="card">
+    <h2>تسليم مستعجل</h2>
+    <p class="sub">التسليم العادي 5 أيام عمل. المستعجل 3 أيام بزيادة 30% على الإجمالي.</p>
+    <label class="urg" id="urgWrap"><input type="checkbox" id="urgent">
+      <span><span class="urg__t">عايز تسليم مستعجل</span><span class="urg__s" id="urgSub">التسليم في 3 أيام عمل بدل 5 — بزيادة 30% على الإجمالي</span></span>
+    </label>
+  </div>
+
+  <div class="card sum" id="sumCard">
+    <h2>الحساب</h2>
+    <div class="row"><span>الباقة</span><b id="s-base">—</b></div>
+    <div class="row"><span>الإضافات</span><b id="s-add">—</b></div>
+    <div class="row"><span>الإجمالي قبل الاستعجال</span><b id="s-sub">—</b></div>
+    <div class="row row--fee" id="s-feeRow" style="display:none"><span>زيادة التسليم المستعجل (30%)</span><b id="s-fee">—</b></div>
+    <div class="row row--total"><span>الإجمالي</span><b id="s-total">—</b></div>
+    <p class="note" id="s-due">التسليم: 5 أيام عمل.</p>
+    <p class="note">مفيش دفع أونلاين على الموقع — بعد الطلب بتوصلك أرقام التحويل، والشغل بيبدأ بعد تأكيد استلام المبلغ.</p>
+  </div>
+</div>
+
+<div class="bar"><div class="bar__in">
+  <div><div class="bar__t">الإجمالي <span id="b-urg" style="color:var(--coral-soft)"></span></div><div class="bar__p" id="b-total">6,500 <small>جنيه</small></div></div>
+  <button class="btn btn--coral" id="goOrder" type="button">اطلب</button>
+</div></div>
+
+<script src="assets/js/v2-config.js"></script>
+<script src="assets/js/v2-pricing.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var PR=window.SAHAB_PRICING, P=window.SAHAB_PACKAGES, A=window.SAHAB_PKG_ADDONS, money=PR.money;
+  var cur='pkg-growth', picked={}, urgent=false, recSlug=null;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+  // packages
+  var pb=$('pkgBox');
+  ['pkg-starter','pkg-growth','pkg-pro'].forEach(function(k){
+    var p=P[k], l=document.createElement('label'); l.className='pkg'; l.setAttribute('data-k',k);
+    l.innerHTML='<div class="pkg__top"><span class="pkg__name">'+esc(p.name)+'</span><span class="pkg__tag">'+esc(p.tag)+'</span><span class="pkg__price">'+money(p.price)+' جنيه</span></div><p class="pkg__desc">'+esc(p.desc)+'</p>';
+    l.addEventListener('click',function(){cur=k;paint()});
+    pb.appendChild(l);
+  });
+  // addons
+  var ab=$('addBox');
+  A.forEach(function(a,i){
+    var l=document.createElement('label'); l.className='addon';
+    l.innerHTML='<input type="checkbox" data-i="'+i+'"><span>'+esc(a.ar)+'</span><b><bdi dir="ltr">+'+money(a.price)+'</bdi></b>';
+    l.querySelector('input').addEventListener('change',function(e){picked[a.id]=e.target.checked;paint()});
+    ab.appendChild(l);
+  });
+  $('urgent').addEventListener('change',function(e){urgent=e.target.checked;paint()});
+
+  function addonList(){return A.filter(function(a){return picked[a.id]})}
+  function paint(){
+    [].forEach.call(pb.children,function(l){l.classList.toggle('on',l.getAttribute('data-k')===cur)});
+    $('urgWrap').classList.toggle('on',urgent);
+    var q=PR.quote({base:P[cur].price,addons:addonList(),urgent:urgent});
+    $('s-base').textContent=money(q.base)+' جنيه — '+P[cur].name;
+    $('s-add').textContent=q.addons?money(q.addons)+' جنيه':'—';
+    $('s-sub').textContent=money(q.subtotal)+' جنيه';
+    $('s-feeRow').style.display=urgent?'flex':'none';
+    $('s-fee').innerHTML='<bdi dir="ltr">+'+money(q.urgentFee)+'</bdi> جنيه';
+    $('s-total').textContent=money(q.total)+' جنيه';
+    $('s-due').textContent='التسليم: '+q.days+' أيام عمل'+(urgent?' (مستعجل)':' (عادي)');
+    $('b-total').innerHTML=money(q.total)+' <small>جنيه</small>';
+    $('b-urg').textContent=urgent?'(مستعجل +30%)':'';
+  }
+
+  // recommender
+  $('recBtn').addEventListener('click',function(){
+    var biz=$('q-biz').value, goal=$('q-goal').value, budget=$('q-budget').value;
+    if(!biz||!goal||!budget){ $('recOut').classList.add('on'); $('recName').textContent='ناقص سؤال'; $('recWhy').textContent='جاوب على التلاتة الأول عشان الترشيح يبقى مظبوط.'; $('recPick').style.display='none'; return; }
+    recSlug=PR.pick({biz:biz,goal:goal,budget:budget});
+    var p=P[recSlug], over=0;
+    var budgetCap=budget==='low'?7000:budget==='mid'?15000:Infinity;
+    if(p.price>budgetCap) over=p.price-budgetCap;
+    var why='';
+    if(recSlug==='pkg-starter') why='ميزانيتك لحد 7,000 وهدفك '+ (goal==='sell'?'البيع':'تجيب تواصل') +' — صفحة هبوط واحدة بتحوّل الزائر لعميل، وده أسرع وأرخص بداية.';
+    else if(recSlug==='pkg-growth') why='موقع 5 صفحات بيغطي الخدمات والأعمال والتواصل، وده اللي بيبني ثقة ويجيب طلبات في حدود ميزانيتك.';
+    else why='شغلك '+(biz==='company'?'شركة محتاجة صفحات وتكاملات':'بيع أونلاين')+' وميزانيتك فوق 15,000 — متقدم فيه لوحة تحكم وتكاملات جاهزة من الأول.';
+    $('recName').textContent=p.name+' — '+money(p.price)+' جنيه';
+    $('recWhy').textContent=why;
+    var extra=[];
+    if(over>0) extra.push('الباقة دي أعلى من الميزانية اللي كتبتها بـ '+money(over)+' جنيه.');
+    if(biz==='store'&&recSlug==='pkg-starter') extra.push('لو شغلك متجر ومحتاج بوابة دفع، النمو أنسب — '+money(P['pkg-growth'].price-6500)+' جنيه زيادة عن البداية.');
+    $('recExtra').textContent=extra.join(' ');
+    $('recPick').style.display='block';
+    $('recOut').classList.add('on');
+  });
+  $('recPick').addEventListener('click',function(){
+    if(!recSlug) return;
+    cur=recSlug; paint();
+    document.getElementById('sumCard').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
+  // go to order
+  $('goOrder').addEventListener('click',function(){
+    var ids=addonList().map(function(a){return a.id}).join(',');
+    var url='order-v2.html?pkg='+encodeURIComponent(cur)+'&addons='+encodeURIComponent(ids)+(urgent?'&urgent=1':'');
+    location.href=url;
+  });
+
+  paint();
+})();
+</script>
+</body>
+</html>
