@@ -1539,3 +1539,5 @@ html:not(.js) .reveal{opacity:1;transform:none}
 /* بوابة التصميم: عربي بلا letter-spacing (بوابة ١ — التايبوغرافي العربي) */
 :lang(ar) h1,:lang(ar) h2,:lang(ar) h3,:lang(ar) h4,:lang(ar) .h1,:lang(ar) .h2,
 :lang(ar) .brand__name,:lang(ar) .price,:lang(ar) .stats b,:lang(ar) .dcard--cream b{letter-spacing:0}
+
+.kicker,.price,.card__delivery,.dcard--cream b,.stats b,.addon b,.pkg__p,.total{letter-spacing:normal}
