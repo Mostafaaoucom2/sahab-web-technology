@@ -13,6 +13,9 @@ create or replace function public.rl_hit(p_bucket text, p_limit int, p_window_se
 returns boolean language plpgsql security definer set search_path = public as $$
 declare c int;
 begin
+  -- قفل على مستوى البكت: من غيره طلبات متوازية بتقرا نفس العدّ قبل ما أي واحد يكتب،
+  -- فالحد بيعدي (اتقاس: ١١ من ١٢ نجحوا مع حد ١٠/ساعة).
+  perform pg_advisory_xact_lock(hashtextextended('rl:' || p_bucket, 0));
   select count(*) into c from public.order_rate
    where bucket = p_bucket and at > now() - make_interval(secs => p_window_secs);
   if c >= p_limit then return false; end if;

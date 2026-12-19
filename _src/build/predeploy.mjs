@@ -24,14 +24,27 @@ const ver = await waitPort();
  const r = spawnSync(process.execPath, [ROOT + "/_src/build/check-env.mjs"], { cwd: ROOT, encoding: "utf8" });
  process.stdout.write(r.stdout || ""); if (r.status !== 0) { process.stderr.write(r.stderr || ""); process.exit(1); }}
 
-// اختبارات أمان الطلبات (سعر/توكن/حدود) — بتشتغل على قاعدة المعاينة
-if (process.env.SAHAB_SB_URL && process.env.SAHAB_SB_KEY) {
+// اختبارات أمان الطلبات (سعر/توكن/حدود).
+// قاعدة صارمة: مفيش تخطي صامت. لو البوابة مش قادرة تشغّل الاختبارات، البناء بيقف ويقول السبب.
+// والاختبارات بتبني صفوف، فممنوع تشتغل على قاعدة الإنتاج نهائيًا.
+{
   const { spawnSync } = await import("node:child_process");
+  const PROD_REF = "toqxoobcldvwksmjotus";
+  const SB_URL = (process.env.SAHAB_SB_URL || process.env.SAHAB_SUPABASE_URL || "").trim();
+  const SB_KEY = (process.env.SAHAB_SB_KEY || process.env.SAHAB_SUPABASE_KEY || "").trim();
+  if (!SB_URL || !SB_KEY) {
+    console.error("✗ بوابة الأمان: اختبارات أمان الطلبات محتاجة قاعدة تشتغل عليها، ومفيش SAHAB_SB_URL/SAHAB_SB_KEY ولا SAHAB_SUPABASE_URL/SAHAB_SUPABASE_KEY.");
+    console.error("  ظبط المتغيرين على مشروع المعاينة (wmpdgigfbzqkdnlenshl) وأعد البناء. البناء متوقف عمدًا: مفيش تخطي صامت لاختبارات الأمان.");
+    process.exit(1);
+  }
+  if (SB_URL.includes(PROD_REF)) {
+    console.error("✗ بوابة الأمان: الاختبارات بترفض تشتغل على قاعدة الإنتاج (" + PROD_REF + ") لأنها بتكتب صفوف اختبار.");
+    console.error("  وجّه SAHAB_SB_URL/SAHAB_SB_KEY على مشروع المعاينة. البناء متوقف.");
+    process.exit(1);
+  }
   const r = spawnSync(process.execPath, [ROOT + "/tests/security/check-orders.mjs"], { cwd: ROOT, encoding: "utf8" });
   process.stdout.write(r.stdout || "");
   if (r.status !== 0) { process.stderr.write(r.stderr || ""); console.error("✗ اختبارات أمان الطلبات فشلت — البناء متوقف"); process.exit(1); }
-} else {
-  console.log("… اختبارات أمان الطلبات متخطاة (SAHAB_SB_URL/KEY مش متظبطين)");
 }
 
 const fails = [];
