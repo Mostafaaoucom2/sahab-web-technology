@@ -6,9 +6,7 @@
 **قبل أي دمج على `main`:** لازم ترجّع الإعدادات للإنتاج:
 
 ```bash
-git revert <commit الذي حوّل الإعدادات>
-# أو
-SAHAB_SUPABASE_URL="https://toqxoobcldmjotus.supabase.co" ...  # مش مطلوب: رجوع بسيط بـ git revert
+git revert 74213e4        # الكوميت اللي حوّل الإعدادات
 ```
 
 `node _src/build/check-env.mjs` بيفشل البناء لو `SAHAB_ENV=production` ولقى مرجع مشروع المعاينة في أي صفحة.
