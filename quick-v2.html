@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
+  .row--dep b{color:var(--coral-soft,#F2704B);font-weight:800}
   /* bar-fix: body transform في site.css بيخلي position:fixed يتحسب جوّه الصفحة */
   body{transform:none!important}
   body{background:var(--bg);color:var(--text);font-family:Tajawal,system-ui,sans-serif}
@@ -147,6 +148,8 @@
     <p>رقم طلبك <b id="doneNo">—</b>. بعد ما تبعت الطلب، هتوصلك رسالة على واتساب فيها أرقام التحويل واسم المستلم.</p>
     <div class="pay">
       <div class="row"><span>المبلغ</span><b id="p-total">—</b></div>
+      <div class="row"><span>المطلوب مقدمًا (50%)</span><b id="p-dep">—</b></div>
+      <div class="row"><span>المتبقي عند التسليم</span><b id="p-rem">—</b></div>
     </div>
     <p class="note" id="p-note">بعد ما تبعت الطلب، هتوصلك رسالة على واتساب فيها أرقام التحويل واسم المستلم.</p>
     <a class="btn btn--coral" id="doneLink" href="#" style="display:block;text-align:center;text-decoration:none">افتح صفحة الطلب وارفع الإيصال</a>
@@ -303,6 +306,7 @@
     $('doneNo').textContent=orderNo(order.id);
     var pay=window.SAHAB_PAY||{};
     $('p-total').textContent=money(x.total)+' جنيه';
+    var _d=Math.ceil(x.total/2); $('p-dep').textContent=money(_d)+' جنيه (تقدر تحوّل أكتر)'; $('p-rem').textContent=money(x.total-_d)+' جنيه';
     $('p-note').textContent='بعد ما تبعت الطلب، هتوصلك رسالة على واتساب فيها أرقام التحويل واسم المستلم.';
     $('doneLink').href='status-v2.html?t='+order.token;
     window.scrollTo(0,0);

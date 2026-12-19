@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
+  .row--dep b{color:var(--coral-soft,#F2704B);font-weight:800}
   body{background:var(--bg);color:var(--text);font-family:Tajawal,system-ui,sans-serif}
   .v2{max-width:600px;margin:0 auto;padding:18px 16px 48px}
   .v2__badge{display:inline-flex;gap:6px;font-size:12px;font-weight:700;color:var(--coral);border:1px dashed var(--coral);border-radius:999px;padding:4px 10px;margin-bottom:14px}
@@ -134,6 +135,8 @@
       <div class="row"><span>التسليم</span><b id="r-due">—</b></div>
       <div class="row" id="r-urgRow" style="display:none"><span>زيادة التسليم المستعجل 30%</span><b id="r-urg">—</b></div>
       <div class="row row--total"><span>الإجمالي</span><b id="r-total">—</b></div>
+      <div class="row row--dep"><span>المطلوب مقدمًا (50%)</span><b id="r-dep">—</b></div>
+      <div class="row"><span>المتبقي عند التسليم</span><b id="r-rem">—</b></div>
     </div>
     <div class="card">
       <h2>التوقيع</h2>
@@ -173,6 +176,8 @@
     <tr><th>نص الطلب</th><td id="sh-need"></td></tr>
     <tr><th>خدمات إضافية</th><td id="sh-add">—</td></tr>
     <tr><th>الإجمالي</th><td id="sh-total"></td></tr>
+    <tr><th>المطلوب مقدمًا (50%)</th><td id="sh-dep"></td></tr>
+    <tr><th>المتبقي عند التسليم</th><td id="sh-rem"></td></tr>
     <tr><th>وقت التسليم</th><td id="sh-due">—</td></tr>
     <tr id="sh-urgRow" style="display:none"><th>تسليم مستعجل</th><td id="sh-urg">—</td></tr>
   </table>
@@ -332,6 +337,9 @@
     $('r-urgRow').style.display=fee()?'flex':'none';
     $('r-urg').innerHTML='<bdi dir="ltr">+'+money(fee())+'</bdi> جنيه';
     $('r-total').textContent=money(total())+' جنيه';
+    var dep=Math.ceil(total()/2), rem=total()-dep;
+    $('r-dep').innerHTML=money(dep)+' جنيه <span class="muted" style="font-weight:600;font-size:11.5px">(من إجمالي '+money(total())+' — تقدر تحوّل أكتر)</span>';
+    $('r-rem').textContent=money(rem)+' جنيه';
     $('step1').classList.add('hide'); $('step2').classList.remove('hide');
     $('s1').classList.add('on'); $('s2').classList.add('on');
     $('ttl').textContent='راجع وامضي'; $('sub').textContent='دي الورقة اللي هتتحفظ مع طلبك — نفس البيانات اللي كتبتها.';
@@ -367,6 +375,9 @@
     var p=picked();
     $('sh-add').textContent=p.length?p.map(function(a){return a.ar+' — '+money(a.price)}).join(' · '):'—';
     $('sh-total').textContent=money(total())+' جنيه';
+    var d2=Math.ceil(total()/2);
+    $('sh-dep').textContent=money(d2)+' جنيه (تقدر تحوّل أكتر)';
+    $('sh-rem').textContent=money(total()-d2)+' جنيه';
     $('sh-due').textContent=deliveryText()||'—';
     $('sh-urgRow').style.display=fee()?'table-row':'none';
     $('sh-urg').innerHTML=fee()?('<bdi dir="ltr">+'+money(fee())+'</bdi> جنيه — زيادة 30% على '+money(unit()+picked().reduce(function(s,a){return s+Number(a.price||0)},0))+' جنيه'):'—';

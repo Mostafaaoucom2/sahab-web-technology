@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
+  .row--dep b{color:var(--coral-soft,#F2704B);font-weight:800}
   body{background:var(--bg);color:var(--text);font-family:Tajawal,system-ui,sans-serif}
   .v2{max-width:600px;margin:0 auto;padding:18px 16px 130px}
   .v2__badge{display:inline-flex;font-size:12px;font-weight:700;color:var(--coral);border:1px dashed var(--coral);border-radius:999px;padding:4px 10px;margin-bottom:14px}
@@ -103,11 +104,14 @@
       <div class="row"><span>الخدمة</span><b id="svc">—</b></div>
       <div class="row"><span>الإضافات</span><b id="add" style="font-weight:600;text-align:left;max-width:60%">—</b></div>
       <div class="row row--total"><span>الإجمالي</span><b id="total">—</b></div>
+      <div class="row row--dep"><span>المطلوب مقدمًا (50%)</span><b id="dep">—</b></div>
+      <div class="row"><span>المدفوع</span><b id="paid">—</b></div>
+      <div class="row"><span>المتبقي</span><b id="rem">—</b></div>
       <div class="row"><span>الحالة</span><b id="stLabel">—</b></div>
     </div>
 
     <div class="card" id="payCard">
-      <h2>حوّل على</h2>
+      <h2>الدفعة المقدمة</h2>
       <div id="payRows"></div>
       <p class="note" id="payNote"></p>
     </div>
@@ -198,15 +202,19 @@
     var o=state, paid=o.pay_status==='paid', review=o.pay_status==='review';
     $('orderNo').textContent='طلبك '+orderNo(o.id);
     $('svc').textContent=o.service_name||'—';
+    var _t=Number(o.total_price||0), _p=Number(o.paid_amount||0), _d=Math.ceil(_t/2);
+    $('dep').textContent=money(_d)+' جنيه';
+    $('paid').textContent=_p>0? money(_p)+' جنيه' : 'لسه مفيش';
+    $('rem').textContent=money(Math.max(_t-_p,0))+' جنيه';
     var adds=Array.isArray(o.addons)?o.addons:[];
     $('add').textContent=adds.length?adds.map(function(a){return a.ar+' (+'+money(a.price)+')'}).join('، '):'—';
     $('total').textContent=money(o.total_price)+' جنيه';
-    $('stLabel').textContent= paid?'مدفوع — الحجز مؤكد' : review?'بانتظار مراجعة سحاب' : 'بانتظار التحويل';
+    $('stLabel').textContent= paid?'مدفوع بالكامل — الحجز مؤكد' : (o.pay_status==='deposit_paid'?'المقدمة وصلت — الشغل بدأ' : review?'بانتظار مراجعة سحاب' : 'بانتظار الدفعة المقدمة');
 
     var b=$('banner');
-    if(paid){ b.className='banner banner--ok'; b.innerHTML='<b>تم تأكيد الدفع والحجز ✓</b>الفلوس وصلت والطلب مؤكد. هيوصلك إيميل بالتأكيد، وسحاب بيبدأ الشغل.'; }
+    if(paid){ b.className='banner banner--ok'; b.innerHTML='<b>تم تأكيد الدفع ✓</b>الفلوس وصلت والطلب مؤكد. هيوصلك إيميل بالتأكيد، وسحاب بيبدأ الشغل.'; }
     else if(review){ b.className='banner banner--check'; b.innerHTML='<b>الإيصال وصل — سحاب بيراجع</b>سحاب بيتأكد إن الفلوس وصلت فعلًا، وأول ما يتأكد الحالة هتتغير وهيوصلك إيميل.'; }
-    else { b.className='banner banner--wait'; b.innerHTML='<b>الخطوة الجاية: حوّل المبلغ</b>حوّل '+money(o.total_price)+' جنيه. بعد ما تبعت الطلب، هتوصلك رسالة على واتساب فيها أرقام التحويل واسم المستلم. وبعدها ارفع صورة التحويل هنا.'; }
+    else { b.className='banner banner--wait'; b.innerHTML='<b>الخطوة الجاية: حوّل الدفعة المقدمة</b>حوّل '+money(Math.ceil(Number(o.total_price||0)/2))+' جنيه على الأقل (50% من إجمالي '+money(o.total_price)+')، وتقدر تحوّل أكتر. هتوصلك رسالة على واتساب فيها أرقام التحويل واسم المستلم، وبعدها ارفع صورة التحويل هنا.'; }
 
     // transfer details
     $('payCard').classList.toggle('hide',paid);
