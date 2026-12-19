@@ -1,4 +1,4 @@
-import { type Env, sameOrigin, rpc, rand, sha256, cookie, json } from "./_lib.ts";
+import { type Env, sameOrigin, rpc, rand, sha256, cookie, csrfCookie, json } from "./_lib.ts";
 
 // الدخول: يتحقق من إيميل/باسورد عند Supabase، يتأكد إنه أدمن، يعمل جلسة بتوكن عشوائي ٣٢ بايت،
 // ويحط الكوكي first-party. التوكن الخام بيتحط في الكوكي بس؛ القاعدة بتشوف الـhash فقط.
@@ -38,5 +38,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     p_user: user.id,
     p_ttl: 1800,
   });
-  return json({ ok: true, csrf }, 200, { "Set-Cookie": cookie(token, 1800) });
+  // كوكي الجلسة HttpOnly + كوكي CSRF مقروء، الاتنين SameSite=Strict و Secure
+  const h = new Headers({ "Content-Type": "application/json", "Cache-Control": "no-store" });
+  h.append("Set-Cookie", cookie(token, 1800));
+  h.append("Set-Cookie", csrfCookie(csrf, 1800));
+  return new Response(JSON.stringify({ ok: true, csrf }), { status: 200, headers: h });
 };

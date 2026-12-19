@@ -24,6 +24,15 @@ export async function rpc(env: Env, fn: string, args: Record<string, unknown>) {
 export const cookieName = "__Host-sah_admin";
 export const cookie = (value: string, maxAge: number) =>
   `${cookieName}=${value}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAge}`;
+// كوكي CSRF مقروء (مش HttpOnly) بنمط double-submit: الصفحة بتقراه وتبعته في x-csrf،
+// والـWorker يفضل يقارنه بالـhash المخزن في الجلسة. كوكي الجلسة نفسه بيفضل HttpOnly.
+export const csrfCookie = (value: string, maxAge: number) =>
+  `sah_csrf=${value}; Path=/; Secure; SameSite=Strict; Max-Age=${maxAge}`;
+export const readCsrfCookie = (req: Request) => {
+  const c = req.headers.get("Cookie") || "";
+  const m = c.match(/(?:^|;\s*)sah_csrf=([^;]+)/);
+  return m ? m[1] : null;
+};
 export const readCookie = (req: Request) => {
   const c = req.headers.get("Cookie") || "";
   const m = c.match(new RegExp(`(?:^|;\\s*)${cookieName}=([^;]+)`));

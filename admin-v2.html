@@ -57,7 +57,7 @@
 <link rel="apple-touch-icon" href="assets/img/favicon.svg">
 <link rel="stylesheet" href="assets/css/theme-dark.css">
 <link rel="stylesheet" href="assets/css/theme-light.css">
-<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-sVL6lWigzYkGtRQERg1cAYrmRQiuGr0Nm4LCvrtNVpI=' 'sha256-5sPEpopVJKI2eEIFfnG8XMBfcC2zG0flq0c9rG7h/Co=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://wmpdgigfbzqkdnlenshl.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://wmpdgigfbzqkdnlenshl.supabase.co wss://wmpdgigfbzqkdnlenshl.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-sVL6lWigzYkGtRQERg1cAYrmRQiuGr0Nm4LCvrtNVpI=' 'sha256-huhUxwdvWSsfb/Fe2NgVFfNiqhIVMrC57IG5h1kXUGY=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://wmpdgigfbzqkdnlenshl.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://wmpdgigfbzqkdnlenshl.supabase.co wss://wmpdgigfbzqkdnlenshl.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="description" content="لوحة إدارة طلبات سحاب — للأدمن فقط.">
 <link rel="canonical" href="https://review-phase-1.sahab-web-technology.pages.dev/admin-v2">
 <meta property="og:title" content="لوحة الطلبات | سحاب">
@@ -118,9 +118,22 @@
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
+  // المصادقة كلها بكوكي HttpOnly على السيرفر. الصفحة مش شايفة أي توكن، ومفيش عميل Supabase للبيانات.
+  // كوكي sah_csrf مقروء بنمط double-submit، وبيتبعت في الهيدر مع كل نداء.
   var cfg=window.SAHAB_SUPABASE||{};
-  var sb=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
-  var orders=[], current=null;
+  var sb=window.supabase?window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}}):null;
+  var orders=[], current=null, csrf='';
+
+  function readCsrf(){ var m=document.cookie.match(/(?:^|;\s*)sah_csrf=([^;]+)/); return m?m[1]:csrf; }
+  async function api(path,opts){
+    opts=opts||{};
+    var h=opts.headers||{};
+    h['x-csrf']=readCsrf();
+    if(opts.body) h['Content-Type']='application/json';
+    var r=await fetch(path,{method:opts.method||'GET',headers:h,body:opts.body,credentials:'same-origin'});
+    var data={}; try{ data=await r.json(); }catch(e){}
+    return {ok:r.ok,status:r.status,data:data};
+  }
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function money(n){return Number(n||0).toLocaleString('en-US')}
@@ -128,39 +141,31 @@
   function stamp(iso){if(!iso)return '—';var d=new Date(iso);function p(n){return n<10?'0'+n:''+n}return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' · '+p(d.getHours())+':'+p(d.getMinutes())}
 
   async function boot(){
-    var s=null;
-    try { s=await sb.auth.getSession(); } catch(e){}
-    if(!s || !s.data || !s.data.session){
-      // ممكن الجلسة لسه بتتحمّل من التخزين — نستنى لحظة ونجرب تاني قبل ما نعرض الدخول
-      await new Promise(function(r){setTimeout(r,600)});
-      try { s=await sb.auth.getSession(); } catch(e){}
-    }
-    if(!s || !s.data || !s.data.session){ $('loginBox').classList.remove('hide'); return; }
+    var r=await api('/api/admin/session');
+    if(!r.ok || !r.data.ok){ $('loginBox').classList.remove('hide'); return; }
     await enter();
   }
 
   $('login').addEventListener('click',async function(){
     $('loginErr').classList.add('hide');
-    var r=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('pass').value});
-    if(r.error){ $('loginErr').textContent='البيانات مش مظبوطة.'; $('loginErr').classList.remove('hide'); return; }
+    $('login').disabled=true;
+    var r=await api('/api/admin/login',{method:'POST',body:JSON.stringify({email:$('email').value.trim(),password:$('pass').value})});
+    $('login').disabled=false;
+    if(!r.ok){
+      $('loginErr').textContent = r.status===429 ? 'محاولات كتير. استنى شوية.' : (r.status===403 && r.data.error==='not_admin' ? 'الحساب ده مش أدمن.' : 'البيانات مش مظبوطة.');
+      $('loginErr').classList.remove('hide');
+      return;
+    }
+    csrf=r.data.csrf||'';
     await enter();
   });
 
   async function enter(){
-    // التحقق من الأدمن بيتم من الدالة الآمنة (SECURITY DEFINER) مش بقراءة الجدول مباشرة،
-    // لأن سياسات RLS على profiles بتمنع القراءة المباشرة فكانت بتطرد الأدمن وتلغي جلسته.
-    var a=await sb.rpc('v2_is_admin');
-    if(a.error){
+    var r=await api('/api/admin/session');
+    if(!r.ok || !r.data.ok){
       $('loginBox').classList.remove('hide');
-      $('loginErr').textContent='مش قادر أتحقق من الحساب دلوقتي. جرّب تحديث الصفحة.';
+      $('loginErr').textContent='مش قادر أتحقق من الجلسة. جرّب تحديث الصفحة.';
       $('loginErr').classList.remove('hide');
-      return; // خطأ مؤقت — ممنوع نلغي الجلسة
-    }
-    if(a.data!==true){
-      $('loginBox').classList.remove('hide');
-      $('loginErr').textContent='الحساب ده مش أدمن.';
-      $('loginErr').classList.remove('hide');
-      await sb.auth.signOut();
       return;
     }
     $('loginBox').classList.add('hide'); $('app').classList.remove('hide');
@@ -168,9 +173,9 @@
   }
 
   async function load(){
-    var r=await sb.rpc('api_admin_orders',{p_limit:50});
-    if(r.error){ $('threads').innerHTML='<div class="err">'+esc(r.error.message)+'</div>'; return; }
-    orders=r.data||[];
+    var r=await api('/api/admin/orders?limit=50');
+    if(!r.ok){ $('threads').innerHTML='<div class="err">'+esc((r.data&&r.data.error)||('HTTP '+r.status))+'</div>'; return; }
+    orders=(r.data&&r.data.rows)||[];
     var unread=orders.reduce(function(s,o){return s+(o.unread||0)},0);
     $('cnt').textContent=orders.length+' طلب · '+unread+' رسالة جديدة';
     $('threads').innerHTML=orders.length?orders.map(function(o){
@@ -187,14 +192,18 @@
   async function open(id){
     var o=orders.filter(function(x){return x.id===id})[0]; if(!o) return;
     current=o; load();
-    var r=await sb.rpc('api_order_get',{p_token:o.token});
-    var d=r.data||{messages:[]};
+    var r=await api('/api/admin/orders/'+encodeURIComponent(id));
+    if(!r.ok){ $('panel').innerHTML='<div class="err">'+esc((r.data&&r.data.error)||('HTTP '+r.status))+'</div>'; return; }
+    var d=r.data.order||{};
     var paid=o.pay_status==='paid', review=o.pay_status==='review';
     var pill= paid?'<span class="pill pill--ok">مدفوع ومؤكد</span>' : review?'<span class="pill pill--blue">مستني مراجعتك</span>' : '<span class="pill">مستني تحويل</span>';
+    // عرض الإيصال لسه بيمر على جلسة Supabase في المتصفح — قيد معروف، بند متابعة
     var receipt='';
-    if(o.receipt_path){
-      var sg=await sb.storage.from('receipts').createSignedUrl(o.receipt_path,600);
-      receipt= sg.data&&sg.data.signedUrl ? '<img class="receipt" src="'+sg.data.signedUrl+'" alt="إيصال التحويل">' : '<p class="note">مش قادر أعرض الإيصال.</p>';
+    if(o.receipt_path && sb){
+      try{
+        var sg=await sb.storage.from('receipts').createSignedUrl(o.receipt_path,600);
+        receipt= sg && sg.data && sg.data.signedUrl ? '<img class="receipt" src="'+sg.data.signedUrl+'" alt="إيصال التحويل">' : '<p class="note">مش قادر أعرض الإيصال دلوقتي (بند متابعة).</p>';
+      }catch(e){ receipt='<p class="note">مش قادر أعرض الإيصال دلوقتي (بند متابعة).</p>'; }
     }
     $('panel').innerHTML=
       '<div class="mhead"><b>'+esc(o.customer_name||'بدون اسم')+'</b>'+pill+'</div>'+
@@ -204,7 +213,6 @@
       '<div class="kv"><span>الإيميل</span><b dir="ltr">'+esc(o.customer_email||'—')+'</b></div>'+
       '<div class="kv"><span>التقدير المبدئي</span><b>'+money(o.total_price)+' جنيه</b></div>'+
       '<div class="kv"><span>الوصل اترفع</span><b>'+stamp(o.receipt_uploaded_at)+'</b></div>'+
-      (o.pdf_path?'<div class="kv"><span>الورقة الموقّعة</span><b>محفوظة ✓</b></div>':'')+
       (receipt?('<div style="margin-top:10px"><span class="note" style="margin:0">إيصال التحويل</span>'+receipt+'</div>'):'')+
       '<div class="msgs" id="msgs" style="margin-top:12px"></div>'+
       '<div class="reply"><input id="rtxt" placeholder="اكتب ردك للعميل…" maxlength="2000"><button id="rsend" type="button">رد</button></div>'+
@@ -219,8 +227,8 @@
     $('rsend').addEventListener('click',function(){ reply(o); });
     $('rtxt').addEventListener('keydown',function(e){if(e.key==='Enter')reply(o)});
     if($('confirm')) $('confirm').addEventListener('click',function(){ confirmPay(o); });
-    if($('paidIn')){ var _upd=function(){ var v=Number($('paidIn').value||0), t=Number(o.total_price||0), d=Math.ceil(t/2), n=$('shortNote');
-        if(!n) return; if(v<d){ n.textContent='ناقص عن 50% بـ '+money(d-v)+' جنيه — الشغل مايبدأش قبل المقدمة.'; } else { n.textContent='تمام — ده يغطي المقدمة. المتبقي ' + money(Math.max(t-v,0)) + ' جنيه عند التسليم.'; } };
+    if($('paidIn')){ var _upd=function(){ var v=Number($('paidIn').value||0), t=Number(o.total_price||0), dep=Math.ceil(t/2), n=$('shortNote');
+        if(!n) return; if(v<dep){ n.textContent='ناقص عن 50% بـ '+money(dep-v)+' جنيه — الشغل مايبدأش قبل المقدمة.'; } else { n.textContent='تمام — ده يغطي المقدمة. المتبقي ' + money(Math.max(t-v,0)) + ' جنيه عند التسليم.'; } };
       $('paidIn').addEventListener('input',_upd); _upd(); }
   }
 
@@ -236,16 +244,16 @@
   async function reply(o){
     var v=$('rtxt').value.trim(); if(!v) return;
     $('rtxt').value='';
-    var r=await sb.rpc('api_admin_reply',{p_order:o.id,p_body:v});
-    if(r.error){ alert('الرد مش اتبعت: '+r.error.message); return; }
+    var r=await api('/api/admin/orders/'+encodeURIComponent(o.id)+'/reply',{method:'POST',body:JSON.stringify({body:v})});
+    if(!r.ok){ alert('الرد مش اتبعت: '+((r.data&&r.data.error)||r.status)); return; }
     await open(o.id);
   }
 
   async function confirmPay(o){
     var paidVal=$('paidIn')?Number($('paidIn').value||0):null;
-    if(!confirm('متأكد إن '+(paidVal!=null?money(paidVal)+' جنيه':'' )+' وصلوا فعلًا في الحساب؟')) return;
-    var r=await sb.rpc('api_admin_confirm_payment',{p_order:o.id,p_paid:paidVal});
-    if(r.error){ alert('مش اتحفظ: '+r.error.message); return; }
+    if(!confirm('متأكد إن '+(paidVal!=null?money(paidVal)+' جنيه':'')+' وصلوا فعلًا في الحساب؟')) return;
+    var r=await api('/api/admin/orders/'+encodeURIComponent(o.id)+'/confirm-payment',{method:'POST',body:JSON.stringify({paid:paidVal})});
+    if(!r.ok){ alert('مش اتحفظ: '+((r.data&&r.data.error)||r.status)); return; }
     await load(); await open(o.id);
   }
 
