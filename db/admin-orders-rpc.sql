@@ -3,6 +3,23 @@
 -- كلها security definer وبتنادي admin_guard أول سطر، والسر هو نفسه admin_rpc في app_secrets.
 -- مفيش service_role، ومفيش أي مفتاح بيتبعت للمتصفح: النداء بييجي من Pages Function بس.
 
+
+-- ٠) سجل التغييرات: مين غيّر إيه وإمتى.
+-- RLS مفعّل ومفيش أي policy، وصلاحيات anon مسحوبة: مفيش وصول مباشر للجدول أبدًا.
+-- القراءة والكتابة بس من الدوال اللي تحت، وكلها بتعدي على admin_guard.
+create table if not exists public.order_events (
+  id         bigserial primary key,
+  order_id   uuid not null references public.orders_v2(id) on delete cascade,
+  actor      uuid,
+  action     text not null check (action in ('status','receipt','note')),
+  from_value text,
+  to_value   text,
+  at         timestamptz not null default now()
+);
+create index if not exists order_events_order_at_idx on public.order_events(order_id, at desc);
+alter table public.order_events enable row level security;
+revoke all on public.order_events from public, anon, authenticated;
+
 -- ١) قائمة الطلبات
 create or replace function public.admin_orders_list(
   p_key_hash text, p_limit int default 25, p_offset int default 0, p_status text default null
@@ -39,20 +56,21 @@ end $$;
 create or replace function public.admin_order_update(
   p_key_hash text, p_id uuid, p_status text, p_actor uuid
 ) returns json language plpgsql security definer set search_path = public, extensions as $$
-declare out json;
+declare out json; v_old_status text;
 begin
   perform public.admin_guard(p_key_hash);
   if p_status is null or p_status not in ('new','contacted','in_progress','done','cancelled') then
     raise exception 'bad_status' using errcode = '22023';
   end if;
+  select status into v_old_status from public.orders_v2 where id = p_id;
   update public.orders_v2
      set status = p_status, updated_at = now()
    where id = p_id
   returning to_json(orders_v2.*) into out;
   if out is null then return null; end if;
-  -- تسجيل مين غيّر إيه محتاج جدول أحداث مش موجود في المخطط الحالي.
-  -- مش هخترع جدول هنا: القرار في المراجعة (إما جدول admin_audit أو الاعتماد على updated_at بس).
-  -- p_actor متسجل في توقيع الدالة ومستني الجدول ده.
+  -- السجل جوه نفس المعاملة: لو الـupdate رجع، الصف بيتكتب معاه أو مفيش حاجة بتتكتب.
+  insert into public.order_events(order_id, actor, action, from_value, to_value)
+  values (p_id, p_actor, 'status', v_old_status, p_status);
   return out;
 end $$;
 
@@ -73,6 +91,19 @@ begin
   return out;
 end $$;
 
+-- ٥) سجل تغييرات طلب واحد (قراءة، من وراء admin_guard)
+create or replace function public.admin_order_events(p_key_hash text, p_id uuid)
+returns json language plpgsql security definer set search_path = public, extensions as $$
+declare out json;
+begin
+  perform public.admin_guard(p_key_hash);
+  select coalesce(json_agg(row_to_json(t)), '[]'::json) into out from (
+    select e.id, e.actor, e.action, e.from_value, e.to_value, e.at
+      from public.order_events e where e.order_id = p_id order by e.at desc
+  ) t;
+  return out;
+end $$;
+
 -- الصلاحيات: anon بينفّذ (الـWorker بيستخدم المفتاح العام)، لكن من غير السر مفيش نتيجة
 revoke all on function public.admin_orders_list(text,int,int,text) from public, authenticated;
 revoke all on function public.admin_order_get(text,uuid) from public, authenticated;
@@ -82,3 +113,5 @@ grant execute on function public.admin_orders_list(text,int,int,text) to anon;
 grant execute on function public.admin_order_get(text,uuid) to anon;
 grant execute on function public.admin_order_update(text,uuid,text,uuid) to anon;
 grant execute on function public.admin_stats(text) to anon;
+revoke all on function public.admin_order_events(text,uuid) from public, authenticated;
+grant execute on function public.admin_order_events(text,uuid) to anon;
