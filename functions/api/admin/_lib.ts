@@ -29,14 +29,16 @@ export const readCookie = (req: Request) => {
   const m = c.match(new RegExp(`(?:^|;\\s*)${cookieName}=([^;]+)`));
   return m ? m[1] : null;
 };
-// الطلب لازم ييجي من نفس الدومين: بنقارن Origin بالـorigin بتاع الطلب نفسه،
-// وبنشترط Sec-Fetch-Site: same-origin. بنعمل ده قبل ما نقرا أي كوكي.
-export const sameOrigin = (req: Request) => {
+// فحص الأصل. مش دفاع كامل لوحده: الأساس هو الكوكي __Host- (Secure + Path=/ + بدون Domain)
+// و SameSite=Strict. الفحص ده طبقة إضافية فوقهم، مش بديل عنهم.
+// allowMissingOrigin تُستخدم في GET بس؛ أي POST لازم يبقى معاه Origin.
+export const sameOrigin = (req: Request, opts: { allowMissingOrigin?: boolean } = {}) => {
   const origin = req.headers.get("Origin");
-  if (origin && origin !== new URL(req.url).origin) return false;
   const sfs = req.headers.get("Sec-Fetch-Site");
-  if (sfs && sfs !== "same-origin") return false;
-  return true;
+  const here = new URL(req.url).origin;
+  if (origin) return origin === here;
+  if (sfs) return sfs === "same-origin";
+  return opts.allowMissingOrigin === true;
 };
 
 export const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
