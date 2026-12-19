@@ -47,7 +47,10 @@
 - القوالب: طلب جديد (بالـ PDF)، رسالة جديدة من العميل، وصلنا إيصالك، تم تأكيد الدفع.
 - الدالة: `supabase/functions/notify-order/index.ts` — Resend أو Brevo حسب `EMAIL_PROVIDER` والمفتاح.
 - `db/orders-v2-email.sql` (متشغّل): جدول `order_notifications` + `app_config` + تريجرات على الطلب/الرسالة/حالة الدفع. لحد ما `app_config.notify_url` يتحدد، كل إشعار بيتسجل `queued / no notify_url` ومفيش إرسال. التريجرات ملفوفة بـ exception فما بتوقفش الطلب أبدًا.
-- التفعيل: (1) مفتاح المزود في Secrets، (2) نشر الدالة، (3) `insert into app_config(key,value) values ('notify_url','https://<project>.functions.supabase.co/notify-order') on conflict (key) do update set value=excluded.value;`
+- **الحالة الحالية (19/12)**: حساب Resend اتعمل على `mustafaamer686@gmail.com` (الباقة المجانية)، المفتاح في الخزنة + في Supabase Secrets باسم `RESEND_API_KEY`، والدالة `notify-order` منشورة ومربوطة في `app_config.notify_url`.
+- **اتأكد التسليم**: إيميل «طلب جديد SAH-B118F3» وصل فعلًا على Gmail بتاعه (من `Sahab <onboarding@resend.dev>`, الساعة 08:07).
+- **اللي لسه**: الوصلة الأوتوماتيك من الداتابيز للدالة (`v2_notify` → pg_net) بترجع `pg_net error`؛ يعني الإرسال بيشتغل بالنداء المباشر بس. حلّين: (أ) تشخيص pg_net (الامتداد/الصلاحيات)، (ب) الصفحات تنادي الدالة بعد كل RPC بـ fetch بالمفتاح العام — أبسط وموثوق.
+- **قبل التشغيل للعملاء**: `EMAIL_FROM` بدومين موثّق (محتاج الدومين)، وإلا الإرسال من `onboarding@resend.dev` لصاحب الحساب بس.
 
 ## اللي لسه
 1. **مفتاح مزود الإرسال** — من غير دومين موثّق، Resend بيسمح من `onboarding@resend.dev` لإيميل صاحب الحساب بس.
