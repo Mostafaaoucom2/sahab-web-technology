@@ -18,15 +18,27 @@ for (const f of files) {
   const m = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)">/);
   if (!m) continue;
   const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((x) => x[1]);
-  const hashes = [...new Set(scripts.map((s) => "'sha256-" + crypto.createHash("sha256").update(s, "utf8").digest("base64") + "'"))];
+  // مضيفو Supabase المستخدمين فعليًا في الصفحات (إنتاج أو معاينة) — بدل ما يكونوا ثابتين في الـCSP
+const SB_HOSTS = (() => {
+  const set = new Set();
+  for (const p of walk(ROOT)) {
+    const t = fs.readFileSync(p, "utf8");
+    for (const m of t.matchAll(/https:\/\/([a-z0-9]+\.supabase\.co)/g)) set.add(m[1]);
+  }
+  return [...set];
+})();
+if (!SB_HOSTS.length) SB_HOSTS.push("toqxoobcldvwksmjotus.supabase.co");
+console.log("csp: supabase hosts = " + SB_HOSTS.join(", "));
+
+const hashes = [...new Set(scripts.map((s) => "'sha256-" + crypto.createHash("sha256").update(s, "utf8").digest("base64") + "'"))];
   const policy = [
     "default-src 'self'",
     "script-src 'self' https://gc.zgo.at " + hashes.join(" "),
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co",
+    `img-src 'self' data: blob: ${SB_HOSTS.map(h=>"https://"+h).join(" ")}`,
     "media-src 'self' blob:",
     "font-src 'self'",
-    "connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co",
+    `connect-src 'self' https://sahab-web.goatcounter.com ${SB_HOSTS.map(h=>"https://"+h+" wss://"+h).join(" ")}`,
     "frame-src 'none'",
     "worker-src 'self'",
     "manifest-src 'self'",
