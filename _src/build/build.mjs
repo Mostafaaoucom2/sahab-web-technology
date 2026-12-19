@@ -817,7 +817,7 @@ const ARD = "٠١٢٣٤٥٦٧٨٩";
 const fixDigits = (html) => html.replace(/[٠-٩]/g, (d) => String(ARD.indexOf(d)));
 
 const AUTH = authPages({ head, foot, band2, cssv: ASSET_V });
-const NOINDEX_PAGES = new Set(["login.html", "account.html", "admin.html"]);
+const NOINDEX_PAGES = new Set(["login.html", "account.html", "admin.html", "order-print.html"]);
 const PAGES = [
   ["index.html", homePage],
   ["services.html", servicesPage],
