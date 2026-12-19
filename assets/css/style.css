@@ -1561,3 +1561,12 @@ html:not(.js) .reveal{opacity:1;transform:none}
   .card.tilt:hover{transform:perspective(900px) translateY(-4px) rotateX(var(--tx)) rotateY(var(--ty))}
 }
 @media (prefers-reduced-motion:reduce){.card.tilt,.card.tilt:hover{transform:none!important}}
+
+/* ===== idea 5: one reveal rhythm everywhere (14px, 0.7s, 80ms stagger) ===== */
+.reveal{opacity:1;transform:none;translate:0 14px;transition:translate .7s cubic-bezier(.16,1,.3,1)}
+.reveal.in{translate:0 0}
+.reveal>*{translate:0 14px;transition:translate .7s cubic-bezier(.16,1,.3,1)}
+.reveal.in>*{translate:0 0}
+.reveal.in>*:nth-child(2){transition-delay:.08s}
+.reveal.in>*:nth-child(3){transition-delay:.16s}
+@media (prefers-reduced-motion:reduce){.reveal,.reveal>*{translate:none!important;transform:none!important;transition:none!important}}
