@@ -20,6 +20,8 @@
 
 **اكتشاف وقت التنفيذ (2026-12-19 مساءً):** مسارات الأدمن الجديدة كلها بتنادي `admin_guard` ودوال الجلسات، ودي **مش موجودة على قاعدة المعاينة أصلاً**. الدليل: استعلام على `pg_proc` رجّع `ERROR: 42883: function "public.admin_guard(text)" does not exist`، وكل `admin_*` / `admin_login_*` / `admin_session_*` مش موجودة. يعني `db/admin-sessions.sql` ما اتطبقش على المعاينة.
 **الترتيب المطلوب قبل أي تطبيق:** `db/admin-sessions.sql` أولاً، بعده `db/admin-orders-rpc.sql`، وبعدهم سر `ADMIN_RPC_SECRET` في متغيرات Cloudflare (نفس السر اللي hashه في `app_secrets` باسم `admin_rpc`).
+
+**اتعمل فعلاً على المعاينة (2026-12-19 مساءً):** الملفان اتطبقوا على `wmpdgigfbzqkdnlenshl`، واختبار سقف الجلسة عدّى، والسر اتولد واتحفظ في الـvault، واتحط في متغيرات Cloudflare للـPreview مع `SUPABASE_URL` و`SUPABASE_ANON_KEY`، والـhash في `app_secrets`. **الإنتاج لسه من غير أي حاجة من دي.**
 **المسؤول:** أنا. القرار إن الأدمن يفضل على الطريقة الحالية قراره هو.
 
 ---
