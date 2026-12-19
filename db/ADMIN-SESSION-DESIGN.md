@@ -47,3 +47,63 @@ returning (select raw from s) as secret_copy_once;
 
 ## ٧. الاختبار
 محتاج مشروع المعاينة يكون موجود. الاختبارات الستة جاهزة للتشغيل عليه.
+
+---
+
+# إجابات الستة (قبل التنفيذ)
+
+## ١. تخزين التوكنات
+**في جدول `admin_sessions` نفسه، مش KV.** السبب: الجلسة والإبطال بيحصلوا في نفس الصف، فمسح الصف = التوكنات اختفت. KV مفيش فيه معاملة واحدة مع الإبطال.
+
+الأعمدة:
+| العمود | إيه اللي فيه |
+|---|---|
+| `token_hash` | sha256 لتوكن الكوكي (زي ما هو) |
+| `refresh_ct`, `refresh_iv` | refresh token **مشفّر AES-GCM** |
+| `access_ct`, `access_iv`, `access_exp` | access token مشفّر + وقت انتهائه (عشان نعيد استخدامه بدل ما نجدد كل طلب) |
+| `key_version` | رقم مفتاح التشفير (للتدوير) |
+| `token_generation` | عدّاد بيتزود مع كل تجديد |
+| `absolute_expires_at` | سقف ٨ ساعات |
+
+**التشفير:** `TOKEN_ENC_KEY` = ٣٢ بايت base64 كـSecret في Cloudflare، **منفصل** عن `ADMIN_RPC_SECRET`. التشفير/الفك في الـWorker بـWebCrypto (AES-GCM، IV عشوائي ١٢ بايت لكل عملية). القاعدة بتشوف ciphertext بس. **المتصفح مايشوفش أي توكن — لا access ولا refresh.**
+
+## ٢. تجديد الـrefresh مع طلبات متوازية
+المشكلة: Supabase بيعمل rotation، ولما يشوف توكن قديم اتستخدم مرتين بيلغي العيلة كلها.
+**الحل: claim ذرّي في القاعدة + انتظار قصير.**
+1. الـWorker بيحاول ياخد الدور بجملة واحدة:
+```sql
+update admin_sessions
+   set refresh_claim = now()
+ where id = $1 and (refresh_claim is null or refresh_claim < now() - interval '15 seconds')
+returning token_generation;
+```
+جملة `UPDATE` واحدة = **كسب واحد بس**، حتى لو ١٠ طلبات وصلوا في نفس الميلي ثانية.
+2. الكاسب بيعمل refresh عند Supabase، يشفر التوكن الجديد، يكتبه، ويزود `token_generation`.
+3. الخاسرين بيلفّوا لحد ٢ ثانية يستنوا `token_generation` تزيد، وبعدين ياخدوا الـaccess المشفّر الجديد من الصف.
+**ليه مش هيكسر الجلسة:** التوكن القديم بيتستخدم **مرة واحدة بالظبط**، فكشف إعادة الاستخدام عند Supabase مايتفعّلش. ولو الكاسب مات في النص، القفل بينتهي بعد ١٥ ثانية واللي بعده يكمل.
+مش Durable Object ومش KV — الصف نفسه هو القفل، وهو أقرب حاجة لضمان أقوى بدون بنية إضافية.
+
+## ٣. PDF
+**هيفضل في المتصفح زي دلوقتي.** الـWorker عنده ١٠ مللي CPU على الخطة المجانية — توليد PDF عربي بخطوط مش هيدخل فيها. البدائل: Supabase Edge Function (وقت أطول شوية) أو Cloudflare Container — الاتنين تكلفة وتعقيد مش مستحقين. مفيش تغيير هنا.
+
+## ٤. الدخول بـTOTP + الاسترجاع
+**الخطوات:** إيميل + باسورد + Turnstile → Supabase بيرجّع جلسة `aal1` → لو المستخدم عنده factor متحقق: `challenge` ثم `verify` بالكود → جلسة `aal2` → **بعد كده بس** الـWorker بينشئ جلسة الأدمن. مفيش `aal1` بيعدّي.
+**الاسترجاع (ثلاث طبقات):**
+1. **١٠ أكواد استرجاع** بتتولد مرة واحدة، بيتخزن الـhash بس، كل كود بيستخدم مرة.
+2. **أدمن احتياطي** بحساب تاني وfactor لوحده.
+3. **الوصول للوحة Supabase** هو جذر الثقة — منه يتشال الـfactor. ده بيدخل بصلاحية حساب Supabase نفسه، فلازم يبقى محمي بـMFA كمان.
+
+## ٥. سطر السر
+```sql
+with s as (select encode(gen_random_bytes(32),'hex') as raw)
+insert into public.app_secrets(name, hash)
+select 'admin_rpc', digest(raw,'sha256') from s
+on conflict (name) do update set hash = excluded.hash
+returning (select raw from s) as secret_copy_once;
+```
+التدوير: تشغّله تاني، تاخد القيمة الجديدة، تحطها في Cloudflare. القديمة بتبطل فورًا.
+
+## ٦. المسارات الستة — الحمايات
+- **الحجم والنوع:** حد الـbucket في Supabase: ٥ ميجا، والأنواع المسموحة `application/pdf`, `image/png`, `image/jpeg`, `image/webp`. الرفع بيروح على رابط موقّع، فالـWorker بيوقّع بمسار محدد (`receipts/<order_id>/<uuid>.<ext>`) والـbucket هو اللي بيرفض الحجم/النوع الغلط.
+- **حد الطلبات لكل مسار:** جدول `admin_rate(path, session_id, window_start, count)`؛ القراءة ٦٠/دقيقة، الكتابة ٢٠/دقيقة، الرفع ١٠/دقيقة. التجاوز → 429.
+- **اللوج:** `request_id`, `route`, `status`, `duration_ms`, `session_id` مختصر. **ممنوع** أي توكن أو إيميل أو موبايل أو اسم عميل. الـ`order_id` بس.
