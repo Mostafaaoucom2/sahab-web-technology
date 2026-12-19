@@ -66,3 +66,11 @@ begin
 end $$;
 revoke all on function public.api_admin_confirm_payment(uuid, numeric) from public;
 grant execute on function public.api_admin_confirm_payment(uuid, numeric) to authenticated;
+
+-- (2) حالة deposit_paid مسموحة + رسالة النظام في الشات
+alter table public.orders_v2 drop constraint if exists orders_v2_pay_status_check;
+alter table public.orders_v2 add constraint orders_v2_pay_status_check
+  check (pay_status in ('awaiting_transfer','review','paid','deposit_due','deposit_paid'));
+alter table public.orders_v2_messages drop constraint if exists orders_v2_messages_sender_check;
+alter table public.orders_v2_messages add constraint orders_v2_messages_sender_check
+  check (sender in ('customer','admin','system'));
