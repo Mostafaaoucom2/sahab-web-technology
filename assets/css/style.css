@@ -1391,7 +1391,7 @@ body{animation:pageIn .4s ease both}
 .header__menu[open] .menu-i{display:none}
 .header__menu summary{display:inline-flex;align-items:center;justify-content:center}
 @media (min-width:600px) and (max-width:1179px){
-  .header__menu[open] > .panel{padding-left:max(18px,calc((100% - 560px)/2));padding-right:max(18px,calc((100% - 560px)/2))}
+  .header__menu[open] > .panel{padding-inline:max(18px,calc((100% - 560px)/2))}
 }
 /* terms not accepted yet: a visible reason instead of a dead button */
 .acceptmsg{color:var(--c-ffb4a2);font-size:13px;font-weight:700;margin-top:8px;line-height:1.6}
@@ -1534,3 +1534,9 @@ html:not(.js) .reveal{opacity:1;transform:none}
 [data-theme="light"] .addon{background:var(--white);border-color:var(--rg-14-30-54-a120);color:var(--bg-2)}
 [data-theme="light"] .addon b{color:var(--coral-deep)}
 [data-theme="light"] .addon:has(input:checked){border-color:var(--coral);background:var(--rg-238-106-76-a120)}
+
+/* ---- بوابة التصميم: عربي بلا letter-spacing + أهداف لمس ٤٤px + خصائص منطقية ---- */
+:lang(ar) h1,:lang(ar) h2,:lang(ar) h3,:lang(ar) h4,:lang(ar) .h1,:lang(ar) .h2,
+:lang(ar) .brand__name,:lang(ar) .price,:lang(ar) .stats b,:lang(ar) .dcard--cream b{letter-spacing:0}
+button,.btn,.header__acts>a,.header__acts>button,.header__menu>summary,.nav a,.panel__links a,.footer__links a{min-height:44px}
+.header__acts>button,.header__acts>a[aria-label],.header__menu>summary{min-width:44px}

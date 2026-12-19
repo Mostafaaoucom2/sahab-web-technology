@@ -8,7 +8,7 @@ body.pv-print{margin:0;background:var(--white);color:var(--bg-2);font-family:"Ta
 .sheet .mark{width:46px;height:46px;border-radius:50%;background:var(--bg-2);color:var(--cream);display:grid;place-items:center;font-family:"Almarai",sans-serif;font-weight:800;font-size:22px}
 .sheet .brand b{display:block;font-size:19px;font-weight:800}
 .sheet .brand span{display:block;font-size:10.5px;color:var(--fg-muted);letter-spacing:.5px}
-.sheet .doc{text-align:left}
+.sheet .doc{text-align:start}
 .sheet .doc b{display:block;font-size:15px;font-weight:800}
 .sheet .doc span{display:block;font-size:11px;color:var(--fg-muted);margin-top:3px}
 .sheet h1{font-size:22px;margin:18px 0 4px;font-weight:800}
@@ -24,7 +24,7 @@ body.pv-print{margin:0;background:var(--white);color:var(--bg-2);font-family:"Ta
 .sheet .price{background:var(--bg-2);color:var(--cream);border-radius:12px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .sheet .price i{font-style:normal;font-size:11px;opacity:.8;display:block}
 .sheet .price b{font-size:24px;font-weight:800}
-.sheet .price .note{font-size:11px;opacity:.8;max-width:52%;text-align:left;line-height:1.6}
+.sheet .price .note{font-size:11px;opacity:.8;max-width:52%;text-align:start;line-height:1.6}
 .sheet table{width:100%;border-collapse:collapse;font-size:12px}
 .sheet th,.sheet td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--c-efe8da)}
 .sheet th{color:var(--c-7a879b);font-weight:700;font-size:10.5px}
