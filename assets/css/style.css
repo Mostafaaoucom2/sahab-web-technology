@@ -1541,3 +1541,5 @@ html:not(.js) .reveal{opacity:1;transform:none}
 :lang(ar) .brand__name,:lang(ar) .price,:lang(ar) .stats b,:lang(ar) .dcard--cream b{letter-spacing:0}
 
 .kicker,.price,.card__delivery,.dcard--cream b,.stats b,.addon b,.pkg__p,.total{letter-spacing:normal}
+
+:lang(ar) .price,:lang(ar) .bento__all-t,:lang(ar) .kicker{letter-spacing:normal!important}
