@@ -77,7 +77,8 @@ grant execute on function public.v2_token_exists(text) to anon, authenticated;
 -- 4) إنشاء طلب من غير حساب → بيرجّع توكن العميل
 create or replace function public.api_order_create(
   p_service_slug text, p_service_name text, p_details text, p_phone text,
-  p_name text, p_email text, p_total numeric, p_deadline text, p_addons jsonb default null
+  p_name text, p_email text, p_total numeric, p_deadline text, p_addons jsonb default null,
+  p_urgent boolean default false
 ) returns json language plpgsql security definer set search_path = public as $$
 declare o public.orders_v2;
 begin
@@ -93,8 +94,8 @@ begin
   returning * into o;
   return json_build_object('token', o.token, 'id', o.id, 'created_at', o.created_at);
 end $$;
-revoke all on function public.api_order_create(text,text,text,text,text,text,numeric,text,jsonb) from public;
-grant execute on function public.api_order_create(text,text,text,text,text,text,numeric,text,jsonb) to anon, authenticated;
+revoke all on function public.api_order_create(text,text,text,text,text,text,numeric,text,jsonb,boolean) from public;
+grant execute on function public.api_order_create(text,text,text,text,text,text,numeric,text,jsonb,boolean) to anon, authenticated;
 
 -- 5) قراءة الطلب بالتوكن (بيانات الطلب + الرسائل)
 create or replace function public.api_order_get(p_token uuid)
