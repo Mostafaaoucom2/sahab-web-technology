@@ -85,7 +85,7 @@
 <link rel="apple-touch-icon" href="assets/img/favicon.svg">
 <link rel="stylesheet" href="assets/css/theme-dark.css">
 <link rel="stylesheet" href="assets/css/theme-light.css">
-<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-sVL6lWigzYkGtRQERg1cAYrmRQiuGr0Nm4LCvrtNVpI=' 'sha256-zedph0ol1MPvYCRnGcGwhORPcYqZcfSmCWXRKRP9G9Q=' 'sha256-tNVen9jowsKwhjBkf2QJl27LVxCqZdefkEfrcOSYLZM=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4=' 'sha256-QDXdu4+phW+mayXWILEfdY1a2HFpyE9Ps5iVOXMCEac='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co wss://wmpdgigfbzqkdnlenshl.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-sVL6lWigzYkGtRQERg1cAYrmRQiuGr0Nm4LCvrtNVpI=' 'sha256-A8WZ9UnEs60j26EdpU34PFDaQGZXZPxS9ZIxC81Kwzo=' 'sha256-tNVen9jowsKwhjBkf2QJl27LVxCqZdefkEfrcOSYLZM=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4=' 'sha256-QDXdu4+phW+mayXWILEfdY1a2HFpyE9Ps5iVOXMCEac='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co wss://wmpdgigfbzqkdnlenshl.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="description" content="اطلب موقعك في دقيقة: اختار الباقة، امضي بإصبعك، وابعته. المقدم ٥٠٪ والباقي عند التسليم.">
 <link rel="canonical" href="https://sahab-web-technology.pages.dev/quick-v2">
 <meta property="og:title" content="اطلب موقعك في دقيقة | سحاب">
@@ -123,7 +123,7 @@
       <h2>الباقة</h2>
       <div id="pkgBox"></div>
       <label class="urg" id="urgWrap"><input type="checkbox" id="urgent">
-        <span><span class="urg__t">تسليم مستعجل</span><span class="urg__s">التسليم في 3 أيام عمل بدل 5 — بزيادة 30% على الإجمالي</span></span>
+        <span><span class="urg__t">تسليم مستعجل</span><span class="urg__s">التسليم في 3 أيام عمل بدل 5 — بزيادة 30% على التقدير المبدئي</span></span>
       </label>
       <details class="more"><summary>عايز إضافات؟ (اختياري)</summary><div id="addBox" style="margin-top:8px"></div></details>
     </div>
@@ -154,7 +154,7 @@
       <div class="row"><span>الباقة</span><b id="s-base">—</b></div>
       <div class="row"><span>الإضافات</span><b id="s-add">—</b></div>
       <div class="row row--fee" id="s-feeRow" style="display:none"><span>زيادة الاستعجال (30%)</span><b id="s-fee">—</b></div>
-      <div class="row row--total"><span>الإجمالي</span><b id="s-total">—</b></div>
+      <div class="row row--total"><span>التقدير المبدئي</span><b id="s-total">—</b></div>
       <p class="note" id="s-due">التسليم: 5 أيام عمل.</p>
     </div>
   </div>
@@ -174,7 +174,7 @@
 </div>
 
 <div class="bar" id="bar"><div class="bar__in">
-  <div><div class="bar__t">الإجمالي <span id="b-urg" style="color:var(--coral-soft)"></span></div><div class="bar__p" id="b-total">6,500 <small>جنيه</small></div></div>
+  <div><div class="bar__t">التقدير المبدئي <span id="b-urg" style="color:var(--coral-soft)"></span></div><div class="bar__p" id="b-total">6,500 <small>جنيه</small></div></div>
   <button class="btn btn--coral" id="submit" type="button">أكّد الطلب</button>
 </div></div>
 
@@ -292,7 +292,7 @@
             '<tr><th style="text-align:right;padding:7px;color:#5a6a80">الباقة</th><td style="padding:7px">'+esc(PKG[cur].name)+'</td></tr>'+
             '<tr><th style="text-align:right;padding:7px;color:#5a6a80">الإضافات</th><td style="padding:7px">'+esc(addons.map(function(a){return a.ar+' — '+money(a.price)}).join(' · ')||'—')+'</td></tr>'+
             '<tr><th style="text-align:right;padding:7px;color:#5a6a80">التسليم</th><td style="padding:7px">'+esc(x.deadline)+'</td></tr>'+
-            '<tr><th style="text-align:right;padding:7px;color:#5a6a80">الإجمالي</th><td style="padding:7px"><b>'+money(x.total)+' جنيه</b></td></tr></table>'+
+            '<tr><th style="text-align:right;padding:7px;color:#5a6a80">التقدير المبدئي</th><td style="padding:7px"><b>'+money(x.total)+' جنيه</b></td></tr></table>'+
             '<div style="margin-top:14px;font-size:11px;color:#42506a;border-top:1px solid #dfe5ee;padding-top:10px">'+(window.SAHAB_TERMS_HTML?window.SAHAB_TERMS_HTML({heading:'b'}):'')+'<div style="margin-top:6px;font-size:9.5px;color:#5a6a80">النسخة '+(window.SAHAB_TERMS?window.SAHAB_TERMS.version:'')+'</div></div>'+
             '<div style="margin-top:18px;text-align:center"><img src="'+sigData+'" style="height:70px;border-bottom:1px solid #14202f"><div style="font-size:11px;color:#42506a;margin-top:4px">توقيع العميل</div></div>';
           document.body.appendChild(wrap);

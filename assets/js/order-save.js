@@ -137,11 +137,11 @@
       phone: phone,
       deadline: deadline,
     };
-    var withValue = Object.assign({ total_price: (unit || 0) + addOnSum(), qty: 1 }, payload);
+    var withValue = Object.assign({ estimate_total: (unit || 0) + addOnSum(), qty: 1 }, payload);
     withValue.addons = picks.length ? JSON.stringify(picks) : null;
     var res = await sb.from("orders").insert(withValue).select("id");
     // The value columns are optional: never lose an order because they are missing.
-    if (res.error && /total_price|qty|addons|column/i.test(res.error.message || "")) {
+    if (res.error && /estimate_total|qty|addons|column/i.test(res.error.message || "")) {
       res = await sb.from("orders").insert(payload).select("id");
     }
     sending = false;

@@ -174,10 +174,10 @@
 
   async function valueOf() {
     try {
-      var r = await sb.from("orders").select("total_price.sum()");
+      var r = await sb.from("orders").select("estimate_total.sum()");
       if (r.error) return null;
       var row = (r.data && r.data[0]) || {};
-      var v = row.sum != null ? row.sum : (row.total_price_sum != null ? row.total_price_sum : null);
+      var v = row.sum != null ? row.sum : (row.estimate_total_sum != null ? row.estimate_total_sum : null);
       return v == null ? null : Number(v);
     } catch (e) { return null; }
   }

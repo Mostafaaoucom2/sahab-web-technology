@@ -78,7 +78,7 @@
 <link rel="apple-touch-icon" href="assets/img/favicon.svg">
 <link rel="stylesheet" href="assets/css/theme-dark.css">
 <link rel="stylesheet" href="assets/css/theme-light.css">
-<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-sVL6lWigzYkGtRQERg1cAYrmRQiuGr0Nm4LCvrtNVpI=' 'sha256-S9dq3FmP1UnD/uIP7H1xKqfSDhbzIBdLwFT3IdX7NKY=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4=' 'sha256-SBCEuQBDOOaEbqwUqU0SUSdOH/ixPXs8O2bd+G8SYJ0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co wss://wmpdgigfbzqkdnlenshl.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-sVL6lWigzYkGtRQERg1cAYrmRQiuGr0Nm4LCvrtNVpI=' 'sha256-NYqhxxtyCXqa+xwWCRUlVipH2eOFyEWtPgLZ9yrIZOY=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4=' 'sha256-SBCEuQBDOOaEbqwUqU0SUSdOH/ixPXs8O2bd+G8SYJ0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co wss://wmpdgigfbzqkdnlenshl.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="description" content="تابع حالة طلبك: المرحلة الحالية، المبلغ المدفوع، والمتبقي، ومحادثتك مع سحاب.">
 <link rel="canonical" href="https://sahab-web-technology.pages.dev/status-v2">
 <meta property="og:title" content="حالة طلبك | سحاب">
@@ -132,7 +132,7 @@
       <h2>الطلب</h2>
       <div class="row"><span>الخدمة</span><b id="svc">—</b></div>
       <div class="row"><span>الإضافات</span><b id="add" style="font-weight:600;text-align:left;max-width:60%">—</b></div>
-      <div class="row row--total"><span>الإجمالي</span><b id="total">—</b></div>
+      <div class="row row--total"><span>التقدير المبدئي</span><b id="total">—</b></div>
       <div class="row row--dep"><span>المطلوب مقدمًا (50%)</span><b id="dep">—</b></div>
       <div class="row"><span>المدفوع</span><b id="paid">—</b></div>
       <div class="row"><span>الباقي عليك</span><b id="rem">—</b></div>
@@ -232,22 +232,22 @@
     var o=state, paid=o.pay_status==='paid', review=o.pay_status==='review';
     $('orderNo').textContent='طلبك '+orderNo(o.id);
     $('svc').textContent=o.service_name||'—';
-    var _t=Number(o.total_price||0), _p=Number(o.paid_amount||0), _d=Math.ceil(_t/2);
+    var _t=Number(o.estimate_total||0), _p=Number(o.paid_amount||0), _d=Math.ceil(_t/2);
     $('dep').textContent=money(_d)+' جنيه';
     $('paid').textContent=_p>0? money(_p)+' جنيه' : 'لسه مفيش';
     $('rem').textContent=money(Math.max(_t-_p,0))+' جنيه';
     $('remNote').textContent=_p>0?('ده إجمالي '+money(_t)+' ناقص اللي دفعته '+money(_p)+'.'):('ده إجمالي الطلب — بيتخصم منه اللي بتدفعه. المطلوب دلوقتي '+money(_d)+' جنيه على الأقل.');
     var adds=Array.isArray(o.addons)?o.addons:[];
     $('add').textContent=adds.length?adds.map(function(a){return a.ar+' (+'+money(a.price)+')'}).join('، '):'—';
-    $('total').textContent=money(o.total_price)+' جنيه';
+    $('total').textContent=money(o.estimate_total)+' جنيه';
     $('stLabel').textContent= paid?'مدفوع بالكامل — الحجز مؤكد' : (o.pay_status==='deposit_paid'?'المقدمة وصلت — الشغل بدأ' : review?'بانتظار مراجعة سحاب' : 'بانتظار الدفعة المقدمة');
 
     var b=$('banner');
     var depPaid = (o.pay_status==='deposit_paid');
-    if(depPaid){ b.className='banner banner--ok'; b.innerHTML='<b>المقدمة وصلت ✓ — الشغل بدأ</b>وصلنا '+money(Number(o.paid_amount||0))+' جنيه من إجمالي '+money(o.total_price)+'. المتبقي '+money(Math.max(Number(o.total_price||0)-Number(o.paid_amount||0),0))+' جنيه عند التسليم.'; }
+    if(depPaid){ b.className='banner banner--ok'; b.innerHTML='<b>المقدمة وصلت ✓ — الشغل بدأ</b>وصلنا '+money(Number(o.paid_amount||0))+' جنيه من إجمالي '+money(o.estimate_total)+'. المتبقي '+money(Math.max(Number(o.estimate_total||0)-Number(o.paid_amount||0),0))+' جنيه عند التسليم.'; }
     else if(paid){ b.className='banner banner--ok'; b.innerHTML='<b>تم تأكيد الدفع ✓</b>الفلوس وصلت والطلب مؤكد. هيوصلك إيميل بالتأكيد، وسحاب بيبدأ الشغل.'; }
     else if(review){ b.className='banner banner--check'; b.innerHTML='<b>الإيصال وصل — سحاب بيراجع</b>سحاب بيتأكد إن الفلوس وصلت فعلًا، وأول ما يتأكد الحالة هتتغير وهيوصلك إيميل.'; }
-    else { b.className='banner banner--wait'; b.innerHTML='<b>الخطوة الجاية: حوّل الدفعة المقدمة</b>حوّل '+money(Math.ceil(Number(o.total_price||0)/2))+' جنيه على الأقل (50% من إجمالي '+money(o.total_price)+')، وتقدر تحوّل أكتر. هتوصلك رسالة على واتساب فيها أرقام التحويل واسم المستلم، وبعدها ارفع صورة التحويل هنا.'; }
+    else { b.className='banner banner--wait'; b.innerHTML='<b>الخطوة الجاية: حوّل الدفعة المقدمة</b>حوّل '+money(Math.ceil(Number(o.estimate_total||0)/2))+' جنيه على الأقل (50% من إجمالي '+money(o.estimate_total)+')، وتقدر تحوّل أكتر. هتوصلك رسالة على واتساب فيها أرقام التحويل واسم المستلم، وبعدها ارفع صورة التحويل هنا.'; }
 
     // transfer details
     $('payCard').classList.toggle('hide',paid||depPaid);

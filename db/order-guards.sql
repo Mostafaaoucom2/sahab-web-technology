@@ -40,7 +40,7 @@ begin
   return json_build_object(
     'id', o.id, 'token', o.token, 'status', o.status, 'pay_status', o.pay_status,
     'service_name', o.service_name, 'details', o.details, 'addons', o.addons,
-    'total_price', o.total_price, 'deadline', o.deadline, 'created_at', o.created_at,
+    'estimate_total', o.estimate_total, 'deadline', o.deadline, 'created_at', o.created_at,
     'customer_name', o.customer_name, 'phone', o.phone,
     'receipt_uploaded_at', o.receipt_uploaded_at, 'payment_confirmed_at', o.payment_confirmed_at,
     'pdf_path', o.pdf_path, 'messages', msgs);
@@ -84,7 +84,7 @@ begin
   v_total := v_sub + v_fee;
 
   insert into public.orders_v2 (service_slug, service_name, details, phone, deadline,
-                                customer_name, customer_email, total_price, addons, client_total)
+                                customer_name, customer_email, estimate_total, addons, client_estimate)
   values (left(coalesce(p_service_slug,''),80), left(coalesce(p_service_name,''),160),
           trim(p_details), v_phone, left(coalesce(p_deadline,''),200),
           left(coalesce(p_name,''),120), left(coalesce(p_email,''),160),

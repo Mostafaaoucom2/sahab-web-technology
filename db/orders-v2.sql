@@ -23,7 +23,7 @@ create table if not exists public.orders_v2 (
   phone text not null,
   customer_name text,
   customer_email text,
-  total_price numeric,
+  estimate_total numeric,
   deadline text,
   status text not null default 'new' check (status in ('new','contacted','in_progress','done','cancelled')),
   pay_status text not null default 'awaiting_transfer' check (pay_status in ('awaiting_transfer','review','paid')),
@@ -86,7 +86,7 @@ begin
   if coalesce(trim(p_details),'') = '' then raise exception 'details_required' using errcode='22023'; end if;
   if char_length(coalesce(p_details,'')) > 4000 then raise exception 'details_too_long' using errcode='22023'; end if;
   insert into public.orders_v2 (service_slug, service_name, details, phone, deadline,
-                                customer_name, customer_email, total_price, addons)
+                                customer_name, customer_email, estimate_total, addons)
   values (left(coalesce(p_service_slug,''),80), left(coalesce(p_service_name,''),160),
           trim(p_details), left(trim(p_phone),40), left(coalesce(p_deadline,''),200),
           left(coalesce(p_name,''),120), left(coalesce(p_email,''),160),
@@ -110,7 +110,7 @@ begin
   return json_build_object(
     'id', o.id, 'token', o.token, 'status', o.status, 'pay_status', o.pay_status,
     'service_name', o.service_name, 'details', o.details, 'addons', o.addons,
-    'total_price', o.total_price, 'deadline', o.deadline, 'created_at', o.created_at,
+    'estimate_total', o.estimate_total, 'deadline', o.deadline, 'created_at', o.created_at,
     'customer_name', o.customer_name, 'phone', o.phone,
     'receipt_uploaded_at', o.receipt_uploaded_at, 'payment_confirmed_at', o.payment_confirmed_at,
     'pdf_path', o.pdf_path, 'messages', msgs);
@@ -181,7 +181,7 @@ begin
   if not public.v2_is_admin() then raise exception 'forbidden' using errcode='42501'; end if;
   select coalesce(json_agg(x order by x.created_at desc), '[]'::json) into rows from (
     select o.id, o.token, o.created_at, o.service_name, o.customer_name, o.phone,
-           o.customer_email, o.total_price, o.status, o.pay_status,
+           o.customer_email, o.estimate_total, o.status, o.pay_status,
            o.receipt_path, o.receipt_uploaded_at, o.payment_confirmed_at, o.pdf_path,
            (select count(*) from public.orders_v2_messages m where m.order_id = o.id and m.sender='customer' and m.read_by_admin_at is null) as unread
       from public.orders_v2 o
