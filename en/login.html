@@ -94,7 +94,7 @@ ld.classList.add('on');setTimeout(function(){ld.classList.add('off')},540);setTi
   </div>
 
   <form class="form-card" id="signinForm" novalidate autocomplete="on">
-    <div class="hp" aria-hidden="true"><label>Website</label><input id="si-hp" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <div class="hp" aria-hidden="true"><label>Website</label><input id="si-hp" name="website" aria-hidden="true" tabindex="-1" type="text" tabindex="-1" autocomplete="off"></div>
     <div class="field"><label for="si-email">Email</label><input id="si-email" name="email" type="email" autocomplete="email" required dir="ltr"></div>
     <div class="field" style="margin-top:14px"><label for="si-pass">Password</label><input id="si-pass" name="password" type="password" autocomplete="current-password" required minlength="8" dir="ltr"></div>
     <p class="authmsg" id="si-msg" role="status" aria-live="polite"></p>
@@ -121,7 +121,7 @@ ld.classList.add('on');setTimeout(function(){ld.classList.add('off')},540);setTi
   </form>
 
   <form class="form-card" id="signupForm" novalidate hidden autocomplete="on">
-    <div class="hp" aria-hidden="true"><label>Website</label><input id="su-hp" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <div class="hp" aria-hidden="true"><label>Website</label><input id="su-hp" name="website" aria-hidden="true" tabindex="-1" type="text" tabindex="-1" autocomplete="off"></div>
     <div class="field"><label for="su-name">Your name</label><input id="su-name" name="full_name" type="text" autocomplete="name" required maxlength="80"></div>
     <div class="field" style="margin-top:14px"><label for="su-email">Email</label><input id="su-email" name="email" type="email" autocomplete="email" required dir="ltr"></div>
     <div class="field" style="margin-top:14px"><label for="su-phone">Mobile (WhatsApp)</label><input id="su-phone" name="phone" type="tel" autocomplete="tel" required dir="ltr" placeholder="01xxxxxxxxx"></div>
