@@ -15,7 +15,7 @@ export async function rpc(env: Env, fn: string, args: Record<string, unknown>) {
       Authorization: `Bearer ${env.SUPABASE_ANON_KEY}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ p_key: env.ADMIN_RPC_SECRET, ...args }),
+    body: JSON.stringify({ p_key_hash: await sha256(env.ADMIN_RPC_SECRET), ...args }),
   });
   if (!r.ok) throw new Error(`rpc ${fn} ${r.status}`);
   return r.json();

@@ -8,7 +8,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!email || !password) return json({ error: "missing" }, 400);
 
   const bucket = await sha256(`${email}|${request.headers.get("CF-Connecting-IP") || "?"}`);
-  const rate = await rpc(env, "admin_login_rate", { p_bucket: bucket });
+  const rate = await rpc(env, "admin_login_check", { p_bucket: bucket });
   if (!rate.allowed) return json({ error: "rate_limited" }, 429);
 
   const auth = await fetch(`${env.SUPABASE_URL}/auth/v1/token?grant_type=password`, {
@@ -16,7 +16,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     headers: { apikey: env.SUPABASE_ANON_KEY, "Content-Type": "application/json" },
     body: JSON.stringify({ email, password }),
   });
-  if (!auth.ok) return json({ error: "bad_credentials" }, 401);
+  if (!auth.ok) {
+    await rpc(env, "admin_login_fail", { p_bucket: bucket }).catch(() => {});
+    return json({ error: "bad_credentials" }, 401);
+  }
   const { access_token, user } = await auth.json();
 
   const who = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/v2_is_admin`, {
@@ -26,6 +29,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   }).then((r) => r.json()).catch(() => false);
   if (who !== true) return json({ error: "not_admin" }, 403);
 
+  await rpc(env, "admin_login_clear", { p_bucket: bucket }).catch(() => {});
   const token = rand(32);
   const csrf = rand(16);
   await rpc(env, "admin_session_create", {
