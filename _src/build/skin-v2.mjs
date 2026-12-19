@@ -4,7 +4,8 @@
 import fs from "node:fs";
 import path from "node:path";
 const ROOT = process.env.SAHAB_ROOT || "/downloads/sahab-site";
-const PAGES = ["calc-v2.html", "quick-v2.html", "order-v2.html", "status-v2.html", "admin-v2.html"];
+// admin-v2.html مستثناة عمدًا: ليها شريط تنقل إداري مستقل، ومش بتاخد هيدر/فوتر الموقع العام
+const PAGES = ["calc-v2.html", "quick-v2.html", "order-v2.html", "status-v2.html"];
 const START = "<!-- v2-shell:start -->", END = "<!-- v2-shell:end -->";
 
 const idx = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
