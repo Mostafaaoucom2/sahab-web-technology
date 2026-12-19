@@ -47,12 +47,18 @@ declare out json;
 begin
   perform public.admin_guard(p_key_hash);
   select to_json(t) into out from (
-    select o.* from public.orders_v2 o where o.id = p_id
+    select o.id, o.token, o.service_slug, o.service_name, o.details, o.deadline,
+           o.customer_name, o.customer_email, o.phone, o.addons,
+           o.total_price, o.client_total, o.paid_amount, o.status, o.pay_status,
+           o.receipt_path, o.receipt_uploaded_at, o.payment_confirmed_at,
+           o.created_at, o.updated_at
+      from public.orders_v2 o where o.id = p_id
   ) t;
   return out;
 end $$;
 
 -- ٣) تغيير الحالة. القيم المسموحة نفس قيد orders_v2.status، والـactor بيتسجل.
+-- ملاحظة معروفة: القائمة مكتوبة مرتين (هنا وفي قيد الجدول). لو القيد اتغير، الدالة لازم تتغير معاه.
 create or replace function public.admin_order_update(
   p_key_hash text, p_id uuid, p_status text, p_actor uuid
 ) returns json language plpgsql security definer set search_path = public, extensions as $$
@@ -91,6 +97,44 @@ begin
   return out;
 end $$;
 
+-- ٦) رد الأدمن على العميل. بيتسجل في order_events بـaction='note'.
+create or replace function public.admin_order_reply(p_key_hash text, p_id uuid, p_body text, p_actor uuid)
+returns json language plpgsql security definer set search_path = public, extensions as $$
+declare out json;
+begin
+  perform public.admin_guard(p_key_hash);
+  if coalesce(trim(p_body),'') = '' or char_length(p_body) > 2000 then
+    raise exception 'bad_body' using errcode = '22023';
+  end if;
+  if not exists (select 1 from public.orders_v2 where id = p_id) then return null; end if;
+  insert into public.orders_v2_messages (order_id, sender, body) values (p_id, 'admin', trim(p_body));
+  insert into public.order_events(order_id, actor, action, from_value, to_value)
+  values (p_id, p_actor, 'note', null, left(trim(p_body), 200));
+  select json_build_object('ok', true) into out;
+  return out;
+end $$;
+
+-- ٧) تأكيد وصول المبلغ. بيتسجل في order_events بـaction='receipt'.
+create or replace function public.admin_order_confirm_payment(p_key_hash text, p_id uuid, p_paid numeric, p_actor uuid)
+returns json language plpgsql security definer set search_path = public, extensions as $$
+declare out json; v_old text;
+begin
+  perform public.admin_guard(p_key_hash);
+  if p_paid is null or p_paid < 0 then raise exception 'bad_amount' using errcode = '22023'; end if;
+  select pay_status into v_old from public.orders_v2 where id = p_id;
+  update public.orders_v2
+     set paid_amount = p_paid,
+         pay_status = 'paid',
+         payment_confirmed_at = now(),
+         updated_at = now()
+   where id = p_id
+  returning to_json(orders_v2.*) into out;
+  if out is null then return null; end if;
+  insert into public.order_events(order_id, actor, action, from_value, to_value)
+  values (p_id, p_actor, 'receipt', v_old, 'paid:' || p_paid::text);
+  return out;
+end $$;
+
 -- ٥) سجل تغييرات طلب واحد (قراءة، من وراء admin_guard)
 create or replace function public.admin_order_events(p_key_hash text, p_id uuid)
 returns json language plpgsql security definer set search_path = public, extensions as $$
@@ -115,3 +159,7 @@ grant execute on function public.admin_order_update(text,uuid,text,uuid) to anon
 grant execute on function public.admin_stats(text) to anon;
 revoke all on function public.admin_order_events(text,uuid) from public, authenticated;
 grant execute on function public.admin_order_events(text,uuid) to anon;
+revoke all on function public.admin_order_reply(text,uuid,text,uuid) from public, authenticated;
+revoke all on function public.admin_order_confirm_payment(text,uuid,numeric,uuid) from public, authenticated;
+grant execute on function public.admin_order_reply(text,uuid,text,uuid) to anon;
+grant execute on function public.admin_order_confirm_payment(text,uuid,numeric,uuid) to anon;
