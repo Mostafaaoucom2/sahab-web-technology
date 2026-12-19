@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,70 +10,72 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
-  .m--system{align-self:center;max-width:92%;background:rgba(242,112,75,.10);border:1px solid rgba(242,112,75,.35);border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.8;color:#F6D9CF}
-  .row--dep b{color:var(--coral-soft,#F2704B);font-weight:800}
+  .m--system{align-self:center;max-width:92%;background:rgba(242,112,75,.10);border:1px solid rgba(242,112,75,.35);border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.8;color:var(--v2-coral-soft)}
+  .row--dep b{color:var(--coral-soft,var(--v2-coral));font-weight:800}
   body{background:var(--bg);color:var(--text);font-family:Tajawal,system-ui,sans-serif}
   .v2{max-width:600px;margin:0 auto;padding:18px 16px 130px}
   .v2__badge{display:inline-flex;font-size:12px;font-weight:700;color:var(--coral);border:1px dashed var(--coral);border-radius:999px;padding:4px 10px;margin-bottom:14px}
-  h1{font-size:1.3rem;margin:0 0 4px;color:#fff}
-  p.lead{font-size:13.5px;color:#A6B6CB;margin:0 0 16px;line-height:1.7}
+  h1{font-size:1.3rem;margin:0 0 4px;color:var(--v2-strong)}
+  p.lead{font-size:13.5px;color:var(--v2-text);margin:0 0 16px;line-height:1.7}
   .card{background:var(--rg-255-255-255-a40);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:14px}
-  .card h2{font-size:15px;margin:0 0 12px;color:#fff}
+  .card h2{font-size:15px;margin:0 0 12px;color:var(--v2-strong)}
   .row{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line-2)}
-  .row:last-child{border-bottom:0}.row span{color:#A6B6CB}.row b{color:#fff}
+  .row:last-child{border-bottom:0}.row span{color:var(--v2-text)}.row b{color:var(--v2-strong)}
   .row--total b{color:var(--green-light);font-size:16px}
   .timeline{list-style:none;margin:0;padding:0}
   .timeline li{position:relative;padding:0 26px 16px 0;font-size:13.5px;line-height:1.6}
-  .timeline li:before{content:"";position:absolute;right:4px;top:5px;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28)}
+  .timeline li:before{content:"";position:absolute;right:4px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--v2-tint-2);border:1px solid var(--v2-line)}
   .timeline li.done:before{background:var(--green-2);border-color:var(--green-2)}
   .timeline li.now:before{background:var(--coral);border-color:var(--coral);box-shadow:0 0 0 4px rgba(238,106,76,.18)}
-  .timeline li:after{content:"";position:absolute;right:8px;top:16px;bottom:0;width:2px;background:rgba(255,255,255,.1)}
+  .timeline li:after{content:"";position:absolute;right:8px;top:16px;bottom:0;width:2px;background:var(--v2-tint-2)}
   .timeline li:last-child:after{display:none}
-  .timeline b{color:#EAF0F8;display:block}
-  .timeline small{color:#9FB0C6;font-size:12px}
-  .termsD summary{cursor:pointer;font-size:13.5px;color:var(--coral-soft,#F2704B);padding:4px 0}
-  .termsD h4{margin:12px 0 4px;font-size:13px;color:#EAF0F8}
-  .termsD ol{margin:0;padding-inline-start:18px;font-size:12.5px;line-height:1.85;color:#D6E0EC}
+  .timeline b{color:var(--v2-strong);display:block}
+  .timeline small{color:var(--v2-muted);font-size:12px}
+  .termsD summary{cursor:pointer;font-size:13.5px;color:var(--coral-soft,var(--v2-coral));padding:4px 0}
+  .termsD h4{margin:12px 0 4px;font-size:13px;color:var(--v2-strong)}
+  .termsD ol{margin:0;padding-inline-start:18px;font-size:12.5px;line-height:1.85;color:var(--v2-strong-2)}
   .termsD li{margin-bottom:3px}
-  .termsD .note{font-size:11px;color:#8fa1b8;margin-top:8px}
+  .termsD .note{font-size:11px;color:var(--v2-muted);margin-top:8px}
   .payrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--rg-255-255-255-a30);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:10px}
-  .payrow i{font-style:normal;font-size:12px;color:#9FB0C6;display:block;margin-bottom:3px}
-  .payrow b{font-size:14.5px;color:#fff}
-  .copy{background:none;border:1px solid rgba(255,255,255,.18);color:#C7D3E3;border-radius:10px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
-  .up{display:block;border:1.5px dashed rgba(255,255,255,.2);border-radius:16px;padding:18px;text-align:center;font-size:13px;color:#C7D3E3;cursor:pointer}
+  .payrow i{font-style:normal;font-size:12px;color:var(--v2-muted);display:block;margin-bottom:3px}
+  .payrow b{font-size:14.5px;color:var(--v2-strong)}
+  .copy{background:none;border:1px solid var(--v2-line);color:var(--v2-strong-2);border-radius:10px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
+  .up{display:block;border:1.5px dashed var(--v2-line);border-radius:16px;padding:18px;text-align:center;font-size:13px;color:var(--v2-strong-2);cursor:pointer}
   .up b{color:var(--coral);display:block;margin-bottom:4px;font-size:13.5px}
   .up input{display:none}
   .up.has{border-style:solid;border-color:rgba(47,163,107,.45);color:var(--green-light)}
   .btn--full{width:100%;margin-top:14px}
-  .note{font-size:12px;color:#9FB0C6;line-height:1.7;margin-top:10px}
+  .note{font-size:12px;color:var(--v2-muted);line-height:1.7;margin-top:10px}
   .banner{border-radius:16px;padding:14px 16px;font-size:13.5px;line-height:1.7;margin-bottom:14px}
   .banner--wait{background:rgba(238,106,76,.18);border:1px solid rgba(238,106,76,.45);color:var(--coral-soft)}
-  .banner--check{background:rgba(90,150,255,.16);border:1px solid rgba(90,150,255,.4);color:#B9D2FF}
+  .banner--check{background:rgba(90,150,255,.16);border:1px solid rgba(90,150,255,.4);color:var(--v2-strong-2)}
   .banner--ok{background:rgba(47,163,107,.18);border:1px solid rgba(47,163,107,.45);color:var(--green-light)}
   .banner b{display:block;margin-bottom:3px}
   .sentline{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--green-light);background:rgba(47,163,107,.14);border:1px solid rgba(47,163,107,.45);border-radius:14px;padding:11px 13px}
-  .sentline b{color:#fff}
+  .sentline b{color:var(--v2-strong)}
   .paidbox{text-align:center;padding:8px 4px 4px}
   .paidbox .ic{width:56px;height:56px;border-radius:50%;background:rgba(47,163,107,.18);border:1px solid rgba(47,163,107,.45);color:var(--green-light);display:grid;place-items:center;margin:0 auto 12px;font-size:26px}
-  .paidbox h2{font-size:1.05rem;margin:0 0 6px;color:#fff}
-  .paidbox p{font-size:13px;color:#B7C5D8;line-height:1.8;margin:0}
+  .paidbox h2{font-size:1.05rem;margin:0 0 6px;color:var(--v2-strong)}
+  .paidbox p{font-size:13px;color:var(--v2-strong-2);line-height:1.8;margin:0}
   .msgs{display:grid;gap:9px;max-height:340px;overflow:auto;padding:2px}
   .m{max-width:84%;padding:10px 13px;border-radius:16px;font-size:13.5px;line-height:1.65}
-  .m--customer{background:#EE6A4C;color:#fff;justify-self:start;border-end-start-radius:6px}
-  .m--admin{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#EAF0F8;justify-self:end;border-end-end-radius:6px}
+  .m--customer{background:#EE6A4C;color:var(--v2-strong);justify-self:start;border-end-start-radius:6px}
+  .m--admin{background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);justify-self:end;border-end-end-radius:6px}
   .m time{display:block;font-size:10.5px;opacity:.75;margin-top:4px}
   .composer{position:fixed;inset-inline:0;inset-block-end:0;background:var(--bg-2);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
   .composer .in{max-width:600px;margin:0 auto;display:flex;gap:8px}
-  .composer input{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:11px 13px;color:#fff;font:inherit;font-size:14px}
-  .composer button{border:0;background:var(--coral);color:#fff;border-radius:14px;padding:0 16px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+  .composer input{flex:1;background:var(--v2-tint-1);border:1px solid var(--v2-line);border-radius:14px;padding:11px 13px;color:var(--v2-strong);font:inherit;font-size:14px}
+  .composer button{border:0;background:var(--coral);color:var(--v2-strong);border-radius:14px;padding:0 16px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
   .hide{display:none!important}
   .err{background:rgba(238,106,76,.18);border:1px solid rgba(238,106,76,.45);color:var(--coral-soft);border-radius:14px;padding:11px 13px;font-size:13px;margin-top:12px}
-  .loading{padding:40px 0;text-align:center;color:#A6B6CB;font-size:14px}
+  .loading{padding:40px 0;text-align:center;color:var(--v2-text);font-size:14px}
 </style>
 <script src="assets/js/site.min.js" defer></script>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/favicon.svg">
-</head>
+<link rel="stylesheet" href="assets/css/theme-dark.css">
+<link rel="stylesheet" href="assets/css/theme-light.css">
+<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style></head>
 <body>
 <!-- v2-shell:start -->
 <header class="header"><div class="wrap header__in">
@@ -88,6 +90,7 @@
 </div></header>
 <main id="main">
 <!-- v2-shell:end -->
+
 
 
 
@@ -314,6 +317,7 @@
 
 
 
+<script>document.addEventListener("click",function(e){var b=e.target.closest("#v2Theme");if(!b)return;var r=document.documentElement;var n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("sahab-theme",n)}catch(_){}});</script>
 <!-- v2-shell:start -->
 </main>
 <footer class="footer"><div class="wrap">

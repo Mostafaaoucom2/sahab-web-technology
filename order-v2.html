@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,77 +10,79 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
-  .row--dep b{color:var(--coral-soft,#F2704B);font-weight:800}
+  .row--dep b{color:var(--coral-soft,var(--v2-coral));font-weight:800}
   body{background:var(--bg);color:var(--text);font-family:Tajawal,system-ui,sans-serif}
   .v2{max-width:600px;margin:0 auto;padding:18px 16px 48px}
   .v2__badge{display:inline-flex;gap:6px;font-size:12px;font-weight:700;color:var(--coral);border:1px dashed var(--coral);border-radius:999px;padding:4px 10px;margin-bottom:14px}
   h1{font-size:1.35rem;margin:0 0 4px;color:var(--white)}
-  p.lead{font-size:13.5px;color:#A6B6CB;margin:0 0 18px;line-height:1.7}
+  p.lead{font-size:13.5px;color:var(--v2-text);margin:0 0 18px;line-height:1.7}
   .card{background:var(--rg-255-255-255-a40);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:14px}
   .card h2{font-size:15px;margin:0 0 12px;color:var(--white)}
   .row{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line-2)}
-  .row:last-child{border-bottom:0}.row span{color:#A6B6CB}.row b{color:#fff;font-weight:700}
+  .row:last-child{border-bottom:0}.row span{color:var(--v2-text)}.row b{color:var(--v2-strong);font-weight:700}
   .row--total b{color:var(--green-light);font-size:16px}
   .field{margin-top:12px}
-  .field label{display:block;font-size:12.5px;color:#A6B6CB;margin-bottom:6px}
-  .field input,.field textarea,.field select{width:100%;background:var(--rg-255-255-255-a40);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:#fff;font:inherit;font-size:14px}
+  .field label{display:block;font-size:12.5px;color:var(--v2-text);margin-bottom:6px}
+  .field input,.field textarea,.field select{width:100%;background:var(--rg-255-255-255-a40);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--v2-strong);font:inherit;font-size:14px}
   .field textarea{resize:vertical;min-height:84px}
-  .addon{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#EAF0F8;padding:7px 0}
+  .addon{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--v2-strong);padding:7px 0}
   .addon input{width:18px;height:18px;accent-color:var(--coral)}
-  .addon b{margin-inline-start:auto;color:#fff}
+  .addon b{margin-inline-start:auto;color:var(--v2-strong)}
   .steps{display:flex;gap:6px;margin-bottom:16px}
-  .steps i{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.12)}
+  .steps i{flex:1;height:4px;border-radius:99px;background:var(--v2-tint-2)}
   .steps i.on{background:var(--coral)}
-  .sigwrap{position:relative;border:1.5px dashed rgba(255,255,255,.2);border-radius:16px;background:var(--rg-255-255-255-a30);overflow:hidden}
+  .sigwrap{position:relative;border:1.5px dashed var(--v2-line);border-radius:16px;background:var(--rg-255-255-255-a30);overflow:hidden}
   .sigwrap canvas{display:block;width:100%;height:180px;touch-action:none}
-  .sigwrap .hint{position:absolute;inset:0;display:grid;place-items:center;color:#A6B6CB;font-size:13px;pointer-events:none;transition:.15s}
+  .sigwrap .hint{position:absolute;inset:0;display:grid;place-items:center;color:var(--v2-text);font-size:13px;pointer-events:none;transition:.15s}
   .sigwrap.is-signed .hint{opacity:0}
   .sigbar{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
-  .sigbar button{background:none;border:1px solid rgba(255,255,255,.18);color:#C7D3E3;border-radius:10px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer}
-  .terms{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 16px;margin:16px 0 0}
-  .terms h3{margin:0 0 8px;font-size:13.5px;color:#fff}
-  .terms ul{margin:0;padding-inline-start:18px;font-size:12.5px;line-height:1.9;color:#DCE5F0}
+  .sigbar button{background:none;border:1px solid var(--v2-line);color:var(--v2-strong-2);border-radius:10px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer}
+  .terms{background:var(--v2-tint-1);border:1px solid var(--v2-line);border-radius:16px;padding:14px 16px;margin:16px 0 0}
+  .terms h3{margin:0 0 8px;font-size:13.5px;color:var(--v2-strong)}
+  .terms ul{margin:0;padding-inline-start:18px;font-size:12.5px;line-height:1.9;color:var(--v2-strong-2)}
   .terms li{margin-bottom:2px}
-  .terms h4{margin:10px 0 4px;font-size:12.5px;color:var(--coral-soft,#F2704B)}
+  .terms h4{margin:10px 0 4px;font-size:12.5px;color:var(--coral-soft,var(--v2-coral))}
   .terms .tsec:first-child h4{margin-top:0}
-  .terms__v{margin:8px 0 0;font-size:11px;color:#8fa1b8}
+  .terms__v{margin:8px 0 0;font-size:11px;color:var(--v2-muted)}
   #sheet .s-terms .tsec+.tsec{margin-top:7px}
   #sheet .s-terms ol{font-size:11.4px;line-height:1.62;margin:4px 0 0}
   #sheet .s-terms li{margin-bottom:2.5px}
   #sheet .s-terms b{font-size:12px}
-  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.7;margin:14px 0 4px;color:#EAF0F8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.7;margin:14px 0 4px;color:var(--v2-strong);background:var(--v2-tint-1);border:1px solid var(--v2-line);border-radius:14px;padding:12px 14px}
   .consent input{margin-top:4px;width:18px;height:18px;accent-color:var(--coral);flex:none}
   .consent a{color:var(--coral-soft);font-weight:700}
   .btn--full{width:100%;margin-top:14px}
-  .note{font-size:12.5px;color:#A6B6CB;line-height:1.7;margin-top:10px}
+  .note{font-size:12.5px;color:var(--v2-text);line-height:1.7;margin-top:10px}
   .err{display:none;background:rgba(238,106,76,.18);border:1px solid rgba(238,106,76,.45);color:var(--coral-soft);border-radius:14px;padding:11px 13px;font-size:13px;margin-top:12px}
   .err.on{display:block}
   .done{display:none;text-align:center;padding:10px 4px}
   .done.on{display:block}
   .done .ic{width:56px;height:56px;border-radius:50%;background:rgba(47,163,107,.18);border:1px solid rgba(47,163,107,.45);color:var(--green-light);display:grid;place-items:center;margin:0 auto 14px;font-size:26px}
-  .done h2{font-size:1.1rem;margin:0 0 8px;color:#fff}
-  .done p{font-size:13.5px;color:#B7C5D8;line-height:1.8;margin:0 0 14px}
+  .done h2{font-size:1.1rem;margin:0 0 8px;color:var(--v2-strong)}
+  .done p{font-size:13.5px;color:var(--v2-strong-2);line-height:1.8;margin:0 0 14px}
   .hide{display:none!important}
   #sheetWrap{position:fixed;inset-inline-start:-9999px;top:0}
-  #sheet{width:794px;background:#fff;color:#14202f;padding:44px;font-family:Tajawal,sans-serif}
-  #sheet .s-head{display:flex;justify-content:space-between;border-bottom:2px solid #14202f;padding-bottom:10px;margin-bottom:16px}
+  #sheet{width:794px;background:var(--v2-card);color:var(--v2-ink);padding:44px;font-family:Tajawal,sans-serif}
+  #sheet .s-head{display:flex;justify-content:space-between;border-bottom:2px solid var(--v2-line-ink);padding-bottom:10px;margin-bottom:16px}
   #sheet .s-brand{font-weight:800;font-size:18px}
-  #sheet .s-brand small{display:block;font-weight:600;font-size:10px;letter-spacing:.6px;color:#5a6a80}
-  #sheet .s-meta{text-align:left;font-size:11.5px;color:#42506a;line-height:1.7}
+  #sheet .s-brand small{display:block;font-weight:600;font-size:10px;letter-spacing:.6px;color:var(--v2-muted-2)}
+  #sheet .s-meta{text-align:left;font-size:11.5px;color:var(--v2-muted-2);line-height:1.7}
   #sheet table{width:100%;border-collapse:collapse;font-size:13px}
   #sheet th,#sheet td{text-align:right;padding:8px;border-bottom:1px solid #dfe5ee;vertical-align:top}
-  #sheet th{color:#5a6a80;font-weight:700;font-size:12px;width:30%}
-  #sheet .s-terms{margin-top:16px;font-size:11px;color:#42506a;border-top:1px solid #dfe5ee;padding-top:10px}
-  #sheet .s-terms b{display:block;margin-bottom:5px;color:#14202f;font-size:11.5px}
+  #sheet th{color:var(--v2-muted-2);font-weight:700;font-size:12px;width:30%}
+  #sheet .s-terms{margin-top:16px;font-size:11px;color:var(--v2-muted-2);border-top:1px solid #dfe5ee;padding-top:10px}
+  #sheet .s-terms b{display:block;margin-bottom:5px;color:var(--v2-ink);font-size:11.5px}
   #sheet .s-terms ol{margin:0;padding-inline-start:16px;line-height:1.7}
   #sheet .s-sig{margin-top:22px;display:flex;gap:18px;align-items:flex-end;justify-content:space-between}
-  #sheet .s-sig img{height:70px;border-bottom:1px solid #14202f}
-  #sheet .s-foot{margin-top:18px;display:flex;justify-content:space-between;font-size:10.5px;color:#5a6a80;border-top:1px solid #dfe5ee;padding-top:8px}
+  #sheet .s-sig img{height:70px;border-bottom:1px solid var(--v2-line-ink)}
+  #sheet .s-foot{margin-top:18px;display:flex;justify-content:space-between;font-size:10.5px;color:var(--v2-muted-2);border-top:1px solid #dfe5ee;padding-top:8px}
 </style>
 <script src="assets/js/site.min.js" defer></script>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/favicon.svg">
-</head>
+<link rel="stylesheet" href="assets/css/theme-dark.css">
+<link rel="stylesheet" href="assets/css/theme-light.css">
+<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style></head>
 <body>
 <!-- v2-shell:start -->
 <header class="header"><div class="wrap header__in">
@@ -95,6 +97,7 @@
 </div></header>
 <main id="main">
 <!-- v2-shell:end -->
+
 
 
 
@@ -455,6 +458,7 @@
 
 
 
+<script>document.addEventListener("click",function(e){var b=e.target.closest("#v2Theme");if(!b)return;var r=document.documentElement;var n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("sahab-theme",n)}catch(_){}});</script>
 <!-- v2-shell:start -->
 </main>
 <footer class="footer"><div class="wrap">
