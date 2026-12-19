@@ -20,6 +20,10 @@ const ver = await waitPort();
  const r = spawnSync(process.execPath, [ROOT + "/_src/build/check-phones.mjs"], { cwd: ROOT, encoding: "utf8" });
  process.stdout.write(r.stdout || ""); if (r.status !== 0) { process.stderr.write(r.stderr || ""); console.error("✗ فحص الأرقام فشل — البناء متوقف"); process.exit(1); }}
 
+{const { spawnSync } = await import("node:child_process");
+ const r = spawnSync(process.execPath, [ROOT + "/_src/build/check-env.mjs"], { cwd: ROOT, encoding: "utf8" });
+ process.stdout.write(r.stdout || ""); if (r.status !== 0) { process.stderr.write(r.stderr || ""); process.exit(1); }}
+
 const fails = [];
 for (const page of PAGES) {
   const { targetId } = await (await connect(ver.webSocketDebuggerUrl)).send("Target.createTarget", { url: "about:blank" });
