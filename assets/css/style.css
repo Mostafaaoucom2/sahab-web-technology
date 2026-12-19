@@ -1543,3 +1543,6 @@ html:not(.js) .reveal{opacity:1;transform:none}
 .kicker,.price,.card__delivery,.dcard--cream b,.stats b,.addon b,.pkg__p,.total{letter-spacing:normal}
 
 :lang(ar) .price,:lang(ar) .bento__all-t,:lang(ar) .kicker{letter-spacing:normal!important}
+
+/* fallback: المحتوى مايفضلش مخفي لو JS وقع أو الـobserver ماشتغلش */
+@media (scripting: none){.reveal,.js .reveal,.js .reveal>*{opacity:1!important;translate:none!important;transform:none!important}}

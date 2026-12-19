@@ -85,7 +85,7 @@
 <link rel="apple-touch-icon" href="assets/img/favicon.svg">
 <link rel="stylesheet" href="assets/css/theme-dark.css">
 <link rel="stylesheet" href="assets/css/theme-light.css">
-<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-ANQf1XX/8PgsMtGKHcxMI4NScoRPed3b+hGkfLl3law=' 'sha256-YeB3cHKGUZFyl1h7b6XLgoJ19lE/yPwUxhENbPIuPtk=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-ANQf1XX/8PgsMtGKHcxMI4NScoRPed3b+hGkfLl3law=' 'sha256-gufZHYmyBF9ZWSFDmmicvwTyeEcpi0BZsMMxBRoszuU=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4=' 'sha256-QDXdu4+phW+mayXWILEfdY1a2HFpyE9Ps5iVOXMCEac='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="description" content="أكمل بيانات طلبك ووقّع الاتفاقية إلكترونيًا، وشوف الإجمالي والمقدم قبل التأكيد.">
 <link rel="canonical" href="https://sahab-web-technology.pages.dev/order-v2">
 <meta property="og:title" content="طلب جديد — بياناتك والتوقيع | سحاب">
@@ -214,9 +214,7 @@
 <script src="assets/js/v2-config.js"></script>
 <script src="assets/js/v2-pricing.js"></script>
 <script src="assets/js/vendor/supabase.js"></script>
-<script src="assets/js/vendor/html2canvas.min.js"></script>
 <script src="assets/js/v2-terms.js"></script>
-<script src="assets/js/vendor/jspdf.umd.min.js"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
@@ -404,6 +402,7 @@
   }
 
   async function makePdf(){
+    await window.__loadPdfLibs();
     var jsPDF=(window.jspdf||{}).jsPDF; if(!jsPDF||!window.html2canvas) return null;
     var node=$('sheet');
     var canvas=await window.html2canvas(node,{scale:2,backgroundColor:'#ffffff',logging:false});
@@ -490,5 +489,9 @@
 <div class="footer__bottom"><span>© 2026 سحاب ويب تكنولوجي — كل الحقوق محفوظة.</span><span>اتعمل بعناية في مصر</span></div>
 </div></footer>
 <!-- v2-shell:end -->
+<script>
+function __loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.async=true;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+window.__loadPdfLibs=function(){if(window.jspdf&&window.html2canvas)return Promise.resolve();return Promise.all([__loadScript('assets/js/vendor/html2canvas.min.js'),__loadScript('assets/js/vendor/jspdf.umd.min.js')]);};
+</script>
 </body>
 </html>
