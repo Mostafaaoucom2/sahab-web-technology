@@ -95,7 +95,6 @@
 
 
 <div class="v2">
-  <span class="v2__badge">نسخة تجريبية — بيانات وهمية، مفيش دفع حقيقي</span>
   <h1 id="ttl">اطلب في دقيقة</h1>
   <p class="lead" id="sub">اختار الباقة، امضي بإصبعك، وخلاص. صفحة واحدة ومن غير خطوات زيادة.</p>
 
@@ -143,14 +142,11 @@
   <div class="card done" id="done">
     <div class="ic">✓</div>
     <h2>تم — طلبك اتسجل</h2>
-    <p>رقم طلبك <b id="doneNo">—</b>. حوّل المبلغ على أي رقم من دول، وارفع الإيصال من صفحة الطلب.</p>
+    <p>رقم طلبك <b id="doneNo">—</b>. بعد ما تبعت الطلب، هتوصلك رسالة على واتساب فيها أرقام التحويل واسم المستلم.</p>
     <div class="pay">
-      <div class="row"><span>إنستاباي</span><b id="p-insta">—</b></div>
-      <div class="row"><span>فودافون كاش</span><b id="p-voda">—</b></div>
-      <div class="row"><span>اسم المستلم</span><b id="p-holder" style="direction:rtl">—</b></div>
       <div class="row"><span>المبلغ</span><b id="p-total">—</b></div>
     </div>
-    <p class="note" id="p-note">أرقام وهمية للمعاينة — النسخة النهائية بأرقام سحاب الحقيقية.</p>
+    <p class="note" id="p-note">بعد ما تبعت الطلب، هتوصلك رسالة على واتساب فيها أرقام التحويل واسم المستلم.</p>
     <a class="btn btn--coral" id="doneLink" href="#" style="display:block;text-align:center;text-decoration:none">افتح صفحة الطلب وارفع الإيصال</a>
   </div>
 </div>
@@ -304,9 +300,8 @@
     $('ttl').textContent='تم'; $('sub').textContent='';
     $('doneNo').textContent=orderNo(order.id);
     var pay=window.SAHAB_PAY||{};
-    $('p-insta').textContent=pay.instapay||'—'; $('p-voda').textContent=pay.vodafone||'—';
-    $('p-holder').textContent=pay.holder||'—'; $('p-total').textContent=money(x.total)+' جنيه';
-    $('p-note').textContent=pay.demo?'أرقام وهمية للمعاينة — النسخة النهائية بأرقام سحاب الحقيقية.':'';
+    $('p-total').textContent=money(x.total)+' جنيه';
+    $('p-note').textContent='بعد ما تبعت الطلب، هتوصلك رسالة على واتساب فيها أرقام التحويل واسم المستلم.';
     $('doneLink').href='status-v2.html?t='+order.token;
     window.scrollTo(0,0);
   });

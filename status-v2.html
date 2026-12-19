@@ -89,7 +89,6 @@
 
 
 <div class="v2">
-  <span class="v2__badge">نسخة تجريبية — أرقام دفع وهمية</span>
   <div id="loading" class="loading">بنحمّل طلبك…</div>
   <div id="bad" class="hide"><div class="err">اللينك مش صحيح أو الطلب مش موجود. اتأكد إنك فاتح اللينك اللي وصلك.</div></div>
 
@@ -207,15 +206,13 @@
     var b=$('banner');
     if(paid){ b.className='banner banner--ok'; b.innerHTML='<b>تم تأكيد الدفع والحجز ✓</b>الفلوس وصلت والطلب مؤكد. هيوصلك إيميل بالتأكيد، وسحاب بيبدأ الشغل.'; }
     else if(review){ b.className='banner banner--check'; b.innerHTML='<b>الإيصال وصل — سحاب بيراجع</b>سحاب بيتأكد إن الفلوس وصلت فعلًا، وأول ما يتأكد الحالة هتتغير وهيوصلك إيميل.'; }
-    else { b.className='banner banner--wait'; b.innerHTML='<b>الخطوة الجاية: حوّل المبلغ</b>حوّل '+money(o.total_price)+' جنيه على الأرقام تحت، وارفع صورة التحويل.'; }
+    else { b.className='banner banner--wait'; b.innerHTML='<b>الخطوة الجاية: حوّل المبلغ</b>حوّل '+money(o.total_price)+' جنيه. بعد ما تبعت الطلب، هتوصلك رسالة على واتساب فيها أرقام التحويل واسم المستلم. وبعدها ارفع صورة التحويل هنا.'; }
 
     // transfer details
     $('payCard').classList.toggle('hide',paid);
     if(!paid){
-      $('payRows').innerHTML=
-        payrow('إنستاباي',PAY.instapay)+payrow('فودافون كاش',PAY.vodafone)+
-        '<div class="payrow"><div><i>اسم المستلم</i><b>'+esc(PAY.holder)+'</b></div></div>';
-      $('payNote').textContent=PAY.demo?'أرقام وهمية للمعاينة — النسخة النهائية بأرقامك الحقيقية.':'التحويل على الأرقام دي بس.';
+      $('payRows').innerHTML='<div class="payrow"><div><i>طريقة التحويل</i><b>'+esc('بعد ما تبعت الطلب، هتوصلك رسالة على واتساب فيها أرقام التحويل واسم المستلم.')+'</b></div></div>';
+      $('payNote').textContent='';
       $('payRows').querySelectorAll('.copy').forEach(function(btn){
         btn.addEventListener('click',function(){
           var v=btn.getAttribute('data-c');
