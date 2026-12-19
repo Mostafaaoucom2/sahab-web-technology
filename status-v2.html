@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حالة الطلب | سحاب</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="assets/fonts/almarai.css">
+<link rel="stylesheet" href="assets/fonts/tajawal.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  body{background:var(--bg);color:var(--text);font-family:Tajawal,system-ui,sans-serif}
+  .v2{max-width:600px;margin:0 auto;padding:18px 16px 130px}
+  .v2__badge{display:inline-flex;font-size:12px;font-weight:700;color:var(--coral);border:1px dashed var(--coral);border-radius:999px;padding:4px 10px;margin-bottom:14px}
+  h1{font-size:1.3rem;margin:0 0 4px;color:#fff}
+  p.lead{font-size:13.5px;color:#A6B6CB;margin:0 0 16px;line-height:1.7}
+  .card{background:var(--rg-255-255-255-a40);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:14px}
+  .card h2{font-size:15px;margin:0 0 12px;color:#fff}
+  .row{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line-2)}
+  .row:last-child{border-bottom:0}.row span{color:#A6B6CB}.row b{color:#fff}
+  .row--total b{color:var(--green-light);font-size:16px}
+  .timeline{list-style:none;margin:0;padding:0}
+  .timeline li{position:relative;padding:0 26px 16px 0;font-size:13.5px;line-height:1.6}
+  .timeline li:before{content:"";position:absolute;right:4px;top:5px;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28)}
+  .timeline li.done:before{background:var(--green-2);border-color:var(--green-2)}
+  .timeline li.now:before{background:var(--coral);border-color:var(--coral);box-shadow:0 0 0 4px rgba(238,106,76,.18)}
+  .timeline li:after{content:"";position:absolute;right:8px;top:16px;bottom:0;width:2px;background:rgba(255,255,255,.1)}
+  .timeline li:last-child:after{display:none}
+  .timeline b{color:#EAF0F8;display:block}
+  .timeline small{color:#9FB0C6;font-size:12px}
+  .payrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--rg-255-255-255-a30);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:10px}
+  .payrow i{font-style:normal;font-size:12px;color:#9FB0C6;display:block;margin-bottom:3px}
+  .payrow b{font-size:14.5px;color:#fff}
+  .copy{background:none;border:1px solid rgba(255,255,255,.18);color:#C7D3E3;border-radius:10px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
+  .up{display:block;border:1.5px dashed rgba(255,255,255,.2);border-radius:16px;padding:18px;text-align:center;font-size:13px;color:#C7D3E3;cursor:pointer}
+  .up b{color:var(--coral);display:block;margin-bottom:4px;font-size:13.5px}
+  .up input{display:none}
+  .up.has{border-style:solid;border-color:rgba(47,163,107,.45);color:var(--green-light)}
+  .btn--full{width:100%;margin-top:14px}
+  .note{font-size:12px;color:#9FB0C6;line-height:1.7;margin-top:10px}
+  .banner{border-radius:16px;padding:14px 16px;font-size:13.5px;line-height:1.7;margin-bottom:14px}
+  .banner--wait{background:rgba(238,106,76,.18);border:1px solid rgba(238,106,76,.45);color:var(--coral-soft)}
+  .banner--check{background:rgba(90,150,255,.16);border:1px solid rgba(90,150,255,.4);color:#B9D2FF}
+  .banner--ok{background:rgba(47,163,107,.18);border:1px solid rgba(47,163,107,.45);color:var(--green-light)}
+  .banner b{display:block;margin-bottom:3px}
+  .sentline{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--green-light);background:rgba(47,163,107,.14);border:1px solid rgba(47,163,107,.45);border-radius:14px;padding:11px 13px}
+  .sentline b{color:#fff}
+  .paidbox{text-align:center;padding:8px 4px 4px}
+  .paidbox .ic{width:56px;height:56px;border-radius:50%;background:rgba(47,163,107,.18);border:1px solid rgba(47,163,107,.45);color:var(--green-light);display:grid;place-items:center;margin:0 auto 12px;font-size:26px}
+  .paidbox h2{font-size:1.05rem;margin:0 0 6px;color:#fff}
+  .paidbox p{font-size:13px;color:#B7C5D8;line-height:1.8;margin:0}
+  .msgs{display:grid;gap:9px;max-height:340px;overflow:auto;padding:2px}
+  .m{max-width:84%;padding:10px 13px;border-radius:16px;font-size:13.5px;line-height:1.65}
+  .m--customer{background:#EE6A4C;color:#fff;justify-self:start;border-end-start-radius:6px}
+  .m--admin{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#EAF0F8;justify-self:end;border-end-end-radius:6px}
+  .m time{display:block;font-size:10.5px;opacity:.75;margin-top:4px}
+  .composer{position:fixed;inset-inline:0;inset-block-end:0;background:var(--bg-2);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .composer .in{max-width:600px;margin:0 auto;display:flex;gap:8px}
+  .composer input{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:11px 13px;color:#fff;font:inherit;font-size:14px}
+  .composer button{border:0;background:var(--coral);color:#fff;border-radius:14px;padding:0 16px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+  .hide{display:none!important}
+  .err{background:rgba(238,106,76,.18);border:1px solid rgba(238,106,76,.45);color:var(--coral-soft);border-radius:14px;padding:11px 13px;font-size:13px;margin-top:12px}
+  .loading{padding:40px 0;text-align:center;color:#A6B6CB;font-size:14px}
+</style>
+</head>
+<body>
+<div class="v2">
+  <span class="v2__badge">نسخة تجريبية — أرقام دفع وهمية</span>
+  <div id="loading" class="loading">بنحمّل طلبك…</div>
+  <div id="bad" class="hide"><div class="err">اللينك مش صحيح أو الطلب مش موجود. اتأكد إنك فاتح اللينك اللي وصلك.</div></div>
+
+  <div id="page" class="hide">
+    <h1 id="orderNo">طلبك</h1>
+    <p class="lead">صفحة واحدة بتفضل معاك: منها بتتابع، بترفع الإيصال، وبتتكلم مع سحاب.</p>
+
+    <div id="banner" class="banner banner--wait"></div>
+
+    <div class="card">
+      <h2>الطلب</h2>
+      <div class="row"><span>الخدمة</span><b id="svc">—</b></div>
+      <div class="row"><span>الإضافات</span><b id="add" style="font-weight:600;text-align:left;max-width:60%">—</b></div>
+      <div class="row row--total"><span>الإجمالي</span><b id="total">—</b></div>
+      <div class="row"><span>الحالة</span><b id="stLabel">—</b></div>
+    </div>
+
+    <div class="card" id="payCard">
+      <h2>حوّل على</h2>
+      <div id="payRows"></div>
+      <p class="note" id="payNote"></p>
+    </div>
+
+    <div class="card" id="upCard">
+      <h2>ارفع صورة التحويل</h2>
+      <label class="up" id="upBox"><b>اضغط واختار صورة</b>سكرين شوت من التطبيق أو صورة الوصل<input type="file" id="file" accept="image/*"></label>
+      <button class="btn btn--coral btn--full" id="send" type="button">ابعت الإيصال للمراجعة</button>
+      <p class="note">الصورة بتترفع وتتحفظ مع الطلب، وسحاب بيراجعها ويتأكد إن الفلوس وصلت. مفيش أي دفع أونلاين على الموقع.</p>
+    </div>
+
+    <div class="card hide" id="sentCard">
+      <h2>الإيصال</h2>
+      <div class="sentline"><span>✓</span><div><b>الإيصال وصل سحاب</b><br>محفوظ مع الطلب — مش محتاج تبعته تاني.</div></div>
+      <p class="note">سحاب بيراجع التحويل بنفسه. أول ما يتأكد، الحالة هنا هتتغير وهيوصلك إيميل بالتأكيد.</p>
+    </div>
+
+    <div class="card hide" id="paidCard">
+      <div class="paidbox">
+        <div class="ic">✓</div>
+        <h2>تم تأكيد الدفع والحجز</h2>
+        <p>الفلوس وصلت والطلب مؤكد. هيوصلك إيميل بالتأكيد، وسحاب بيبدأ الشغل.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>متابعة الطلب</h2>
+      <ul class="timeline" id="tl"></ul>
+    </div>
+
+    <div class="card">
+      <h2>كلّم سحاب</h2>
+      <div class="msgs" id="msgs"></div>
+      <p class="note">إنت بتكتب هنا، وسحاب بيرد هنا. المحادثة محفوظة مع الطلب.</p>
+    </div>
+  </div>
+</div>
+
+<div class="composer hide" id="composer"><div class="in">
+  <input id="txt" placeholder="اكتب رسالتك…" maxlength="2000"><button id="sendMsg" type="button">إرسال</button>
+</div></div>
+
+<script>window.SAHAB_SUPABASE={"url":"https://toqxoobcldvwksmjotus.supabase.co","key":"sb_publishable_GE58Hh7bO_fU0qb2gfAHrw__u0EPD5e"};</script>
+<script src="assets/js/v2-config.js"></script>
+<script src="assets/js/vendor/supabase.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var cfg=window.SAHAB_SUPABASE||{};
+  var sb=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:false,detectSessionInUrl:false}});
+  var PAY=window.SAHAB_PAY||{};
+  var token=new URLSearchParams(location.search).get('t')||'';
+  var state=null, lastMsgCount=-1, receiptFile=null;
+
+  function money(n){return Number(n||0).toLocaleString('en-US')}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function orderNo(id){return 'SAH-'+String(id||'').slice(0,6).toUpperCase()}
+  function stamp(iso){var d=new Date(iso);function p(n){return n<10?'0'+n:''+n}return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' · '+p(d.getHours())+':'+p(d.getMinutes())}
+
+  if(!token){ $('loading').classList.add('hide'); $('bad').classList.remove('hide'); return; }
+
+  async function load(){
+    var r=await sb.rpc('api_order_get',{p_token:token});
+    if(r.error||!r.data){ $('loading').classList.add('hide'); $('bad').classList.remove('hide'); return; }
+    state=r.data; render();
+    if($('loading')) $('loading').classList.add('hide');
+    $('page').classList.remove('hide'); $('composer').classList.remove('hide');
+  }
+
+  function render(){
+    var o=state, paid=o.pay_status==='paid', review=o.pay_status==='review';
+    $('orderNo').textContent='طلبك '+orderNo(o.id);
+    $('svc').textContent=o.service_name||'—';
+    var adds=Array.isArray(o.addons)?o.addons:[];
+    $('add').textContent=adds.length?adds.map(function(a){return a.ar+' (+'+money(a.price)+')'}).join('، '):'—';
+    $('total').textContent=money(o.total_price)+' جنيه';
+    $('stLabel').textContent= paid?'مدفوع — الحجز مؤكد' : review?'بانتظار مراجعة سحاب' : 'بانتظار التحويل';
+
+    var b=$('banner');
+    if(paid){ b.className='banner banner--ok'; b.innerHTML='<b>تم تأكيد الدفع والحجز ✓</b>الفلوس وصلت والطلب مؤكد. هيوصلك إيميل بالتأكيد، وسحاب بيبدأ الشغل.'; }
+    else if(review){ b.className='banner banner--check'; b.innerHTML='<b>الإيصال وصل — سحاب بيراجع</b>سحاب بيتأكد إن الفلوس وصلت فعلًا، وأول ما يتأكد الحالة هتتغير وهيوصلك إيميل.'; }
+    else { b.className='banner banner--wait'; b.innerHTML='<b>الخطوة الجاية: حوّل المبلغ</b>حوّل '+money(o.total_price)+' جنيه على الأرقام تحت، وارفع صورة التحويل.'; }
+
+    // transfer details
+    $('payCard').classList.toggle('hide',paid);
+    if(!paid){
+      $('payRows').innerHTML=
+        payrow('إنستاباي',PAY.instapay)+payrow('فودافون كاش',PAY.vodafone)+
+        '<div class="payrow"><div><i>اسم المستلم</i><b>'+esc(PAY.holder)+'</b></div></div>';
+      $('payNote').textContent=PAY.demo?'أرقام وهمية للمعاينة — النسخة النهائية بأرقامك الحقيقية.':'التحويل على الأرقام دي بس.';
+      $('payRows').querySelectorAll('.copy').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          var v=btn.getAttribute('data-c');
+          if(navigator.clipboard) navigator.clipboard.writeText(v);
+          btn.textContent='اتنسخ ✓'; setTimeout(function(){btn.textContent='نسخ'},1500);
+        });
+      });
+    }
+    $('upCard').classList.toggle('hide',paid||review);
+    $('sentCard').classList.toggle('hide',!review);
+    $('paidCard').classList.toggle('hide',!paid);
+
+    // timeline
+    var steps=[
+      {t:'الطلب اتسجل', s:stamp(o.created_at), done:true},
+      {t:'التحويل ورفع الوصل', s: o.receipt_uploaded_at?('تم '+stamp(o.receipt_uploaded_at)):'الخطوة الحالية', done:!!o.receipt_uploaded_at, now:!o.receipt_uploaded_at},
+      {t:'سحاب بيراجع إن الفلوس وصلت', s: o.payment_confirmed_at?'تم':(review?'الخطوة الحالية':'بعد رفع الوصل'), done:!!o.payment_confirmed_at, now:review},
+      {t:'تم تأكيد الدفع والحجز', s: paid?'تم — الطلب مؤكد':'وبتبدأ الشغل', done:paid}
+    ];
+    $('tl').innerHTML=steps.map(function(x){
+      return '<li class="'+(x.done?'done':(x.now?'now':''))+'"><b>'+esc(x.t)+'</b><small>'+esc(x.s)+'</small></li>';
+    }).join('');
+
+    renderMsgs(o.messages||[]);
+  }
+  function payrow(label,val){
+    return '<div class="payrow"><div><i>'+esc(label)+'</i><b dir="ltr">'+esc(val)+'</b></div>'+
+      '<button class="copy" type="button" data-c="'+esc(val)+'">نسخ</button></div>';
+  }
+  function renderMsgs(list){
+    if(list.length===lastMsgCount) return;
+    lastMsgCount=list.length;
+    var box=$('msgs');
+    box.innerHTML=list.length?list.map(function(m){
+      var cls=m.sender==='admin'?'m--admin':'m--customer';
+      var who=m.sender==='admin'?'سحاب':'إنت';
+      return '<div class="m '+cls+'">'+esc(m.body)+'<time>'+who+' · '+stamp(m.at)+'</time></div>';
+    }).join(''):'<p class="note" style="margin:0">لسه مفيش رسائل. اكتب أي سؤال وهيرد عليك سحاب.</p>';
+    box.scrollTop=box.scrollHeight;
+  }
+
+  // receipt
+  $('file').addEventListener('change',function(){
+    receiptFile=this.files&&this.files[0]||null;
+    if(receiptFile){ $('upBox').classList.add('has'); $('upBox').innerHTML='<b>تم اختيار الصورة</b>'+esc(receiptFile.name)+'<input type="file" id="file" accept="image/*">';
+      $('file').addEventListener('change',arguments.callee); }
+  });
+
+  $('send').addEventListener('click',async function(){
+    var btn=this;
+    if(!receiptFile) return alertBox('اختار صورة التحويل الأول.');
+    if(receiptFile.size>8*1024*1024) return alertBox('الصورة كبيرة — خليها أقل من 8 ميجا.');
+    btn.disabled=true; btn.textContent='بنرفع الصورة…';
+    var ext=(receiptFile.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
+    var path=token+'/receipt-'+Date.now()+'.'+ext;
+    var up=await sb.storage.from('receipts').upload(path,receiptFile,{contentType:receiptFile.type||'image/jpeg'});
+    if(up.error){ btn.disabled=false; btn.textContent='ابعت الإيصال للمراجعة'; return alertBox('الرفع مش ناجح. جرّب تاني.'); }
+    var r=await sb.rpc('api_order_receipt',{p_token:token,p_path:path});
+    if(r.error){ btn.disabled=false; btn.textContent='ابعت الإيصال للمراجعة'; return alertBox('حصلت مشكلة في تسجيل الإيصال. جرّب تاني.'); }
+    await load();
+  });
+
+  function alertBox(msg){
+    var e=document.createElement('div'); e.className='err'; e.textContent=msg;
+    var host=$('upCard'); if(host) host.appendChild(e); else document.querySelector('.v2').appendChild(e);
+    setTimeout(function(){e.remove()},4000);
+  }
+
+  // chat
+  $('sendMsg').addEventListener('click',sendMsg);
+  $('txt').addEventListener('keydown',function(e){if(e.key==='Enter')sendMsg()});
+  async function sendMsg(){
+    var v=$('txt').value.trim(); if(!v) return;
+    $('txt').value='';
+    var r=await sb.rpc('api_order_message',{p_token:token,p_body:v});
+    if(!r.error) await load();
+  }
+
+  load();
+  setInterval(function(){ if(document.visibilityState==='visible' && state) load(); }, 8000);
+})();
+</script>
+</body>
+</html>

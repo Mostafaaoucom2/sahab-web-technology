@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>طلب جديد — بياناتك والتوقيع | سحاب</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="assets/fonts/almarai.css">
+<link rel="stylesheet" href="assets/fonts/tajawal.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  body{background:var(--bg);color:var(--text);font-family:Tajawal,system-ui,sans-serif}
+  .v2{max-width:600px;margin:0 auto;padding:18px 16px 48px}
+  .v2__badge{display:inline-flex;gap:6px;font-size:12px;font-weight:700;color:var(--coral);border:1px dashed var(--coral);border-radius:999px;padding:4px 10px;margin-bottom:14px}
+  h1{font-size:1.35rem;margin:0 0 4px;color:var(--white)}
+  p.lead{font-size:13.5px;color:#A6B6CB;margin:0 0 18px;line-height:1.7}
+  .card{background:var(--rg-255-255-255-a40);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:14px}
+  .card h2{font-size:15px;margin:0 0 12px;color:var(--white)}
+  .row{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line-2)}
+  .row:last-child{border-bottom:0}.row span{color:#A6B6CB}.row b{color:#fff;font-weight:700}
+  .row--total b{color:var(--green-light);font-size:16px}
+  .field{margin-top:12px}
+  .field label{display:block;font-size:12.5px;color:#A6B6CB;margin-bottom:6px}
+  .field input,.field textarea,.field select{width:100%;background:var(--rg-255-255-255-a40);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:#fff;font:inherit;font-size:14px}
+  .field textarea{resize:vertical;min-height:84px}
+  .addon{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#EAF0F8;padding:7px 0}
+  .addon input{width:18px;height:18px;accent-color:var(--coral)}
+  .addon b{margin-inline-start:auto;color:#fff}
+  .steps{display:flex;gap:6px;margin-bottom:16px}
+  .steps i{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.12)}
+  .steps i.on{background:var(--coral)}
+  .sigwrap{position:relative;border:1.5px dashed rgba(255,255,255,.2);border-radius:16px;background:var(--rg-255-255-255-a30);overflow:hidden}
+  .sigwrap canvas{display:block;width:100%;height:180px;touch-action:none}
+  .sigwrap .hint{position:absolute;inset:0;display:grid;place-items:center;color:#A6B6CB;font-size:13px;pointer-events:none;transition:.15s}
+  .sigwrap.is-signed .hint{opacity:0}
+  .sigbar{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  .sigbar button{background:none;border:1px solid rgba(255,255,255,.18);color:#C7D3E3;border-radius:10px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.7;margin:14px 0 4px;color:#EAF0F8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px}
+  .consent input{margin-top:4px;width:18px;height:18px;accent-color:var(--coral);flex:none}
+  .consent a{color:var(--coral-soft);font-weight:700}
+  .btn--full{width:100%;margin-top:14px}
+  .note{font-size:12.5px;color:#A6B6CB;line-height:1.7;margin-top:10px}
+  .err{display:none;background:rgba(238,106,76,.18);border:1px solid rgba(238,106,76,.45);color:var(--coral-soft);border-radius:14px;padding:11px 13px;font-size:13px;margin-top:12px}
+  .err.on{display:block}
+  .done{display:none;text-align:center;padding:10px 4px}
+  .done.on{display:block}
+  .done .ic{width:56px;height:56px;border-radius:50%;background:rgba(47,163,107,.18);border:1px solid rgba(47,163,107,.45);color:var(--green-light);display:grid;place-items:center;margin:0 auto 14px;font-size:26px}
+  .done h2{font-size:1.1rem;margin:0 0 8px;color:#fff}
+  .done p{font-size:13.5px;color:#B7C5D8;line-height:1.8;margin:0 0 14px}
+  .hide{display:none!important}
+  #sheetWrap{position:fixed;inset-inline-start:-9999px;top:0}
+  #sheet{width:794px;background:#fff;color:#14202f;padding:44px;font-family:Tajawal,sans-serif}
+  #sheet .s-head{display:flex;justify-content:space-between;border-bottom:2px solid #14202f;padding-bottom:10px;margin-bottom:16px}
+  #sheet .s-brand{font-weight:800;font-size:18px}
+  #sheet .s-brand small{display:block;font-weight:600;font-size:10px;letter-spacing:.6px;color:#5a6a80}
+  #sheet .s-meta{text-align:left;font-size:11.5px;color:#42506a;line-height:1.7}
+  #sheet table{width:100%;border-collapse:collapse;font-size:13px}
+  #sheet th,#sheet td{text-align:right;padding:8px;border-bottom:1px solid #dfe5ee;vertical-align:top}
+  #sheet th{color:#5a6a80;font-weight:700;font-size:12px;width:30%}
+  #sheet .s-sig{margin-top:22px;display:flex;gap:18px;align-items:flex-end;justify-content:space-between}
+  #sheet .s-sig img{height:70px;border-bottom:1px solid #14202f}
+  #sheet .s-foot{margin-top:18px;display:flex;justify-content:space-between;font-size:10.5px;color:#5a6a80;border-top:1px solid #dfe5ee;padding-top:8px}
+</style>
+</head>
+<body>
+<div class="v2">
+  <span class="v2__badge">نسخة تجريبية — بيانات وهمية، مفيش دفع حقيقي</span>
+  <h1 id="ttl">اطلب خدمتك في خطوتين</h1>
+  <p class="lead" id="sub">اكتب بياناتك مرة واحدة، راجع الورقة، وامضي بإصبعك. مفيش إعادة كتابة.</p>
+  <div class="steps"><i class="on" id="s1"></i><i id="s2"></i></div>
+
+  <!-- step 1 -->
+  <div id="step1">
+    <div class="card">
+      <h2>بياناتك</h2>
+      <div class="field"><label for="f-name">الاسم</label><input id="f-name" autocomplete="name" placeholder="اسمك الكامل"></div>
+      <div class="field"><label for="f-phone">الموبايل</label><input id="f-phone" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label for="f-mail">الإيميل</label><input id="f-mail" dir="ltr" inputmode="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="f-svc">الخدمة</label><select id="f-svc"></select></div>
+      <div class="field"><label for="f-need">إيه اللي محتاجه بالظبط؟</label><textarea id="f-need" placeholder="اكتب فكرتك في سطرين…"></textarea></div>
+      <div id="addonWrap" class="hide" style="margin-top:12px"><label style="font-size:12.5px;color:#A6B6CB">خدمات إضافية (اختياري)</label><div id="addonBox"></div></div>
+      <div class="err" id="err1"></div>
+      <button class="btn btn--coral btn--full" id="toStep2" type="button">راجع الورقة</button>
+    </div>
+  </div>
+
+  <!-- step 2 -->
+  <div id="step2" class="hide">
+    <div class="card">
+      <h2>الورقة</h2>
+      <div class="row"><span>الاسم</span><b id="r-name">—</b></div>
+      <div class="row"><span>الموبايل</span><b id="r-phone" dir="ltr">—</b></div>
+      <div class="row"><span>الإيميل</span><b id="r-mail" dir="ltr">—</b></div>
+      <div class="row"><span>الخدمة</span><b id="r-svc">—</b></div>
+      <div class="row"><span>الطلب</span><b id="r-need" style="font-weight:600;text-align:left;max-width:60%">—</b></div>
+      <div class="row"><span>الإضافات</span><b id="r-add" style="font-weight:600;text-align:left;max-width:60%">—</b></div>
+      <div class="row row--total"><span>الإجمالي</span><b id="r-total">—</b></div>
+    </div>
+    <div class="card">
+      <h2>التوقيع</h2>
+      <div class="sigwrap" id="sigWrap"><canvas id="sig"></canvas><span class="hint">امضي هنا بإصبعك</span></div>
+      <div class="sigbar"><button type="button" id="clearSig">امسح التوقيع</button><span class="note" style="margin:0">التوقيع بيتحول لصورة وبيتحط في الورقة.</span></div>
+      <label class="consent"><input type="checkbox" id="agree"><span>أوافق على <a href="terms.html" target="_blank" rel="noopener">شروط الخدمة</a> وإن البيانات اللي فوق صح.</span></label>
+      <div class="err" id="err2"></div>
+      <button class="btn btn--coral btn--full" id="submit" type="button">أكّد الطلب وامضي</button>
+      <p class="note">الطلب بيتحفظ في النظام، والورقة الموقّعة بتتحفظ مع الطلب. مفيش أي دفع أونلاين على الموقع.</p>
+    </div>
+  </div>
+
+  <!-- step 3 -->
+  <div class="card done" id="done">
+    <div class="ic">✓</div>
+    <h2>الطلب اتسجل والتوقيع اتحفظ</h2>
+    <p id="doneTxt">رقم طلبك <b id="doneNo">—</b>. افتح صفحة الطلب لمتابعة الحالة، ورفع إيصال التحويل لما تحوّل.</p>
+    <a class="btn btn--coral btn--full" id="doneLink" href="#" style="display:inline-block;text-align:center;text-decoration:none">افتح صفحة الطلب</a>
+  </div>
+</div>
+
+<div id="sheetWrap"><div id="sheet">
+  <div class="s-head">
+    <div class="s-brand">سحاب ويب تكنولوجي<small>SAHAB WEB TECHNOLOGY</small></div>
+    <div class="s-meta">ملف طلب<br><b id="sh-no">—</b><br><span id="sh-date">—</span></div>
+  </div>
+  <table>
+    <tr><th>اسم العميل</th><td id="sh-name"></td></tr>
+    <tr><th>الإيميل</th><td id="sh-mail"></td></tr>
+    <tr><th>الموبايل</th><td id="sh-phone"></td></tr>
+    <tr><th>الخدمة</th><td id="sh-svc"></td></tr>
+    <tr><th>نص الطلب</th><td id="sh-need"></td></tr>
+    <tr><th>خدمات إضافية</th><td id="sh-add">—</td></tr>
+    <tr><th>الإجمالي</th><td id="sh-total"></td></tr>
+    <tr><th>وقت التسليم</th><td id="sh-due">—</td></tr>
+  </table>
+  <div class="s-sig">
+    <div style="font-size:11.5px;color:#42506a">تم التوقيع إلكترونيًا<br><span id="sh-sigdate">—</span></div>
+    <div style="text-align:center"><img id="sh-sig" alt=""><div style="font-size:11px;color:#42506a;margin-top:4px">توقيع العميل</div></div>
+  </div>
+  <div class="s-foot"><span>سحاب ويب تكنولوجي</span><span id="sh-no2">—</span></div>
+</div></div>
+
+<script>window.SAHAB_SUPABASE={"url":"https://toqxoobcldvwksmjotus.supabase.co","key":"sb_publishable_GE58Hh7bO_fU0qb2gfAHrw__u0EPD5e"};</script>
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/v2-config.js"></script>
+<script src="assets/js/vendor/supabase.js"></script>
+<script src="assets/js/vendor/html2canvas.min.js"></script>
+<script src="assets/js/vendor/jspdf.umd.min.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var cfg=window.SAHAB_SUPABASE||{};
+  var sb=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:false,detectSessionInUrl:false}});
+  var CAT=(window.SAHAB_CATALOG||{}).ar||{};
+  var AD=window.SAHAB_ADDONS||{};
+  var order=null, sigData=null, sending=false;
+
+  function money(n){return Number(n||0).toLocaleString('en-US')}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+  // services
+  var sel=$('f-svc');
+  Object.keys(CAT).forEach(function(k){
+    var o=document.createElement('option'); o.value=k;
+    o.textContent=CAT[k].name+(CAT[k].price?(' — من '+money(CAT[k].price)+' جنيه'):'');
+    sel.appendChild(o);
+  });
+  sel.value='online-store' in CAT ? 'online-store' : sel.options[0].value;
+
+  function addons(){return AD[sel.value]||[]}
+  function picked(){return [].slice.call(document.querySelectorAll('#addonBox input:checked')).map(function(i){
+    var a=addons()[+i.getAttribute('data-i')]; return {ar:a.ar,price:a.price};})}
+  function unit(){return CAT[sel.value]&&CAT[sel.value].price||0}
+  function total(){return picked().reduce(function(s,a){return s+Number(a.price||0)},0)+Number(unit())}
+
+  function updateTotals(){var t=$('r-total'); if(t&&!$('step2').classList.contains('hide')) t.textContent=money(total())+' جنيه';}
+  function paintAddons(){
+    var box=$('addonBox'); box.innerHTML='';
+    var list=addons();
+    $('addonWrap').classList.toggle('hide',!list.length);
+    list.forEach(function(a,i){
+      var l=document.createElement('label'); l.className='addon';
+      l.innerHTML='<input type="checkbox" data-i="'+i+'"><span>'+esc(a.ar)+'</span><b>+'+money(a.price)+'</b>';
+      box.appendChild(l);
+    });
+    box.querySelectorAll('input').forEach(function(i){i.addEventListener('change',updateTotals)});
+  }
+  sel.addEventListener('change',paintAddons); paintAddons();
+
+  // signature canvas
+  var cv=$('sig'), ctx=cv.getContext('2d'), drawing=false, hasInk=false, snap=null;
+  function size(){
+    var r=cv.getBoundingClientRect(); if(!r.width) return;
+    var dpr=window.devicePixelRatio||1;
+    cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.lineWidth=2.2; ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.strokeStyle='#EAF0F8'; hasInk=false; sigData=null; $('sigWrap').classList.remove('is-signed');
+  }
+  function pos(e){var r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+  cv.addEventListener('pointerdown',function(e){drawing=true;var p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);try{cv.setPointerCapture(e.pointerId)}catch(err){}});
+  cv.addEventListener('pointermove',function(e){if(!drawing)return;var p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();hasInk=true;$('sigWrap').classList.add('is-signed')});
+  cv.addEventListener('pointerup',function(){drawing=false;snapSig();exportSig()});
+  cv.addEventListener('pointercancel',function(){drawing=false});
+  $('clearSig').addEventListener('click',size);
+
+  function snapSig(){
+    if(!hasInk) return;
+    var s=document.createElement('canvas'); s.width=cv.width; s.height=cv.height;
+    s.getContext('2d').drawImage(cv,0,0); snap=s;
+  }
+
+  // signature → dark ink on white
+  function exportSig(){
+    if(!hasInk) return;
+    var w=cv.width,h=cv.height;
+    var out=document.createElement('canvas'); out.width=w; out.height=h;
+    var o=out.getContext('2d'); o.fillStyle='#fff'; o.fillRect(0,0,w,h);
+    var src=ctx.getImageData(0,0,w,h).data, dst=o.getImageData(0,0,w,h);
+    for(var i=0;i<src.length;i+=4){
+      if(src[i+3]>20){dst.data[i]=20;dst.data[i+1]=32;dst.data[i+2]=47;dst.data[i+3]=255}
+    }
+    o.putImageData(dst,0,0);
+    sigData=out.toDataURL('image/png');
+  }
+
+  function fail(el,msg){var e=$(el);e.textContent=msg;e.classList.add('on')}
+  function clearFail(el){$(el).classList.remove('on')}
+
+  $('toStep2').addEventListener('click',function(){
+    clearFail('err1');
+    if(!$('f-name').value.trim()) return fail('err1','اكتب اسمك.');
+    var ph=$('f-phone').value.replace(/\s/g,'');
+    if(!/^0?1[0-9]{9}$/.test(ph)) return fail('err1','رقم الموبايل مش مظبوط.');
+    if($('f-mail').value && !/^\S+@\S+\.\S+$/.test($('f-mail').value)) return fail('err1','الإيميل مش مظبوط.');
+    if(!$('f-need').value.trim()) return fail('err1','اكتب محتاج إيه.');
+    $('r-name').textContent=$('f-name').value.trim();
+    $('r-phone').textContent=$('f-phone').value.trim();
+    $('r-mail').textContent=$('f-mail').value.trim()||'—';
+    $('r-svc').textContent=CAT[sel.value]?CAT[sel.value].name:sel.value;
+    $('r-need').textContent=$('f-need').value.trim();
+    var p=picked();
+    $('r-add').textContent=p.length?p.map(function(a){return a.ar+' (+'+money(a.price)+')'}).join('، '):'—';
+    $('r-total').textContent=money(total())+' جنيه';
+    $('step1').classList.add('hide'); $('step2').classList.remove('hide');
+    $('s1').classList.add('on'); $('s2').classList.add('on');
+    $('ttl').textContent='راجع وامضي'; $('sub').textContent='دي الورقة اللي هتتحفظ مع طلبك — نفس البيانات اللي كتبتها.';
+    window.scrollTo(0,0);
+    setTimeout(size,60);
+  });
+  var lastW=0;
+  window.addEventListener('resize',function(){
+    if($('step2').classList.contains('hide')) return;
+    var w=cv.getBoundingClientRect().width;
+    if(Math.abs(w-lastW)<2) return;
+    lastW=w; size();
+    if(snap){ ctx.drawImage(snap,0,0,cv.width,cv.height); hasInk=true; $('sigWrap').classList.add('is-signed'); exportSig(); }
+  });
+
+  function orderNo(id){return 'SAH-'+String(id||'').slice(0,6).toUpperCase()}
+  function stamp(d){function p(n){return n<10?'0'+n:''+n}return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' · '+p(d.getHours())+':'+p(d.getMinutes())}
+
+  function fillSheet(id){
+    var now=new Date();
+    $('sh-no').textContent=orderNo(id); $('sh-no2').textContent=orderNo(id);
+    $('sh-date').textContent=stamp(now);
+    $('sh-name').textContent=$('f-name').value.trim();
+    $('sh-mail').textContent=$('f-mail').value.trim()||'—';
+    $('sh-phone').textContent=$('f-phone').value.trim();
+    $('sh-svc').textContent=CAT[sel.value]?CAT[sel.value].name:sel.value;
+    $('sh-need').textContent=$('f-need').value.trim();
+    var p=picked();
+    $('sh-add').textContent=p.length?p.map(function(a){return a.ar+' — '+money(a.price)}).join(' · '):'—';
+    $('sh-total').textContent=money(total())+' جنيه';
+    var due=CAT[sel.value]&&CAT[sel.value].delivery||'';
+    $('sh-due').textContent=due||'—';
+    $('sh-sigdate').textContent=stamp(now);
+    if(sigData) $('sh-sig').src=sigData;
+  }
+
+  async function makePdf(){
+    var jsPDF=(window.jspdf||{}).jsPDF; if(!jsPDF||!window.html2canvas) return null;
+    var node=$('sheet');
+    var canvas=await window.html2canvas(node,{scale:2,backgroundColor:'#ffffff',logging:false});
+    var img=canvas.toDataURL('image/jpeg',0.92);
+    var pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+    var w=210, h=canvas.height*(w/canvas.width);
+    pdf.addImage(img,'JPEG',0,0,w,Math.min(h,297));
+    return pdf.output('blob');
+  }
+
+  $('submit').addEventListener('click',async function(){
+    clearFail('err2');
+    if(sending) return;
+    if(!hasInk) return fail('err2','امضي في الخانة الأول.');
+    if(!$('agree').checked) return fail('err2','لازم توافق على الشروط.');
+    sending=true; this.disabled=true; this.textContent='بنحفظ طلبك…';
+    var p=picked();
+    var r=await sb.rpc('api_order_create',{
+      p_service_slug:sel.value,
+      p_service_name:CAT[sel.value]?CAT[sel.value].name:sel.value,
+      p_details:$('f-need').value.trim(),
+      p_phone:$('f-phone').value.trim(),
+      p_name:$('f-name').value.trim(),
+      p_email:$('f-mail').value.trim(),
+      p_total:total(),
+      p_deadline:(CAT[sel.value]&&CAT[sel.value].delivery)||'',
+      p_addons:p
+    });
+    if(r.error||!r.data||!r.data.token){
+      sending=false; this.disabled=false; this.textContent='أكّد الطلب وامضي';
+      return fail('err2','مش قادرين نحفظ الطلب دلوقتي. جرّب تاني.');
+    }
+    order=r.data;
+    // PDF + signature upload (best effort — الطلب محفوظ أصلًا)
+    try{
+      fillSheet(order.id);
+      exportSig();
+      var blob=await makePdf();
+      if(!blob){ window.__pdfErr='no-blob'; }
+      else{
+        var pdfPath=order.token+'/order-'+Date.now()+'.pdf';
+        var up=await sb.storage.from('signed').upload(pdfPath,blob,{contentType:'application/pdf'});
+        if(up.error){ window.__pdfErr='upload:'+up.error.message; }
+        else { var rp=await sb.rpc('api_order_pdf',{p_token:order.token,p_pdf:pdfPath,p_sig:null}); if(rp.error) window.__pdfErr='rpc:'+rp.error.message; }
+      }
+    }catch(e){ window.__pdfErr=String(e&&e.message||e); }
+    $('step1').classList.add('hide'); $('step2').classList.add('hide');
+    $('done').classList.add('on');
+    $('ttl').textContent='تم'; $('sub').textContent='';
+    $('s2').classList.add('on');
+    $('doneNo').textContent=orderNo(order.id);
+    $('doneLink').href='status-v2.html?t='+order.token;
+  });
+})();
+</script>
+</body>
+</html>
