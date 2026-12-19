@@ -65,3 +65,13 @@
 ```sql
 delete from public.orders_v2 where customer_email like '%example.com';
 ```
+
+## بيئة المعاينة (staging) — 19/12/2026
+- المشروع: Cloudflare Pages باسم `sahab-staging` → https://sahab-staging.pages.dev
+- الصفحات: `/order-v2` · `/status-v2` · `/admin-v2` (+ صفحة دخول بسيطة على الجذر).
+- النشر: **Direct Upload** (الريبو مربوط بمشروع الإنتاج، وCloudflare ما بيسمحش بربط نفس الريبو بمشروعين). أي تحديث = رفع zip جديد من `order-v2.html` + `status-v2.html` + `admin-v2.html` + `assets/` + `robots.txt` + `_headers`.
+- غير مفهرسة: `_headers` فيها `X-Robots-Tag: noindex, nofollow` + `robots.txt` فيه `Disallow: /`، ومفيش أي لينك من الموقع الإنتاجي عليها.
+- تجربة كاملة على الدومين الحقيقي: طلب `SAH-39922A` (08:25) → إيميل الإشعار → رفع إيصال (08:26) → رسالة شات → تأكيد دفع (08:27) → صفحة «مدفوع». صفر أخطاء كونسول.
+- **قيد معروف:** إيميلات العميل (الإيصال + تأكيد الدفع) تفشل لأن Resend من غير دومين موثّق يسمح بالإرسال لإيميل صاحب الحساب فقط. السجل: `order_notifications.status='failed'` ورسالة Resend "Invalid `to` field". إشعارات صاحب الحساب (`mustafaamer686@gmail.com`) بتوصل.
+- شاشة تسجيل دخول الأدمن ما اتجربتش في المتصفح (مفيش باسورد). تأكيد الدفع اتجرب عبر `api_admin_confirm_payment` بنفس حساب الأدمن.
+- الأرقام في `assets/js/v2-config.js` (`SAHAB_PAY`) لسه وهمية ومكتوب تحتها «أرقام وهمية للمعاينة».
