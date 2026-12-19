@@ -78,7 +78,7 @@
 <link rel="apple-touch-icon" href="assets/img/favicon.svg">
 <link rel="stylesheet" href="assets/css/theme-dark.css">
 <link rel="stylesheet" href="assets/css/theme-light.css">
-<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-ANQf1XX/8PgsMtGKHcxMI4NScoRPed3b+hGkfLl3law=' 'sha256-S9dq3FmP1UnD/uIP7H1xKqfSDhbzIBdLwFT3IdX7NKY=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-ANQf1XX/8PgsMtGKHcxMI4NScoRPed3b+hGkfLl3law=' 'sha256-S9dq3FmP1UnD/uIP7H1xKqfSDhbzIBdLwFT3IdX7NKY=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4=' 'sha256-HafUMtgSUqtlMMXlyvkg/SI20JidXSZB2aeE0pcFikI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="description" content="تابع حالة طلبك: المرحلة الحالية، المبلغ المدفوع، والمتبقي، ومحادثتك مع سحاب.">
 <link rel="canonical" href="https://sahab-web-technology.pages.dev/status-v2">
 <meta property="og:title" content="حالة طلبك | سحاب">
@@ -117,7 +117,17 @@
 
     <div id="banner" class="banner banner--wait"></div>
 
-    <div class="card">
+    <div class="card" id="trackCard" hidden>
+  <h2 style="font-size:1.05rem;margin:0 0 6px;color:var(--v2-strong)">متابعة برقم الطلب</h2>
+  <p class="sub" style="margin:0 0 12px">اكتب رقم الطلب (زي SAH-825867) وآخر ٤ أرقام من موبايلك.</p>
+  <label class="field" style="display:block;margin-bottom:10px"><span>رقم الطلب</span>
+    <input id="tr-no" type="text" dir="ltr" placeholder="SAH-XXXXXX" autocomplete="off" style="width:100%"></label>
+  <label class="field" style="display:block;margin-bottom:12px"><span>آخر ٤ أرقام من الموبايل</span>
+    <input id="tr-p4" type="tel" dir="ltr" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off" style="width:100%"></label>
+  <button class="btn btn--coral btn--full" id="tr-go" type="button">افتح طلبي</button>
+  <p class="note" id="tr-err" style="margin:10px 0 0;color:var(--v2-coral-soft)" hidden></p>
+</div>
+<div class="card">
       <h2>الطلب</h2>
       <div class="row"><span>الخدمة</span><b id="svc">—</b></div>
       <div class="row"><span>الإضافات</span><b id="add" style="font-weight:600;text-align:left;max-width:60%">—</b></div>
@@ -347,5 +357,31 @@
 <div class="footer__bottom"><span>© 2026 سحاب ويب تكنولوجي — كل الحقوق محفوظة.</span><span>اتعمل بعناية في مصر</span></div>
 </div></footer>
 <!-- v2-shell:end -->
+<script>
+(function(){
+  var no=document.getElementById('tr-no'), p4=document.getElementById('tr-p4'),
+      go=document.getElementById('tr-go'), err=document.getElementById('tr-err'),
+      card=document.getElementById('trackCard');
+  if(!card) return;
+  if(!/[?&]t=/.test(location.search)) card.hidden=false;
+  function say(m){ err.textContent=m; err.hidden=false; }
+  go.addEventListener('click', async function(){
+    err.hidden=true;
+    var n=(no.value||'').trim().toUpperCase(), p=(p4.value||'').replace(/\D/g,'').slice(-4);
+    if(!/^SAH-[0-9A-F]{6}$/.test(n)) return say('رقم الطلب شكله غلط — لازم يبقى زي SAH-825867.');
+    if(p.length!==4) return say('اكتب آخر ٤ أرقام من موبايلك.');
+    go.disabled=true; go.textContent='بندوّر…';
+    var r=await sb.rpc('api_order_track',{p_order:n,p_phone4:p});
+    go.disabled=false; go.textContent='افتح طلبي';
+    var d=r.data||{}, e=(r.error&&r.error.message)||d.error||'';
+    if(!d.token){
+      if(e.indexOf('too_many_attempts')>=0) return say('محاولات كتير. استنى ساعة أو افتح اللينك اللي في الإيميل.');
+      if(e.indexOf('bad_order')>=0) return say('رقم الطلب شكله غلط — لازم يبقى زي SAH-825867.');
+      return say('مفيش طلب بالرقم والأرقام دي. راجعهم أو افتح اللينك اللي في الإيميل.');
+    }
+    location.href='/status-v2?t='+r.data.token;
+  });
+})();
+</script>
 </body>
 </html>
