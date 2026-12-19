@@ -21,7 +21,7 @@ create or replace view orders_v2_purge_candidates as
 select
   id, created_at, customer_name, phone, customer_email,
   left(coalesce(details,''), 60) as details,
-  estimate_total, status,
+  total_price, status,
   concat_ws(' + ',
     case when coalesce(phone,'') in ('01099887766','01098765432') then 'رقم اختبار' end,
     case when coalesce(customer_email,'') ilike '%@example.com' then 'ايميل تجريبي' end,

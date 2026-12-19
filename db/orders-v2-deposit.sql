@@ -13,9 +13,9 @@ begin
   return json_build_object(
     'id', o.id, 'token', o.token, 'status', o.status, 'pay_status', o.pay_status,
     'service_name', o.service_name, 'details', o.details, 'addons', o.addons,
-    'estimate_total', o.estimate_total, 'paid_amount', o.paid_amount,
-    'deposit_due', ceil(coalesce(o.estimate_total,0)/2),
-    'remaining', greatest(coalesce(o.estimate_total,0) - coalesce(o.paid_amount,0), 0),
+    'total_price', o.total_price, 'paid_amount', o.paid_amount,
+    'deposit_due', ceil(coalesce(o.total_price,0)/2),
+    'remaining', greatest(coalesce(o.total_price,0) - coalesce(o.paid_amount,0), 0),
     'deadline', o.deadline, 'created_at', o.created_at,
     'customer_name', o.customer_name, 'phone', o.phone,
     'receipt_uploaded_at', o.receipt_uploaded_at, 'payment_confirmed_at', o.payment_confirmed_at,
@@ -31,9 +31,9 @@ begin
   if not public.v2_is_admin() then raise exception 'forbidden' using errcode='42501'; end if;
   select coalesce(json_agg(x order by x.created_at desc), '[]'::json) into rows from (
     select o.id, o.token, o.created_at, o.service_name, o.customer_name, o.phone,
-           o.customer_email, o.estimate_total, o.paid_amount,
-           ceil(coalesce(o.estimate_total,0)/2) as deposit_due,
-           greatest(coalesce(o.estimate_total,0) - coalesce(o.paid_amount,0), 0) as remaining,
+           o.customer_email, o.total_price, o.paid_amount,
+           ceil(coalesce(o.total_price,0)/2) as deposit_due,
+           greatest(coalesce(o.total_price,0) - coalesce(o.paid_amount,0), 0) as remaining,
            o.status, o.pay_status,
            o.receipt_path, o.receipt_uploaded_at, o.payment_confirmed_at, o.pdf_path,
            (select count(*) from public.orders_v2_messages m where m.order_id = o.id and m.sender='customer' and m.read_by_admin_at is null) as unread
@@ -54,14 +54,14 @@ begin
   if not public.v2_is_admin() then raise exception 'forbidden' using errcode='42501'; end if;
   select * into o from public.orders_v2 where id = p_order;
   if o.id is null then raise exception 'not_found' using errcode='P0002'; end if;
-  paid := coalesce(p_paid, nullif(o.paid_amount,0), o.estimate_total);
+  paid := coalesce(p_paid, nullif(o.paid_amount,0), o.total_price);
   update public.orders_v2
      set paid_amount = paid,
-         pay_status = case when paid >= coalesce(o.estimate_total,0) then 'paid' else 'deposit_paid' end,
+         pay_status = case when paid >= coalesce(o.total_price,0) then 'paid' else 'deposit_paid' end,
          payment_confirmed_at = now(), updated_at = now()
    where id = p_order returning * into o;
   return json_build_object('pay_status', o.pay_status, 'paid_amount', o.paid_amount,
-    'total', o.estimate_total, 'remaining', greatest(coalesce(o.estimate_total,0)-coalesce(o.paid_amount,0),0),
+    'total', o.total_price, 'remaining', greatest(coalesce(o.total_price,0)-coalesce(o.paid_amount,0),0),
     'payment_confirmed_at', o.payment_confirmed_at);
 end $$;
 revoke all on function public.api_admin_confirm_payment(uuid, numeric) from public;

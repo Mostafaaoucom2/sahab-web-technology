@@ -261,7 +261,7 @@ insert into public.price_book_addons (id, price) values
 on conflict (id) do update set price = excluded.price;
 
 -- عمود للتدقيق: بيسجل اللي المتصفح بعته، عشان نلاقي أي محاولة تلاعب
-alter table public.orders_v2 add column if not exists client_estimate numeric;
+alter table public.orders_v2 add column if not exists client_total numeric;
 
 create or replace function public.api_order_create(
   p_service_slug text, p_service_name text, p_details text, p_phone text,
@@ -302,7 +302,7 @@ begin
   v_total := v_sub + v_fee;
 
   insert into public.orders_v2 (service_slug, service_name, details, phone, deadline,
-                                customer_name, customer_email, estimate_total, addons, client_estimate)
+                                customer_name, customer_email, total_price, addons, client_total)
   values (left(coalesce(p_service_slug,''),80), left(coalesce(p_service_name,''),160),
           trim(p_details), left(trim(p_phone),40), left(coalesce(p_deadline,''),200),
           left(coalesce(p_name,''),120), left(coalesce(p_email,''),160),

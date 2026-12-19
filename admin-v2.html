@@ -57,7 +57,7 @@
 <link rel="apple-touch-icon" href="assets/img/favicon.svg">
 <link rel="stylesheet" href="assets/css/theme-dark.css">
 <link rel="stylesheet" href="assets/css/theme-light.css">
-<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-sVL6lWigzYkGtRQERg1cAYrmRQiuGr0Nm4LCvrtNVpI=' 'sha256-mpM40NighBgIQwIv55GZcu0gM0TNQieHjRec5pibPrw=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co wss://wmpdgigfbzqkdnlenshl.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-sVL6lWigzYkGtRQERg1cAYrmRQiuGr0Nm4LCvrtNVpI=' 'sha256-5sPEpopVJKI2eEIFfnG8XMBfcC2zG0flq0c9rG7h/Co=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co wss://wmpdgigfbzqkdnlenshl.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="description" content="لوحة إدارة طلبات سحاب — للأدمن فقط.">
 <link rel="canonical" href="https://sahab-web-technology.pages.dev/admin-v2">
 <meta property="og:title" content="لوحة الطلبات | سحاب">
@@ -197,7 +197,7 @@
       '<div class="kv"><span>الخدمة</span><b>'+esc(o.service_name||'—')+'</b></div>'+
       '<div class="kv"><span>الموبايل</span><b dir="ltr">'+esc(o.phone||'—')+'</b></div>'+
       '<div class="kv"><span>الإيميل</span><b dir="ltr">'+esc(o.customer_email||'—')+'</b></div>'+
-      '<div class="kv"><span>التقدير المبدئي</span><b>'+money(o.estimate_total)+' جنيه</b></div>'+
+      '<div class="kv"><span>التقدير المبدئي</span><b>'+money(o.total_price)+' جنيه</b></div>'+
       '<div class="kv"><span>الوصل اترفع</span><b>'+stamp(o.receipt_uploaded_at)+'</b></div>'+
       (o.pdf_path?'<div class="kv"><span>الورقة الموقّعة</span><b>محفوظة ✓</b></div>':'')+
       (receipt?('<div style="margin-top:10px"><span class="note" style="margin:0">إيصال التحويل</span>'+receipt+'</div>'):'')+
@@ -205,7 +205,7 @@
       '<div class="reply"><input id="rtxt" placeholder="اكتب ردك للعميل…" maxlength="2000"><button id="rsend" type="button">رد</button></div>'+
       '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">'+
         (paid?'<button class="btn--ghost" disabled style="opacity:.55">مدفوع بالكامل ✓</button>':('<div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">'
-  +'<label style="font-size:12px;color:#9FB0C6">المبلغ اللي وصل (جنيه)<input id="paidIn" type="number" inputmode="decimal" min="0" step="1" value="'+(Math.ceil(Number(o.estimate_total||0)/2))+'" style="width:120px;margin-inline-start:6px;padding:7px 9px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff"></label>'
+  +'<label style="font-size:12px;color:#9FB0C6">المبلغ اللي وصل (جنيه)<input id="paidIn" type="number" inputmode="decimal" min="0" step="1" value="'+(Math.ceil(Number(o.total_price||0)/2))+'" style="width:120px;margin-inline-start:6px;padding:7px 9px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff"></label>'
   +'<button class="btn--ok" id="confirm" type="button">أكّد استلام الدفعة</button></div>'
   +'<div id="shortNote" style="font-size:12px;color:#F2B8A0;margin-top:6px"></div>'))+
         '<a class="btn--ghost" href="status-v2.html?t='+esc(o.token)+'" target="_blank" rel="noopener" style="text-decoration:none">افتح صفحة العميل</a>'+
@@ -214,7 +214,7 @@
     $('rsend').addEventListener('click',function(){ reply(o); });
     $('rtxt').addEventListener('keydown',function(e){if(e.key==='Enter')reply(o)});
     if($('confirm')) $('confirm').addEventListener('click',function(){ confirmPay(o); });
-    if($('paidIn')){ var _upd=function(){ var v=Number($('paidIn').value||0), t=Number(o.estimate_total||0), d=Math.ceil(t/2), n=$('shortNote');
+    if($('paidIn')){ var _upd=function(){ var v=Number($('paidIn').value||0), t=Number(o.total_price||0), d=Math.ceil(t/2), n=$('shortNote');
         if(!n) return; if(v<d){ n.textContent='ناقص عن 50% بـ '+money(d-v)+' جنيه — الشغل مايبدأش قبل المقدمة.'; } else { n.textContent='تمام — ده يغطي المقدمة. المتبقي ' + money(Math.max(t-v,0)) + ' جنيه عند التسليم.'; } };
       $('paidIn').addEventListener('input',_upd); _upd(); }
   }
