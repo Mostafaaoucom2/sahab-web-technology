@@ -1,0 +1,18 @@
+-- قالب تعديل `api_order_create` — **متحاولش تنفذه قبل ما تلزق تعريف الدالة الحالي فوقه**
+-- الطريقة: الصق تعريف `api_order_create` من الإنتاج كامل، وبعدين:
+--   ١) شيل أي سطر بياخد السعر من المتصفح (p_total أو total أو price من الـpayload)
+--   ٢) بدّل مكان حساب الإجمالي بالسطر ده:
+--        v_total := public.order_price(p_service_slug, p_addons);
+--   ٣) اتأكد إن الدالة لسه `security definer set search_path = public` ولسه بتسجل في track_attempts.
+--   ٤) رجّع `grant execute` زي ما كان.
+--
+-- مثال الشكل النهائي (بدون تعريف الدالة الأصلي — مستني منك):
+-- create or replace function public.api_order_create(...) returns json
+-- language plpgsql security definer set search_path = public as $$
+-- declare v_total numeric; ...
+-- begin
+--   -- rate limit زي ما هو
+--   v_total := public.order_price(p_service_slug, p_addons);   -- ← السعر من القاعدة
+--   insert into public.orders_v2 (..., total_price, price_source)
+--   values (..., v_total, 'server');
+-- end $$;
