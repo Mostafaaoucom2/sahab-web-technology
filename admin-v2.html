@@ -518,20 +518,22 @@ img.receipt{max-width:100%;border-radius:10px;border:1px solid var(--v2-line,rgb
       $("paidIn").addEventListener("input",upd); upd();
     }
     $("dCopy").addEventListener("click",async function(){ try{ await navigator.clipboard.writeText(orderNo(o.id)); toast("اتنسخ"); }catch(e){ toast("مش قادر أنسخ",1); } });
-    if(o.receipt_path) loadReceipt(o);
+    loadReceipt(o);
   }
 
-  async function loadReceipt(o){
-    // قيد معروف: عرض الإيصال بيمر على جلسة Supabase في المتصفح — بند متابعة مسجّل
+  function loadReceipt(o){
+    // الإيصال بييجي من مسار محمي على نفس الدومين: /api/admin/orders/:id/receipt
+    // مفيش أي جلسة Supabase في المتصفح، ومفيش مفتاح في الصفحة.
     var box=$("receiptBox"); if(!box) return;
-    if(!window.supabase){ box.innerHTML='<div class="hint">مش قادر أعرض الوصل دلوقتي (بند متابعة).</div>'; return; }
-    try{
-      var cfg=window.SAHAB_SUPABASE||{};
-      var sb=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
-      var sg=await sb.storage.from("receipts").createSignedUrl(o.receipt_path,600);
-      if(sg&&sg.data&&sg.data.signedUrl) box.innerHTML='<div class="sec"><h4>إيصال التحويل</h4><img class="receipt" src="'+esc(sg.data.signedUrl)+'" alt="إيصال التحويل"></div>';
-      else box.innerHTML='<div class="hint">الوصل موجود بس مش قادر أعرضه دلوقتي (بند متابعة).</div>';
-    }catch(e){ box.innerHTML='<div class="hint">الوصل موجود بس مش قادر أعرضه دلوقتي (بند متابعة).</div>'; }
+    if(!o.receipt_path){ box.innerHTML=''; return; }
+    var src="/api/admin/orders/"+encodeURIComponent(o.id)+"/receipt";
+    box.innerHTML='<div class="sec"><h4>إيصال التحويل</h4><img class="receipt" id="rcptImg" alt="إيصال التحويل" loading="lazy" src="'+src+'"><div class="hint hide" id="rcptNote"></div></div>';
+    var img=$("rcptImg"), note=$("rcptNote");
+    img.addEventListener("error",function(){
+      img.classList.add("hide");
+      note.classList.remove("hide");
+      note.textContent="الإيصال ده لسه في التخزين القديم مش في القاعدة — محتاج إعادة رفع من صفحة العميل (بند متابعة مسجّل).";
+    });
   }
 
   /* ---------- الأفعال ---------- */
@@ -570,7 +572,5 @@ img.receipt{max-width:100%;border-radius:10px;border:1px solid var(--v2-line,rgb
   boot();
 })();
 </script>
-<script>window.SAHAB_SUPABASE={"url":"https://wmpdgigfbzqkdnlenshl.supabase.co","key":"sb_publishable_ehSEvtYbe-Ks9pmqgLrQQg_KosfyqDZ"};</script>
-<script src="assets/js/vendor/supabase.js"></script>
 </body>
 </html>

@@ -120,6 +120,7 @@
 
 
 
+
 <div class="v2">
   <h1 id="ttl">اطلب خدمتك في خطوتين</h1>
   <p class="lead" id="sub">اكتب بياناتك مرة واحدة، راجع الورقة، وامضي بإصبعك. مفيش إعادة كتابة.</p>
@@ -482,6 +483,7 @@
 function __loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.async=true;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 window.__loadPdfLibs=function(){if(window.jspdf&&window.html2canvas)return Promise.resolve();return Promise.all([__loadScript('assets/js/vendor/html2canvas.min.js'),__loadScript('assets/js/vendor/jspdf.umd.min.js')]);};
 </script>
+
 
 
 
