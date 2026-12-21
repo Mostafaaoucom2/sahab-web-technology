@@ -1,7 +1,6 @@
 -- ============================================================================
 -- سحاب — كل SQL قاعدة المعاينة في بلوك واحد (idempotent، يتلزق مرة واحدة)
--- الترتيب: pgcrypto ← دفتر الأسعار ← حارس المعدل/الطلبات ← orders_v2 ← الدالة الآمنة
---          ← جلسات الأدمن ودخوله ← MFA
+-- الترتيب: pgcrypto ← دفتر الأسعار ← حارس المعدل ← orders_v2 ← الدالة الآمنة ← الأدمن ← MFA
 -- مفيش حذف بيانات. آمن لو اتشغّل أكتر من مرة.
 -- ============================================================================
 create extension if not exists pgcrypto;
@@ -320,6 +319,10 @@ declare o public.orders_v2; m public.orders_v2_messages;
 begin
   select * into o from public.orders_v2 where token_hash = encode(digest(p_token,'sha256'),'hex');
   if o.id is null then raise exception 'not_found' using errcode='P0002'; end if;
+  -- حد على الرسائل: ٢٠ رسالة في الساعة لكل طلب — مفيش إغراق
+  if not public.rl_hit('msg:' || o.id::text, 20, 3600) then
+    raise exception 'rate_limited' using errcode='22023';
+  end if;
   if coalesce(trim(p_body),'') = '' then raise exception 'empty_message' using errcode='22023'; end if;
   if char_length(p_body) > 2000 then raise exception 'message_too_long' using errcode='22023'; end if;
   insert into public.orders_v2_messages (order_id, sender, body)
@@ -755,7 +758,6 @@ revoke all on function public.admin_mfa_enroll(text, uuid, text) from public, an
 revoke all on function public.admin_mfa_confirm(text, uuid, jsonb) from public, anon, authenticated;
 revoke all on function public.admin_mfa_secret(text, uuid) from public, anon, authenticated;
 revoke all on function public.admin_mfa_use_recovery(text, uuid, text) from public, anon, authenticated;
-
 commit;
 
 -- ==================== تحقق نهائي (سطر واحد) ====================

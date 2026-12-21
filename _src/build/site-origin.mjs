@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = process.env.SAHAB_ROOT || "/downloads/sahab-site";
-const DEFAULT_ORIGIN = "https://review-phase-1.sahab-web-technology.pages.dev/";
+const DEFAULT_ORIGIN = "https://sahab-web-technology.pages.dev/";
 const ORIGIN = ((process.env.SITE_ORIGIN || process.env.SAHAB_SITE_ORIGIN || DEFAULT_ORIGIN).trim()).replace(/\/+$/, "") + "/";
 
 const KNOWN = [
@@ -38,6 +38,11 @@ for (const f of walk(ROOT)) {
   out = out.replace(/(<link rel="canonical" href=")([^"]*)(")/gi, (m, a, u, b) => a + pretty(u) + b);
   out = out.replace(/(<meta property="og:url" content=")([^"]*)(")/gi, (m, a, u, b) => a + pretty(u) + b);
   out = out.replace(/(<link rel="alternate" hreflang="[^"]*" href=")([^"]*)(")/gi, (m, a, u, b) => a + pretty(u) + b);
+  // روابط داخلية على الصيغة النهائية بدل index.html (اللي بيعمل 308)
+  out = out
+    .replace(/href="(\.\.\/)?index\.html"/g, (m, up) => `href="${up || "./"}"`)
+    .replace(/href="en\/index\.html"/g, 'href="en/"')
+    .replace(/href="(?:https:\/\/[^"]+)?\/index\.html"/g, 'href="/"');
   if (out !== s) fs.writeFileSync(f, out);
 }
 console.log(`site-origin: robots noindex على ${robots} صفحة (معاينة) · ${n} pages -> ${ORIGIN}`);

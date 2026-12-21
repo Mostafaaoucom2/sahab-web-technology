@@ -7,7 +7,7 @@ import { authPages } from "./auth.mjs";
 const ROOT = process.env.SAHAB_ROOT || "/downloads/sahab-site";
 // Site origin drives canonical, hreflang, sitemap, robots and JSON-LD URLs.
 // Set SAHAB_SITE_ORIGIN to the real domain at go-live; until then the preview host is the default.
-const DEFAULT_ORIGIN = "https://review-phase-1.sahab-web-technology.pages.dev/";
+const DEFAULT_ORIGIN = "https://sahab-web-technology.pages.dev/";
 const PROD_ORIGIN = "https://sahab-web-technology.pages.dev/";
 // علم النسخة: false = «واتساب بس» (مفيش طلب ولا سلة ولا تتبع)، true = النسخة الكاملة
 const FLAGS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data", "flags.json"), "utf8")); } catch (e) { return {}; } })();
@@ -244,8 +244,8 @@ function foot(c, waHref, ctaLabel, priceInfo) {
 <div class="footer__brand">${MARK.replace('class="brand__mark"', 'class="brand__mark" style="width:44px;height:44px"')}
 <div class="brand__name" style="margin-top:10px">${c.brand}</div>
 <p>${T.footer.about}</p></div>
-<div><h4>${T.footer.site}</h4><div class="footer__links">${T.nav.filter((n) => n.href !== "offers.html" || HAS_OFFERS).map((n) => `<a href="${c.p(n.href)}">${n.label}</a>`).join("")}<a href="${c.p("faq.html")}">${T.footer.faqLink}</a><a href="${c.p("terms.html")}">${T.terms.title}</a><a href="${c.p("privacy.html")}">${T.footer.privacyLink}</a><a href="${c.p("refund.html")}">${T.footer.refundLink}</a><a href="${c.p("cart.html")}">${T.footer.cartLink}</a><a href="${c.p("account.html")}">${T.auth.footLogin}</a></div></div>
-<div><h4>${T.footer.contact}</h4><div class="footer__links">
+<div><h3>${T.footer.site}</h3><div class="footer__links">${T.nav.filter((n) => n.href !== "offers.html" || HAS_OFFERS).map((n) => `<a href="${c.p(n.href)}">${n.label}</a>`).join("")}<a href="${c.p("faq.html")}">${T.footer.faqLink}</a><a href="${c.p("terms.html")}">${T.terms.title}</a><a href="${c.p("privacy.html")}">${T.footer.privacyLink}</a><a href="${c.p("refund.html")}">${T.footer.refundLink}</a><a href="${c.p("cart.html")}">${T.footer.cartLink}</a><a href="${c.p("account.html")}">${T.auth.footLogin}</a></div></div>
+<div><h3>${T.footer.contact}</h3><div class="footer__links">
 <a href="${c.plain}" target="_blank" rel="noopener noreferrer">${T.footer.wa} <bdi>${BRAND.waUser}</bdi></a>
 <a href="${c.plain}" target="_blank" rel="noopener noreferrer">${T.footer.orderLink}</a>
 <span class="tiny muted">${T.footer.priceNote}</span>
@@ -269,7 +269,7 @@ function serviceCard(s, c, opts) {
   const delivery = opts && opts.delivery ? `<span class="card__delivery">${T.home.tileDelivery}: ${v.delivery}</span>` : "";
   return `<div class="card">
 <span class="card__icon">${ICONS[s.cat]}</span>
-<h3><a href="${c.p("services/" + s.slug + ".html")}">${v.name}</a></h3>
+<h2 class="svc__h"><a href="${c.p("services/" + s.slug + ".html")}">${v.name}</a></h2>
 <p>${v.short}</p>
 <div class="card__foot"><span class="price">${priceOf(s, c.lang)}</span>
 <div class="card__acts"><a class="card__go" href="${c.p("services/" + s.slug + ".html")}">${T.offers.details} ${ARROW}</a>
@@ -445,7 +445,7 @@ function offersPage(c) {
     const svc = svcOf(o.slug), v = svcView(svc, c.lang);
     return `<div class="offer">
 <span class="card__icon">${ICONS[svc.cat]}</span>
-<div class="offer__body"><h3><a href="${c.p("services/" + svc.slug + ".html")}">${v.name}</a></h3>
+<div class="offer__body"><h2 class="svc__h"><a href="${c.p("services/" + svc.slug + ".html")}">${v.name}</a></h2>
 <p>${v.short}</p>
 <div class="offer__prices"><span class="offer__now">${o.price} ${T.js.currency}</span><span class="offer__was">${fill(T.offers.was, { price: priceOf(svc, c.lang) })}</span></div>
 ${o.endDate ? `<span class="chip chip--offer">${fill(T.offers.until, { date: o.endDate })}</span>` : ""}</div>
@@ -520,7 +520,7 @@ function servicesPage(c) {
   const rows = SERVICES.map((s) => {
     const v = svcView(s, c.lang);
     return `<a class="svc" href="${c.p("services/" + s.slug + ".html")}" data-cat="${s.cat}" data-price="${s.price}" data-days="${deliveryDays(v.delivery)}" data-idx="${s.n}" data-search="${searchText(s, c.lang)}">
-<span class="svc__body"><h3>${v.name}</h3><p>${v.short}</p><span class="svc__cat">${catTitle(s.cat, c.lang)}</span></span>
+<span class="svc__body"><h2 class="svc__h">${v.name}</h2><p>${v.short}</p><span class="svc__cat">${catTitle(s.cat, c.lang)}</span></span>
 <span class="svc__side"><span class="svc__n">${s.n}</span><span class="svc__price">${priceOf(s, c.lang)}</span><span class="svc__time">${v.delivery}</span></span>
 </a>`;
   }).join("");
@@ -946,7 +946,7 @@ for (const lang of LANGS) {
   const base = SITE + (lang === "ar" ? "" : "en/");
   for (const [file] of PAGES) {
     if (NOINDEX_PAGES.has(file)) continue;
-    if (file === "order.html") continue; // 301 -> order-v2، مينفعش يبقى في السايت ماب
+    if (file === "order.html" || file === "cart.html") continue; // 301 -> صفحات تانية، مينفعش تبقى في السايت ماب
     urls.push({ u: base + (file === "index.html" ? "" : file.replace(/\.html$/, "")), lang });
   }
   for (const s of SERVICES) urls.push({ u: base + "services/" + s.slug, lang });
