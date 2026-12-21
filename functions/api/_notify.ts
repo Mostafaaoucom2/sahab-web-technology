@@ -5,7 +5,7 @@ export type NotifyEnv = {
   NOTIFY_FROM?: string;
 };
 
-const DEFAULT_TO = "mustafaamer686@gmail.com";
+const DEFAULT_TO = "mustafaamer686+admin@gmail.com";
 const DEFAULT_FROM = "Sahab <onboarding@resend.dev>";
 
 export async function notifyOwner(env: NotifyEnv, subject: string, html: string): Promise<boolean> {

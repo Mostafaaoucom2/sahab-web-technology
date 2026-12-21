@@ -199,7 +199,7 @@ var tok=j&&(j.access_token||j);if(typeof tok!=='string')continue;
 var b=tok.split('.')[1];if(!b)continue;
 b=b.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
 var pl=null;try{pl=JSON.parse(atob(b))}catch(e){}
-if(pl&&pl.email==='mustafaamer686@gmail.com')return null}}
+if(pl&&pl.email==='')return null}}
 }catch(e){}
 return p}};
 </script>
@@ -222,6 +222,7 @@ ld.classList.add('on');setTimeout(function(){ld.classList.add('off')},540);setTi
 <div class="header__acts">
 <a class="lang-btn" href="${c.switchHref}" hreflang="${c.switchLang}" lang="${c.switchLang}" aria-label="${T.header.langSwitchAria}" title="${T.header.langSwitchAria}"><span class="lang-btn__full">${T.header.langSwitch}</span><span class="lang-btn__short">${T.header.langSwitchShort}</span></a>
 <a class="cart-btn" id="acctBtn" href="${c.p("account.html")}" aria-label="${T.header.account}" title="${T.header.account}">${ACCICON}</a>
+<a class="wa-btn" href="https://wa.me/201101329027" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب">واتساب</a>
 <a class="cart-btn" id="cartBtn" href="${c.p("cart.html")}" aria-label="${T.header.cart}">${CARTICON}<span class="cart-btn__n" id="cartCount">0</span></a>
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="${T.header.themeAria}" title="${T.header.themeTitle}">${THEME_ICONS}</button>
 <a class="btn btn--coral btn--sm header__cta" href="${c.plain}" target="_blank" rel="noopener noreferrer">${T.header.cta}</a>

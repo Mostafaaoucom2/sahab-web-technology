@@ -29,7 +29,7 @@ check("من غير مفتاح → مفيش إرسال أصلاً", (await notify
 stub();
 const ok = await notifyOwner({ RESEND_API_KEY: "re_x" }, "طلب جديد", "<p>hi</p>");
 check("بمفتاح → بينادي Resend ويرجع true", ok === true && calls.length === 1 && calls[0].url.includes("api.resend.com/emails"));
-check("بيبعث للمالك الافتراضي", calls[0].body.to[0] === "mustafaamer686@gmail.com");
+check("بيبعث للمالك الافتراضي", calls[0].body.to[0] === "mustafaamer686+admin@gmail.com");
 check("التوكن في الهيدر مش في الجسم", calls[0].headers.Authorization === "Bearer re_x" && !JSON.stringify(calls[0].body).includes("re_x"));
 check("الموضوع والمحتوى وصلوا", calls[0].body.subject === "طلب جديد" && calls[0].body.html === "<p>hi</p>");
 

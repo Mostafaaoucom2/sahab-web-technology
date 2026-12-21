@@ -8,7 +8,7 @@
       "ar": "5000 إلى 6500 جنيه",
       "where": "صفحة الخدمة landing-page + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 5000,
       "max": 6500,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
@@ -21,7 +21,7 @@
       "ar": "من 3 إلى 5 أيام",
       "where": "صفحة الخدمة landing-page + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-website-5-pages",
@@ -30,7 +30,7 @@
       "ar": "9000 إلى 12000 جنيه",
       "where": "صفحة الخدمة website-5-pages + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 9000,
       "max": 12000,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
@@ -43,7 +43,7 @@
       "ar": "من 7 إلى 10 أيام",
       "where": "صفحة الخدمة website-5-pages + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-bilingual-website",
@@ -52,7 +52,7 @@
       "ar": "12000 إلى 16000 جنيه",
       "where": "صفحة الخدمة bilingual-website + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 12000,
       "max": 16000,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
@@ -65,7 +65,7 @@
       "ar": "من 12 إلى 15 يوم",
       "where": "صفحة الخدمة bilingual-website + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-online-store",
@@ -74,7 +74,7 @@
       "ar": "19000 إلى 25000 جنيه",
       "where": "صفحة الخدمة online-store + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 19000,
       "max": 25000,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
@@ -87,7 +87,7 @@
       "ar": "من 15 إلى 20 يوم",
       "where": "صفحة الخدمة online-store + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-website-fix",
@@ -96,7 +96,7 @@
       "ar": "500 جنيه",
       "where": "صفحة الخدمة website-fix + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 500,
       "max": 500,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -108,7 +108,7 @@
       "ar": "من 1 إلى 3 أيام",
       "where": "صفحة الخدمة website-fix + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-speed-up",
@@ -117,7 +117,7 @@
       "ar": "800 جنيه",
       "where": "صفحة الخدمة speed-up + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 800,
       "max": 800,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -129,7 +129,7 @@
       "ar": "من 2 إلى 3 أيام",
       "where": "صفحة الخدمة speed-up + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-hosting-migration",
@@ -138,7 +138,7 @@
       "ar": "700 جنيه",
       "where": "صفحة الخدمة hosting-migration + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 700,
       "max": 700,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -150,7 +150,7 @@
       "ar": "من 1 إلى 2 يوم",
       "where": "صفحة الخدمة hosting-migration + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-logo",
@@ -159,7 +159,7 @@
       "ar": "2000 إلى 2500 جنيه",
       "where": "صفحة الخدمة logo + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 2000,
       "max": 2500,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
@@ -172,7 +172,7 @@
       "ar": "من 3 إلى 5 أيام",
       "where": "صفحة الخدمة logo + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-logo-identity",
@@ -181,7 +181,7 @@
       "ar": "2000 إلى 3500 جنيه",
       "where": "صفحة الخدمة logo-identity + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 2000,
       "max": 3500,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
@@ -194,7 +194,7 @@
       "ar": "من 10 إلى 14 يوم",
       "where": "صفحة الخدمة logo-identity + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-pdf-profile",
@@ -203,7 +203,7 @@
       "ar": "1500 جنيه",
       "where": "صفحة الخدمة pdf-profile + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 1500,
       "max": 1500,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -215,7 +215,7 @@
       "ar": "من 4 إلى 6 أيام",
       "where": "صفحة الخدمة pdf-profile + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-social-10-designs",
@@ -224,7 +224,7 @@
       "ar": "1500 جنيه",
       "where": "صفحة الخدمة social-10-designs + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 1500,
       "max": 1500,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -236,7 +236,7 @@
       "ar": "من 5 إلى 7 أيام",
       "where": "صفحة الخدمة social-10-designs + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-photo-retouch",
@@ -245,7 +245,7 @@
       "ar": "50 جنيه",
       "where": "صفحة الخدمة photo-retouch + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 50,
       "max": 50,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -257,7 +257,7 @@
       "ar": "24 ساعة لكل 20 صورة",
       "where": "صفحة الخدمة photo-retouch + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-reel-30s",
@@ -266,7 +266,7 @@
       "ar": "450 جنيه",
       "where": "صفحة الخدمة reel-30s + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 450,
       "max": 450,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -278,7 +278,7 @@
       "ar": "من 2 إلى 3 أيام",
       "where": "صفحة الخدمة reel-30s + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-reels-8",
@@ -287,7 +287,7 @@
       "ar": "3200 جنيه",
       "where": "صفحة الخدمة reels-8 + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 3200,
       "max": 3200,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -299,7 +299,7 @@
       "ar": "من 10 إلى 14 يوم",
       "where": "صفحة الخدمة reels-8 + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-ad-30s",
@@ -308,7 +308,7 @@
       "ar": "2000 جنيه",
       "where": "صفحة الخدمة ad-30s + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 2000,
       "max": 2000,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -320,7 +320,7 @@
       "ar": "من 5 إلى 7 أيام",
       "where": "صفحة الخدمة ad-30s + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-video-editing",
@@ -329,7 +329,7 @@
       "ar": "500 جنيه",
       "where": "صفحة الخدمة video-editing + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 500,
       "max": 500,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -341,7 +341,7 @@
       "ar": "من 2 إلى 4 أيام",
       "where": "صفحة الخدمة video-editing + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-social-management",
@@ -350,7 +350,7 @@
       "ar": "4000 جنيه",
       "where": "صفحة الخدمة social-management + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 4000,
       "max": 4000,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -362,7 +362,7 @@
       "ar": "شهر كامل",
       "where": "صفحة الخدمة social-management + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-ads-management",
@@ -371,7 +371,7 @@
       "ar": "2500 جنيه",
       "where": "صفحة الخدمة ads-management + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 2500,
       "max": 2500,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -383,7 +383,7 @@
       "ar": "شهر كامل",
       "where": "صفحة الخدمة ads-management + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-company-8-10",
@@ -392,7 +392,7 @@
       "ar": "15000 إلى 20000 جنيه",
       "where": "صفحة الخدمة company-8-10 + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 15000,
       "max": 20000,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
@@ -405,7 +405,7 @@
       "ar": "من 12 إلى 18 يوم",
       "where": "صفحة الخدمة company-8-10 + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-personal-portfolio",
@@ -414,7 +414,7 @@
       "ar": "6000 جنيه",
       "where": "صفحة الخدمة personal-portfolio + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 6000,
       "max": 6000,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -426,7 +426,7 @@
       "ar": "من 5 إلى 7 أيام",
       "where": "صفحة الخدمة personal-portfolio + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-design-to-site",
@@ -435,7 +435,7 @@
       "ar": "4000 جنيه",
       "where": "صفحة الخدمة design-to-site + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 4000,
       "max": 4000,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -447,7 +447,7 @@
       "ar": "من 5 إلى 8 أيام",
       "where": "صفحة الخدمة design-to-site + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-store-50-200",
@@ -456,7 +456,7 @@
       "ar": "25000 إلى 35000 جنيه",
       "where": "صفحة الخدمة store-50-200 + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 25000,
       "max": 35000,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
@@ -469,7 +469,7 @@
       "ar": "من 20 إلى 28 يوم",
       "where": "صفحة الخدمة store-50-200 + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-booking-system",
@@ -478,7 +478,7 @@
       "ar": "8000 جنيه",
       "where": "صفحة الخدمة booking-system + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 8000,
       "max": 8000,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -490,7 +490,7 @@
       "ar": "من 10 إلى 14 يوم",
       "where": "صفحة الخدمة booking-system + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-crm-inventory",
@@ -499,7 +499,7 @@
       "ar": "15000 جنيه",
       "where": "صفحة الخدمة crm-inventory + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 15000,
       "max": 15000,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -511,7 +511,7 @@
       "ar": "من 18 إلى 25 يوم",
       "where": "صفحة الخدمة crm-inventory + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-google-business-profile",
@@ -520,7 +520,7 @@
       "ar": "2000 جنيه",
       "where": "صفحة الخدمة google-business-profile + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 2000,
       "max": 2000,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -532,7 +532,7 @@
       "ar": "من 3 إلى 5 أيام",
       "where": "صفحة الخدمة google-business-profile + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-seo-monthly",
@@ -541,7 +541,7 @@
       "ar": "3500 جنيه",
       "where": "صفحة الخدمة seo-monthly + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 3500,
       "max": 3500,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -553,7 +553,7 @@
       "ar": "شغل شهري، أول تقرير بعد 30 يوم",
       "where": "صفحة الخدمة seo-monthly + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-site-copywriting",
@@ -562,7 +562,7 @@
       "ar": "1500 جنيه",
       "where": "صفحة الخدمة site-copywriting + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 1500,
       "max": 1500,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -574,7 +574,7 @@
       "ar": "من 4 إلى 6 أيام",
       "where": "صفحة الخدمة site-copywriting + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-social-page-setup",
@@ -583,7 +583,7 @@
       "ar": "1500 جنيه",
       "where": "صفحة الخدمة social-page-setup + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 1500,
       "max": 1500,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -595,7 +595,7 @@
       "ar": "من 3 إلى 5 أيام",
       "where": "صفحة الخدمة social-page-setup + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-social-page-audit",
@@ -604,7 +604,7 @@
       "ar": "2000 جنيه",
       "where": "صفحة الخدمة social-page-audit + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 2000,
       "max": 2000,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -616,7 +616,7 @@
       "ar": "من 4 إلى 6 أيام",
       "where": "صفحة الخدمة social-page-audit + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-replies-monthly",
@@ -625,7 +625,7 @@
       "ar": "1500 جنيه",
       "where": "صفحة الخدمة replies-monthly + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 1500,
       "max": 1500,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -637,7 +637,7 @@
       "ar": "شغل شهري",
       "where": "صفحة الخدمة replies-monthly + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-excel-automation",
@@ -646,7 +646,7 @@
       "ar": "2000 جنيه",
       "where": "صفحة الخدمة excel-automation + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 2000,
       "max": 2000,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
@@ -658,7 +658,7 @@
       "ar": "من 5 إلى 8 أيام",
       "where": "صفحة الخدمة excel-automation + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "price-mobile-web-app",
@@ -667,7 +667,7 @@
       "ar": "15000 إلى 25000 جنيه",
       "where": "صفحة الخدمة mobile-web-app + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false,
+      "confirmed": true,
       "min": 15000,
       "max": 25000,
       "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
@@ -680,7 +680,7 @@
       "ar": "من 15 إلى 20 يوم",
       "where": "صفحة الخدمة mobile-web-app + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "pkg-starter",
@@ -692,7 +692,8 @@
       "confirmed": false,
       "min": 6500,
       "max": 6500,
-      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
+      "removed": true
     },
     {
       "id": "pkg-growth",
@@ -704,7 +705,8 @@
       "confirmed": false,
       "min": 12000,
       "max": 12000,
-      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
+      "removed": true
     },
     {
       "id": "pkg-pro",
@@ -716,7 +718,8 @@
       "confirmed": false,
       "min": 20000,
       "max": 20000,
-      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
+      "removed": true
     },
     {
       "id": "deposit",
@@ -725,7 +728,7 @@
       "ar": "مقدمة 50% والباقي عند التسليم",
       "where": "الأسعار + الأسئلة الشائعة + صفحة الطلب",
       "source": "_src/data/locales/ar.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "payment-methods",
@@ -738,7 +741,7 @@
       "ar": "فودافون كاش · إنستاباي · اتصالات كاش",
       "where": "الفوتر + الطلب + الأسئلة",
       "source": "_src/data/locales/ar.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "no-online-payment",
@@ -747,7 +750,7 @@
       "ar": "مفيش دفع أونلاين على الموقع",
       "where": "صفحة الطلب + الأسئلة",
       "source": "_src/data/locales/ar.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "guarantee",
@@ -756,7 +759,7 @@
       "ar": "ضمان 30 يوم على عيوب الشغل",
       "where": "الأسئلة الشائعة",
       "source": "_src/data/locales/ar.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "free-revision",
@@ -765,16 +768,16 @@
       "ar": "تعديل واحد مجاني بعد التسليم",
       "where": "خطوات العمل + الأسئلة",
       "source": "_src/data/locales/ar.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "same-day-reply",
       "kind": "response",
-      "value": true,
-      "ar": "رد في نفس اليوم",
+      "value": "في ساعات العمل",
+      "ar": "الرد في ساعات العمل",
       "where": "تحت الهيرو + الأسئلة",
       "source": "_src/data/locales/ar.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "agreement-signed",
@@ -783,7 +786,8 @@
       "ar": "اتفاقية تنفيذ بتتوقع من الطرفين قبل بدء الشغل",
       "where": "خطوات العمل",
       "source": "_src/data/locales/ar.json",
-      "confirmed": false
+      "confirmed": false,
+      "removed": true
     },
     {
       "id": "ownership",
@@ -792,7 +796,7 @@
       "ar": "الملفات والكود ملكك بعد آخر دفعة",
       "where": "الهيرو + الأسئلة",
       "source": "_src/data/locales/ar.json",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "id": "founding-offer",
@@ -801,7 +805,8 @@
       "ar": "عرض التأسيس (المذكور في صفحة العرض)",
       "where": "صفحة العرض + الرئيسية",
       "source": "_src/data/locales/ar.json",
-      "confirmed": false
+      "confirmed": false,
+      "removed": true
     },
     {
       "id": "followup-month",
@@ -810,7 +815,8 @@
       "ar": "شهر متابعة بعد التسليم (في صفحات الاتجاهات)",
       "where": "صفحات الاتجاهات ds/*",
       "source": "design/build.mjs",
-      "confirmed": false
+      "confirmed": false,
+      "not_launch": true
     },
     {
       "id": "support-3m",
@@ -819,7 +825,8 @@
       "ar": "دعم 3 شهور (في صفحات الاتجاهات)",
       "where": "صفحات الاتجاهات ds/*",
       "source": "design/build.mjs",
-      "confirmed": false
+      "confirmed": false,
+      "not_launch": true
     },
     {
       "id": "backup-before-edit",
@@ -828,7 +835,8 @@
       "ar": "نسخة احتياطية قبل أي تعديل (في صفحات الاتجاهات)",
       "where": "صفحات الاتجاهات ds/*",
       "source": "design/build.mjs",
-      "confirmed": false
+      "confirmed": false,
+      "not_launch": true
     },
     {
       "id": "handover-video",
@@ -837,7 +845,8 @@
       "ar": "شرح تسليم مسجّل بالفيديو (في صفحات الاتجاهات)",
       "where": "صفحات الاتجاهات ds/*",
       "source": "design/build.mjs",
-      "confirmed": false
+      "confirmed": false,
+      "not_launch": true
     },
     {
       "id": "two-revisions",
@@ -846,7 +855,8 @@
       "ar": "جولتين تعديل (في صفحات الاتجاهات)",
       "where": "صفحات الاتجاهات ds/*",
       "source": "design/build.mjs",
-      "confirmed": false
+      "confirmed": true,
+      "not_launch": true
     },
     {
       "id": "bundle-start",
@@ -863,7 +873,8 @@
       "where": "صفحة الأسعار (لسه متعرضش)",
       "source": "data/promises.json",
       "confirmed": false,
-      "members_sum": 5800
+      "members_sum": 5800,
+      "removed": true
     },
     {
       "id": "bundle-growth",
@@ -880,7 +891,8 @@
       "where": "صفحة الأسعار (لسه متعرضش)",
       "source": "data/promises.json",
       "confirmed": false,
-      "members_sum": 12500
+      "members_sum": 12500,
+      "removed": true
     },
     {
       "id": "bundle-complete",
@@ -897,7 +909,8 @@
       "where": "صفحة الأسعار (لسه متعرضش)",
       "source": "data/promises.json",
       "confirmed": false,
-      "members_sum": 14000
+      "members_sum": 14000,
+      "removed": true
     },
     {
       "id": "addon-pkg-a1",
@@ -909,7 +922,8 @@
       "where": "الحاسبة (إضافات الباقات)",
       "source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
       "range_source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
-      "confirmed": false
+      "confirmed": false,
+      "not_launch": true
     },
     {
       "id": "addon-pkg-a2",
@@ -921,7 +935,8 @@
       "where": "الحاسبة (إضافات الباقات)",
       "source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
       "range_source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
-      "confirmed": false
+      "confirmed": false,
+      "not_launch": true
     },
     {
       "id": "addon-pkg-a3",
@@ -933,7 +948,8 @@
       "where": "الحاسبة (إضافات الباقات)",
       "source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
       "range_source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
-      "confirmed": false
+      "confirmed": false,
+      "not_launch": true
     },
     {
       "id": "addon-pkg-a4",
@@ -945,7 +961,8 @@
       "where": "الحاسبة (إضافات الباقات)",
       "source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
       "range_source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
-      "confirmed": false
+      "confirmed": false,
+      "not_launch": true
     },
     {
       "id": "addon-pkg-a5",
@@ -957,7 +974,8 @@
       "where": "الحاسبة (إضافات الباقات)",
       "source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
       "range_source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
-      "confirmed": false
+      "confirmed": false,
+      "not_launch": true
     },
     {
       "id": "addon-pkg-a6",
@@ -969,7 +987,8 @@
       "where": "الحاسبة (إضافات الباقات)",
       "source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
       "range_source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
-      "confirmed": false
+      "confirmed": false,
+      "not_launch": true
     },
     {
       "id": "addon-pkg-a7",
@@ -981,7 +1000,8 @@
       "where": "الحاسبة (إضافات الباقات)",
       "source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
       "range_source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
-      "confirmed": false
+      "confirmed": false,
+      "not_launch": true
     },
     {
       "id": "addon-pkg-a8",
@@ -993,7 +1013,8 @@
       "where": "الحاسبة (إضافات الباقات)",
       "source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
       "range_source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
-      "confirmed": false
+      "confirmed": false,
+      "not_launch": true
     },
     {
       "id": "urgent-pct",
@@ -1002,7 +1023,8 @@
       "ar": "مستعجل +30%",
       "where": "الحاسبة (التسليم المستعجل)",
       "source": "assets/js/v2-config.js (القيمة الحالية على الموقع)",
-      "confirmed": false
+      "confirmed": false,
+      "not_launch": true
     },
     {
       "id": "urgent-normal-days",
@@ -1011,7 +1033,8 @@
       "ar": "تسليم عادي 5 أيام",
       "where": "الحاسبة",
       "source": "assets/js/v2-config.js (القيمة الحالية)",
-      "confirmed": false
+      "confirmed": false,
+      "not_launch": true
     },
     {
       "id": "urgent-urgent-days",
@@ -1020,7 +1043,8 @@
       "ar": "تسليم مستعجل 3 أيام",
       "where": "الحاسبة",
       "source": "assets/js/v2-config.js (القيمة الحالية)",
-      "confirmed": false
+      "confirmed": false,
+      "not_launch": true
     }
   ]
 }

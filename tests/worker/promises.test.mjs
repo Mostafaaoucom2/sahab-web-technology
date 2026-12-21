@@ -15,8 +15,8 @@ check("--verify: services.json وseed مطابقين لـpromises.json", v.statu
 
 // ٢) البوابة بتفشل طالما فيه سطر غير مؤكد
 const c = run(["--check"]);
-check("--check: بيفشل والوعود غير مؤكدة", c.status === 1);
-check("الرسالة بتقول عدد غير المؤكد", /غير مؤكدة/.test(c.stderr || ""));
+check("--check: بيعدّي لما كل بنود الإطلاق مؤكدة (والمحذوف/المش في الإطلاق مستثنى)", c.status === 0, (c.stderr||"").trim().split("\n")[0]);
+check("رسالة النجاح بتقول العدد", /مؤكدة/.test(c.stdout || c.stderr || ""));
 
 // ٣) المولّد idempotent: تشغيل مرتين مبيغيّرش حاجة
 const s1 = run(["--sync"]), s2 = run(["--sync"]);

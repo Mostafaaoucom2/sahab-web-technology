@@ -776,7 +776,8 @@ a.header__cta{margin-inline-start:0}
 .lang-btn__short{display:none}
 @media (max-width:700px){
   .header__in{gap:8px}
-  .header__acts{gap:6px}
+  .wa-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--coral);color:#fff;font-weight:700;text-decoration:none}
+.header__acts{gap:6px}
   .brand{gap:10px}
   .brand__mark{width:36px;height:36px}
   .brand__sub{font-size:9px}

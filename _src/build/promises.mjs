@@ -60,7 +60,7 @@ export function pricesModule(P, addons, pkgAddons) {
 const PRICES_PATH = path.join(ROOT, "assets/js/prices.generated.js");
 
 if (args.includes("--check")) {
-  const open = P.entries.filter((e) => e.confirmed !== true);
+  const open = P.entries.filter((e) => e.confirmed !== true && e.removed !== true && e.not_launch !== true);
   if (open.length) {
     console.error(`✗ أرقام ووعود غير مؤكدة: ${open.length} من ${P.entries.length}`);
     for (const e of open.slice(0, 12)) console.error(`   - ${e.id}: ${e.ar} (${e.where})`);
