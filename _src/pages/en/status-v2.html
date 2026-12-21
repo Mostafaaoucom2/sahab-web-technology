@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order status | Sahab</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../assets/fonts/almarai.css">
+<link rel="stylesheet" href="../assets/fonts/tajawal.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+  .m--system{align-self:center;max-width:92%;background:rgba(242,112,75,.10);border:1px solid rgba(242,112,75,.35);border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.8;color:var(--v2-coral-soft)}
+  .row--dep b{color:var(--coral-soft,var(--v2-coral));font-weight:800}
+  body{background:var(--v2-page);color:var(--v2-text);font-family:Tajawal,system-ui,sans-serif}
+  .v2{max-width:600px;margin:0 auto;padding:18px 16px 130px}
+  .v2__badge{display:inline-flex;font-size:12px;font-weight:700;color:var(--v2-coral);border:1px dashed var(--v2-coral);border-radius:999px;padding:4px 10px;margin-bottom:14px}
+  h1{font-size:1.3rem;margin:0 0 4px;color:var(--v2-strong)}
+  p.lead{font-size:13.5px;color:var(--v2-text);margin:0 0 16px;line-height:1.7}
+  .card{background:var(--v2-line);border:1px solid var(--v2-line);border-radius:20px;padding:16px 18px;margin-bottom:14px}
+  .card h2{font-size:15px;margin:0 0 12px;color:var(--v2-strong)}
+  .row{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--v2-line)}
+  .row:last-child{border-bottom:0}.row span{color:var(--v2-text)}.row b{color:var(--v2-strong)}
+  .row--total b{color:var(--v2-green);font-size:16px}
+  .timeline{list-style:none;margin:0;padding:0}
+  .timeline li{position:relative;padding:0 26px 16px 0;font-size:13.5px;line-height:1.6}
+  .timeline li:before{content:"";position:absolute;right:4px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--v2-tint-2);border:1px solid var(--v2-line)}
+  .timeline li.done:before{background:var(--v2-green);border-color:var(--v2-green)}
+  .timeline li.now:before{background:var(--v2-coral);border-color:var(--v2-coral);box-shadow:0 0 0 4px rgba(238,106,76,.18)}
+  .timeline li:after{content:"";position:absolute;right:8px;top:16px;bottom:0;width:2px;background:var(--v2-tint-2)}
+  .timeline li:last-child:after{display:none}
+  .timeline b{color:var(--v2-strong);display:block}
+  .timeline small{color:var(--v2-muted);font-size:12px}
+  .termsD summary{cursor:pointer;font-size:13.5px;color:var(--coral-soft,var(--v2-coral));padding:4px 0}
+  .termsD h4{margin:12px 0 4px;font-size:13px;color:var(--v2-strong)}
+  .termsD ol{margin:0;padding-inline-start:18px;font-size:12.5px;line-height:1.85;color:var(--v2-strong-2)}
+  .termsD li{margin-bottom:3px}
+  .termsD .note{font-size:11px;color:var(--v2-muted);margin-top:8px}
+  .payrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--v2-line);border:1px solid var(--v2-line);border-radius:14px;padding:11px 13px;margin-bottom:10px}
+  .payrow i{font-style:normal;font-size:12px;color:var(--v2-muted);display:block;margin-bottom:3px}
+  .payrow b{font-size:14.5px;color:var(--v2-strong)}
+  .copy{background:none;border:1px solid var(--v2-line);color:var(--v2-strong-2);border-radius:10px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
+  .up{display:block;border:1.5px dashed var(--v2-line);border-radius:16px;padding:18px;text-align:center;font-size:13px;color:var(--v2-strong-2);cursor:pointer}
+  .up b{color:var(--v2-coral);display:block;margin-bottom:4px;font-size:13.5px}
+  .up input{display:none}
+  .up.has{border-style:solid;border-color:rgba(47,163,107,.45);color:var(--v2-green)}
+  .btn--full{width:100%;margin-top:14px}
+  .note{font-size:12px;color:var(--v2-muted);line-height:1.7;margin-top:10px}
+  .banner{border-radius:16px;padding:14px 16px;font-size:13.5px;line-height:1.7;margin-bottom:14px}
+  .banner--wait{background:rgba(238,106,76,.18);border:1px solid rgba(238,106,76,.45);color:var(--v2-coral-soft)}
+  .banner--check{background:rgba(90,150,255,.16);border:1px solid rgba(90,150,255,.4);color:var(--v2-strong-2)}
+  .banner--ok{background:rgba(47,163,107,.18);border:1px solid rgba(47,163,107,.45);color:var(--v2-green)}
+  .banner b{display:block;margin-bottom:3px}
+  .sentline{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--v2-green);background:rgba(47,163,107,.14);border:1px solid rgba(47,163,107,.45);border-radius:14px;padding:11px 13px}
+  .sentline b{color:var(--v2-strong)}
+  .paidbox{text-align:center;padding:8px 4px 4px}
+  .paidbox .ic{width:56px;height:56px;border-radius:50%;background:rgba(47,163,107,.18);border:1px solid rgba(47,163,107,.45);color:var(--v2-green);display:grid;place-items:center;margin:0 auto 12px;font-size:26px}
+  .paidbox h2{font-size:1.05rem;margin:0 0 6px;color:var(--v2-strong)}
+  .paidbox p{font-size:13px;color:var(--v2-strong-2);line-height:1.8;margin:0}
+  .msgs{display:grid;gap:9px;max-height:340px;overflow:auto;padding:2px}
+  .m{max-width:84%;padding:10px 13px;border-radius:16px;font-size:13.5px;line-height:1.65}
+  .m--customer{background:#EE6A4C;color:var(--v2-strong);justify-self:start;border-end-start-radius:6px}
+  .m--admin{background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);justify-self:end;border-end-end-radius:6px}
+  .m time{display:block;font-size:10.5px;opacity:.75;margin-top:4px}
+  .composer{position:fixed;inset-inline:0;inset-block-end:0;background:var(--v2-sheet);border-top:1px solid var(--v2-line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .composer .in{max-width:600px;margin:0 auto;display:flex;gap:8px}
+  .composer input{flex:1;background:var(--v2-tint-1);border:1px solid var(--v2-line);border-radius:14px;padding:11px 13px;color:var(--v2-strong);font:inherit;font-size:14px}
+  .composer button{border:0;background:var(--v2-coral);color:var(--v2-strong);border-radius:14px;padding:0 16px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+  .hide{display:none!important}
+  .err{background:rgba(238,106,76,.18);border:1px solid rgba(238,106,76,.45);color:var(--v2-coral-soft);border-radius:14px;padding:11px 13px;font-size:13px;margin-top:12px}
+  .loading{padding:40px 0;text-align:center;color:var(--v2-text);font-size:14px}
+
+  .btn--coral{background:var(--v2-btn);color:#fff}
+  .btn--coral:hover{background:var(--v2-btn)}
+</style>
+<script src="../assets/js/site.min.js" defer></script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/favicon.svg">
+<link rel="stylesheet" href="../assets/css/theme-dark.css">
+<link rel="stylesheet" href="../assets/css/theme-light.css">
+<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-sVL6lWigzYkGtRQERg1cAYrmRQiuGr0Nm4LCvrtNVpI=' 'sha256-lGXuBlwxZWGw9J4t0hMYujz09k5NAAyPJbhjtLcoRf8=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4=' 'sha256-OtqcAe5rj0MfVkmPWhMZFYKJl7ofntwEG6l42chqcFA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co wss://wmpdgigfbzqkdnlenshl.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="description" content="Track your order status: The current stage, the amount paid, and the remaining, and your conversation with Sahab.">
+<link rel="canonical" href="https://review-phase-1.sahab-web-technology.pages.dev/en/status-v2">
+<meta property="og:title" content="your order status | Sahab">
+<meta property="og:description" content="Track your order status: The current stage, the amount paid, and the remaining, and your conversation with Sahab.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://review-phase-1.sahab-web-technology.pages.dev/en/status-v2">
+<meta property="og:image" content="https://review-phase-1.sahab-web-technology.pages.dev/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<!-- v2-shell:start -->
+<header class="header"><div class="wrap header__in">
+<a class="brand" href="index.html" aria-label="Sahab Web Technology"><svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".45" stop-color="#AFB8C4"/><stop offset=".7" stop-color="#FFFFFF"/><stop offset="1" stop-color="#98A2B0"/></linearGradient></defs><circle cx="24" cy="24" r="23" fill="#0E1E36" stroke="rgba(255,255,255,.35)" stroke-width="1"/><circle cx="24" cy="24" r="18" fill="none" stroke="url(#cg)" stroke-width="2.4"/><text x="24" y="31.5" text-anchor="middle" font-family="Tajawal,system-ui,sans-serif" font-weight="700" font-size="21" fill="#FAF4E9">S</text></svg>
+<span class="brand__text"><span class="brand__name">Sahab</span><span class="brand__sub">Sahab Web Technology</span></span></a>
+<nav class="nav"><a href="index.html" aria-current="page">Home</a><a href="services.html">Services</a><a href="prices.html">Prices</a><a href="https://wa.me/201101329027" target="_blank" rel="noopener">Order</a><a href="calc-v2.html">Price calculator</a><a href="https://wa.me/201101329027" target="_blank" rel="noopener">Order in a minute</a></nav>
+<div class="header__acts">
+<a class="btn btn--coral btn--sm header__cta" href="https://wa.me/201101329027?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B3%D8%AD%D8%A7%D8%A8%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
+<details class="header__menu"><summary aria-label="Menu"><span class="menu-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width:20px;height:20px"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="menu-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width:20px;height:20px"><path d="M6 6l12 12M18 6L6 18"/></svg></span></summary>
+<div class="panel"><div class="panel__links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="prices.html">Prices</a><a href="https://wa.me/201101329027" target="_blank" rel="noopener">Order</a><a href="calc-v2.html">Price calculator</a><a href="https://wa.me/201101329027" target="_blank" rel="noopener">Order in a minute</a><a href="account.html">My account</a></div><a class="panel-wa" href="https://wa.me/201101329027?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B3%D8%AD%D8%A7%D8%A8%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener noreferrer">WhatsApp: <bdi>+20 110 132 9027</bdi></a><div class="panel__tools" hidden></div></div></details>
+</div>
+</div></header>
+<main id="main">
+<!-- v2-shell:end -->
+
+
+
+
+
+
+
+
+
+
+<div class="v2">
+  <div id="loading" class="loading">Loading your order…</div>
+  <div id="bad" class="hide"><div class="err">This link is not valid or the order does not exist. Make sure you opened the link you received.</div></div>
+
+  <div class="card" id="trackCard" hidden>
+  <h2 style="font-size:1.05rem;margin:0 0 6px;color:var(--v2-strong)">Track by order number</h2>
+  <p class="sub" style="margin:0 0 12px">Enter your order number (for example SAH-825867) and the last 4 digits of your phone.</p>
+  <label class="field" style="display:block;margin-bottom:10px"><span>Order number</span>
+    <input id="tr-no" type="text" dir="ltr" placeholder="SAH-XXXXXX" autocomplete="off" style="width:100%"></label>
+  <label class="field" style="display:block;margin-bottom:12px"><span>Last 4 digits of your phone</span>
+    <input id="tr-p4" type="tel" dir="ltr" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off" style="width:100%"></label>
+  <button class="btn btn--coral btn--full" id="tr-go" type="button">Open my order</button>
+  <p class="note" id="tr-err" style="margin:10px 0 0;color:var(--v2-coral-soft)" hidden></p>
+</div>
+
+  <div id="page" class="hide">
+    <h1 id="orderNo">Your order</h1>
+    <p class="lead">One page that stays with you: track the order, upload the receipt, and talk to Sahab.</p>
+
+    <div id="banner" class="banner banner--wait"></div>
+
+    <div class="card">
+      <h2>Order</h2>
+      <div class="row"><span>Service</span><b id="svc">—</b></div>
+      <div class="row"><span>Add-ons</span><b id="add" style="font-weight:600;text-align:left;max-width:60%">—</b></div>
+      <div class="row row--total"><span>Initial estimate</span><b id="total">—</b></div>
+      <div class="row row--dep"><span>Required upfront (50%)</span><b id="dep">—</b></div>
+      <div class="row"><span>Paid</span><b id="paid">—</b></div>
+      <div class="row"><span>Remaining</span><b id="rem">—</b></div>
+      <p class="note" id="remNote" style="font-size:11.5px;color:#8fa1b8;margin:6px 0 0"></p>
+      <div class="row"><span>Status</span><b id="stLabel">—</b></div>
+    </div>
+
+    <div class="card" id="payCard">
+      <h2>Deposit</h2>
+      <div id="payRows"></div>
+      <p class="note" id="payNote"></p>
+    </div>
+
+    <div class="card" id="upCard">
+      <h2>Upload the transfer screenshot</h2>
+      <label class="up" id="upBox"><b>Tap and choose an image</b>A screenshot from the app or a photo of the receipt<input type="file" id="file" accept="image/*"></label>
+      <button class="btn btn--coral btn--full" id="send" type="button">Send the receipt for review</button>
+      <p class="note">The image is uploaded and saved with the order. Sahab reviews it and confirms the money arrived. There is no online payment on this site.</p>
+    </div>
+
+    <div class="card hide" id="sentCard">
+      <h2>Receipt</h2>
+      <div class="sentline"><span>✓</span><div><b>Sahab received the receipt</b><br>Saved with the order. You do not need to send it again.</div></div>
+      <p class="note">Sahab checks the transfer personally. As soon as it is confirmed, the status here changes and you get a confirmation email.</p>
+    </div>
+
+    <div class="card hide" id="paidCard">
+      <div class="paidbox">
+        <div class="ic">✓</div>
+        <h2>Payment confirmed and order booked</h2>
+        <p>The money arrived and the order is confirmed. You get a confirmation email and Sahab starts the work.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Track the order</h2>
+      <ul class="timeline" id="tl"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Terms of service</h2>
+      <details class="termsD" id="termsD">
+        <summary>Show the full terms (19 clauses)</summary>
+        <div id="termsBody"></div>
+        <p class="note" id="termsVer"></p>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>Talk to Sahab</h2>
+      <div class="msgs" id="msgs"></div>
+      <p class="note">You write here and Sahab replies here. The conversation is saved with the order.</p>
+    </div>
+  </div>
+</div>
+
+<div class="composer hide" id="composer"><div class="in">
+  <input id="txt" placeholder="Write your message…" maxlength="2000"><button id="sendMsg" type="button">Send</button>
+</div></div>
+
+<script>window.SAHAB_SUPABASE={"url":"https://wmpdgigfbzqkdnlenshl.supabase.co","key":"sb_publishable_ehSEvtYbe-Ks9pmqgLrQQg_KosfyqDZ"};</script>
+<script src="../assets/js/prices.generated.js"></script><script src="../assets/js/v2-config.js"></script>
+<script src="../assets/js/v2-terms.js"></script>
+<script src="../assets/js/vendor/supabase.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var cfg=window.SAHAB_SUPABASE||{};
+  var sb=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:false,detectSessionInUrl:false}});
+  var PAY=window.SAHAB_PAY||{};
+  (function(){try{
+    var T=window.SAHAB_TERMS;
+    if(T&&window.SAHAB_TERMS_HTML){
+      $('termsBody').innerHTML=window.SAHAB_TERMS_HTML();
+      $('termsVer').textContent='Version '+T.version+' — '+T.updated;
+    }
+  }catch(e){}})();
+  var token=new URLSearchParams(location.search).get('t')||'';
+  var state=null, lastMsgCount=-1, receiptFile=null;
+
+  function money(n){return Number(n||0).toLocaleString('en-US')}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function orderNo(id){return 'SAH-'+String(id||'').slice(0,6).toUpperCase()}
+  function stamp(iso){var d=new Date(iso);function p(n){return n<10?'0'+n:''+n}return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' · '+p(d.getHours())+':'+p(d.getMinutes())}
+
+  if(!token){ $('loading').classList.add('hide'); $('bad').classList.remove('hide'); return; }
+
+  async function load(){
+    var r=await sb.rpc('api_order_get',{p_token:token});
+    if(r.error||!r.data){ $('loading').classList.add('hide'); $('bad').classList.remove('hide'); return; }
+    state=r.data; render();
+    if($('loading')) $('loading').classList.add('hide');
+    $('page').classList.remove('hide'); $('composer').classList.remove('hide');
+  }
+
+  function render(){
+    var o=state, paid=o.pay_status==='paid', review=o.pay_status==='review';
+    $('orderNo').textContent='Your order '+orderNo(o.id);
+    $('svc').textContent=o.service_name||'—';
+    var _t=Number(o.total_price||0), _p=Number(o.paid_amount||0), _d=Math.ceil(_t/2);
+    $('dep').textContent=money(_d)+' EGP';
+    $('paid').textContent=_p>0? money(_p)+' EGP' : 'Nothing yet';
+    $('rem').textContent=money(Math.max(_t-_p,0))+' EGP';
+    $('remNote').textContent=_p>0?('This is the total '+money(_t)+' minus what you paid '+money(_p)+'.'):('This is the order total — what you pay is deducted from it. Due now: '+money(_d)+' EGP at least.');
+    var adds=Array.isArray(o.addons)?o.addons:[];
+    $('add').textContent=adds.length?adds.map(function(a){return a.ar+' (+'+money(a.price)+')'}).join(', '):'—';
+    $('total').textContent=money(o.total_price)+' EGP';
+    $('stLabel').textContent= paid?'Fully paid — order confirmed' : (o.pay_status==='deposit_paid'?'Deposit received — work started' : review?'Waiting for Sahab to review' : 'Waiting for the deposit');
+
+    var b=$('banner');
+    var depPaid = (o.pay_status==='deposit_paid');
+    if(depPaid){ b.className='banner banner--ok'; b.innerHTML='<b>Deposit received ✓ work started</b>We received '+money(Number(o.paid_amount||0))+' EGP out of a total of '+money(o.total_price)+'. Remaining '+money(Math.max(Number(o.total_price||0)-Number(o.paid_amount||0),0))+' EGP on delivery.'; }
+    else if(paid){ b.className='banner banner--ok'; b.innerHTML='<b>Payment confirmed ✓</b>The money arrived and the order is confirmed. You get a confirmation email and Sahab starts the work.'; }
+    else if(review){ b.className='banner banner--check'; b.innerHTML='<b>Receipt received. Sahab is reviewing it</b>Sahab is confirming the money actually arrived. As soon as it is confirmed the status changes and you get an email.'; }
+    else { b.className='banner banner--wait'; b.innerHTML='<b>Next step: send the deposit</b>Send '+money(Math.ceil(Number(o.total_price||0)/2))+' EGP at least (50% of the total '+money(o.total_price)+'). You can transfer more. You get a WhatsApp message with the transfer numbers and the recipient name, then upload the transfer image here here.'; }
+
+    // transfer details
+    $('payCard').classList.toggle('hide',paid||depPaid);
+    if(!paid && !depPaid){
+      $('payRows').innerHTML='<div class="payrow"><div><i>How to transfer</i><b>'+esc('After you send the order you get a WhatsApp message with the transfer numbers and the recipient name.')+'</b></div></div>';
+      $('payNote').textContent='';
+      $('payRows').querySelectorAll('.copy').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          var v=btn.getAttribute('data-c');
+          if(navigator.clipboard) navigator.clipboard.writeText(v);
+          btn.textContent='Copied ✓'; setTimeout(function(){btn.textContent='Copy'},1500);
+        });
+      });
+    }
+    $('upCard').classList.toggle('hide',paid||review);
+    $('sentCard').classList.toggle('hide',!review);
+    $('paidCard').classList.toggle('hide',!paid);
+
+    // timeline
+    var steps=[
+      {t:'Order placed', s:stamp(o.created_at), done:true},
+      {t:'Transfer and receipt upload', s: o.receipt_uploaded_at?('Done '+stamp(o.receipt_uploaded_at)):'Current step', done:!!o.receipt_uploaded_at, now:!o.receipt_uploaded_at},
+      {t:'Sahab checks the money arrived', s: o.payment_confirmed_at?'Done':(review?'Current step':'After the receipt is uploaded'), done:!!o.payment_confirmed_at, now:review},
+      {t:'Payment confirmed and order booked', s: paid?'Done — Order confirmed':'then the work starts', done:paid}
+    ];
+    $('tl').innerHTML=steps.map(function(x){
+      return '<li class="'+(x.done?'done':(x.now?'now':''))+'"><b>'+esc(x.t)+'</b><small>'+esc(x.s)+'</small></li>';
+    }).join('');
+
+    renderMsgs(o.messages||[]);
+  }
+  function payrow(label,val){
+    return '<div class="payrow"><div><i>'+esc(label)+'</i><b dir="ltr">'+esc(val)+'</b></div>'+
+      '<button class="copy" type="button" data-c="'+esc(val)+'">Copy</button></div>';
+  }
+  function renderMsgs(list){
+    if(list.length===lastMsgCount) return;
+    lastMsgCount=list.length;
+    var box=$('msgs');
+    box.innerHTML=list.length?list.map(function(m){
+      var cls=m.sender==='admin'?'m--admin':(m.sender==='system'?'m--system':'m--customer');
+      var who=m.sender==='admin'?'Sahab':(m.sender==='system'?'Message from Sahab':'You');
+      return '<div class="m '+cls+'">'+esc(m.body)+'<time>'+who+' · '+stamp(m.at)+'</time></div>';
+    }).join(''):'<p class="note" style="margin:0">No messages yet. Write any question and Sahab will reply.</p>';
+    box.scrollTop=box.scrollHeight;
+  }
+
+  // receipt
+  $('file').addEventListener('change',function(){
+    receiptFile=this.files&&this.files[0]||null;
+    if(receiptFile){ $('upBox').classList.add('has'); $('upBox').innerHTML='<b>Image selected</b>'+esc(receiptFile.name)+'<input type="file" id="file" accept="image/*">';
+      $('file').addEventListener('change',arguments.callee); }
+  });
+
+  $('send').addEventListener('click',async function(){
+    var btn=this;
+    if(!receiptFile) return alertBox('Choose the transfer image first.');
+    if(receiptFile.size>8*1024*1024) return alertBox('The image is too large — Keep it under 8 MB.');
+    btn.disabled=true; btn.textContent='Uploading the image…';
+    var ext=(receiptFile.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
+    var path=token+'/receipt-'+Date.now()+'.'+ext;
+    var up=await sb.storage.from('receipts').upload(path,receiptFile,{contentType:receiptFile.type||'image/jpeg'});
+    if(up.error){ btn.disabled=false; btn.textContent='Send the receipt for review'; return alertBox('Upload failed. Try again.'); }
+    var r=await sb.rpc('api_order_receipt',{p_token:token,p_path:path});
+    if(r.error){ btn.disabled=false; btn.textContent='Send the receipt for review'; return alertBox('There was a problem saving the receipt. Try again.'); }
+    await load();
+  });
+
+  function alertBox(msg){
+    var e=document.createElement('div'); e.className='err'; e.textContent=msg;
+    var host=$('upCard'); if(host) host.appendChild(e); else document.querySelector('.v2').appendChild(e);
+    setTimeout(function(){e.remove()},4000);
+  }
+
+  // chat
+  $('sendMsg').addEventListener('click',sendMsg);
+  $('txt').addEventListener('keydown',function(e){if(e.key==='Enter')sendMsg()});
+  async function sendMsg(){
+    var v=$('txt').value.trim(); if(!v) return;
+    $('txt').value='';
+    var r=await sb.rpc('api_order_message',{p_token:token,p_body:v});
+    if(!r.error) await load();
+  }
+
+  load();
+  setInterval(function(){ if(document.visibilityState==='visible' && state) load(); }, 8000);
+})();
+</script>
+
+
+
+
+<script>document.addEventListener("click",function(e){var b=e.target.closest("#v2Theme");if(!b)return;var r=document.documentElement;var n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("sahab-theme",n)}catch(_){}});</script>
+<script>
+(function(){
+  var no=document.getElementById('tr-no'), p4=document.getElementById('tr-p4'),
+      go=document.getElementById('tr-go'), err=document.getElementById('tr-err'),
+      card=document.getElementById('trackCard');
+  if(!card) return;
+  if(!/[?&]t=/.test(location.search)){card.hidden=false;var bad=document.getElementById('bad');if(bad)bad.classList.add('hide');var ld=document.getElementById('loading');if(ld)ld.classList.add('hide');}
+  function say(m){ err.textContent=m; err.hidden=false; }
+  go.addEventListener('click', async function(){
+    err.hidden=true;
+    var n=(no.value||'').trim().toUpperCase(), p=(p4.value||'').replace(/\D/g,'').slice(-4);
+    if(!/^SAH-[0-9A-F]{6}$/.test(n)) return say('The order number looks wrong — It should look like SAH-825867.');
+    if(p.length!==4) return say('Enter the last 4 digits of your phone.');
+    go.disabled=true; go.textContent='Looking up…';
+    var cfg=window.SAHAB_SUPABASE||{};
+    var cl=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:false,detectSessionInUrl:false}});
+    var r=await cl.rpc('api_order_track',{p_order:n,p_phone4:p});
+    go.disabled=false; go.textContent='Open my order';
+    var d=r.data||{}, e=(r.error&&r.error.message)||d.error||'';
+    if(!d.token){
+      if(e.indexOf('too_many_attempts')>=0) return say('Too many attempts. Wait an hour or open the link in your email.');
+      if(e.indexOf('bad_order')>=0) return say('The order number looks wrong — It should look like SAH-825867.');
+      return say('No order matches that number and those digits. Check them or open the link in your email.');
+    }
+    location.href='/status-v2?t='+r.data.token;
+  });
+})();
+</script>
+
+
+
+
+
+<!-- v2-shell:start -->
+</main>
+<footer class="footer"><div class="wrap">
+<div class="footer__grid">
+<div class="footer__brand"><svg class="brand__mark" style="width:44px;height:44px" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".45" stop-color="#AFB8C4"/><stop offset=".7" stop-color="#FFFFFF"/><stop offset="1" stop-color="#98A2B0"/></linearGradient></defs><circle cx="24" cy="24" r="23" fill="#0E1E36" stroke="rgba(255,255,255,.35)" stroke-width="1"/><circle cx="24" cy="24" r="18" fill="none" stroke="url(#cg)" stroke-width="2.4"/><text x="24" y="31.5" text-anchor="middle" font-family="Tajawal,system-ui,sans-serif" font-weight="700" font-size="21" fill="#FAF4E9">S</text></svg>
+<div class="brand__name" style="margin-top:10px">Sahab Web Technology</div>
+<p>We build websites, stores and visual identities for companies, shops and individuals. Clean work, mobile first, and every file is yours.</p></div>
+<div><h4>Site</h4><div class="footer__links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="prices.html">Prices</a><a href="https://wa.me/201101329027" target="_blank" rel="noopener">Order</a><a href="faq.html">FAQ</a><a href="terms.html">Terms of service</a><a href="privacy.html">Privacy policy</a><a href="refund.html">Refund policy</a><a href="https://wa.me/201101329027" target="_blank" rel="noopener">My cart</a><a href="account.html">My account</a></div></div>
+<div><h4>Contact</h4><div class="footer__links">
+<a href="https://wa.me/201101329027?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B3%D8%AD%D8%A7%D8%A8%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener noreferrer">WhatsApp: <bdi>+20 110 132 9027</bdi></a>
+<a href="https://wa.me/201101329027?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B3%D8%AD%D8%A7%D8%A8%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener noreferrer">Order a service</a>
+<span class="tiny muted">Prices are in Egyptian pounds, and we confirm the price and timeline on WhatsApp before any work starts.</span>
+</div></div>
+</div>
+<div class="footer__bottom"><span>© 2026 Sahab Web Technology. All rights reserved.</span><span>Made with care in Egypt</span></div>
+</div></footer>
+<!-- v2-shell:end -->
+</body>
+</html>

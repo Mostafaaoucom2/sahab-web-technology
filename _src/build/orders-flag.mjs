@@ -14,13 +14,35 @@ const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
   if (e.isDirectory()) return e.name === "assets" || e.name.startsWith(".") ? [] : walk(p);
   return e.name.endsWith(".html") ? [p] : [];
 });
-if (ON) { console.log("orders-flag: النسخة الكاملة — مفيش تغيير"); process.exit(0); }
-let removed = 0, rewired = 0;
-for (const rel of OFF) {
-  for (const f of [path.join(ROOT, rel), path.join(ROOT, "en", rel)]) {
-    if (fs.existsSync(f)) { fs.rmSync(f); removed++; }
+const SRC = path.join(ROOT, "_src/pages");
+const PAGES = ["order.html", "order-v2.html", "cart.html", "quick-v2.html", "status-v2.html",
+  "order-detail.html", "order-print.html",
+  "en/order.html", "en/cart.html", "en/quick-v2.html", "en/status-v2.html",
+  "en/order-detail.html", "en/order-print.html"];
+const STUB = (up) => `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow"><title>الطلب على واتساب — سحاب</title>
+<meta http-equiv="refresh" content="0;url=${up}"><link rel="canonical" href="${up}"></head>
+<body style="font-family:system-ui;padding:40px;text-align:center">
+<p>الطلب في النسخة دي على واتساب مباشرة.</p>
+<p><a href="${up}">الرجوع للرئيسية</a> · <a href="${WA}">واتساب</a></p>
+<script>location.replace("${up}")</script></body></html>`;
+
+// الملفات الأصلية عايشة دايمًا في _src/pages — البناء هو اللي بيقرر يعرضها ولا يحط ستَب
+let written = 0;
+for (const rel of PAGES) {
+  const src = path.join(SRC, rel), dst = path.join(ROOT, rel);
+  if (ON) {
+    if (fs.existsSync(src)) { fs.mkdirSync(path.dirname(dst), { recursive: true }); fs.copyFileSync(src, dst); written++; }
+  } else {
+    const up = rel.startsWith("en/") ? "../" : "";
+    fs.mkdirSync(path.dirname(dst), { recursive: true });
+    fs.writeFileSync(dst, STUB(up || "./"));
+    written++;
   }
 }
+if (ON) { console.log(`orders-flag: النسخة الكاملة — رجّعت ${written} صفحة من _src/pages`); process.exit(0); }
+console.log(`orders-flag: نسخة «واتساب بس» — ${written} صفحة بقت ستَب تحويل`);
+let rewired = 0;
 const linkRe = /href="((?:\.\.\/)?(?:en\/)?(order|order-v2|cart|quick-v2|status-v2|order-detail|order-print)\.html[^"]*)"/g;
 const jsRe = /location\.href='(?:\.\.\/)?(order-v2|order|quick-v2|cart)\.html[^']*'/g;
 for (const f of walk(ROOT)) {
@@ -29,7 +51,7 @@ for (const f of walk(ROOT)) {
   t = t.replace(jsRe, `location.href='${WA}'`);
   if (t !== t0) { fs.writeFileSync(f, t); rewired++; }
 }
-console.log(`orders-flag: نسخة «واتساب بس» — شلت ${removed} صفحة، وحوّلت أزرار الطلب في ${rewired} صفحة`);
+console.log(`orders-flag: حوّلت أزرار الطلب في ${rewired} صفحة`);
 
 // الـredirects القديمة كانت بتودّي على صفحات الطلب — في نسخة «واتساب بس» تودّي على الرئيسية
 const rd = path.join(ROOT, "_redirects");
