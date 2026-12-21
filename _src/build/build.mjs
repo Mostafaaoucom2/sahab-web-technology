@@ -100,13 +100,14 @@ function ctx(lang, pagePath) {
   const A = "../".repeat(depth + (lang === "ar" ? 0 : 1));
   const P = "../".repeat(depth);
   const rootPrefix = lang === "ar" ? "" : "en/";
-  const clean = pagePath === "index.html" ? "" : pagePath;
+  const clean = pagePath === "index.html" ? "" : pagePath.replace(/\.html$/, "");
   const abs = (l) => SITE + (l === "ar" ? "" : "en/") + clean;
   const plain = waLink(T.js.waGreeting + "\n" + T.js.waIntroPlain);
   return {
     lang, T, dir: T.dir, htmlLang: T.htmlLang,
     a: (p) => A + p,
-    p: (p) => P + p,
+    // Cloudflare Pages بيحوّل /x.html → /x بـ308؛ نخلي اللينكات على الشكل النهائي مباشرة
+    p: (p) => P + p.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, ""),
     abs: abs(lang), absAr: abs("ar"), absEn: abs("en"),
     switchHref: lang === "ar" ? (depth ? "../en/" + pagePath : "en/" + pagePath) : "../" + pagePath,
     switchLang: lang === "ar" ? "en" : "ar",
