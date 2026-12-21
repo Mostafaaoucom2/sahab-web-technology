@@ -7,7 +7,9 @@ export const hex = (buf: ArrayBuffer) =>
 export const sha256 = async (s: string) => hex(await crypto.subtle.digest("SHA-256", enc.encode(s)));
 export const rand = (n = 32) => hex(crypto.getRandomValues(new Uint8Array(n)).buffer);
 
-export async function rpc(env: Env, fn: string, args: Record<string, unknown>) {
+export async function rpc(env: Env, fn: string, args: Record<string, unknown>, opts: { keyed?: boolean } = {}) {
+  // p_key_hash بيتحط بس لدوال الأدمن اللي بتقبله — أي دالة تانية بتاخد معاملاتها زي ما هي
+  const keyed = opts.keyed !== false;
   const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/${fn}`, {
     method: "POST",
     headers: {
@@ -15,7 +17,7 @@ export async function rpc(env: Env, fn: string, args: Record<string, unknown>) {
       Authorization: `Bearer ${env.SUPABASE_ANON_KEY}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ p_key_hash: await sha256(env.ADMIN_RPC_SECRET), ...args }),
+    body: JSON.stringify(keyed ? { p_key_hash: await sha256(env.ADMIN_RPC_SECRET), ...args } : args),
   });
   if (!r.ok) throw new Error(`rpc ${fn} ${r.status}`);
   return r.json();

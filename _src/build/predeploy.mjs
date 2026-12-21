@@ -54,6 +54,27 @@ const ver = await waitPort();
   if (r.status !== 0) { process.stderr.write(r.stderr || ""); console.error("✗ اختبارات e2e فشلت — النشر متوقف"); process.exit(1); }
 }
 
+// فحص النشر: مفيش ملفات داخلية تتنشر، ومفيش صفحة فيها unsafe-inline
+{
+  const fsMod = await import("node:fs");
+  const ignore = fsMod.existsSync(ROOT + "/.assetsignore") ? fsMod.readFileSync(ROOT + "/.assetsignore", "utf8") : "";
+  const must = ["db/", "docs/", "tests/", "_src/", "*.md", "*.sql"];
+  const missing = must.filter((m) => !ignore.includes(m));
+  if (missing.length) { console.error("✗ .assetsignore ناقص: " + missing.join(", ") + " — ملفات داخلية هتتنشر"); process.exit(1); }
+  const walkAll = (d) => fsMod.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
+    const p = d + "/" + e.name;
+    if (e.isDirectory()) return e.name === "assets" || e.name.startsWith(".") ? [] : walkAll(p);
+    return e.name.endsWith(".html") ? [p] : [];
+  });
+  const bad = [];
+  for (const f of walkAll(ROOT)) {
+    const t = fsMod.readFileSync(f, "utf8");
+    if (/Content-Security-Policy/.test(t) && /unsafe-inline/.test(t)) bad.push(f.slice(ROOT.length + 1));
+  }
+  if (bad.length) { console.error("✗ صفحات فيها CSP unsafe-inline:\n - " + bad.slice(0, 6).join("\n - ")); process.exit(1); }
+  console.log("✓ النشر: .assetsignore كامل، وصفر unsafe-inline في CSP");
+}
+
 // فحص الروابط: ممنوع أي أثر لـ github.io في صفحة مبنية، والكانونيكال لازم يطابق نطاق البناء
 {const fs = await import("node:fs"); const path = await import("node:path");
  const ORIGIN = (process.env.SITE_ORIGIN || process.env.SAHAB_SITE_ORIGIN || "https://review-phase-1.sahab-web-technology.pages.dev/").replace(/\/?$/, "/");

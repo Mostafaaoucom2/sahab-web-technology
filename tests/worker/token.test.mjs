@@ -45,5 +45,8 @@ ok("order.ts بيبعت p_secret من البيئة", /p_secret:\s*env\.ORDER_RPC
 ok("order.ts مبيبعتش p_total", !/p_total/.test(FN));
 ok("order.ts بيرجّع التوكن مرة واحدة في رد الإنشاء", (FN.match(/token:\s*out\.token/g) || []).length === 1);
 
+// ٨) نداءات الطلب مبيتبعتش فيها مفتاح الأدمن (كانت سبب PGRST202)
+ok("order.ts بينادي الدوال بلا p_key_hash", (FN.match(/keyed: false/g) || []).length >= 2);
+
 console.log(`${pass} نجح · ${fail} فشل`);
 process.exit(fail ? 1 : 0);
