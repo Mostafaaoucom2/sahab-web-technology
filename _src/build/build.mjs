@@ -206,14 +206,7 @@ return p}};
 <script data-goatcounter="https://sahab-web.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`}
 ${o.jsonld ? `<script type="application/ld+json">${JSON.stringify({ ...o.jsonld, inLanguage: c.htmlLang })}</script>` : ""}
 </head><body>
-<div class="ld" id="ld" aria-hidden="true"><span class="ld__w">${[...(c.lang === "ar" ? BRAND.name : "Sahab")].map((ch) => `<i>${ch}</i>`).join("")}</span></div>
-<script>
-(function(){var r=document.documentElement,ld=document.getElementById('ld'),first=false;
-try{first=!sessionStorage.getItem('sahab.session');sessionStorage.setItem('sahab.session','1')}catch(e){first=false}
-function done(){r.classList.add('v2play');if(ld&&ld.parentNode)ld.parentNode.removeChild(ld)}
-if(!ld||!first||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){if(ld&&ld.parentNode)ld.parentNode.removeChild(ld);done();return}
-ld.classList.add('on');setTimeout(function(){ld.classList.add('off')},540);setTimeout(done,770);setTimeout(done,1800)})();
-</script>
+<script>document.documentElement.classList.add("v2play")</script>
 <a class="skip" href="#main">${T.header.skip}</a>
 <header class="header"><div class="wrap header__in">
 <a class="brand" href="${c.p("index.html")}">${MARK}
