@@ -87,7 +87,7 @@ export async function onRequestPost(ctx: { request: Request; env: OrderEnv }) {
       p_deadline: str(body.deadline).slice(0, MAX.deadline),
       p_addons: addons,
       p_urgent: body.urgent === true,
-    }, { keyed: false })) as { token?: string; estimate_total?: number };
+    }, { keyed: false })) as { token?: string; id?: string; estimate_total?: number };
     if (!out || !out.token) return json(GENERIC, 502);
 
     // إشعار المالك — fail-soft: نتيجته مش بتغيّر رد الطلب أبدًا
@@ -103,7 +103,7 @@ export async function onRequestPost(ctx: { request: Request; env: OrderEnv }) {
     } catch { /* متجاهل عمدًا */ }
 
     // التوكن الخام بيرجع للعميل هنا مرة واحدة بس؛ القاعدة مخزنة sha256 بتاعه ومش بترجّعه تاني
-    return json({ token: out.token, estimate_total: out.estimate_total ?? null }, 200);
+    return json({ token: out.token, id: out.id ?? null, estimate_total: out.estimate_total ?? null }, 200);
   } catch {
     return json(GENERIC, 502);
   }
