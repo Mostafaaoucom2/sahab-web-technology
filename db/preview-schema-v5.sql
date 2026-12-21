@@ -148,7 +148,7 @@ end $$;
 create table if not exists public.orders_v2 (
   id uuid primary key default gen_random_uuid(),
   token_hash text not null unique,
-  path_prefix text not null unique default encode(gen_random_bytes(16),'hex'),
+  path_prefix text not null unique default encode(extensions.gen_random_bytes(16),'hex'),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   service_slug text not null default '',
@@ -204,8 +204,10 @@ update public.orders_v2 set total_price = estimate_total
 update public.orders_v2 set estimate_total = total_price
  where estimate_total is null and total_price is not null;
 
-update public.orders_v2 set path_prefix = encode(gen_random_bytes(16),'hex')
+update public.orders_v2 set path_prefix = encode(extensions.gen_random_bytes(16),'hex')
  where path_prefix is null;
+alter table public.orders_v2 alter column path_prefix set default encode(extensions.gen_random_bytes(16),'hex');
+update public.orders_v2 set path_prefix = encode(extensions.gen_random_bytes(16),'hex') where path_prefix is null;
 alter table public.orders_v2 alter column path_prefix set not null;
 create unique index if not exists orders_v2_path_prefix_key on public.orders_v2(path_prefix);
 
@@ -220,7 +222,7 @@ begin
     execute 'create table if not exists public.orders_v2_token_backup_20261221 as select id, token from public.orders_v2';
     execute 'alter table public.orders_v2_token_backup_20261221 enable row level security';
     execute 'revoke all on public.orders_v2_token_backup_20261221 from public, anon, authenticated';
-    execute 'update public.orders_v2 set token_hash = encode(digest(token::text,''sha256''),''hex'') where token_hash is null and token is not null';
+    execute 'update public.orders_v2 set token_hash = encode(extensions.digest(token::text,''sha256''),''hex'') where token_hash is null and token is not null';
     execute 'alter table public.orders_v2 drop column token';
     raise notice 'عمود token الخام اترحّل لـtoken_hash واتشال (النسخة في orders_v2_token_backup_20261221)';
   end if;
@@ -377,10 +379,10 @@ begin
   end if;
   v_total := round((v_base + v_addons_total) * (1 + v_pct / 100.0), 2);
 
-  v_token := encode(gen_random_bytes(24), 'hex');   -- 192 بت، يرجع مرة واحدة بس
+  v_token := encode(extensions.gen_random_bytes(24), 'hex');   -- 192 بت، يرجع مرة واحدة بس
   insert into public.orders_v2 (token_hash, service_slug, service_name, details, phone, deadline,
         customer_name, customer_email, total_price, estimate_total, addons)
-  values (encode(digest(v_token,'sha256'),'hex'),
+  values (encode(extensions.digest(v_token,'sha256'),'hex'),
           left(coalesce(p_service_slug,''),80),
           left(coalesce(nullif(trim(p_service_name),''), p_service_slug, ''),160),
           trim(p_details), v_phone, left(coalesce(p_deadline,''),200),
@@ -403,7 +405,7 @@ begin
     raise exception 'not_found' using errcode='P0002';
   end if;
   select * into o from public.orders_v2
-   where token_hash = encode(digest(p_token,'sha256'),'hex');
+   where token_hash = encode(extensions.digest(p_token,'sha256'),'hex');
   if o.id is null then raise exception 'not_found' using errcode='P0002'; end if;
 
   select coalesce(json_agg(json_build_object('id',m.id,'sender',m.sender,'body',m.body,'at',m.created_at)
@@ -430,7 +432,7 @@ create or replace function public.api_order_message(p_token text, p_body text)
 returns json language plpgsql security definer set search_path = public as $$
 declare o public.orders_v2; m public.orders_v2_messages;
 begin
-  select * into o from public.orders_v2 where token_hash = encode(digest(p_token,'sha256'),'hex');
+  select * into o from public.orders_v2 where token_hash = encode(extensions.digest(p_token,'sha256'),'hex');
   if o.id is null then raise exception 'not_found' using errcode='P0002'; end if;
   if not public.rl_hit('msg:' || o.id::text, 20, 3600) then
     raise exception 'rate_limited' using errcode='22023';
@@ -448,7 +450,7 @@ create or replace function public.api_order_receipt(p_token text, p_path text)
 returns json language plpgsql security definer set search_path = public as $$
 declare o public.orders_v2;
 begin
-  select * into o from public.orders_v2 where token_hash = encode(digest(p_token,'sha256'),'hex');
+  select * into o from public.orders_v2 where token_hash = encode(extensions.digest(p_token,'sha256'),'hex');
   if o.id is null then raise exception 'not_found' using errcode='P0002'; end if;
   if o.pay_status = 'paid' then raise exception 'already_paid' using errcode='22023'; end if;
   if p_path is null or split_part(p_path,'/',1) <> o.path_prefix then
@@ -470,7 +472,7 @@ create or replace function public.api_order_pdf(p_token text, p_pdf text, p_sig 
 returns json language plpgsql security definer set search_path = public as $$
 declare o public.orders_v2;
 begin
-  select * into o from public.orders_v2 where token_hash = encode(digest(p_token,'sha256'),'hex');
+  select * into o from public.orders_v2 where token_hash = encode(extensions.digest(p_token,'sha256'),'hex');
   if o.id is null then raise exception 'not_found' using errcode='P0002'; end if;
   if p_pdf is not null and split_part(p_pdf,'/',1) <> o.path_prefix then
     raise exception 'bad_path' using errcode='22023';
