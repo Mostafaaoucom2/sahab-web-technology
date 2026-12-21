@@ -58,12 +58,13 @@
 
     <div id="panel" hidden>
       <div class="adm-head">
-        <h3 class="done__title">لوحة الأدمن</h3>
+        <h3 class="done__title">نظرة عامة</h3>
         <button class="btn btn--ghost btn--sm" id="a-refresh" type="button">تحديث</button>
         <button class="btn btn--ghost btn--sm" id="a-logout" type="button">خروج</button>
       </div>
 
       <div class="adm-kpis" id="admKpis"></div>
+      <div class="adm-traffic" id="admTraffic"></div>
       <div class="adm-tools">
         <div class="adm-periods" role="group" aria-label="الفترة">
           <button class="chip" data-days="1" type="button">النهاردة</button>
@@ -88,8 +89,8 @@
             <option value="deposit_paid">تم دفع المقدم</option>
             <option value="paid">مدفوع بالكامل</option>
           </select>
-          <input class="field__input" id="f-from" type="date" aria-label="من تاريخ">
-          <input class="field__input" id="f-to" type="date" aria-label="إلى تاريخ">
+          <input class="field__input" id="f-from" type="text" inputmode="numeric" placeholder="من: يوم/شهر/سنة" aria-label="من تاريخ (يوم/شهر/سنة)">
+          <input class="field__input" id="f-to" type="text" inputmode="numeric" placeholder="إلى: يوم/شهر/سنة" aria-label="إلى تاريخ (يوم/شهر/سنة)">
           <button class="btn btn--primary btn--sm" id="f-apply" type="button">بحث</button>
           <button class="btn btn--ghost btn--sm" id="f-reset" type="button">تصفير</button>
           <button class="btn btn--ghost btn--sm" id="f-csv" type="button">تصدير CSV</button>
@@ -242,6 +243,22 @@
       ['متوسط الطلب', fmtN(k.avg_order)+' جنيه']
     ];
     box.innerHTML=cards.map(function(c){ return '<div class="kpi"><span class="kpi__v">'+c[1]+'</span><span class="kpi__l">'+c[0]+'</span></div>'; }).join('');
+    loadTraffic();
+  }
+  async function loadTraffic(){
+    var t=document.getElementById('admTraffic'); if(!t) return;
+    var days=FILTERS.days===1?1:(FILTERS.days||7);
+    var r=null; try{ r=await fetch('/api/admin/traffic?days='+days,{headers:{'x-csrf':csrf()}}); }catch(e){}
+    var d=r&&r.ok?await r.json().catch(function(){return null;}):null;
+    var k=(d&&d.data)||null;
+    if(!k){ t.innerHTML='<p class="form__hint">مش قادرين نجيب إحصائيات الزوار.</p>'; return; }
+    var top=(k.top_pages||[]).slice(0,5).map(function(x){ return '<li><span dir="ltr">'+x.path+'</span><b>'+Number(x.views).toLocaleString('en-US')+'</b></li>'; }).join('') || '<li class="msg-empty">مفيش زيارات في الفترة دي.</li>';
+    var src=(k.sources||[]).slice(0,5).map(function(x){ return '<li><span dir="ltr">'+x.host+'</span><b>'+Number(x.views).toLocaleString('en-US')+'</b></li>'; }).join('') || '<li class="msg-empty">—</li>';
+    t.innerHTML='<div class="kpi kpi--wide"><span class="kpi__l">زيارات ('+days+' يوم)</span><span class="kpi__v">'+Number(k.views||0).toLocaleString('en-US')+'</span>'+
+      '<span class="kpi__l">زوار فريدين</span><span class="kpi__v">'+Number(k.visitors||0).toLocaleString('en-US')+'</span>'+
+      '<span class="kpi__l">النهاردة</span><span class="kpi__v">'+Number(k.today_views||0).toLocaleString('en-US')+' <small>('+Number(k.today_visitors||0)+' زائر)</small></span></div>'+
+      '<div class="kpi kpi--list"><span class="kpi__l">أكتر الصفحات</span><ul class="mini-list">'+top+'</ul></div>'+
+      '<div class="kpi kpi--list"><span class="kpi__l">مصدر الزيارة</span><ul class="mini-list">'+src+'</ul></div>';
   }
   async function load(){
     listStatus.textContent='بنجيب الطلبات…'; lst.innerHTML='';
@@ -284,12 +301,23 @@
   });
   var fq=document.getElementById('f-q'), fs=document.getElementById('f-status'), fp=document.getElementById('f-pay'),
       ff=document.getElementById('f-from'), ft=document.getElementById('f-to');
+  // يوم/شهر/سنة → ISO (بيفهم كمان 2026-12-21 لو المستخدم كتبها كده)
+  function arDate(v,end){
+    var t=(v||'').trim(); if(!t) return '';
+    var m=t.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
+    var y,mo,d;
+    if(m){ d=+m[1]; mo=+m[2]; y=+m[3]; }
+    else { var m2=t.match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/); if(!m2) return ''; y=+m2[1]; mo=+m2[2]; d=+m2[3]; }
+    if(mo<1||mo>12||d<1||d>31) return '';
+    var dt=new Date(Date.UTC(y,mo-1,d,end?23:0,end?59:0,end?59:0));
+    return isNaN(dt.getTime())?'':dt.toISOString();
+  }
   function readFilters(){
     FILTERS.q=(fq.value||'').trim();
     FILTERS.status=fs.value||'';
     FILTERS.pay=fp.value||'';
-    FILTERS.from=ff.value?new Date(ff.value+'T00:00:00').toISOString():'';
-    FILTERS.to=ft.value?new Date(ft.value+'T23:59:59').toISOString():'';
+    FILTERS.from=arDate(ff.value,false);
+    FILTERS.to=arDate(ft.value,true);
   }
   document.getElementById('f-apply').addEventListener('click',function(){ readFilters(); load(); });
   document.getElementById('f-reset').addEventListener('click',function(){
