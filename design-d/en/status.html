@@ -301,7 +301,7 @@
     document.getElementById('r-pay').textContent=PAY[d.pay_status]||d.pay_status;
     var ul=document.getElementById('r-msgs'); ul.innerHTML='';
     if(d.messages&&d.messages.length){
-      d.messages.forEach(function(m){ var li=document.createElement('li'); li.textContent=(m.sender==='team'?'Team: ':'You: ')+(m.body||''); ul.appendChild(li); });
+      d.messages.forEach(function(m){ var li=document.createElement('li'); li.textContent=((m.sender==='team'||m.sender==='admin'||m.sender==='system')?'Team: ':'You: ')+(m.body||''); ul.appendChild(li); });
     } else { ul.innerHTML='<li class="msg-empty">No messages yet.</li>'; }
     box.hidden=false; box.scrollIntoView({block:'center'});
     loadSignature(no, pl);
