@@ -33,13 +33,13 @@ console.log("csp: supabase hosts = " + SB_HOSTS.join(", "));
 const hashes = [...new Set(scripts.map((s) => "'sha256-" + crypto.createHash("sha256").update(s, "utf8").digest("base64") + "'"))];
   const policy = [
     "default-src 'self'",
-    "script-src 'self' https://gc.zgo.at " + hashes.join(" "),
+    "script-src 'self' https://gc.zgo.at https://challenges.cloudflare.com " + hashes.join(" "),
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob: ${SB_HOSTS.map(h=>"https://"+h).join(" ")}`,
     "media-src 'self' blob:",
     "font-src 'self'",
     `connect-src 'self' https://sahab-web.goatcounter.com ${SB_HOSTS.map(h=>"https://"+h+" wss://"+h).join(" ")}`,
-    "frame-src 'none'",
+    "frame-src 'self' https://challenges.cloudflare.com",
     "worker-src 'self'",
     "manifest-src 'self'",
     "form-action 'self'",
