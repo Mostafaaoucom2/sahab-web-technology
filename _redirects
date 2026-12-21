@@ -3,3 +3,18 @@
 /cart.html  /  302
 /cart  /  302
 /en/order-v2   /en/order  301
+
+# ملفات داخلية: ممنوع تُخدم على الموقع
+/db/*  /  301
+/docs/*  /  301
+/tests/*  /  301
+/_src/*  /  301
+/data/*  /  301
+/functions/*  /  301
+/HANDOFF.md  /  301
+/SECURITY.md  /  301
+/PREVIEW_DB.md  /  301
+/PRODUCTION-CHANGELOG.md  /  301
+/PUBLISH-CHECKLIST.md  /  301
+/NO-FCP-PRODUCTION.md  /  301
+/README.md  /  301
