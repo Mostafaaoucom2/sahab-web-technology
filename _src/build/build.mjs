@@ -929,8 +929,12 @@ fs.writeFileSync(path.join(ROOT, "assets", "js", "catalog.js"),
 const urls = [];
 for (const lang of LANGS) {
   const base = SITE + (lang === "ar" ? "" : "en/");
-  for (const [file] of PAGES) { if (NOINDEX_PAGES.has(file)) continue; urls.push({ u: base + (file === "index.html" ? "" : file), lang }); }
-  for (const s of SERVICES) urls.push({ u: base + "services/" + s.slug + ".html", lang });
+  for (const [file] of PAGES) {
+    if (NOINDEX_PAGES.has(file)) continue;
+    if (file === "order.html") continue; // 301 -> order-v2، مينفعش يبقى في السايت ماب
+    urls.push({ u: base + (file === "index.html" ? "" : file.replace(/\.html$/, "")), lang });
+  }
+  for (const s of SERVICES) urls.push({ u: base + "services/" + s.slug, lang });
 }
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
