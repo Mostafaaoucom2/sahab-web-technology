@@ -268,3 +268,20 @@ var TESTIMONIALS = [
     }
   }
 })();
+
+
+/* شبكة أمان: ممنوع أي محتوى يفضل مخفي للأبد. */
+(function(){
+  var reveal=function(){
+    var els=document.querySelectorAll('.reveal:not(.in)');
+    for(var i=0;i<els.length;i++){
+      var r=els[i].getBoundingClientRect();
+      if(r.top < window.innerHeight*1.15 || r.bottom < 0){ els[i].classList.add('in'); }
+    }
+  };
+  window.__revealSweep=reveal;
+  document.addEventListener('DOMContentLoaded',reveal);
+  window.addEventListener('load',reveal);
+  window.addEventListener('scroll',reveal,{passive:true});
+  setTimeout(function(){ reveal(); var all=document.querySelectorAll('.reveal:not(.in)'); for(var i=0;i<all.length;i++){ all[i].classList.add('in'); } },1200);
+})();

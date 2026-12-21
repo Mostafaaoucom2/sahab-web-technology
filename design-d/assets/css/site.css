@@ -717,3 +717,34 @@ h1,h2,h3,h4,h5,h6,.section__title,.eyebrow,.plan__tag,.card h3,.step h3,.brand__
 .work-card__media::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
   background:linear-gradient(180deg,rgba(7,11,20,0) 55%,rgba(7,11,20,.55))}
 .work-card__badge{z-index:3}
+
+.s32{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.s32__row{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  background:rgba(255,255,255,.035);border:1px solid var(--stroke);border-radius:16px;padding:14px 18px}
+.s32__main{min-width:min(100%,280px);flex:1 1 320px}
+.s32__name{font-size:1.02rem;font-weight:800;margin:0 0 4px}
+.s32__desc{margin:0;color:var(--text-2);font-size:.92rem;line-height:1.6}
+.s32__meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.s32__price{font-weight:800;font-size:.95rem;white-space:nowrap}
+.s32__delivery{color:var(--muted);font-size:.86rem;white-space:nowrap}
+.s32__cta{white-space:nowrap}
+@media (max-width:520px){
+  .s32__row{padding:12px 14px}
+  .s32__meta{width:100%;justify-content:space-between}
+  .s32__price{font-size:.9rem}
+}
+
+.order-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.field{display:block;margin-bottom:14px}
+.field__label{display:block;font-size:.9rem;font-weight:700;margin-bottom:6px}
+.field__input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--stroke);border-radius:14px;padding:12px 14px;color:var(--text);font:inherit;font-size:.98rem}
+.field__input:focus{outline:2px solid #A78BFA;outline-offset:1px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field__err{display:block;color:#FCA5A5;font-size:.82rem;margin-top:6px}
+.check{display:flex;gap:10px;align-items:center;margin:6px 0 14px;font-size:.94rem}
+.done__title{margin:0 0 10px;font-size:1.1rem;font-weight:800}
+.done__lead{color:var(--text-2);font-size:.95rem;margin:6px 0}
+.done__no{font-family:Cairo,sans-serif;font-weight:900;font-size:1.9rem;letter-spacing:1px;color:#C4B5FD;margin:6px 0 10px}
+.done__actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.info-list{margin:0;padding-inline-start:18px;color:var(--text-2);font-size:.94rem;line-height:1.9}
+@media (max-width:900px){.order-grid{grid-template-columns:1fr}.field-row{grid-template-columns:1fr}}
