@@ -97,18 +97,210 @@
               "timeout": 60000,
               "annotations": [],
               "expectedStatus": "passed",
-              "projectId": "en-desktop",
-              "projectName": "en-desktop",
+              "projectId": "ar-mobile-360",
+              "projectName": "ar-mobile-360",
               "results": [
                 {
                   "workerIndex": 0,
                   "status": "passed",
-                  "duration": 3693,
+                  "duration": 4039,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T13:25:39.845Z",
+                  "startTime": "2026-12-21T13:38:33.189Z",
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "835b4e486c4cab3746fe-f2049e9edb88244ae3d9",
+          "file": "journey.spec.mjs",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "كل اللينك الداخلية بترد، والرقم المعروض مطابق لـwa.me",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "ar-mobile-360",
+              "projectName": "ar-mobile-360",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 6183,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T13:38:37.889Z",
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "835b4e486c4cab3746fe-f4f6f6111764e38b7445",
+          "file": "journey.spec.mjs",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "كيبورد: كل عنصر واصل وfocus واضح",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "ar-mobile-360",
+              "projectName": "ar-mobile-360",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 685,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T13:38:44.079Z",
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "835b4e486c4cab3746fe-6f595b7f4a7ce5d617a6",
+          "file": "journey.spec.mjs",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "رحلة العميل: الرئيسية ← الخدمات ← الأسعار ← الحاسبة ← السلة",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "ar-mobile-390",
+              "projectName": "ar-mobile-390",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 4095,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T13:38:45.367Z",
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "835b4e486c4cab3746fe-d136e2c4728cedf4309c",
+          "file": "journey.spec.mjs",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "كل اللينك الداخلية بترد، والرقم المعروض مطابق لـwa.me",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "ar-mobile-390",
+              "projectName": "ar-mobile-390",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 6612,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T13:38:50.112Z",
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "835b4e486c4cab3746fe-fb65e529004699d1b722",
+          "file": "journey.spec.mjs",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "كيبورد: كل عنصر واصل وfocus واضح",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "ar-mobile-390",
+              "projectName": "ar-mobile-390",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 756,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T13:38:56.731Z",
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "835b4e486c4cab3746fe-68ccf31ff86a4fa03237",
+          "file": "journey.spec.mjs",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "رحلة العميل: الرئيسية ← الخدمات ← الأسعار ← الحاسبة ← السلة",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "en-desktop",
+              "projectName": "en-desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "status": "passed",
+                  "duration": 3521,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T13:38:58.061Z",
                   "attachments": []
                 }
               ],
@@ -133,14 +325,14 @@
               "projectName": "en-desktop",
               "results": [
                 {
-                  "workerIndex": 0,
+                  "workerIndex": 2,
                   "status": "passed",
-                  "duration": 7516,
+                  "duration": 7223,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T13:25:44.664Z",
+                  "startTime": "2026-12-21T13:39:02.231Z",
                   "attachments": []
                 }
               ],
@@ -165,14 +357,14 @@
               "projectName": "en-desktop",
               "results": [
                 {
-                  "workerIndex": 0,
+                  "workerIndex": 2,
                   "status": "passed",
-                  "duration": 978,
+                  "duration": 822,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T13:25:52.196Z",
+                  "startTime": "2026-12-21T13:39:09.461Z",
                   "attachments": []
                 }
               ],
@@ -189,9 +381,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-21T13:25:39.296Z",
-    "duration": 13941.245,
-    "expected": 3,
+    "startTime": "2026-12-21T13:38:32.644Z",
+    "duration": 37695.465000000004,
+    "expected": 9,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
