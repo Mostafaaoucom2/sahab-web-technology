@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الأدمن | سحاب</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070B14">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body id="top" class="admin-body">
+<main id="main">
+<section class="section" id="admin">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <span class="pill">لوحة التحكم</span>
+      <h2 class="section__title">لوحة <span class="grad-text">الأدمن</span></h2>
+      <p class="section__lead" id="admWho">تسجيل دخول بحساب الأدمن + كود المصادقة الثنائية.</p>
+    </div>
+
+    <div id="loginBox">
+      <form class="panel form narrow" id="adminLogin" novalidate>
+        <label class="field"><span class="field__label">الإيميل *</span>
+          <input class="field__input" id="a-email" type="email" autocomplete="username" required></label>
+        <label class="field"><span class="field__label">الباسورد *</span>
+          <input class="field__input" id="a-pass" type="password" autocomplete="current-password" required></label>
+        <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-theme="dark" style="margin:6px 0 2px"></div>
+        <button class="btn btn--primary" id="a-login" type="submit">دخول</button>
+        <p class="form__hint" id="aStatus" aria-live="polite"></p>
+      </form>
+      <form class="panel form narrow" id="mfaForm" hidden novalidate>
+        <label class="field"><span class="field__label">كود المصادقة الثنائية *</span>
+          <input class="field__input" id="a-code" inputmode="numeric" maxlength="10" autocomplete="one-time-code" required></label>
+        <button class="btn btn--primary" id="a-mfa" type="submit">تأكيد الكود</button>
+        <p class="form__hint" id="mfaStatus" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div id="panel" hidden>
+      <div class="adm-head">
+        <h3 class="done__title">الطلبات</h3>
+        <button class="btn btn--ghost btn--sm" id="a-refresh" type="button">تحديث</button>
+        <button class="btn btn--ghost btn--sm" id="a-logout" type="button">خروج</button>
+      </div>
+      <p class="form__hint" id="listStatus"></p>
+      <ul class="orders" id="adminOrders"></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="/assets/js/site.js" defer></script>
+<script>
+(function(){
+  var st=document.getElementById('aStatus'), mst=document.getElementById('mfaStatus'),
+      loginBox=document.getElementById('loginBox'), mfaForm=document.getElementById('mfaForm'),
+      panel=document.getElementById('panel'), lst=document.getElementById('adminOrders'),
+      listStatus=document.getElementById('listStatus'), nonce=null;
+  var LABELS={new:'جديد',contacted:'تم التواصل',in_progress:'شغال عليه',done:'خلص',cancelled:'ملغي'};
+  function csrf(){ var m=document.cookie.match(/(?:^|;\s*)sah_csrf=([^;]+)/); return m?m[1]:''; }
+  document.getElementById('adminLogin').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var em=(document.getElementById('a-email').value||'').trim(), pw=document.getElementById('a-pass').value||'';
+    var tt=(document.querySelector('[name="cf-turnstile-response"]')||{}).value||'';
+    st.textContent='بندخل…';
+    var r=null;
+    try{ r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw,turnstile_token:tt})}); }catch(err){}
+    var d=r?await r.json().catch(function(){return null;}):null;
+    if(!d){ st.textContent='مش قادرين ندخل دلوقتي.'; return; }
+    if(d.mfa&&d.nonce){ nonce=d.nonce; loginBox.hidden=true; mfaForm.hidden=false; mst.textContent='اكتب كود التطبيق.'; return; }
+    if(d.ok){ st.textContent=''; openPanel(); return; }
+    st.textContent=(d.error==='rate_limited')?'محاولات كتير — استنى شوية.':'الإيميل أو الباسورد غلط.';
+  });
+  mfaForm.addEventListener('submit',async function(e){
+    e.preventDefault();
+    var code=(document.getElementById('a-code').value||'').trim();
+    mst.textContent='بنأكد…';
+    var r=null;
+    try{ r=await fetch('/api/admin/mfa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nonce:nonce,code:code})}); }catch(err){}
+    var d=r?await r.json().catch(function(){return null;}):null;
+    if(d&&d.ok){ mfaForm.hidden=true; openPanel(); return; }
+    mst.textContent='كود غلط أو منتهي.';
+  });
+  async function openPanel(){
+    loginBox.hidden=true; mfaForm.hidden=true; panel.hidden=false;
+    document.getElementById('admWho').textContent='مسجل دخول';
+    await load();
+  }
+  async function load(){
+    listStatus.textContent='بنجيب الطلبات…'; lst.innerHTML='';
+    var r=null;
+    try{ r=await fetch('/api/admin/orders',{headers:{'x-csrf':csrf()}}); }catch(e){}
+    if(!r||r.status===401){ listStatus.innerHTML='الجلسة انتهت. <a href="/admin">ادخل تاني</a>.'; return; }
+    var d=await r.json().catch(function(){return null;});
+    var rows=(d&&(d.orders||d.items))||[];
+    if(!rows.length){ listStatus.textContent='مفيش طلبات.'; return; }
+    listStatus.textContent='';
+    rows.forEach(function(o){
+      var li=document.createElement('li');
+      li.className='order-row';
+      var no=o.no||('SAH-'+String(o.id||'').slice(0,6).toUpperCase());
+      li.innerHTML='<span class="order-no">'+no+'</span><span class="order-svc">'+(o.service_name||o.service_slug||'—')+'</span><span class="order-badge">'+(LABELS[o.status]||o.status||'')+'</span><span class="order-total">'+(o.estimate_total?Number(o.estimate_total).toLocaleString('en-US')+' جنيه':'—')+'</span>';
+      lst.appendChild(li);
+    });
+  }
+  document.getElementById('a-refresh').addEventListener('click',load);
+  document.getElementById('a-logout').addEventListener('click',async function(){
+    try{ await fetch('/api/admin/logout',{method:'POST',headers:{'x-csrf':csrf()}}); }catch(e){}
+    location.reload();
+  });
+})();
+</script>
+</body>
+</html>

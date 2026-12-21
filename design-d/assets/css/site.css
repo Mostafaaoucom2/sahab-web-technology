@@ -769,3 +769,7 @@ h1,h2,h3,h4,h5,h6,.section__title,.eyebrow,.plan__tag,.card h3,.step h3,.brand__
 .order-badge{background:rgba(167,139,250,.16);border:1px solid rgba(167,139,250,.4);border-radius:999px;padding:4px 10px;font-size:.8rem;text-align:center}
 .order-link{color:#A78BFA;font-weight:700}
 @media (max-width:760px){.order-row{grid-template-columns:1fr 1fr;row-gap:8px}}
+
+.admin-body{background:radial-gradient(1200px 600px at 80% -10%,rgba(124,58,237,.22),transparent 60%),#070B14}
+.adm-head{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
+.adm-head .done__title{margin:0;flex:1}
