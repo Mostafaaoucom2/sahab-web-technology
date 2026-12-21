@@ -13,7 +13,7 @@ const { onRequestPost } = await import(path.join(tmp, "login.ts"));
 const ORIGIN = "https://site.example";
 let calls = [];
 const KEY = Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString("base64url");
-const env = (over = {}) => ({ SUPABASE_URL: "https://db.example", SUPABASE_ANON_KEY: "anon", ADMIN_RPC_SECRET: "s", TOKEN_ENC_KEY: KEY, ...over });
+const env = (over = {}) => ({ SUPABASE_URL: "https://db.example", SUPABASE_ANON_KEY: "anon", ADMIN_RPC_SECRET: "s", TOKEN_ENC_KEY: KEY, TURNSTILE_SECRET: "ts", ...over });
 
 function stub({ turnstile = true, rateOk = true, authOk = true, admin = true, mfa = false } = {}) {
   calls = [];
@@ -49,6 +49,10 @@ ok("Turnstile فاشل → 401 برد موحّد", r.status === 401 && (await r.
 
 stub(); r = await onRequestPost({ request: req({ ...good, turnstile_token: "" }), env: env({ TURNSTILE_SECRET: "ts" }) });
 ok("Turnstile مطلوب لما السر مضبوط", r.status === 401);
+
+// fail-closed: من غير سر Turnstile، مفيش دخول خالص
+stub(); r = await onRequestPost({ request: req(good), env: env({ TURNSTILE_SECRET: "" }) });
+ok("مفيش TURNSTILE_SECRET → رفض (fail-closed)", r.status === 401 && (await r.json()).error === "bad_credentials");
 
 stub({ rateOk: false }); r = await onRequestPost({ request: req(good), env: env() });
 ok("حد المحاولات → 429", r.status === 429);

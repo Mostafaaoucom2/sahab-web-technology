@@ -4,7 +4,7 @@ import { type Env, sameOrigin, rpc, sha256, createSession, signNonce, json } fro
 // ويحط الكوكي first-party. التوكن الخام بيتحط في الكوكي بس؛ القاعدة بتشوف الـhash فقط.
 // Turnstile على السيرفر: لو السر مضبوط، أي دخول من غيره بيترفض قبل أي محاولة تحقق.
 async function turnstileOk(env: Env, token: string, ip: string) {
-  if (!env.TURNSTILE_SECRET) return true; // مش مضبوط = مش مفعّل على المعاينة
+  if (!env.TURNSTILE_SECRET) return false; // fail-closed: مفيش سر = مفيش دخول (بدل ما يعدّي بدون تحقق)
   if (!token) return false;
   const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: ip });
   const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
