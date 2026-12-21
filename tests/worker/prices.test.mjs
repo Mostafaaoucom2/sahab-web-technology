@@ -53,6 +53,7 @@ const pages = ["calc-v2.html", "quick-v2.html", "status-v2.html", "order-v2.html
 for (const f of pages) {
   if (!fs.existsSync(path.join(ROOT, f))) continue;
   const t = fs.readFileSync(path.join(ROOT, f), "utf8");
+  if (t.includes('http-equiv="refresh"')) continue; // ستَب نسخة «واتساب بس»
   const a = t.indexOf("prices.generated.js"), b = t.indexOf("v2-config.js");
   ok(f + ": prices.generated قبل v2-config", a !== -1 && b !== -1 && a < b);
 }

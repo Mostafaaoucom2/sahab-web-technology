@@ -2,10 +2,23 @@ import { type Env, sameOrigin, rpc, sha256, createSession, signNonce, json } fro
 
 // الدخول: يتحقق من إيميل/باسورد عند Supabase، يتأكد إنه أدمن، يعمل جلسة بتوكن عشوائي ٣٢ بايت،
 // ويحط الكوكي first-party. التوكن الخام بيتحط في الكوكي بس؛ القاعدة بتشوف الـhash فقط.
+// Turnstile على السيرفر: لو السر مضبوط، أي دخول من غيره بيترفض قبل أي محاولة تحقق.
+async function turnstileOk(env: Env, token: string, ip: string) {
+  if (!env.TURNSTILE_SECRET) return true; // مش مضبوط = مش مفعّل على المعاينة
+  if (!token) return false;
+  const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: ip });
+  const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
+  if (!r.ok) return false;
+  const j = await r.json().catch(() => ({}));
+  return j.success === true;
+}
+
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!sameOrigin(request)) return json({ error: "bad_origin" }, 403);
-  const { email, password } = await request.json().catch(() => ({}));
+  const { email, password, turnstile_token } = await request.json().catch(() => ({}));
   if (!email || !password) return json({ error: "missing" }, 400);
+  const ip = request.headers.get("CF-Connecting-IP") || "?";
+  if (!(await turnstileOk(env, turnstile_token || "", ip))) return json({ error: "bad_credentials" }, 401);
 
   const bucket = await sha256(`${email}|${request.headers.get("CF-Connecting-IP") || "?"}`);
   const rate = await rpc(env, "admin_login_check", { p_bucket: bucket });
@@ -27,7 +40,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     headers: { apikey: env.SUPABASE_ANON_KEY, Authorization: `Bearer ${access_token}`, "Content-Type": "application/json" },
     body: "{}",
   }).then((r) => r.json()).catch(() => false);
-  if (who !== true) return json({ error: "not_admin" }, 403);
+  // نفس الرد للاعتماد الغلط ولغير الأدمن — مفيش كشف لحالة الحساب
+  if (who !== true) return json({ error: "bad_credentials" }, 401);
 
   await rpc(env, "admin_login_clear", { p_bucket: bucket }).catch(() => {});
 

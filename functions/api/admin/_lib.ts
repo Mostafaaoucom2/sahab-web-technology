@@ -1,5 +1,5 @@
 // مشترك بين دوال الأدمن. التوكن والسر مبيظهروش في المتصفح ولا في اللوج.
-export type Env = { SUPABASE_URL: string; SUPABASE_ANON_KEY: string; ADMIN_RPC_SECRET: string; TOKEN_ENC_KEY?: string };
+export type Env = { SUPABASE_URL: string; SUPABASE_ANON_KEY: string; ADMIN_RPC_SECRET: string; TOKEN_ENC_KEY?: string; TURNSTILE_SECRET?: string };
 
 const enc = new TextEncoder();
 export const hex = (buf: ArrayBuffer) =>
