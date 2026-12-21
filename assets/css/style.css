@@ -1060,8 +1060,8 @@ body{font-size:var(--fs-body);line-height:1.76}
 @media(max-width:559px){:root{--fs-h2:clamp(1.6rem,6.4vw,1.9rem)}.h1{letter-spacing:-.8px}}
 
 /* ---------- motion: entrance, hover, page in ---------- */
-@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-body{animation:pageIn .4s ease both}
+
+
 .reveal{transform:translateY(12px)}
 .work,.svc,.pstep,.bento__t,.vcard{transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s ease,border-color .3s ease}
 .work:hover,.svc:hover,.pstep:hover,.bento__t:hover{transform:translateY(-4px)}

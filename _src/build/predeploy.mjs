@@ -20,6 +20,26 @@ const ver = await waitPort();
  const r = spawnSync(process.execPath, [ROOT + "/_src/build/check-phones.mjs"], { cwd: ROOT, encoding: "utf8" });
  process.stdout.write(r.stdout || ""); if (r.status !== 0) { process.stderr.write(r.stderr || ""); console.error("✗ فحص الأرقام فشل — البناء متوقف"); process.exit(1); }}
 
+// فحص الروابط: ممنوع أي أثر لـ github.io في صفحة مبنية، والكانونيكال لازم يطابق نطاق البناء
+{const fs = await import("node:fs"); const path = await import("node:path");
+ const ORIGIN = (process.env.SITE_ORIGIN || process.env.SAHAB_SITE_ORIGIN || "https://review-phase-1.sahab-web-technology.pages.dev/").replace(/\/?$/, "/");
+ const bad = [];
+ const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
+   const p = path.join(d, e.name);
+   if (e.isDirectory()) return e.name === "assets" || e.name.startsWith(".") ? [] : walk(p);
+   return e.name.endsWith(".html") ? [p] : [];
+ });
+ for (const f of walk(ROOT)) {
+   const t = fs.readFileSync(f, "utf8");
+   if (t.includes("github.io")) bad.push("github.io في " + f.slice(ROOT.length + 1));
+   for (const m of t.matchAll(/rel="canonical" href="([^"]+)"/g)) {
+     if (!m[1].startsWith(ORIGIN)) { bad.push("canonical مش على النطاق في " + f.slice(ROOT.length + 1) + " → " + m[1]); break; }
+   }
+ }
+ if (bad.length) { console.error("✗ روابط غلط:\n - " + bad.slice(0, 8).join("\n - ")); process.exit(1); }
+ console.log("✓ الروابط: صفر github.io، وكل canonical على " + ORIGIN);
+}
+
 {const { spawnSync } = await import("node:child_process");
  const r = spawnSync(process.execPath, [ROOT + "/_src/build/check-env.mjs"], { cwd: ROOT, encoding: "utf8" });
  process.stdout.write(r.stdout || ""); if (r.status !== 0) { process.stderr.write(r.stderr || ""); process.exit(1); }}

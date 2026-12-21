@@ -6,7 +6,7 @@ import path from "node:path";
 
 const ROOT = process.env.SAHAB_ROOT || "/downloads/sahab-site";
 const DEFAULT_ORIGIN = "https://review-phase-1.sahab-web-technology.pages.dev/";
-const ORIGIN = ((process.env.SAHAB_SITE_ORIGIN || DEFAULT_ORIGIN).trim()).replace(/\/+$/, "") + "/";
+const ORIGIN = ((process.env.SITE_ORIGIN || process.env.SAHAB_SITE_ORIGIN || DEFAULT_ORIGIN).trim()).replace(/\/+$/, "") + "/";
 
 const KNOWN = [
   "https://mostafaaoucom2.github.io/sahab-web-technology/",
@@ -20,8 +20,8 @@ const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) =
   return d.name.endsWith(".html") ? [p] : [];
 });
 
-const IS_PREVIEW = /\.pages\.dev/i.test(ORIGIN);
-const ROBOTS_TAG = '<meta name="robots" content="noindex,nofollow">';
+const IS_PREVIEW = String(process.env.SAHAB_ENV || "").toLowerCase() !== "production";
+const ROBOTS_TAG = '<meta name="robots" content="noindex,nofollow" data-preview="1">';
 let n = 0, robots = 0;
 for (const f of walk(ROOT)) {
   const s = fs.readFileSync(f, "utf8");

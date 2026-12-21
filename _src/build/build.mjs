@@ -8,11 +8,16 @@ const ROOT = process.env.SAHAB_ROOT || "/downloads/sahab-site";
 // Site origin drives canonical, hreflang, sitemap, robots and JSON-LD URLs.
 // Set SAHAB_SITE_ORIGIN to the real domain at go-live; until then the preview host is the default.
 const DEFAULT_ORIGIN = "https://review-phase-1.sahab-web-technology.pages.dev/";
+const PROD_ORIGIN = "https://sahab-web-technology.pages.dev/";
 const SITE = (() => {
   const raw = (process.env.SITE_ORIGIN || process.env.SAHAB_SITE_ORIGIN || DEFAULT_ORIGIN).trim();
   const withSlash = raw.endsWith("/") ? raw : raw + "/";
   if (!/^https:\/\/[^\/]+\/$/.test(withSlash)) {
     console.error("build: SAHAB_SITE_ORIGIN must look like https://example.com/ — got: " + raw);
+    process.exit(1);
+  }
+  if (String(process.env.SAHAB_ENV || "").toLowerCase() === "production" && withSlash !== PROD_ORIGIN) {
+    console.error("build: بناء إنتاج لازم SITE_ORIGIN=" + PROD_ORIGIN + " — وصل: " + raw);
     process.exit(1);
   }
   return withSlash;
