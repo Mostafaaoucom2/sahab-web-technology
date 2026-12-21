@@ -453,7 +453,7 @@ begin
   select * into o from public.orders_v2 where token_hash = encode(extensions.digest(p_token,'sha256'),'hex');
   if o.id is null then raise exception 'not_found' using errcode='P0002'; end if;
   if o.pay_status = 'paid' then raise exception 'already_paid' using errcode='22023'; end if;
-  if p_path is null or split_part(p_path,'/',1) <> o.path_prefix then
+  if p_path is null or split_part(p_path,'/',1) <> p_token then
     raise exception 'bad_path' using errcode='22023';
   end if;
   if not exists (select 1 from storage.objects so
@@ -474,10 +474,10 @@ declare o public.orders_v2;
 begin
   select * into o from public.orders_v2 where token_hash = encode(extensions.digest(p_token,'sha256'),'hex');
   if o.id is null then raise exception 'not_found' using errcode='P0002'; end if;
-  if p_pdf is not null and split_part(p_pdf,'/',1) <> o.path_prefix then
+  if p_pdf is not null and split_part(p_pdf,'/',1) <> p_token then
     raise exception 'bad_path' using errcode='22023';
   end if;
-  if p_sig is not null and split_part(p_sig,'/',1) <> o.path_prefix then
+  if p_sig is not null and split_part(p_sig,'/',1) <> p_token then
     raise exception 'bad_path' using errcode='22023';
   end if;
   update public.orders_v2 set pdf_path = p_pdf, signature_path = p_sig
