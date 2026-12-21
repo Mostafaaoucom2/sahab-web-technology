@@ -1,3 +1,4 @@
+html,body{overflow-x:clip}
 /* ===== Sahab Web Technology — design tokens live in assets/css/tokens.css ===== */
 
 *,*::before,*::after{box-sizing:border-box}
@@ -776,7 +777,7 @@ a.header__cta{margin-inline-start:0}
 .lang-btn__short{display:none}
 @media (max-width:700px){
   .header__in{gap:8px}
-  .wa-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--coral);color:#fff;font-weight:700;text-decoration:none}
+  .wa-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:#C8492C;color:#fff;font-weight:700;text-decoration:none}
 .header__acts{gap:6px}
   .brand{gap:10px}
   .brand__mark{width:36px;height:36px}
@@ -1340,7 +1341,9 @@ body{font-size:var(--fs-body);line-height:1.76}
     border:0;border-radius:0;box-shadow:none;
     overflow-y:auto;overscroll-behavior:contain;z-index:2;
   }
-  .header__menu[open] > .panel .panel__links{display:flex;flex-direction:column;flex:0 0 auto}
+  .header__menu[open] > .panel .panel__links{display:flex;flex-direction:column;flex:0 0 auto;max-width:100%}
+.panel{max-width:100%;overflow-x:clip}
+.panel__links a{max-width:100%;white-space:normal;overflow-wrap:anywhere}
   .header__menu[open] > .panel .panel__links a{
     display:flex;align-items:center;min-height:clamp(52px,8.4vh,78px);padding:0 4px;margin:0;
     border-bottom:1px solid var(--rg-242-240-230-a100);border-radius:0;
@@ -1569,3 +1572,6 @@ html:not(.js) .reveal{opacity:1;transform:none}
 .reveal.in>*:nth-child(2){transition-delay:.08s}
 .reveal.in>*:nth-child(3){transition-delay:.16s}
 @media (prefers-reduced-motion:reduce){.reveal,.reveal>*{translate:none!important;transform:none!important;transition:none!important}}
+
+.svc__h{font-size:1.05rem;font-weight:700;margin:0 0 6px;line-height:1.5}
+.footer h3{font-size:.95rem;font-weight:700;margin:0 0 10px}

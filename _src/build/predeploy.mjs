@@ -77,7 +77,7 @@ const ver = await waitPort();
 
 // فحص الروابط: ممنوع أي أثر لـ github.io في صفحة مبنية، والكانونيكال لازم يطابق نطاق البناء
 {const fs = await import("node:fs"); const path = await import("node:path");
- const ORIGIN = (process.env.SITE_ORIGIN || process.env.SAHAB_SITE_ORIGIN || "https://review-phase-1.sahab-web-technology.pages.dev/").replace(/\/?$/, "/");
+ const ORIGIN = (process.env.SITE_ORIGIN || process.env.SAHAB_SITE_ORIGIN || "https://sahab-web-technology.pages.dev/").replace(/\/?$/, "/");
  const bad = [];
  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
    const p = path.join(d, e.name);

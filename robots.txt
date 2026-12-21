@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://review-phase-1.sahab-web-technology.pages.dev/sitemap.xml
+Sitemap: https://sahab-web-technology.pages.dev/sitemap.xml
