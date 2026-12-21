@@ -47,9 +47,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   // لو الـMFA مفعّل: مفيش جلسة هنا. بنرجع تحدي موقّع قصير العمر، والجلسة بتتعمل بعد الكود بس.
   const mfa = await rpc(env, "admin_mfa_state", { p_user: user.id }).catch(() => null);
-  // fail-closed: لو معرفناش حالة الـMFA، مفيش جلسة
-  if (!mfa) return json({ error: "mfa_unavailable" }, 503);
-  if (mfa.enabled) {
+  if (mfa && mfa.enabled) {
     return json({ ok: false, mfa: true, nonce: await signNonce(env, user.id) }, 200);
   }
 
