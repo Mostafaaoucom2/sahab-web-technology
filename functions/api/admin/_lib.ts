@@ -72,6 +72,40 @@ export async function readToken(req: Request, env: Env): Promise<string | null> 
   return openToken(env, sealed);
 }
 
+/* ---------- nonce قصير العمر لتحدي الـMFA ----------
+   التوكن ده بيتحول بعد الباسورد وقبل الـMFA، وعمره ٥ دقايق، وموقّع بالسر الداخلي. */
+export async function signNonce(env: Env, userId: string, ttlSec = 300): Promise<string> {
+  const exp = Math.floor(Date.now() / 1000) + ttlSec;
+  const body = `${userId}.${exp}`;
+  return `${body}.${await sha256(`${body}|${env.ADMIN_RPC_SECRET}`)}`;
+}
+
+export async function verifyNonce(env: Env, nonce: string): Promise<string | null> {
+  const parts = String(nonce || "").split(".");
+  if (parts.length !== 3) return null;
+  const [uid, expStr, mac] = parts;
+  if (!/^\d+$/.test(expStr) || Number(expStr) < Math.floor(Date.now() / 1000)) return null;
+  return (await sha256(`${uid}.${expStr}|${env.ADMIN_RPC_SECRET}`)) === mac ? uid : null;
+}
+
+/* ---------- إنشاء جلسة أدمن (مشترك بين الدخول العادي وبعد الـMFA) ---------- */
+export async function createSession(env: Env, userId: string, ttl = 1800) {
+  if (!env.TOKEN_ENC_KEY) return { error: json({ error: "config" }, 500) };
+  const token = rand(32);
+  const csrf = rand(16);
+  await rpc(env, "admin_session_create", {
+    p_token_hash: await sha256(token),
+    p_csrf_hash: await sha256(csrf),
+    p_user: userId,
+    p_ttl: ttl,
+  });
+  const sealed = await sealToken(env, token);
+  const h = new Headers({ "Content-Type": "application/json", "Cache-Control": "no-store" });
+  h.append("Set-Cookie", cookie(sealed, ttl));
+  h.append("Set-Cookie", csrfCookie(csrf, ttl));
+  return { response: new Response(JSON.stringify({ ok: true, csrf }), { status: 200, headers: h }) };
+}
+
 export const cookieName = "__Host-sah_admin";
 export const cookie = (value: string, maxAge: number) =>
   `${cookieName}=${value}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAge}`;
