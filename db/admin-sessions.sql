@@ -132,12 +132,12 @@ revoke all on function public.admin_login_check(text,text,int,int) from public, 
 revoke all on function public.admin_login_fail(text,text) from public, anon, authenticated;
 revoke all on function public.admin_login_clear(text,text) from public, anon, authenticated;
 
-grant execute on function public.admin_session_create(text,text,text,uuid,int,int) to anon;
-grant execute on function public.admin_session_check(text,text) to anon;
-grant execute on function public.admin_session_revoke(text,text) to anon;
-grant execute on function public.admin_login_check(text,text,int,int) to anon;
-grant execute on function public.admin_login_fail(text,text) to anon;
-grant execute on function public.admin_login_clear(text,text) to anon;
+grant execute on function public.admin_session_create(text,text,text,uuid,int,int) to service_role;
+grant execute on function public.admin_session_check(text,text) to service_role;
+grant execute on function public.admin_session_revoke(text,text) to service_role;
+grant execute on function public.admin_login_check(text,text,int,int) to service_role;
+grant execute on function public.admin_login_fail(text,text) to service_role;
+grant execute on function public.admin_login_clear(text,text) to service_role;
 
 -- السر الخام عمره ما بيوصل القاعدة: الـWorker بيبعت sha256(secret) بس،
 -- فحتى لو statement logging شغال، اللي بيتسجل هو hash مش السر.

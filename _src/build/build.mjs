@@ -398,6 +398,7 @@ ${CATS.map((k) => { const cnt = heroServices.filter((s2) => s2.cat === k.id).len
     name: c.brand, alternateName: c.lang === "ar" ? BRAND.latin : BRAND.full, url: c.abs, image: SITE + "assets/img/og.png",
     description: T.home.ldDesc,
     areaServed: { "@type": "Country", name: "EG" }, priceRange: "EGP 50 - 35000",
+    address: { "@type": "PostalAddress", addressLocality: "حلوان", addressRegion: "القاهرة", addressCountry: "EG" },
     sameAs: ["https://wa.me/201101329027"]
   } }) + body + foot(c);
 }

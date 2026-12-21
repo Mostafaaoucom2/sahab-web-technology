@@ -88,3 +88,10 @@ revoke all on function public.admin_mfa_enroll(text, uuid, text) from public, an
 revoke all on function public.admin_mfa_confirm(text, uuid, jsonb) from public, anon, authenticated;
 revoke all on function public.admin_mfa_secret(text, uuid) from public, anon, authenticated;
 revoke all on function public.admin_mfa_use_recovery(text, uuid, text) from public, anon, authenticated;
+
+-- دوال MFA للأدمن بس (service_role) — anon مسحوب منها
+grant execute on function public.admin_mfa_state(text, uuid) to service_role;
+grant execute on function public.admin_mfa_enroll(text, uuid, text) to service_role;
+grant execute on function public.admin_mfa_confirm(text, uuid, jsonb) to service_role;
+grant execute on function public.admin_mfa_secret(text, uuid) to service_role;
+grant execute on function public.admin_mfa_use_recovery(text, uuid, text) to service_role;
