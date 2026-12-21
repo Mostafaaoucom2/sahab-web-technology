@@ -32,7 +32,7 @@
       </form>
       <form class="panel form narrow" id="mfaForm" hidden novalidate>
         <label class="field"><span class="field__label">كود المصادقة الثنائية *</span>
-          <input class="field__input" id="a-code" inputmode="numeric" maxlength="10" autocomplete="one-time-code" required></label>
+          <input class="field__input" id="a-code" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="10" autocomplete="one-time-code" required></label>
         <button class="btn btn--primary" id="a-mfa" type="submit">تأكيد الكود</button>
         <p class="form__hint" id="mfaStatus" aria-live="polite"></p>
       </form>
