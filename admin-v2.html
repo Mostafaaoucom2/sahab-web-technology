@@ -190,7 +190,7 @@ img.receipt{max-width:100%;border-radius:10px;border:1px solid var(--v2-line,rgb
       </div>
       <div class="adm__acts">
         <button type="button" class="btn btn--ghost btn--sm" id="refreshBtn">تحديث</button>
-        <a class="btn btn--ghost btn--sm" href="status-v2.html" target="_blank" rel="noopener">صفحة العميل</a>
+        <a class="btn btn--ghost btn--sm" href="https://wa.me/201101329027" target="_blank" rel="noopener" target="_blank" rel="noopener">صفحة العميل</a>
       </div>
     </div>
 
@@ -409,7 +409,7 @@ img.receipt{max-width:100%;border-radius:10px;border:1px solid var(--v2-line,rgb
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 7h16v12H4z"/><path d="M4 7l2-3h12l2 3"/><path d="M9 12h6"/></svg>'+
       '<h3>'+(filtered?"مفيش نتايج للفلتر ده":"مفيش طلبات لسه")+'</h3>'+
       '<p>'+(filtered?"جرّب كلمة تانية أو شيل الفلتر.":"أول ما يوصل طلب من الموقع هيظهر هنا.")+'</p>'+
-      (filtered?'<button type="button" class="btn btn--ghost btn--sm" id="clearFilters">شيل الفلتر</button>':'<a class="btn btn--ghost btn--sm" href="order.html" target="_blank" rel="noopener">افتح صفحة الطلب</a>');
+      (filtered?'<button type="button" class="btn btn--ghost btn--sm" id="clearFilters">شيل الفلتر</button>':'<a class="btn btn--ghost btn--sm" href="https://wa.me/201101329027" target="_blank" rel="noopener" target="_blank" rel="noopener">افتح صفحة الطلب</a>');
   }
 
   function rowHtml(o){
@@ -519,7 +519,7 @@ img.receipt{max-width:100%;border-radius:10px;border:1px solid var(--v2-line,rgb
         (msgs.length?msgs.map(function(m){return '<div class="msg '+(m.sender==="admin"?"msg--a":"msg--c")+'">'+esc(m.body)+'<time>'+(m.sender==="admin"?"سحاب":"العميل")+' · '+stamp(m.at)+'</time></div>'}).join(""):'<div class="hint" style="margin:0">مفيش رسائل.</div>')+
       '</div>'+
       '<div class="reply"><input id="rtxt" placeholder="اكتب ردك للعميل…" maxlength="2000"><button type="button" class="btn btn--main btn--sm" id="rSend">رد</button></div></div>'+
-      '<div class="acts"><a class="btn btn--ghost btn--sm" href="status-v2.html?t='+esc(o.token)+'" target="_blank" rel="noopener">صفحة العميل</a>'+
+      '<div class="acts"><a class="btn btn--ghost btn--sm" href="https://wa.me/201101329027" target="_blank" rel="noopener" target="_blank" rel="noopener">صفحة العميل</a>'+
       '<button type="button" class="btn btn--ghost btn--sm" id="dCopy">انسخ رقم الطلب</button></div>';
 
     var th=$("thread"); if(th) th.scrollTop=th.scrollHeight;

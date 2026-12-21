@@ -7,6 +7,11 @@ import crypto from "node:crypto";
 const ADMIN_EMAIL = process.env.SAHAB_ADMIN_EMAIL || "preview-admin@sahabtest.com";
 const PASS_FILE = process.env.SAHAB_ADMIN_PASS_FILE || "/tmp/preview-admin-pass.txt";
 const TOTP_SECRET = process.env.SAHAB_ADMIN_TOTP_SECRET || "";
+// نسخة «واتساب بس» (ORDERS_ENABLED=false) مالهاش صفحات طلب — الاختبار بيتخطى بسبب واضح
+const ORDERS_ON = (() => {
+  try { return JSON.parse(readFileSync(new URL("../../../data/flags.json", import.meta.url), "utf8")).orders_enabled !== false; }
+  catch { return true; }
+})();
 
 // TOTP (RFC 6238، SHA1، 30 ثانية، 6 أرقام) — من غير أي مكتبة
 function totp(secret) {
@@ -48,11 +53,13 @@ async function placeOrder(page) {
 }
 
 test("زائر يعمل طلب كامل", async ({ page }) => {
+  test.skip(!ORDERS_ON, "نسخة «واتساب بس» — مفيش مسار طلب");
   const { body } = await placeOrder(page);
   expect(body, "الطلب ماتسجلش: " + (body.match(/[^.]+\\./)?.[0] || "")).toMatch(/SAH-[0-9A-F]{6}/);
 });
 
 test("الطلب يظهر في لوحة الأدمن", async ({ page }, info) => {
+  test.skip(!ORDERS_ON, "نسخة «واتساب بس» — مفيش مسار طلب");
   test.skip(!existsSync(PASS_FILE) || !TOTP_SECRET, "محتاج SAHAB_ADMIN_PASS_FILE و SAHAB_ADMIN_TOTP_SECRET (MFA) — اتخطى بسبب واضح");
   const { name } = await placeOrder(page);
   const pw = readFileSync(PASS_FILE, "utf8").trim();

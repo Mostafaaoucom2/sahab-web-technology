@@ -41,6 +41,7 @@ const HANDS = [
   ["en/quick-v2.html", /6,500|\b6500\b/g],
 ];
 for (const [rel, re] of HANDS) {
+  if (!fs.existsSync(path.join(ROOT, rel))) continue; // نسخة «واتساب بس» مالهاش صفحات حاسبة
   const t = fs.readFileSync(path.join(ROOT, rel), "utf8");
   ok("مفيش سعر بإيد في " + rel, !re.test(t));
   re.lastIndex = 0;

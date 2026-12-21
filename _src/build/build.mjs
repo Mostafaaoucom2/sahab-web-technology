@@ -9,6 +9,13 @@ const ROOT = process.env.SAHAB_ROOT || "/downloads/sahab-site";
 // Set SAHAB_SITE_ORIGIN to the real domain at go-live; until then the preview host is the default.
 const DEFAULT_ORIGIN = "https://review-phase-1.sahab-web-technology.pages.dev/";
 const PROD_ORIGIN = "https://sahab-web-technology.pages.dev/";
+// علم النسخة: false = «واتساب بس» (مفيش طلب ولا سلة ولا تتبع)، true = النسخة الكاملة
+const FLAGS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data", "flags.json"), "utf8")); } catch (e) { return {}; } })();
+const ORDERS_ENABLED = process.env.ORDERS_ENABLED
+  ? process.env.ORDERS_ENABLED !== "false"
+  : FLAGS.orders_enabled !== false;
+const WA = "https://wa.me/201101329027";
+console.log("build: ORDERS_ENABLED = " + ORDERS_ENABLED);
 const SITE = (() => {
   const raw = (process.env.SITE_ORIGIN || process.env.SAHAB_SITE_ORIGIN || DEFAULT_ORIGIN).trim();
   const withSlash = raw.endsWith("/") ? raw : raw + "/";
@@ -827,7 +834,8 @@ const fixDigits = (html) => html.replace(/[٠-٩]/g, (d) => String(ARD.indexOf(d
 
 const AUTH = authPages({ head, foot, band2, cssv: ASSET_V });
 const NOINDEX_PAGES = new Set(["login.html", "account.html", "admin.html", "order-print.html"]);
-const PAGES = [
+const OFF_PAGES = new Set(["order.html", "cart.html", "order-detail.html", "order-print.html"]);
+const PAGES_ALL = [
   ["index.html", homePage],
   ["services.html", servicesPage],
   ["offers.html", offersPage],
@@ -848,6 +856,7 @@ const PAGES = [
   ["order-detail.html", AUTH.orderDetailPage],
   ["order-print.html", AUTH.orderPrintPage],
 ];
+const PAGES = ORDERS_ENABLED ? PAGES_ALL : PAGES_ALL.filter(([f]) => !OFF_PAGES.has(f));
 
 const NF3D = `<style>
 /* 3D cloud, 404 page only: CSS transforms, no images, no JS, no library */
