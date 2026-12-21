@@ -33,6 +33,11 @@ for (const f of walk(ROOT)) {
     out = out.replace(/<head([^>]*)>/i, (m) => m + "\n" + ROBOTS_TAG);
     robots++;
   }
+  // canonical/og:pages.dev بيحوّل .html لـ pretty URL بـ308، فالكانونيكال لازم يكون الرابط النهائي
+  const pretty = (u) => u.replace(/index\.html$/i, "").replace(/\.html$/i, "");
+  out = out.replace(/(<link rel="canonical" href=")([^"]*)(")/gi, (m, a, u, b) => a + pretty(u) + b);
+  out = out.replace(/(<meta property="og:url" content=")([^"]*)(")/gi, (m, a, u, b) => a + pretty(u) + b);
+  out = out.replace(/(<link rel="alternate" hreflang="[^"]*" href=")([^"]*)(")/gi, (m, a, u, b) => a + pretty(u) + b);
   if (out !== s) fs.writeFileSync(f, out);
 }
 console.log(`site-origin: robots noindex على ${robots} صفحة (معاينة) · ${n} pages -> ${ORIGIN}`);
