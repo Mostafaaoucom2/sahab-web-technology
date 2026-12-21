@@ -317,7 +317,7 @@ ${band2(c, `<h1 class="huge lines"><span class="ln"><span style="--i:0">${ar ? "
   <div class="box"><h2>${ar ? "نص الطلب" : "Your message"}</h2><p id="p-details"></p></div>
   <div class="price">
     <div><i>${ar ? "السعر" : "Price"}</i><b id="p-price"></b></div>
-    <div class="note">${ar ? "السعر النهائي بنأكده معاك على واتساب قبل بدء الشغل. الدفع: فودافون كاش، إنستاباي، اتصالات كاش." : "We confirm the final price on WhatsApp before starting. Payment: Vodafone Cash, InstaPay, Etisalat Cash."}</div>
+    <div class="note">${ar ? "الرقم تقدير مبدئي، وبنأكد السعر في الاتفاقية قبل بدء الشغل. الدفع: فودافون كاش، إنستاباي، اتصالات كاش." : "The figure shown is an initial estimate; we confirm the price in the agreement before work starts. Payment: Vodafone Cash, InstaPay, Etisalat Cash."}</div>
   </div>
   <table>
     <tr><th>${ar ? "وقت التسليم" : "Delivery"}</th><th>${ar ? "تاريخ الطلب" : "Order date"}</th><th>${ar ? "حالة الطلب" : "Status"}</th></tr>

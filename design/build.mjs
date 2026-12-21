@@ -31,10 +31,10 @@ const C = {
     heroH: "موقع بيبيع شغلك، مش بس بيتكلم عنه.",
     heroP: "بنبني مواقع ومتاجر وهويات بصرية للشركات والمحلات والأفراد. سعر معلن من الأول، اتفاقية مكتوبة، والملفات ملكك في الآخر.",
     heroCta: "اطلب خدمتك", heroCta2: "كلّمنا على واتساب",
-    heroNote: "الأسعار بالجنيه المصري · الرد في نفس اليوم",
+    heroNote: "الأسعار بالجنيه المصري",
     media: "مساحة محجوزة لصورة أو معرض الشغل — تتحدد بعد اختيار الاتجاه",
     trust: [
-      ["price", "سعر معلن", "السعر على الموقع هو السعر، مفيش مفاجآت بعد كده."],
+      ["price", "تقدير مبدئي", "الرقم اللي بتشوفه تقدير مبدئي، وبنأكد السعر في الاتفاقية."],
       ["doc", "اتفاقية مكتوبة", "نطاق الشغل والمدة والتسليم مكتوبين قبل ما نبدأ."],
       ["key", "ملكية كاملة", "الكود والملفات والحسابات بتتحول باسمك في الآخر."],
     ],
@@ -48,7 +48,7 @@ const C = {
       ["video", "فيديو وسوشيال", "محتوى قصير ومنشورات متسقة مع الهوية على مدار الشهر.", "حضور منتظم من غير ما تفكر فيه"],
     ],
     svcMore: "اعرف أكتر",
-    pkgEye: "الباقات", pkgH: "باقات بسعر واضح", pkgP: "اختار اللي على مقاس شغلك — وتقدر تزوّد أي حاجة بعدين.",
+    pkgEye: "الباقات", pkgH: "باقات بتقدير واضح", pkgP: "اختار اللي على مقاس شغلك — وتقدر تزوّد أي حاجة بعدين.",
     packages: [
       { name: "البداية", price: "6,500", unit: "جنيه · مرة واحدة", desc: "لحد واحد بيبدأ ويحتاج حضور محترم بسرعة.",
         items: ["صفحة هبوط أو موقع 3 صفحات", "تصميم على الموبايل أولاً", "نموذج طلب + واتساب", "تسليم من 5 إلى 7 أيام"], star: false },
@@ -106,10 +106,10 @@ const C = {
     heroH: "A website that sells your work, not just describes it.",
     heroP: "We build websites, online stores and brand identities for companies, shops and individuals. A published price, a written agreement, and every file handed over to you.",
     heroCta: "Order your service", heroCta2: "Talk on WhatsApp",
-    heroNote: "Prices in Egyptian pounds · Same-day reply",
+    heroNote: "Prices in Egyptian pounds",
     media: "Reserved space for a photo or work gallery — decided after the direction is chosen",
     trust: [
-      ["price", "Published price", "The price on the site is the price. No surprises later."],
+      ["price", "Initial estimate", "The figure you see is an initial estimate; we confirm the price in the agreement."],
       ["doc", "Written agreement", "Scope, timeline and delivery written down before we start."],
       ["key", "Full ownership", "Code, files and accounts are transferred to your name at the end."],
     ],
@@ -123,7 +123,7 @@ const C = {
       ["video", "Video & social", "Short-form content and posts that stay on brand through the month.", "A steady presence you don't chase"],
     ],
     svcMore: "Learn more",
-    pkgEye: "Packages", pkgH: "Packages with clear pricing", pkgP: "Pick what fits your work — add anything later.",
+    pkgEye: "Packages", pkgH: "Packages with a clear estimate", pkgP: "Pick what fits your work — add anything later.",
     packages: [
       { name: "Start", price: "6,500", unit: "EGP · one time", desc: "For one person starting out and needing a credible presence fast.",
         items: ["Landing page or 3-page site", "Mobile-first design", "Order form + WhatsApp", "Delivery in 5–7 days"], star: false },
@@ -303,13 +303,6 @@ function page(t, dirKey, theme) {
       <span class="eyebrow">${t.stepsEye}</span>
       <h2 class="h2">${t.stepsH}</h2>
       <div class="steps" style="margin-top:var(--s5)">${steps}</div>
-    </div>
-  </section>
-
-  <section class="sec sec--alt">
-    <div class="wrap">
-      <span class="eyebrow">${t.gallery[0].split("—")[0]}</span>
-      <div class="grid grid--3" style="margin-top:var(--s2)">${gallery}</div>
     </div>
   </section>
 
