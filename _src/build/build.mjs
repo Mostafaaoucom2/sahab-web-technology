@@ -216,11 +216,11 @@ ld.classList.add('on');setTimeout(function(){ld.classList.add('off')},540);setTi
 </script>
 <a class="skip" href="#main">${T.header.skip}</a>
 <header class="header"><div class="wrap header__in">
-<a class="brand" href="${c.p("index.html")}" aria-label="${c.brand}">${MARK}
+<a class="brand" href="${c.p("index.html")}">${MARK}
 <span class="brand__text"><span class="brand__name">${BRAND.name}</span><span class="brand__sub">${BRAND.latin}</span></span></a>
 <nav class="nav">${nav}</nav>
 <div class="header__acts">
-<a class="lang-btn" href="${c.switchHref}" hreflang="${c.switchLang}" lang="${c.switchLang}" aria-label="${T.header.langSwitchAria}" title="${T.header.langSwitchAria}"><span class="lang-btn__full">${T.header.langSwitch}</span><span class="lang-btn__short">${T.header.langSwitchShort}</span></a>
+<a class="lang-btn" href="${c.switchHref}" hreflang="${c.switchLang}" lang="${c.switchLang}" title="${T.header.langSwitchAria}"><span class="lang-btn__full">${T.header.langSwitch}</span><span class="lang-btn__short">${T.header.langSwitchShort}</span></a>
 <a class="cart-btn" id="acctBtn" href="${c.p("account.html")}" aria-label="${T.header.account}" title="${T.header.account}">${ACCICON}</a>
 <a class="wa-btn" href="https://wa.me/201101329027" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب">واتساب</a>
 <a class="cart-btn" id="cartBtn" href="${c.p("cart.html")}" aria-label="${T.header.cart}">${CARTICON}<span class="cart-btn__n" id="cartCount">0</span></a>
