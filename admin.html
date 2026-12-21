@@ -401,6 +401,17 @@ body{background:#0B1829}
 /* اللوحة شاشة مستقلة: نخفي هيدر وفوتر الموقع وقت ما تكون مفتوحة */
 body.a3-live > header, body.a3-live > footer, body.a3-live .section__head, body.a3-live .fab, body.a3-live .wa-fab{display:none!important}
 body.a3-live #main{padding:0}
+
+/* اللوحة تطبيق بعرض الشاشة: نشيل أي هوامش أو عرض أقصى من حاويات الموقع */
+body.a3-live, body.a3-live #main, body.a3-live #admin.section, body.a3-live #admin .wrap{
+  max-width:none!important; width:100%!important; margin:0!important; padding:0!important;
+  background:#0B1829!important;
+}
+body.a3-live #panel{width:100%; min-height:100dvh; display:grid}
+.a3-main{padding:0 0 24px}
+.a3-top{position:sticky; top:0; z-index:5; padding-top:10px}
+.a3-view{padding:14px 18px 28px}
+@media (max-width:760px){ .a3-view{padding:12px 12px 24px} }
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
@@ -454,17 +465,28 @@ body.a3-live #main{padding:0}
       <aside class="a3-rail" id="a3Rail" aria-label="أقسام اللوحة">
         <div class="a3-brand"><span class="a3-brand__mk" aria-hidden="true">س</span><span><b>لوحة الإدارة</b><small>سحاب ويب تكنولوجي</small></span></div>
         <nav class="a3-nav" id="a3Nav">
-        <button type="button" class="a3-nav__item" data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>نظرة عامة</button>
-        <button type="button" class="a3-nav__item" data-view="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>الطلبات</button>
-        <button type="button" class="a3-nav__item" data-view="customers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>العملاء</button>
-        <button type="button" class="a3-nav__item" data-view="money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>الفواتير والمال</button>
-        <button type="button" class="a3-nav__item" data-view="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>الخدمات والأسعار</button>
-        <button type="button" class="a3-nav__item" data-view="content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>المحتوى والموقع</button>
-        <button type="button" class="a3-nav__item" data-view="marketing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>التسويق</button>
-        <button type="button" class="a3-nav__item" data-view="internal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>الشغل الداخلي</button>
-        <button type="button" class="a3-nav__item" data-view="security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>الأمان والمستخدمون</button>
-        <button type="button" class="a3-nav__item" data-view="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>التقارير</button>
-        <button type="button" class="a3-nav__item" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>الإعدادات</button>
+        <button type="button" class="a3-nav__item" data-view="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>نظرة عامة</button>
+        <button type="button" class="a3-nav__item" data-view="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>الطلبات</button>
+        <button type="button" class="a3-nav__item" data-view="customers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 8.5a2.6 2.6 0 1 1 0 5.2"/><path d="M17 15c2 .4 3.5 2.2 3.5 5"/></svg>العملاء</button>
+        <button type="button" class="a3-nav__item" data-view="money">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v10H4z"/><circle cx="12" cy="12" r="2.6"/><path d="M7 7V5h10v2"/></svg>الفواتير والمال</button>
+        <button type="button" class="a3-nav__item" data-view="services">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>الخدمات والأسعار</button>
+        <button type="button" class="a3-nav__item" data-view="content">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5"/><path d="M8 13h8M8 17h6"/></svg>المحتوى والموقع</button>
+        <button type="button" class="a3-nav__item" data-view="marketing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2l10-5v12z"/><path d="M14 8v8"/><path d="M18 9a4 4 0 0 1 0 6"/></svg>التسويق</button>
+        <button type="button" class="a3-nav__item" data-view="internal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="M9 14l2 2 4-4"/></svg>الشغل الداخلي</button>
+        <button type="button" class="a3-nav__item" data-view="security">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>الأمان والمستخدمون</button>
+        <button type="button" class="a3-nav__item" data-view="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>التقارير</button>
+        <button type="button" class="a3-nav__item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>الإعدادات</button>
         </nav>
       </aside>
       <div class="a3-scrim" id="a3Scrim" hidden></div>
@@ -562,6 +584,20 @@ body.a3-live #main{padding:0}
         <div class="done__actions" style="margin-top:8px">
           <button class="btn btn--ghost" id="d-reject" type="button">ارفض الإيصال</button>
         </div>
+        <h4 class="done__title" style="margin-top:16px">إدارة داخلية</h4>
+        <label class="field"><span class="field__label">ملاحظات داخلية (العميل مش بيشوفها)</span>
+          <textarea class="field__input" id="d-notes" rows="2" maxlength="4000" placeholder="ملاحظاتك عن الطلب…"></textarea></label>
+        <label class="field"><span class="field__label">موعد تسليم متوقع (يوم/شهر/سنة)</span>
+          <input class="field__input" id="d-due" type="text" inputmode="numeric" placeholder="مثال: 28/12/2026"></label>
+        <label class="field"><span class="field__label">مسؤول الطلب</span>
+          <input class="field__input" id="d-assignee" maxlength="120" placeholder="اسم الشخص من الفريق"></label>
+        <div class="done__actions" style="margin-top:8px">
+          <button class="btn btn--primary btn--sm" id="d-save-admin" type="button">حفظ الإدارة</button>
+          <button class="btn btn--ghost btn--sm" id="d-dup" type="button">نسخ الطلب</button>
+          <button class="btn btn--ghost btn--sm" id="d-trash" type="button">حذف الطلب</button>
+        </div>
+        <h4 class="done__title" style="margin-top:16px">سجل التغييرات</h4>
+        <ul class="mini-list" id="d-log"><li class="msg-empty">مفيش تغييرات مسجّلة.</li></ul>
         <p class="form__hint" id="d-msg" aria-live="polite"></p>
       </div>
       
@@ -586,11 +622,28 @@ body.a3-live #main{padding:0}
         </div>
       </section>
       <section class="a3-view" id="view-money" hidden>
-        <div class="a3-card a3-empty">
-          <h2>الفواتير والمال</h2>
-          <p class="a3-muted">كل جنيه داخل وخارج: فواتير، مدفوعات، مصروفات، وربح صافي.</p>
-          <ul class="a3-empty__list"><li>فواتير قابلة للطباعة والتصدير</li><li>تسجيل مدفوعات ومصروفات</li><li>صافي الربح لكل فترة</li><li>تذكير العميل اللي دفع ومستني</li></ul>
-          <p class="a3-muted a3-empty__note">الشاشة دي لسه بتتبني — الهيكل جاهز والأرقام هتتحرك على نفس القاعدة.</p>
+        <div class="a3-card">
+          <h2 class="a3-card__h">المصروفات</h2>
+          <div class="adm-search" style="margin-bottom:10px">
+            <input class="field__input" id="ex-title" placeholder="الوصف (مثال: اشتراك استضافة)">
+            <input class="field__input" id="ex-amount" type="number" min="0" step="50" placeholder="المبلغ">
+            <input class="field__input" id="ex-cat" placeholder="التصنيف (اختياري)">
+            <button class="btn btn--primary btn--sm" id="ex-add" type="button">سجّل مصروف</button>
+          </div>
+          <ul class="mini-list" id="ex-list"><li class="msg-empty">مفيش مصروفات مسجّلة.</li></ul>
+          <p class="form__hint" id="ex-msg" aria-live="polite"></p>
+        </div>
+        <div class="a3-card" style="margin-top:14px">
+          <h2 class="a3-card__h">كوبونات الخصم</h2>
+          <div class="adm-search" style="margin-bottom:10px">
+            <input class="field__input" id="cp-code" placeholder="الكود (مثال: SAHAB10)">
+            <input class="field__input" id="cp-percent" type="number" min="0" max="100" placeholder="خصم %">
+            <input class="field__input" id="cp-amount" type="number" min="0" step="50" placeholder="أو مبلغ ثابت">
+            <label class="check" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="cp-first"> أول طلب بس</label>
+            <button class="btn btn--primary btn--sm" id="cp-add" type="button">أضف كوبون</button>
+          </div>
+          <ul class="mini-list" id="cp-list"><li class="msg-empty">مفيش كوبونات.</li></ul>
+          <p class="form__hint" id="cp-msg" aria-live="polite"></p>
         </div>
       </section>
       <section class="a3-view" id="view-content" hidden>
@@ -906,6 +959,7 @@ body.a3-live #main{padding:0}
     if(key==='overview'){ loadDash(); loadRecent(); }
     if(key==='orders'){ load(); }
     if(key==='services'){ loadPrices(); }
+    if(key==='money'){ loadMoney(); }
   }
   function openDrawer(){ var r=document.getElementById('a3Rail'), sc=document.getElementById('a3Scrim'), m=document.getElementById('a3Menu');
     if(r) r.classList.add('is-open'); if(sc) sc.hidden=false; if(m) m.setAttribute('aria-expanded','true'); }
@@ -982,6 +1036,11 @@ body.a3-live #main{padding:0}
     document.getElementById('d-name').textContent=o.customer_name||'—';
     document.getElementById('d-phone').textContent=o.phone||'—';
     document.getElementById('d-svc').textContent=o.service_name||o.service_slug||'—';
+    var dn=document.getElementById('d-notes'), dd=document.getElementById('d-due'), da=document.getElementById('d-assignee');
+    if(dn) dn.value=o.internal_notes||'';
+    if(dd){ var dv=''; if(o.due_at){ var dt=new Date(o.due_at); dv=String(dt.getUTCDate()).padStart(2,'0')+'/'+String(dt.getUTCMonth()+1).padStart(2,'0')+'/'+dt.getUTCFullYear(); } dd.value=dv; }
+    if(da) da.value=o.assigned_to||'';
+    loadOrderLog(id);
     document.getElementById('d-status').textContent=stLabel(o.status);
     document.getElementById('d-pay').textContent=payLabel(o.pay_status)+(o.paid_amount?(' · مدفوع '+Number(o.paid_amount).toLocaleString('en-US')+' جنيه'):'');
     var rec=document.getElementById('d-receipt');
@@ -995,6 +1054,103 @@ body.a3-live #main{padding:0}
     box.scrollIntoView({block:'nearest'});
   }
   document.getElementById('d-close').addEventListener('click',function(){ document.getElementById('orderDetail').hidden=true; curId=null; });
+  /* إدارة الطلب: ملاحظات/موعد/مسؤول/نسخ/حذف + سجل التغييرات */
+  async function postAction(payload){
+    var r=null;
+    try{ r=await fetch('/api/admin/order-action',{method:'POST',headers:{'Content-Type':'application/json','x-csrf':csrf()},body:JSON.stringify(payload)}); }catch(e){}
+    return r?await r.json().catch(function(){return null;}):null;
+  }
+  function arToIso(v){
+    var t=(v||'').trim(); if(!t) return null;
+    var m=t.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
+    if(!m) return null;
+    var d=+m[1], mo=+m[2], y=+m[3];
+    if(mo<1||mo>12||d<1||d>31) return null;
+    var dt=new Date(Date.UTC(y,mo-1,d,12,0,0));
+    return isNaN(dt.getTime())?null:dt.toISOString();
+  }
+  async function loadOrderLog(id){
+    var ul=document.getElementById('d-log'); if(!ul) return;
+    var d=await postAction({id:id, action:'log'});
+    var rows=(d&&d.rows)||[];
+    if(!rows.length){ ul.innerHTML='<li class="msg-empty">مفيش تغييرات مسجّلة.</li>'; return; }
+    var AR={note:'ملاحظات',due:'موعد تسليم',assign:'مسؤول',duplicate:'نسخ',delete:'حذف',restore:'استرجاع'};
+    ul.innerHTML=rows.map(function(x){
+      var lbl=AR[x.action]||x.action;
+      var extra=(x.to||'').slice(0,60);
+      return '<li><span>'+lbl+(extra?' — '+extra:'')+'</span><b dir="ltr">'+(x.at||'').slice(0,16).replace('T',' ')+'</b></li>';
+    }).join('');
+  }
+  /* قسم الفلوس: مصروفات + كوبونات */
+  async function loadMoney(){
+    var ex=document.getElementById('ex-list'), cp=document.getElementById('cp-list');
+    if(!ex) return;
+    ex.innerHTML='<li class="msg-empty">بنجيب المصروفات…</li>';
+    var r=null; try{ r=await fetch('/api/admin/money',{headers:{'x-csrf':csrf()}}); }catch(e){}
+    var d=r&&r.ok?await r.json().catch(function(){return null;}):null;
+    if(!d){ ex.innerHTML='<li class="msg-empty">مش قادرين نجيب البيانات.</li>'; return; }
+    var rows=d.expenses||[];
+    ex.innerHTML = rows.length ? rows.map(function(x){
+      return '<li><span>'+x.title+' <small>('+(x.category||'عام')+')</small></span><b>'+Number(x.amount).toLocaleString('en-US')+' جنيه · '+(x.at||'').slice(0,10)+'</b></li>';
+    }).join('') : '<li class="msg-empty">مفيش مصروفات مسجّلة.</li>';
+    var cs=d.coupons||[];
+    cp.innerHTML = cs.length ? cs.map(function(x){
+      var v=x.percent?x.percent+'%':(Number(x.amount||0).toLocaleString('en-US')+' جنيه');
+      return '<li><span dir="ltr">'+x.code+'</span><b>'+v+(x.first_order_only?' · أول طلب':'')+(x.active?'':' · موقوف')+'</b></li>';
+    }).join('') : '<li class="msg-empty">مفيش كوبونات.</li>';
+  }
+  async function moneyPost(payload){
+    var r=null;
+    try{ r=await fetch('/api/admin/money',{method:'POST',headers:{'Content-Type':'application/json','x-csrf':csrf()},body:JSON.stringify(payload)}); }catch(e){}
+    return r?await r.json().catch(function(){return null;}):null;
+  }
+  var exAdd=document.getElementById('ex-add');
+  if(exAdd) exAdd.addEventListener('click',async function(){
+    var t=document.getElementById('ex-title').value.trim(), a=Number(document.getElementById('ex-amount').value);
+    if(!t||!isFinite(a)||a<=0){ document.getElementById('ex-msg').textContent='اكتب وصف ومبلغ صحيح.'; return; }
+    var d=await moneyPost({action:'expense_add', title:t, amount:a, category:document.getElementById('ex-cat').value});
+    document.getElementById('ex-msg').textContent=(d&&d.ok)?'اتسجّل.':'مش قادرين نسجّل.';
+    if(d&&d.ok){ document.getElementById('ex-title').value=''; document.getElementById('ex-amount').value=''; document.getElementById('ex-cat').value=''; loadMoney(); }
+  });
+  var cpAdd=document.getElementById('cp-add');
+  if(cpAdd) cpAdd.addEventListener('click',async function(){
+    var c=document.getElementById('cp-code').value.trim();
+    var pv=document.getElementById('cp-percent').value, av=document.getElementById('cp-amount').value;
+    if(!c){ document.getElementById('cp-msg').textContent='اكتب كود.'; return; }
+    var d=await moneyPost({action:'coupon_set', code:c, percent:pv||null, amount:av||null, first_order_only:document.getElementById('cp-first').checked});
+    document.getElementById('cp-msg').textContent=(d&&d.ok)?'اتحفظ الكوبون.':'مش قادرين نحفظ.';
+    if(d&&d.ok){ document.getElementById('cp-code').value=''; document.getElementById('cp-percent').value=''; document.getElementById('cp-amount').value=''; loadMoney(); }
+  });
+
+  var dSave=document.getElementById('d-save-admin');
+  if(dSave) dSave.addEventListener('click',async function(){
+    if(!curId) return;
+    var dueIso=arToIso(document.getElementById('d-due').value);
+    if(document.getElementById('d-due').value.trim() && !dueIso){ document.getElementById('d-msg').textContent='صيغة التاريخ لازم تكون يوم/شهر/سنة.'; return; }
+    document.getElementById('d-msg').textContent='بنحفظ…';
+    var d=await postAction({id:curId, action:'fields',
+      notes:document.getElementById('d-notes').value,
+      due:dueIso,
+      assignee:document.getElementById('d-assignee').value});
+    document.getElementById('d-msg').textContent=(d&&d.ok)?'اتحفظ.':'مش قادرين نحفظ.';
+    if(d&&d.ok) loadOrderLog(curId);
+  });
+  var dDup=document.getElementById('d-dup');
+  if(dDup) dDup.addEventListener('click',async function(){
+    if(!curId) return;
+    document.getElementById('d-msg').textContent='بننسخ…';
+    var d=await postAction({id:curId, action:'duplicate'});
+    document.getElementById('d-msg').textContent=(d&&d.ok)?'اتعمل طلب جديد منسوخ.':'مش قادرين ننسخ.';
+    if(d&&d.ok){ await load(); loadOrderLog(curId); }
+  });
+  var dTrash=document.getElementById('d-trash');
+  if(dTrash) dTrash.addEventListener('click',async function(){
+    if(!curId) return;
+    if(!confirm('تحذف الطلب؟ هيقدر يترجع من قسم الطلبات.')) return;
+    var d=await postAction({id:curId, action:'trash'});
+    document.getElementById('d-msg').textContent=(d&&d.ok)?'الطلب اتحذف.':'مش قادرين نحذف.';
+    if(d&&d.ok){ document.getElementById('orderDetail').hidden=true; curId=null; await load(); }
+  });
   document.getElementById('d-send').addEventListener('click',async function(){
     var b=this, ta=document.getElementById('d-reply'), msg=document.getElementById('d-msg'), txt=(ta.value||'').trim();
     if(!curId||!txt){ msg.textContent='اكتب الرد الأول.'; return; }
