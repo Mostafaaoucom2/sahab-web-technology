@@ -25,7 +25,10 @@ export async function onRequestGet({ request, env }: { request: Request; env: En
   if (!no || !/^[0-9]{4}$/.test(pl)) return json({ ok: false, error: "bad_input" }, 400);
   const d = await rpc(env, "api_order_signature", { p_no: no, p_phone_last: pl });
   if (!d) return json({ ok: false, error: "rpc" }, 502);
-  return json({ ...d, version: AGREEMENT_VERSION, hash: await agreementHash() }, 200);
+  // النسخة اللي بتتعرض هي اللي اتوقّعت فعلًا (متخزنة مع التوقيع)، والنسخة الحالية بترجع كمرجع بس
+  const out: Record<string, unknown> = { ...d, current_version: AGREEMENT_VERSION };
+  if (!d.signed) out.version = AGREEMENT_VERSION;
+  return json(out, 200);
 }
 
 export async function onRequestPost({ request, env }: { request: Request; env: Env }) {
