@@ -30,3 +30,14 @@ for (const f of walk(ROOT)) {
   if (t !== t0) { fs.writeFileSync(f, t); rewired++; }
 }
 console.log(`orders-flag: نسخة «واتساب بس» — شلت ${removed} صفحة، وحوّلت أزرار الطلب في ${rewired} صفحة`);
+
+// الـredirects القديمة كانت بتودّي على صفحات الطلب — في نسخة «واتساب بس» تودّي على الرئيسية
+const rd = path.join(ROOT, "_redirects");
+if (fs.existsSync(rd)) {
+  const lines = fs.readFileSync(rd, "utf8").split("\n");
+  const out = lines.map((l) => /^\/(order|order\.html|cart|cart\.html|quick-v2|status-v2|order-v2)/.test(l)
+    ? l.split(/\s+/)[0] + "  /  302"
+    : l);
+  fs.writeFileSync(rd, out.join("\n"));
+  console.log("orders-flag: _redirects بتروح على الرئيسية");
+}
