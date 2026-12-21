@@ -58,10 +58,52 @@
 
     <div id="panel" hidden>
       <div class="adm-head">
-        <h3 class="done__title">الطلبات</h3>
+        <h3 class="done__title">لوحة الأدمن</h3>
         <button class="btn btn--ghost btn--sm" id="a-refresh" type="button">تحديث</button>
         <button class="btn btn--ghost btn--sm" id="a-logout" type="button">خروج</button>
       </div>
+
+      <div class="adm-kpis" id="admKpis"></div>
+      <div class="adm-tools">
+        <div class="adm-periods" role="group" aria-label="الفترة">
+          <button class="chip" data-days="1" type="button">النهاردة</button>
+          <button class="chip" data-days="7" type="button">٧ أيام</button>
+          <button class="chip" data-days="30" type="button">٣٠ يوم</button>
+          <button class="chip is-on" data-days="0" type="button">الكل</button>
+        </div>
+        <div class="adm-search">
+          <input class="field__input" id="f-q" placeholder="ابحث برقم الطلب / الاسم / الموبايل / الإيميل">
+          <select class="field__input" id="f-status">
+            <option value="">كل الحالات</option>
+            <option value="new">جديد</option>
+            <option value="contacted">تم التواصل</option>
+            <option value="in_progress">شغال عليه</option>
+            <option value="done">خلص</option>
+            <option value="cancelled">ملغي</option>
+          </select>
+          <select class="field__input" id="f-pay">
+            <option value="">كل حالات الدفع</option>
+            <option value="awaiting_transfer">مستني التحويل</option>
+            <option value="review">قيد المراجعة</option>
+            <option value="deposit_paid">تم دفع المقدم</option>
+            <option value="paid">مدفوع بالكامل</option>
+          </select>
+          <input class="field__input" id="f-from" type="date" aria-label="من تاريخ">
+          <input class="field__input" id="f-to" type="date" aria-label="إلى تاريخ">
+          <button class="btn btn--primary btn--sm" id="f-apply" type="button">بحث</button>
+          <button class="btn btn--ghost btn--sm" id="f-reset" type="button">تصفير</button>
+          <button class="btn btn--ghost btn--sm" id="f-csv" type="button">تصدير CSV</button>
+          <button class="btn btn--ghost btn--sm" id="f-print" type="button">طباعة / PDF</button>
+        </div>
+      </div>
+
+      <details class="adm-prices" id="pricesBox">
+        <summary>تعديل الأسعار والخدمات</summary>
+        <p class="form__hint">التعديل بيظهر على /services و/pricing و/order بعد الحفظ (الصفحات بتقرا من القاعدة).</p>
+        <div id="priceRows" class="price-rows"></div>
+        <p class="form__hint" id="priceStatus" aria-live="polite"></p>
+      </details>
+
       <p class="form__hint" id="listStatus"></p>
       <div id="orderDetail" class="panel" hidden style="margin-top:14px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
@@ -165,13 +207,46 @@
   async function openPanel(){
     loginBox.hidden=true; mfaForm.hidden=true; panel.hidden=false;
     document.getElementById('admWho').textContent='مسجل دخول';
+    await loadDash();
     await load();
+    loadPrices();
   }
   var STATUSES=[['new','جديد'],['contacted','تم التواصل'],['in_progress','شغال عليه'],['done','خلص'],['cancelled','ملغي']];
+  var FILTERS={days:0,q:'',status:'',pay:'',from:'',to:''};
+  var PAY_AR={awaiting_transfer:'مستني التحويل',review:'قيد المراجعة',deposit_paid:'تم دفع المقدم',paid:'مدفوع بالكامل'};
+  function fmtN(n){ return Number(n||0).toLocaleString('en-US'); }
+  function filterQS(){
+    var p=[];
+    if(FILTERS.q) p.push('q='+encodeURIComponent(FILTERS.q));
+    if(FILTERS.status) p.push('status='+encodeURIComponent(FILTERS.status));
+    if(FILTERS.pay) p.push('pay='+encodeURIComponent(FILTERS.pay));
+    if(FILTERS.from) p.push('from='+encodeURIComponent(FILTERS.from));
+    if(FILTERS.to) p.push('to='+encodeURIComponent(FILTERS.to));
+    return p.length?('&'+p.join('&')):'';
+  }
+  async function loadDash(){
+    var box=document.getElementById('admKpis'); if(!box) return;
+    box.innerHTML='<p class="form__hint">بنجيب الأرقام…</p>';
+    var r=null; try{ r=await fetch('/api/admin/dashboard?days='+FILTERS.days,{headers:{'x-csrf':csrf()}}); }catch(e){}
+    var d=r&&r.ok?await r.json().catch(function(){return null;}):null;
+    var k=(d&&d.data)||null;
+    if(!k){ box.innerHTML='<p class="form__hint">مش قادرين نجيب الملخص دلوقتي.</p>'; return; }
+    var cards=[
+      ['إجمالي الطلبات', fmtN(k.total)],
+      ['جديدة', fmtN(k.new)],
+      ['مستنية تأكيد دفع', fmtN(k.awaiting_payment)],
+      ['جاري تنفيذها', fmtN(k.in_progress)],
+      ['مكتملة', fmtN(k.completed)],
+      ['المحصّل', fmtN(k.collected)+' جنيه'],
+      ['المتوقّع', fmtN(k.expected)+' جنيه'],
+      ['متوسط الطلب', fmtN(k.avg_order)+' جنيه']
+    ];
+    box.innerHTML=cards.map(function(c){ return '<div class="kpi"><span class="kpi__v">'+c[1]+'</span><span class="kpi__l">'+c[0]+'</span></div>'; }).join('');
+  }
   async function load(){
     listStatus.textContent='بنجيب الطلبات…'; lst.innerHTML='';
     var r=null;
-    try{ r=await fetch('/api/admin/orders',{headers:{'x-csrf':csrf()}}); }catch(e){}
+    try{ r=await fetch('/api/admin/orders?limit=100'+filterQS(),{headers:{'x-csrf':csrf()}}); }catch(e){}
     if(!r){ listStatus.textContent='مش قادرين نوصل للطلبات.'; return; }
     if(r.status===401){
       var d0=await r.json().catch(function(){return null;});
@@ -189,7 +264,7 @@
       var sel='<select class="field__input st-select" data-id="'+(o.id||'')+'">';
       STATUSES.forEach(function(pair){ sel+='<option value="'+pair[0]+'"'+(o.status===pair[0]?' selected':'')+'>'+pair[1]+'</option>'; });
       sel+='</select>';
-      li.innerHTML='<span class="order-no">'+no+'</span><span class="order-svc">'+(o.service_name||o.service_slug||'—')+'</span>'+sel+'<span class="order-total">'+(o.estimate_total?Number(o.estimate_total).toLocaleString('en-US')+' جنيه':'—')+'</span>'+'<button class="btn btn--ghost btn--sm d-open" data-id="'+(o.id||'')+'" type="button">تفاصيل</button>';
+      li.innerHTML='<span class="order-no">'+no+'</span><span class="order-svc">'+(o.service_name||o.service_slug||'—')+'</span>'+sel+'<span class="order-total">'+((o.amount||o.estimate_total)?Number(o.amount||o.estimate_total).toLocaleString('en-US')+' جنيه':'—')+'</span>'+'<button class="btn btn--ghost btn--sm d-open" data-id="'+(o.id||'')+'" type="button">تفاصيل</button>';
       li.querySelector('.d-open').addEventListener('click',function(){ openDetail(o.id); });
       lst.appendChild(li);
     });
@@ -202,6 +277,87 @@
       });
     });
   }
+  /* الفلاتر + تصدير + طباعة + تعديل الأسعار */
+  function chipSync(){ document.querySelectorAll('.adm-periods .chip').forEach(function(b){ b.classList.toggle('is-on', Number(b.getAttribute('data-days'))===FILTERS.days); }); }
+  document.querySelectorAll('.adm-periods .chip').forEach(function(b){
+    b.addEventListener('click',function(){ FILTERS.days=Number(b.getAttribute('data-days'))||0; chipSync(); loadDash(); load(); });
+  });
+  var fq=document.getElementById('f-q'), fs=document.getElementById('f-status'), fp=document.getElementById('f-pay'),
+      ff=document.getElementById('f-from'), ft=document.getElementById('f-to');
+  function readFilters(){
+    FILTERS.q=(fq.value||'').trim();
+    FILTERS.status=fs.value||'';
+    FILTERS.pay=fp.value||'';
+    FILTERS.from=ff.value?new Date(ff.value+'T00:00:00').toISOString():'';
+    FILTERS.to=ft.value?new Date(ft.value+'T23:59:59').toISOString():'';
+  }
+  document.getElementById('f-apply').addEventListener('click',function(){ readFilters(); load(); });
+  document.getElementById('f-reset').addEventListener('click',function(){
+    fq.value=''; fs.value=''; fp.value=''; ff.value=''; ft.value='';
+    FILTERS.q=''; FILTERS.status=''; FILTERS.pay=''; FILTERS.from=''; FILTERS.to='';
+    load();
+  });
+  if(fq) fq.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); readFilters(); load(); } });
+  document.getElementById('f-csv').addEventListener('click',async function(){
+    readFilters();
+    listStatus.textContent='بنجهّز الملف…';
+    try{
+      var r=await fetch('/api/admin/export?format=csv'+filterQS(),{headers:{'x-csrf':csrf()}});
+      if(!r.ok) throw new Error('bad');
+      var b=await r.blob();
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(b);
+      a.download='sahab-orders-'+new Date().toISOString().slice(0,10)+'.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+      listStatus.textContent='الملف اتنزّل.';
+    }catch(e){ listStatus.textContent='مش قادرين نصدّر دلوقتي.'; }
+  });
+  document.getElementById('f-print').addEventListener('click',function(){
+    document.body.classList.add('print-orders');
+    window.print();
+    setTimeout(function(){ document.body.classList.remove('print-orders'); },1500);
+  });
+
+  var priceRows=document.getElementById('priceRows'), priceStatus=document.getElementById('priceStatus');
+  async function loadPrices(){
+    if(!priceRows) return;
+    priceRows.innerHTML='<p class="form__hint">بنجيب الأسعار…</p>';
+    var r=null; try{ r=await fetch('/api/admin/prices',{headers:{'x-csrf':csrf()}}); }catch(e){}
+    var d=r&&r.ok?await r.json().catch(function(){return null;}):null;
+    var rows=(d&&d.rows)||[];
+    if(!rows.length){ priceRows.innerHTML='<p class="form__hint">مفيش أسعار مسجّلة في القاعدة.</p>'; return; }
+    var html='';
+    rows.forEach(function(x){
+      html+='<div class="price-row"><span class="price-kind">'+x.kind+'</span><span class="price-key">'+x.key+'</span>'+
+            '<input class="field__input price-in" type="number" min="0" step="50" value="'+Number(x.price||0)+'" data-kind="'+x.kind+'" data-key="'+x.key+'">'+
+            '<button class="btn btn--ghost btn--sm price-save" type="button" data-kind="'+x.kind+'" data-key="'+x.key+'">حفظ</button></div>';
+    });
+    priceRows.innerHTML=html;
+    priceRows.querySelectorAll('.price-save').forEach(function(b){
+      b.addEventListener('click',async function(){
+        var kind=b.getAttribute('data-kind'), key=b.getAttribute('data-key');
+        var inp=priceRows.querySelector('.price-in[data-kind="'+kind+'"][data-key="'+key+'"]');
+        var val=Number(inp.value);
+        if(!isFinite(val)||val<0){ priceStatus.textContent='السعر لازم يكون رقم موجب.'; return; }
+        priceStatus.textContent='بنحفظ…';
+        var r2=null;
+        try{ r2=await fetch('/api/admin/prices',{method:'POST',headers:{'Content-Type':'application/json','x-csrf':csrf()},body:JSON.stringify({kind:kind,key:key,price:val})}); }catch(e){}
+        priceStatus.textContent=(r2&&r2.ok)?'اتحفظ: '+key+' = '+val:'مش قادرين نحفظ.';
+      });
+    });
+  }
+
+  /* عند فتح الصفحة: لو فيه جلسة سارية، افتح اللوحة على طول بدل ما يطلب دخول تاني */
+  (async function boot(){
+    try{
+      var r=await fetch('/api/admin/session',{headers:{'x-csrf':csrf()}});
+      if(!r||!r.ok) return;
+      var d=await r.json().catch(function(){return null;});
+      if(d&&d.ok&&d.csrf_ok){ await openPanel(); }
+    }catch(e){}
+  })();
+
   var eStart=document.getElementById('e-start'), eStep2=document.getElementById('e-step2'),
       eSecret=document.getElementById('e-secret'), eCode=document.getElementById('e-code'),
       eConfirm=document.getElementById('e-confirm'), eStatus=document.getElementById('e-status');

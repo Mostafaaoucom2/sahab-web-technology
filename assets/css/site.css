@@ -800,3 +800,36 @@ h1,h2,h3,h4,h5,h6,.section__title,.eyebrow,.plan__tag,.card h3,.step h3,.brand__
 /* صفحات داخلية: أول سكشن لازم يبدأ تحت الهيدر الثابت */
 main > .section:first-child{padding-top:calc(104px + 28px)}
 @media (max-width:640px){main > .section:first-child{padding-top:calc(84px + 26px)}}
+
+/* ===== لوحة الأدمن: ملخص + فلاتر + أسعار + طباعة ===== */
+.adm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 16px}
+@media (max-width:760px){.adm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;
+  background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  border:1px solid var(--stroke);backdrop-filter:blur(10px)}
+.kpi__v{font-size:1.35rem;font-weight:800;letter-spacing:.2px}
+.kpi__l{font-size:.8rem;color:var(--text-2);font-weight:600}
+.adm-tools{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
+.adm-periods{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--stroke-2);background:transparent;
+  color:var(--text-2);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.chip.is-on{background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;border-color:transparent}
+.adm-search{display:grid;grid-template-columns:2fr 1fr 1fr auto auto auto auto;gap:8px;align-items:center}
+@media (max-width:900px){.adm-search{grid-template-columns:1fr 1fr}}
+.adm-search .field__input{min-width:0}
+.adm-prices{margin:0 0 14px;padding:12px 14px;border-radius:14px;border:1px solid var(--stroke);background:rgba(255,255,255,.03)}
+.adm-prices summary{cursor:pointer;font-weight:800}
+.price-rows{margin-top:10px;display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto}
+.price-row{display:grid;grid-template-columns:90px 1fr 120px auto;gap:8px;align-items:center}
+@media (max-width:700px){.price-row{grid-template-columns:1fr 1fr}}
+.price-kind,.price-key{font-size:.85rem;color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* طباعة قائمة الطلبات: نخفي كل حاجة غير اللوحة */
+@media print{
+  body.print-orders header,body.print-orders footer,body.print-orders .fab,
+  body.print-orders .adm-tools,body.print-orders .adm-prices,body.print-orders #a-refresh,
+  body.print-orders #a-logout,body.print-orders .d-open,body.print-orders .st-select{display:none!important}
+  body.print-orders .adm-kpis{grid-template-columns:repeat(4,1fr)}
+  body.print-orders .order-row{break-inside:avoid}
+  body.print-orders{background:#fff;color:#000}
+}
