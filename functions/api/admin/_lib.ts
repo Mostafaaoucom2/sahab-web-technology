@@ -1,5 +1,5 @@
 // مشترك بين دوال الأدمن. التوكن والسر مبيظهروش في المتصفح ولا في اللوج.
-export type Env = { SUPABASE_URL: string; SUPABASE_ANON_KEY: string; ADMIN_RPC_SECRET: string };
+export type Env = { SUPABASE_URL: string; SUPABASE_ANON_KEY: string; ADMIN_RPC_SECRET: string; TOKEN_ENC_KEY?: string };
 
 const enc = new TextEncoder();
 export const hex = (buf: ArrayBuffer) =>
@@ -19,6 +19,57 @@ export async function rpc(env: Env, fn: string, args: Record<string, unknown>) {
   });
   if (!r.ok) throw new Error(`rpc ${fn} ${r.status}`);
   return r.json();
+}
+
+/* ---------- تشفير توكن الجلسة (AES-GCM) ----------
+   الكوكي بيشيل النص المشفّر بس. القاعدة بتشوف hash التوكن الخام زي ما هو.
+   لو المفتاح مش متظبط، أي عملية تشفير/فك بتفشل مقفولة (fail-closed). */
+const b64u = {
+  enc: (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""),
+  dec: (s: string) => {
+    const t = s.replace(/-/g, "+").replace(/_/g, "/");
+    const pad = t.length % 4 ? "=".repeat(4 - (t.length % 4)) : "";
+    return Uint8Array.from(atob(t + pad), (c) => c.charCodeAt(0));
+  },
+};
+
+async function tokenKey(env: Env): Promise<CryptoKey> {
+  const raw = env.TOKEN_ENC_KEY || "";
+  if (!raw) throw new Error("no_token_key");
+  let bytes: Uint8Array;
+  try {
+    bytes = b64u.dec(raw);
+  } catch {
+    throw new Error("bad_token_key");
+  }
+  if (bytes.byteLength !== 32) throw new Error("bad_token_key");
+  return crypto.subtle.importKey("raw", bytes, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+}
+
+export async function sealToken(env: Env, plain: string): Promise<string> {
+  const key = await tokenKey(env);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, enc.encode(plain)));
+  return b64u.enc(iv) + "." + b64u.enc(ct);
+}
+
+export async function openToken(env: Env, sealed: string): Promise<string | null> {
+  const parts = String(sealed || "").split(".");
+  if (parts.length !== 2) return null;
+  try {
+    const key = await tokenKey(env);
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64u.dec(parts[0]) }, key, b64u.dec(parts[1]));
+    return new TextDecoder().decode(pt);
+  } catch {
+    return null;
+  }
+}
+
+// بيقرا الكوكي ويفك تشفيرها. بيرجع null لو الكوكي مش موجودة أو مش سليمة.
+export async function readToken(req: Request, env: Env): Promise<string | null> {
+  const sealed = readCookie(req);
+  if (!sealed) return null;
+  return openToken(env, sealed);
 }
 
 export const cookieName = "__Host-sah_admin";

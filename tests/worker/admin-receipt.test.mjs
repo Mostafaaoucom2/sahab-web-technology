@@ -12,7 +12,9 @@ fs.copyFileSync(path.join(ROOT, "functions/api/admin/orders/[id]/_guard.ts"), pa
 fs.copyFileSync(path.join(ROOT, "functions/api/admin/orders/[id]/receipt.ts"), path.join(tmp, "orders/[id]/receipt.ts"));
 const { onRequestGet, onRequest } = await import(path.join(tmp, "orders/[id]/receipt.ts"));
 
-const env = { SUPABASE_URL: "https://example.supabase.co", SUPABASE_ANON_KEY: "k", ADMIN_RPC_SECRET: "s" };
+const env = { SUPABASE_URL: "https://example.supabase.co", SUPABASE_ANON_KEY: "k", ADMIN_RPC_SECRET: "s", TOKEN_ENC_KEY: "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=" };
+const { sealToken } = await import("file://" + path.join(tmp, "_lib.ts"));
+const SEALED = await sealToken(env, "tok");
 const ORIGIN = "https://site.example";
 const CSRF = "csrf-7";
 const ID = "4df0ebc9-2a49-4ad3-932d-61b74781ac75";
@@ -30,7 +32,7 @@ function stub({ receipt = { mime: "image/png", size: PNG.length, uploaded_at: "2
 const req = ({ origin = ORIGIN, csrf = CSRF, cookie = true, id = ID } = {}) =>
   new Request(ORIGIN + "/api/admin/orders/" + id + "/receipt", {
     method: "GET",
-    headers: { Origin: origin, "x-csrf": csrf, ...(cookie ? { Cookie: "__Host-sah_admin=tok" } : {}) },
+    headers: { Origin: origin, "x-csrf": csrf, ...(cookie ? { Cookie: "__Host-sah_admin=" + SEALED } : {}) },
   });
 const call = (o) => onRequestGet({ request: req(o), env, params: { id: o?.id ?? ID } });
 

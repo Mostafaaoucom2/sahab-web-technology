@@ -10,7 +10,9 @@ fs.writeFileSync(path.join(tmp, "orders/[id].ts"), fix(fs.readFileSync(path.join
 fs.copyFileSync(path.join(ROOT, "functions/api/admin/_lib.ts"), path.join(tmp, "_lib.ts"));
 const { onRequestGet, onRequestPatch } = await import(path.join(tmp, "orders/[id].ts"));
 
-const env = { SUPABASE_URL: "https://example.supabase.co", SUPABASE_ANON_KEY: "k", ADMIN_RPC_SECRET: "s" };
+const env = { SUPABASE_URL: "https://example.supabase.co", SUPABASE_ANON_KEY: "k", ADMIN_RPC_SECRET: "s", TOKEN_ENC_KEY: "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=" };
+const { sealToken } = await import("file://" + path.join(tmp, "_lib.ts"));
+const SEALED = await sealToken(env, "tok");
 const ORIGIN = "https://site.example";
 const CSRF = "csrf-1";
 const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -25,7 +27,7 @@ function stub({ row = { id: UUID, total_price: 12000 } } = {}) {
   };
 }
 const req = (id, { origin = ORIGIN, csrf = CSRF } = {}) =>
-  new Request(`${ORIGIN}/api/admin/orders/${id}`, { method: "GET", headers: { Origin: origin, "x-csrf": csrf, Cookie: "__Host-sah_admin=tok" } });
+  new Request(`${ORIGIN}/api/admin/orders/${id}`, { method: "GET", headers: { Origin: origin, "x-csrf": csrf, Cookie: "__Host-sah_admin=" + SEALED } });
 
 let pass = 0, fail = 0;
 const check = (n, c, d = "") => { c ? (pass++, console.log("✓ " + n)) : (fail++, console.log("✗ " + n + (d ? " — " + d : ""))); };
@@ -49,7 +51,7 @@ check("طلب موجود → 200 بالبيانات", r.status === 200 && body.o
 
 // PATCH — تغيير الحالة
 const preq = (id, body, { csrf = CSRF, origin = ORIGIN } = {}) =>
-  new Request(`${ORIGIN}/api/admin/orders/${id}`, { method: "PATCH", headers: { Origin: origin, "x-csrf": csrf, "Content-Type": "application/json", Cookie: "__Host-sah_admin=tok" }, body: JSON.stringify(body) });
+  new Request(`${ORIGIN}/api/admin/orders/${id}`, { method: "PATCH", headers: { Origin: origin, "x-csrf": csrf, "Content-Type": "application/json", Cookie: "__Host-sah_admin=" + SEALED }, body: JSON.stringify(body) });
 
 stub();
 check("PATCH حالة غير مسموحة → 400", (await onRequestPatch({ request: preq(UUID, { status: "hacked" }), env, params: { id: UUID } })).status === 400);

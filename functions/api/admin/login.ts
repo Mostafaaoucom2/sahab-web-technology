@@ -1,4 +1,4 @@
-import { type Env, sameOrigin, rpc, rand, sha256, cookie, csrfCookie, json } from "./_lib.ts";
+import { type Env, sameOrigin, rpc, rand, sha256, sealToken, cookie, csrfCookie, json } from "./_lib.ts";
 
 // الدخول: يتحقق من إيميل/باسورد عند Supabase، يتأكد إنه أدمن، يعمل جلسة بتوكن عشوائي ٣٢ بايت،
 // ويحط الكوكي first-party. التوكن الخام بيتحط في الكوكي بس؛ القاعدة بتشوف الـhash فقط.
@@ -30,6 +30,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (who !== true) return json({ error: "not_admin" }, 403);
 
   await rpc(env, "admin_login_clear", { p_bucket: bucket }).catch(() => {});
+  if (!env.TOKEN_ENC_KEY) return json({ error: "config" }, 500);   // fail-closed: من غير مفتاح مفيش جلسة
   const token = rand(32);
   const csrf = rand(16);
   await rpc(env, "admin_session_create", {
@@ -40,7 +41,14 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   });
   // كوكي الجلسة HttpOnly + كوكي CSRF مقروء، الاتنين SameSite=Strict و Secure
   const h = new Headers({ "Content-Type": "application/json", "Cache-Control": "no-store" });
-  h.append("Set-Cookie", cookie(token, 1800));
+  // الكوكي بتشيل النص المشفّر (AES-GCM) — التوكن الخام مبيخرجش منها أبدًا.
+  let sealed: string;
+  try {
+    sealed = await sealToken(env, token);
+  } catch {
+    return json({ error: "config" }, 500);
+  }
+  h.append("Set-Cookie", cookie(sealed, 1800));
   h.append("Set-Cookie", csrfCookie(csrf, 1800));
   return new Response(JSON.stringify({ ok: true, csrf }), { status: 200, headers: h });
 };

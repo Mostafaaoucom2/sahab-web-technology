@@ -1,4 +1,4 @@
-import { type Env, sameOrigin, rpc, sha256, readCookie, cookie, csrfCookie, json } from "./_lib.ts";
+import { type Env, sameOrigin, rpc, sha256, readToken, cookie, csrfCookie, json } from "./_lib.ts";
 
 // الخروج: بيتحقق من الأصل، وبعدين من CSRF، وبعدها بيلغي الجلسة في القاعدة (الـhash) وبيمسح الكوكي.
 // SameSite=Strict هي الطبقة الأولى، و CSRF طبقة تانية فوقها مش بديل عنها.
@@ -13,7 +13,7 @@ const cleared = () => {
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!sameOrigin(request)) return json({ error: "bad_origin" }, 403);
 
-  const token = readCookie(request);
+  const token = await readToken(request, env);
   if (!token) return cleared();
 
   const tokenHash = await sha256(token);

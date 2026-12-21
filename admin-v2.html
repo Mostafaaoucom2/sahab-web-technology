@@ -318,7 +318,10 @@ img.receipt{max-width:100%;border-radius:10px;border:1px solid var(--v2-line,rgb
     var r=await api("/api/admin/login",{method:"POST",body:JSON.stringify({email:$("email").value.trim(),password:$("pass").value})});
     $("loginBtn").disabled=false; $("loginBtn").textContent="دخول";
     if(!r.ok){
-      var msg=r.status===429?"محاولات كتير. استنى شوية.":(r.status===403&&r.data.error==="not_admin"?"الحساب ده مش أدمن.":"البيانات مش مظبوطة.");
+      var msg=r.status===429?"محاولات كتير. استنى شوية."
+        :(r.status===403&&r.data.error==="not_admin")?"الحساب ده مش أدمن."
+        :(r.status===500&&r.data.error==="config")?"إعداد السيرفر ناقص (مفتاح تشفير الجلسة). كلّم المسؤول."
+        :"البيانات مش مظبوطة.";
       $("loginErr").textContent=msg; $("loginErr").classList.remove("hide"); return;
     }
     ST.csrf=r.data.csrf||"";

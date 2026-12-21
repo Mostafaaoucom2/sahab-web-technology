@@ -11,7 +11,9 @@ fs.writeFileSync(path.join(tmp, "orders.ts"), fix(fs.readFileSync(path.join(ROOT
 fs.copyFileSync(path.join(ROOT, "functions/api/admin/_lib.ts"), path.join(tmp, "_lib.ts"));
 const { onRequestGet } = await import(path.join(tmp, "orders.ts"));
 
-const env = { SUPABASE_URL: "https://example.supabase.co", SUPABASE_ANON_KEY: "k", ADMIN_RPC_SECRET: "s" };
+const env = { SUPABASE_URL: "https://example.supabase.co", SUPABASE_ANON_KEY: "k", ADMIN_RPC_SECRET: "s", TOKEN_ENC_KEY: "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=" };
+const { sealToken } = await import("file://" + path.join(tmp, "_lib.ts"));
+const SEALED = await sealToken(env, "tok");
 const ORIGIN = "https://site.example";
 const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 const CSRF = "csrf-token-1";
@@ -28,7 +30,7 @@ function stub({ session = true, rows = [{ id: "1" }] } = {}) {
 const req = ({ cookie = "sah_admin_token=tok", csrf = CSRF, origin = ORIGIN, q = "" } = {}) =>
   new Request(ORIGIN + "/api/admin/orders" + q, {
     method: "GET",
-    headers: { ...(origin ? { Origin: origin } : {}), "x-csrf": csrf, ...(cookie ? { Cookie: "__Host-sah_admin=tok" } : {}) },
+    headers: { ...(origin ? { Origin: origin } : {}), "x-csrf": csrf, ...(cookie ? { Cookie: "__Host-sah_admin=" + SEALED } : {}) },
   });
 
 let pass = 0, fail = 0;
