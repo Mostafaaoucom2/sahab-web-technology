@@ -327,7 +327,7 @@ function homePage(c) {
 <div class="whero__in">
 <h1 class="huge lines">${(T.home.heroLines || [T.home.title1, "*" + T.home.titleAccent + "*", T.home.title2]).map((l, i) => `<span class="ln"><span style="--i:${i}">${l.replace(/\*([^*]+)\*/g, '<span class="accent">$1</span>')}</span></span>`).join("")}</h1>
 <p class="lead whero__lead">${(T.home.heroLead || T.home.lead).replace("{n}", String(n))}</p>
-<div class="whero__actions"><a class="btn btn--coral" href="${c.p("calc-v2.html")}">احسب سعرك في ثانية</a><a class="btn btn--ghost" href="${c.p("quick-v2.html")}">اطلب في دقيقة ${ARROW}</a><a class="btn btn--ghost" href="${c.p("order.html")}">${T.home.cta1}</a><a class="btn btn--ghost" href="${c.p("services.html")}">${T.home.cta2} ${ARROW}</a></div>
+<div class="whero__actions"><a class="btn btn--coral" href="${c.p("calc-v2.html")}">${c.lang === "ar" ? "احسب سعرك في ثانية" : "Calculate your price in seconds"}</a><a class="btn btn--ghost whero__actions-2" href="${c.p("services.html")}">${T.home.cta2} ${ARROW}</a><a class="btn btn--ghost whero__extra" href="${c.p("quick-v2.html")}">${c.lang === "ar" ? "اطلب في دقيقة" : "Order in a minute"} ${ARROW}</a><a class="btn btn--ghost whero__extra" href="${c.p("order.html")}">${T.home.cta1}</a></div>
 <div class="v2hero__cards">${["web", "store", "brand"].map((id, i) => {
   const cat = CATS.find((x) => x.id === id) || { id, title: id, note: "" };
   const t = c.lang === "ar" ? cat.title : CATS_EN[id] || cat.title;
