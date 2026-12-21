@@ -8,7 +8,7 @@ const ROOT = process.env.SAHAB_ROOT || "/downloads/sahab-site";
 // Set SAHAB_SITE_ORIGIN to the real domain at go-live; until then the preview host is the default.
 const DEFAULT_ORIGIN = "https://review-phase-1.sahab-web-technology.pages.dev/";
 const SITE = (() => {
-  const raw = (process.env.SAHAB_SITE_ORIGIN || DEFAULT_ORIGIN).trim();
+  const raw = (process.env.SITE_ORIGIN || process.env.SAHAB_SITE_ORIGIN || DEFAULT_ORIGIN).trim();
   const withSlash = raw.endsWith("/") ? raw : raw + "/";
   if (!/^https:\/\/[^\/]+\/$/.test(withSlash)) {
     console.error("build: SAHAB_SITE_ORIGIN must look like https://example.com/ — got: " + raw);

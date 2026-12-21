@@ -838,6 +838,57 @@
       "where": "صفحات الاتجاهات ds/*",
       "source": "design/build.mjs",
       "confirmed": false
+    },
+    {
+      "id": "bundle-start",
+      "kind": "bundle",
+      "name": "حزمة البداية",
+      "members": [
+        "landing-page",
+        "speed-up"
+      ],
+      "value": null,
+      "min": null,
+      "max": null,
+      "ar": "حزمة البداية: 2 خدمات بسعر مجمّع (لسه مش محدد)",
+      "where": "صفحة الأسعار (لسه متعرضش)",
+      "source": "data/promises.json",
+      "confirmed": false,
+      "members_sum": 5800
+    },
+    {
+      "id": "bundle-growth",
+      "kind": "bundle",
+      "name": "حزمة النمو",
+      "members": [
+        "website-5-pages",
+        "seo-monthly"
+      ],
+      "value": null,
+      "min": null,
+      "max": null,
+      "ar": "حزمة النمو: 2 خدمات بسعر مجمّع (لسه مش محدد)",
+      "where": "صفحة الأسعار (لسه متعرضش)",
+      "source": "data/promises.json",
+      "confirmed": false,
+      "members_sum": 12500
+    },
+    {
+      "id": "bundle-complete",
+      "kind": "bundle",
+      "name": "حزمة كاملة",
+      "members": [
+        "bilingual-website",
+        "logo-identity"
+      ],
+      "value": null,
+      "min": null,
+      "max": null,
+      "ar": "حزمة كاملة: 2 خدمات بسعر مجمّع (لسه مش محدد)",
+      "where": "صفحة الأسعار (لسه متعرضش)",
+      "source": "data/promises.json",
+      "confirmed": false,
+      "members_sum": 14000
     }
   ]
 }

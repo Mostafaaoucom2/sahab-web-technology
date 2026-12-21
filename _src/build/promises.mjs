@@ -9,6 +9,23 @@ const ROOT = process.env.SAHAB_ROOT || "/downloads/sahab-site";
 const P = JSON.parse(fs.readFileSync(path.join(ROOT, "data/promises.json"), "utf8"));
 const args = process.argv.slice(2);
 
+// تحقق الحزم: كل الأعضاء موجودين، والسعر (لو محدد) أقل من مجموع الأعضاء
+export function validateBundles(P, servicePrices) {
+  const bad = [];
+  for (const b of P.entries.filter((e) => e.kind === "bundle")) {
+    const members = b.members || [];
+    if (!members.length) { bad.push(`${b.id}: مفيش أعضاء`); continue; }
+    const missing = members.filter((m) => !(m in servicePrices));
+    if (missing.length) bad.push(`${b.id}: خدمات مش موجودة — ${missing.join(", ")}`);
+    const sum = members.reduce((n, m) => n + (servicePrices[m] || 0), 0);
+    if (b.value != null) {
+      if (!(b.value < sum)) bad.push(`${b.id}: سعر الحزمة ${b.value} مش أقل من مجموع أعضائها ${sum}`);
+      if (b.value <= 0) bad.push(`${b.id}: سعر غير منطقي ${b.value}`);
+    }
+  }
+  return bad;
+}
+
 if (args.includes("--check")) {
   const open = P.entries.filter((e) => e.confirmed !== true);
   if (open.length) {
@@ -57,10 +74,12 @@ if (args.includes("--sync")) {
   }
 
   // (ج) seed لجدول price_book في القاعدة
+  const bundleRows = P.entries.filter((e) => e.kind === "bundle" && e.value != null)
+    .map((e) => `  ('bundle', '${e.id}', ${e.value})`).join(",\n");
   const rows = P.entries.filter((e) => e.kind === "price" && e.value != null)
     .map((e) => `  ('${e.id.startsWith("pkg-") ? "pkg" : "svc"}', '${e.id.replace(/^price-/, "")}', ${e.value})`)
     .join(",\n");
-  const seed = `-- مولّد من data/promises.json — متعدّلوش بإيدك.\n-- يطبق على القاعدة بعد تأكيد الأرقام.\ninsert into public.price_book(kind, key, price) values\n${rows}\n  on conflict (kind, key) do update set price = excluded.price;\n`;
+  const seed = `-- مولّد من data/promises.json — متعدّلوش بإيدك.\n-- يطبق على القاعدة بعد تأكيد الأرقام.\ninsert into public.price_book(kind, key, price) values\n${rows}${bundleRows ? ",\n" + bundleRows : ""}\n  on conflict (kind, key) do update set price = excluded.price;\n`;
   const seedPath = path.join(ROOT, "db/price_book-seed.sql");
   const prev = fs.existsSync(seedPath) ? fs.readFileSync(seedPath, "utf8") : "";
   if (prev !== seed) { fs.writeFileSync(seedPath, seed); n++; }
@@ -86,6 +105,9 @@ if (args.includes("--verify")) {
       if (!seed.includes(String(e.value))) bad.push(`seed: ${e.id} قيمته ${e.value} مش في الملف`);
     }
   }
+  const svcPrices = Object.fromEntries(doc.services.map((x) => [x.slug, x.price]));
+  bad.push(...validateBundles(P, svcPrices));
+
   if (bad.length) {
     console.error(`✗ ${bad.length} اختلاف بين promises.json والمصادر التانية:`);
     for (const b of bad.slice(0, 10)) console.error("   - " + b);

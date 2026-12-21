@@ -20,11 +20,19 @@ const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) =
   return d.name.endsWith(".html") ? [p] : [];
 });
 
-let n = 0;
+const IS_PREVIEW = /\.pages\.dev/i.test(ORIGIN);
+const ROBOTS_TAG = '<meta name="robots" content="noindex,nofollow">';
+let n = 0, robots = 0;
 for (const f of walk(ROOT)) {
   const s = fs.readFileSync(f, "utf8");
   let out = s;
   for (const k of KNOWN) if (k !== ORIGIN) out = out.split(k).join(ORIGIN);
-  if (out !== s) { fs.writeFileSync(f, out); n++; }
+  if (out !== s) n++;
+  // نطاق معاينة = noindex على كل صفحة، مفيش استثناء
+  if (IS_PREVIEW && !/<meta name="robots"/i.test(out)) {
+    out = out.replace(/<head([^>]*)>/i, (m) => m + "\n" + ROBOTS_TAG);
+    robots++;
+  }
+  if (out !== s) fs.writeFileSync(f, out);
 }
-console.log(`site-origin: ${n} pages -> ${ORIGIN}`);
+console.log(`site-origin: robots noindex على ${robots} صفحة (معاينة) · ${n} pages -> ${ORIGIN}`);
