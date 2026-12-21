@@ -3,6 +3,13 @@
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 const ROOT = process.env.SAHAB_ROOT || "/downloads/sahab-site";
+// بوابة الأمان أول حاجة: تسريب سر أو صفحة من غير CSP = وقف فوري
+{
+  const { spawnSync } = await import("node:child_process");
+  const r = spawnSync(process.execPath, [ROOT + "/_src/build/check-security.mjs"], { encoding: "utf8", env: process.env });
+  process.stdout.write(r.stdout || "");
+  if (r.status !== 0) { process.stderr.write(r.stderr || ""); console.error("✗ فحص الأمان فشل — النشر متوقف"); process.exit(1); }
+}
 const PAGES = (process.env.CHECK || "index,services,prices,offers,order,cart,faq,terms,privacy,refund,agreement,login,account,admin,404").split(",");
 // اختبارات e2e على المعاينة: فشلها بيوقف النشر. مفيش تخطي صامت —
 // لو Playwright أو المتصفح مش متاح، البوابة بتفشل وتقول السبب.
