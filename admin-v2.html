@@ -167,6 +167,10 @@ img.receipt{max-width:100%;border-radius:10px;border:1px solid var(--v2-line,rgb
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
         الطلبات <span class="badge" id="navCount">0</span>
       </button>
+      <button type="button" data-view="security">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z"/><path d="M9.5 12.5l2 2 3.5-4"/></svg>
+        الأمان
+      </button>
       <button type="button" data-view="reviews">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8L12 3z"/></svg>
         آراء العملاء <span class="soon">قريبًا</span>
@@ -249,6 +253,14 @@ img.receipt{max-width:100%;border-radius:10px;border:1px solid var(--v2-line,rgb
         <div id="ordersSkel" class="hide"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
       </div>
       <p class="hint" id="listHint"></p>
+    </section>
+
+    <section id="view-security" class="hide">
+      <div class="tbl-wrap" style="padding:16px">
+        <h3 style="margin:0 0 4px;font-size:15px;color:var(--v2-strong,#fff)">التحقق بخطوتين (MFA)</h3>
+        <p class="hint" id="mfaState">بنقرا الحالة…</p>
+        <div id="mfaBox"></div>
+      </div>
     </section>
 
     <section id="view-reviews" class="hide">
@@ -441,9 +453,11 @@ img.receipt{max-width:100%;border-radius:10px;border:1px solid var(--v2-line,rgb
     $("view-overview").classList.toggle("hide",v!=="overview");
     $("view-orders").classList.toggle("hide",v!=="orders");
     $("view-reviews").classList.toggle("hide",v!=="reviews");
-    $("kpis").classList.toggle("hide",v==="reviews");
+    $("view-security").classList.toggle("hide",v!=="security");
+    $("kpis").classList.toggle("hide",v==="reviews"||v==="security");
     document.querySelectorAll("#nav button").forEach(function(b){ if(b.getAttribute("data-view")===v) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
-    var t={overview:["نظرة عامة","ملخص الطلبات والحركة"],orders:["الطلبات","كل الطلبات — دوس على أي صف تفتح التفاصيل"],reviews:["آراء العملاء","المراجعة والموافقة على آراء العملاء"]}[v];
+    var t={overview:["نظرة عامة","ملخص الطلبات والحركة"],orders:["الطلبات","كل الطلبات — دوس على أي صف تفتح التفاصيل"],reviews:["آراء العملاء","المراجعة والموافقة على آراء العملاء"],security:["الأمان","التحقق بخطوتين وأكواد الاسترجاع"]}[v];
+    if(v==="security") loadMfa();
     $("viewTitle").textContent=t[0]; $("viewSub").textContent=t[1];
   }
   document.querySelectorAll("#nav button").forEach(function(b){ b.addEventListener("click",function(){ switchView(b.getAttribute("data-view")) }); });
@@ -570,6 +584,57 @@ img.receipt{max-width:100%;border-radius:10px;border:1px solid var(--v2-line,rgb
     $("confirmPay").disabled=false;
     if(!r.ok){ toast("مش اتحفظ: "+((r.data&&r.data.error)||r.status),1); return; }
     await loadAll(); await openOrder(o.id); toast("اتسجل استلام "+num(v)+" جنيه");
+  }
+
+  /* ---------- الأمان: التحقق بخطوتين ---------- */
+  async function loadMfa(){
+    var st=$("mfaState"), box=$("mfaBox");
+    st.textContent="بنقرا الحالة…"; box.innerHTML="";
+    var r=await api("/api/admin/mfa/enroll");
+    if(!r.ok){
+      st.textContent = r.status===401 ? "الجلسة انتهت — سجّل دخول تاني." : "الحالة مش متاحة دلوقتي (المسار مش مفعّل على القاعدة).";
+      return;
+    }
+    var s=r.data.state||{};
+    if(s.enabled){
+      st.textContent="التحقق بخطوتين مفعّل ✓ · أكواد الاسترجاع الفاضلة: "+(s.recovery_left||0);
+      box.innerHTML='<div class="hint">لو التليفون ضاع، استخدم كود استرجاع في شاشة الدخول بدل الكود.</div>';
+      return;
+    }
+    st.textContent = s.pending ? "فيه تسجيل مبدئي مش مأكد." : "التحقق بخطوتين مش مفعّل.";
+    box.innerHTML='<button type="button" class="btn btn--main btn--sm" id="mfaStart">ابدأ التسجيل</button><div id="mfaSteps" style="margin-top:12px"></div>';
+    $("mfaStart").addEventListener("click",startMfa);
+  }
+
+  async function startMfa(){
+    $("mfaStart").disabled=true;
+    var r=await api("/api/admin/mfa/enroll",{method:"POST"});
+    $("mfaStart").disabled=false;
+    if(!r.ok){ toast("مش قادر أبدأ التسجيل ("+((r.data&&r.data.error)||r.status)+")",1); return; }
+    var secret=r.data.secret||"";
+    $("mfaSteps").innerHTML=
+      '<div class="fact" style="margin-bottom:10px"><small>السر — اكتبه في تطبيق المصادقة (Google Authenticator أو أي تطبيق TOTP)</small><b dir="ltr" style="letter-spacing:2px">'+esc(secret)+'</b></div>'+
+      '<div class="hint" style="margin-bottom:10px">أو افتح الرابط ده على الموبايل: <bdi dir="ltr" style="word-break:break-all">'+esc(r.data.otpauth||"")+'</bdi></div>'+
+      '<div class="reply" style="margin-top:0"><input id="mfaCode" inputmode="numeric" maxlength="6" placeholder="اكتب الكود المكوّن من ٦ أرقام"><button type="button" class="btn btn--ok btn--sm" id="mfaConfirm">تأكيد</button></div>'+
+      '<div class="hint hint--warn" style="margin-top:8px">السر ده بيظهر مرة واحدة بس. لو قفلت الصفحة قبل التأكيد، ابدأ من جديد.</div>';
+    $("mfaConfirm").addEventListener("click",confirmMfa);
+    $("mfaCode").addEventListener("keydown",function(e){ if(e.key==="Enter") confirmMfa(); });
+  }
+
+  async function confirmMfa(){
+    var code=($("mfaCode").value||"").replace(/\D/g,"");
+    if(code.length!==6){ toast("الكود ٦ أرقام",1); return; }
+    $("mfaConfirm").disabled=true;
+    var r=await api("/api/admin/mfa/enroll",{method:"PUT",body:JSON.stringify({code:code})});
+    $("mfaConfirm").disabled=false;
+    if(!r.ok){ toast(r.status===401?"الكود مش مظبوط":("مش اتحفظ: "+((r.data&&r.data.error)||r.status)),1); return; }
+    var codes=(r.data.recovery_codes||[]);
+    $("mfaState").textContent="التحقق بخطوتين اتفعّل ✓";
+    $("mfaBox").innerHTML=
+      '<div class="hint hint--warn">احفظ الأكواد دي دلوقتي — مش هتظهر تاني. كل كود بيستخدم مرة واحدة بدل كود التليفون.</div>'+
+      '<div class="fact" style="margin-top:8px;direction:ltr;text-align:center;line-height:2;letter-spacing:1px">'+codes.map(esc).join("<br>")+'</div>'+
+      '<div class="acts"><button type="button" class="btn btn--ghost btn--sm" id="mfaCopy">انسخ الأكواد</button></div>';
+    $("mfaCopy").addEventListener("click",async function(){ try{ await navigator.clipboard.writeText(codes.join("\n")); toast("اتنسخوا"); }catch(e){ toast("مش قادر أنسخ",1); } });
   }
 
   boot();
