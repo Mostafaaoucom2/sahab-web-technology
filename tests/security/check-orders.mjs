@@ -46,16 +46,19 @@ check("خدمة مجهولة تترفض", badPkg.status >= 400, `HTTP=${badPkg.s
 const badAddon = await rpc("api_order_create", order({ p_addons: [{ id: "addon-مش-موجود", ar: "x", price: 0 }] }));
 check("إضافة مجهولة تترفض", badAddon.status >= 400, `HTTP=${badAddon.status} ${badAddon.text.slice(0, 60)}`);
 
-// ٦) إرسال متوازي بنفس الرقم — لازم يعدّي الحد (10/ساعة) في الأول ويتوقف بعدها
+// ٧) توكن غلط — 404 نظيف مش 500
+const badToken = await rpc("api_order_get", { p_token: "11111111-1111-1111-1111-111111111111" });
+check("توكن غلط → 404", badToken.status === 404, `HTTP=${badToken.status} ${badToken.text.slice(0, 60)}`);
+
+// ٧) إرسال متوازي بنفس الرقم — لازم يعدّي الحد (10/ساعة) في الأول ويتوقف بعدها
+//    ده آخر اختبار عمدًا: بيستهلك حد المعدل، فلو اتنفذ في النص بيلوّث الاختبارات اللي بعده.
+//    كل الاختبارات اللي فوق بتبعت رقم مختلف (order() بتولّد رقم عشوائي لكل نداء)،
+//    فالحد مايتأثرش بينها.
 const phone = "0109999" + Math.floor(1000 + Math.random() * 8999);
 const many = await Promise.all(Array.from({ length: 12 }, () => rpc("api_order_create", order({ p_phone: phone }))));
 const okCount = many.filter((m) => m.status === 200 && m.json?.token).length;
 const limited = many.filter((m) => m.status === 429).length;
 check("إرسال متوازي: الحد بيشتغل", okCount <= 10 && limited >= 1, `نجح=${okCount} محدود=${limited}`);
-
-// ٧) توكن غلط — 404 نظيف مش 500
-const badToken = await rpc("api_order_get", { p_token: "11111111-1111-1111-1111-111111111111" });
-check("توكن غلط → 404", badToken.status === 404, `HTTP=${badToken.status} ${badToken.text.slice(0, 60)}`);
 
 const failed = results.filter((r) => !r.pass);
 for (const r of results) console.log(`${r.pass ? "✓" : "✗"} ${r.name} — ${r.detail}`);

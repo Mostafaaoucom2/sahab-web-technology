@@ -1,59 +1,106 @@
-# حزمة الإنتاج — v2 (بعد مراجعة المستخدم)
+# حزمة الإنتاج — v3 (بعد مراجعة المراجع الخارجي)
 
-> **مفيش خطوة هنا اتنفذت على الإنتاج.** كل خطوة ليها تحقق وتراجع. نفّذها بالترتيب.
-> التصحيحات العشرة من مراجعتك مطبقة، وكل واحدة معلَّمة بـ`[تصحيح N]`.
-
----
-
-## ٠) قبل أي حاجة — تصدير، مش "Backup now"  `[تصحيح 5]`
-1. **تصدير CSV** للجداول المتأثرة (Supabase → Table Editor → Export CSV):
-   `orders_v2` · `orders` · `price_book` (لو موجودة) · `orders_v2_messages` · `app_secrets` (بدون القيم — الأسماء بس).
-   احفظهم بتاريخ في اليوم: `orders_v2_2026-12-20.csv` … إلخ.
-2. **حفظ تعريفات الدوال** كنص:
-   ```sql
-   select p.proname, pg_get_function_identity_arguments(p.oid) as args, pg_get_functiondef(p.oid) as def
-   from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-   where n.nspname = 'public'
-     and p.proname in ('api_order_create','api_order_get','rl_hit','track_attempts','admin_guard')
-   order by p.proname;
-   ```
-   احفظ الناتج كملف `functions-before.sql`. **ده هو التراجع الحقيقي** — من غيره مفيش رجوع.
-3. سجّل الـcommit/deployment الحالي في Cloudflare Pages (Deployments → أهم نشر شغال → Deployment ID).
-
-**تراجع:** مفيش تغيير لسه، فمفيش تراجع مطلوب.
+> **مفيش خطوة هنا اتنفذت على الإنتاج.** كل خطوة ليها تحقق وتراجع.
+> التصحيحات ١–٦ و٨ من مراجعتك مطبقة، وكل واحدة معلَّمة بـ`[تصحيح N]`.
+> **مفيش أي رقم موبايل أو بيانات شخصية في الملف ده** `[تصحيح 8]`.
 
 ---
 
-## ١) معاينة `price_book` قبل أي تعديل  `[تصحيح 3]`
+## الترتيب الإلزامي (اتغير بالكامل) `[تصحيح 3]`
+**تصدير + تعريفات الدوال → أعمدة جديدة → الأسرار → الدوال → النشر → طلب تجريبي كامل → سحب القديمة (حذف بعد أسبوع) → لوحة الأدمن → تنظيف بيانات الاختبار بالـid.**
+السبب: الأعمدة والأسرار والدوال لازم تكون موجودة **قبل** النشر، وإلا الكود الجديد بينشر على مخطط ناقص.
+
+---
+
+## ٠) تصدير وحفظ — قبل أي لمس
+1. **CSV** لكل جدول متأثر: `orders_v2` · `orders` · `orders_v2_messages` · `price_book` · `order_events` · `app_secrets` (الأسماء بس).
+2. **تعريفات الدوال** كنص:
 ```sql
--- أ) الهيكل
-select column_name, data_type, is_nullable, column_default
-from information_schema.columns where table_schema='public' and table_name='price_book' order by ordinal_position;
--- ب) القيود والمفاتيح
-select conname, pg_get_constraintdef(oid) from pg_constraint
-where conrelid = 'public.price_book'::regclass;
--- ج) المحتوى كامل
-select kind, key, price from public.price_book order by kind, key;
--- د) هل فيه أسعار مكررة أو ناقصة؟
-select kind, count(*) from public.price_book group by kind order by 1;
+select p.proname, pg_get_function_identity_arguments(p.oid) as args, pg_get_functiondef(p.oid) as def
+from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+where n.nspname = 'public'
+  and (p.proname like 'api_order%' or p.proname in ('rl_hit','track_attempts','admin_guard'))
+order by p.proname;
 ```
-**قارن الناتج بقايمة أسعار الموقع** (`_src/data/services.json` و`_src/data/offers.json`) صف بصف، وسجّل الفروق.
-
-**قرار لازم يتاخد قبل التنفيذ:** `price_book` **مصدر الحقيقة** ولا **حد أدنى**؟
-- **مصدر الحقيقة (التوصية):** السعر بيتحسب منها، وأي سعر مختلف في `orders_v2.total_price` يبقى قديم/خطأ.
-- **حد أدنى:** لو حابب تسمح بسعر أعلى من المتصفح (خصم معتمد)، ده بيحتاج عمود `discount_source` وإلا الثغرة هترجع.
-> **مفيش تنفيذ قبل ما تقول أنهي واحد.**
+احفظه `functions-before.sql` — **ده التراجع الحقيقي**.
+3. سجّل **Deployment ID** الحالي من Cloudflare Pages.
 
 ---
 
-## ٢) الدوال — نفس التوقيع، والسر كـparameter، و`anon` **مش** بيتسحب  `[تصحيح 1]`
-المبدأ: الـPages Function بتنادي القاعدة **بمفتاح anon**، فلو سحبنا `execute` من `anon` مسار الطلب كله بيقع.
-الحماية بتيجي من **سر داخلي (hash)** كـparameter، زي مسار الأدمن بالظبط.
-
+## ١) الأسرار — تتولد **جوه القاعدة** والـhash بس اللي يتخزن `[تصحيح 4]`
 ```sql
--- ٢.١ دالة السعر من الجدول
-create or replace function public.price_of_service(p_slug text)
-returns numeric language plpgsql stable security definer set search_path = public as $$
+create extension if not exists pgcrypto;
+-- السر الخام بيترجع مرة واحدة في نتيجة الاستعلام، وبعد كده مفيش طريقة ترجعه
+select encode(gen_random_bytes(32), 'hex') as raw_secret_once;
+```
+بعد ما تاخد القيمة:
+```sql
+-- ١) سر مسار الطلب الجديد
+insert into public.app_secrets(name, hash)
+values ('order_rpc', digest('<الصق السر هنا>', 'sha256'))
+on conflict (name) do update set hash = excluded.hash;
+
+-- ٢) سر مسار الأدمن (لو مش موجود)
+insert into public.app_secrets(name, hash)
+values ('admin_rpc', digest('<الصق سر تاني مختلف>', 'sha256'))
+on conflict (name) do update set hash = excluded.hash;
+
+-- ٣) تحقق
+select name, length(hash) as bytes from public.app_secrets order by name;
+```
+**بعد كده مباشرة:** حط السر الخام في Cloudflare → Secret (`ORDER_RPC_SECRET` و`ADMIN_RPC_SECRET`)، **وامسحه من أي ملف محلي**.
+> **مهم:** السر الخام بيتشاف في نتيجة الاستعلام مرة واحدة. لو ضاع، ولّد واحد جديد وحدّث الـhash.
+
+**أسرار البيئة كلها (Preview وProduction بقيم مختلفة):**
+
+| المتغير | النوع | الاستخدام |
+|---|---|---|
+| `ORDER_RPC_SECRET` | Secret | سر مسار إنشاء الطلب |
+| `ADMIN_RPC_SECRET` | Secret | سر مسارات الأدمن |
+| `TOKEN_ENC_KEY` | Secret | تشفير توكن الجلسة وسر الـMFA (٣٢ بايت base64) |
+| `IP_SALT` | Secret | ملح تشفير IP في حد المعدل |
+| `TURNSTILE_SECRET` | Secret | التحقق من Turnstile في السيرفر |
+| `RESEND_API_KEY` | Secret | إشعارات الطلبات والرسائل على إيميل المالك |
+| `SUPABASE_URL` / `SUPABASE_ANON_KEY` | Secret | نداء القاعدة من الـFunction |
+| `NOTIFY_TO` | متغير عادي | إيميل المالك |
+
+**تراجع:** إرجاع الـhash القديم من `app_secrets` (لو محفوظ) + تغيير المتغير + إعادة نشر.
+
+---
+
+## ٢) الأعمدة الجديدة — إضافي أولًا `[تصحيح 3]`
+```sql
+alter table public.orders_v2 add column if not exists price_source text;
+alter table public.orders_v2 add column if not exists estimate_total numeric;
+alter table public.orders_v2 add column if not exists price_book_version text;
+alter table public.orders_v2 add column if not exists discount_reason text;   -- الخصم بيتكتب من الأدمن بس
+update public.orders_v2 set price_source = coalesce(price_source,'legacy') where price_source is null;
+update public.orders_v2 set estimate_total = coalesce(estimate_total, total_price) where estimate_total is null;
+```
+**تراجع:** `alter table public.orders_v2 drop column if exists <name>;` لكل عمود (الأعمدة الجديدة مش بتكسر كود قديم).
+
+---
+
+## ٣) قرار مسجّل: `price_book` **مصدر الحقيقة** `[تصحيح 5]`
+- `price_book` بيخزن **سعر البداية** لكل خدمة وإضافة.
+- السيرفر هو اللي بيشتق **«التقدير»** منه — والمتصفح مايحددش مبلغ أبدًا.
+- **أي خصم أو اتفاق خاص بيتعدّل من الأدمن فقط**، وبيتسجل في `order_events` بـ`actor` + `discount_reason`. العميل مايقدرش يطلبه ولا يعدّله.
+
+**تحقق قبل التنفيذ:**
+```sql
+select kind, key, price from public.price_book order by kind, key;
+```
+قارنها بقايمة أسعار الموقع صف بصف، وسجّل الفروق.
+
+---
+
+## ٤) الدوال — `revoke all` من `public, anon, authenticated` `[تصحيح 1+2]`
+> **القاعدة:** في Supabase الـ`anon` بياخد صلاحية صريحة على الدوال الجديدة، فـ`revoke ... from public` **لوحدها مش بتقفلها**. لازم الثلاثة مع بعض.
+
+### ٤.١ دوال السعر (مساعدة — ممنوعة على anon تمامًا)
+```sql
+create or replace function public.price_of_service(p_slug text) returns numeric
+language plpgsql stable security definer set search_path = public as $$
 declare v numeric;
 begin
   select price into v from public.price_book where kind='pkg' and key=p_slug;
@@ -61,8 +108,8 @@ begin
   return v;
 end $$;
 
-create or replace function public.price_of_addon(p_key text)
-returns numeric language plpgsql stable security definer set search_path = public as $$
+create or replace function public.price_of_addon(p_key text) returns numeric
+language plpgsql stable security definer set search_path = public as $$
 declare v numeric;
 begin
   select price into v from public.price_book where kind in ('pkg-addon','svc-addon') and key=p_key;
@@ -70,8 +117,8 @@ begin
   return v;
 end $$;
 
-create or replace function public.order_price(p_service_slug text, p_addons text[])
-returns numeric language plpgsql stable security definer set search_path = public as $$
+create or replace function public.order_price(p_service_slug text, p_addons text[]) returns numeric
+language plpgsql stable security definer set search_path = public as $$
 declare v numeric := public.price_of_service(p_service_slug); a text;
 begin
   foreach a in array coalesce(p_addons, array[]::text[]) loop
@@ -80,144 +127,80 @@ begin
   return v;
 end $$;
 
-revoke all on function public.price_of_service(text) from public;
-revoke all on function public.price_of_addon(text) from public;
-revoke all on function public.order_price(text,text[]) from public;
--- ملاحظة: مش بنسحب من anon هنا؛ اللي بيتنادى من الـFunction بس هو api_order_create
+revoke all on function public.price_of_service(text)          from public, anon, authenticated;
+revoke all on function public.price_of_addon(text)            from public, anon, authenticated;
+revoke all on function public.order_price(text, text[])       from public, anon, authenticated;
 ```
 
-**٢.٢ `api_order_create` — نفس التوقيع بالظبط** `[تصحيح 2]`
-- التوقيع الحالي **مايتغيرش** (لو زوّدنا parameter جديد، التوقيع بيتغير وده بيكسر كل نداء قديم).
-- `p_total` **يفضل في التوقيع** و**يتجاهل جوه الدالة** — مش بيتشال من الـsignature.
-- السر الداخلي بيتضاف كـ**parameter جديد بنفس الشكل المستخدم في مسار الأدمن** — لو التوقيع الحالي مفيهوش سر، بنعمل **نسخة v2 باسم مختلف** (`api_order_create_v2`) ونحوّل الـFunction عليها، وبعدين **نسحب/نحذف النسخة القديمة من PUBLIC**:
-  ```sql
-  revoke all on function public.api_order_create(<args القديمة>) from public;
-  -- أو، بعد التأكد إن مفيش نداء ليها:
-  -- drop function public.api_order_create(<args القديمة>);
-  ```
-
-**٢.٣ تأكيد إن فيه نسخة واحدة بس** `[تصحيح 2]`
+### ٤.٢ الدالة القديمة والجديدة — الانتقال `[تصحيح 1]`
 ```sql
-select p.oid::regprocedure as signature, p.prosecdef as security_definer,
-       coalesce(array_to_string(p.proconfig,','),'-') as cfg,
-       position('p_total' in pg_get_function_arguments(p.oid)) > 0 as has_p_total
-from pg_proc p join pg_namespace n on n.oid=p.pronamespace
-where n.nspname='public' and p.proname like 'api_order_create%'
+-- (أ) الدالة القديمة: تتقفل عن anon فورًا، وتتحذف بعد أسبوع من نجاح التجربة
+revoke all on function public.api_order_create(<نفس توقيعها الحالي>) from public, anon, authenticated;
+
+-- (ب) الدالة الجديدة v2: هي الوحيدة اللي بتفضل anon=true، ومحمية بالسر كـparameter
+revoke all on function public.api_order_create_v2(text, <باقي التوقيع>) from public;
+grant execute on function public.api_order_create_v2(text, <باقي التوقيع>) to anon, authenticated;
+```
+> **عدد الدوال أثناء الانتقال = ٢** (`api_order_create` مقفولة + `api_order_create_v2` شغالة). ده مقصود ومؤقت.
+> بعد أسبوع من نجاح التجربة: `drop function public.api_order_create(<توقيعها>);`
+
+**تحقق إلزامي — لازم يطلع الصفوف دي بالظبط:**
+```sql
+select p.oid::regprocedure as signature,
+       has_function_privilege('anon', p.oid, 'EXECUTE') as anon_can_execute,
+       p.prosecdef as security_definer
+from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+where n.nspname='public' and p.proname like 'api_order%'
 order by 1;
 ```
-**لازم** يطلع صف واحد، `security_definer = true`، و`cfg` فيه `search_path=public`.
+| الدالة | `anon_can_execute` المطلوب |
+|---|---|
+| `api_order_create(...)` القديمة | **false** |
+| `api_order_create_v2(...)` | **true** |
+| `price_of_service` / `price_of_addon` / `order_price` | **false** |
 
-**٢.٤ النص الكامل للدالة** — مستني منك تعريف `api_order_create` الحالي (نتيجة الاستعلام في خطوة ٠.٢). أول ما يوصل، هبعتلك الدالة كاملة بعد التعديل **قبل** أي تنفيذ، وجوّاها:
+**تراجع:** أعد لزق تعريف الدالة القديمة من `functions-before.sql` + `grant execute ... to anon, authenticated;`
+
+---
+
+## ٥) النشر — بعد ما كل اللي فوق خلص `[تصحيح 3]`
+1. انشر الـFunctions والصفحات **في نفس النشر**.
+2. **طلب تجريبي كامل** من الواجهة: لازم السعر المعروض = سعر `price_book`، وأي `p_total` في الجسم بيتجاهل.
+3. اتأكد إن الإشعار وصل إيميل المالك.
+4. **بعدها بس** نفّذ `revoke` القديمة (خطوة ٤.٢أ).
+**تراجع:** Cloudflare → Deployments → النشر السابق → Rollback.
+
+---
+
+## ٦) لوحة الأدمن على الإنتاج
+1. طبّق `db/admin-sessions.sql` بعدين `db/admin-orders-rpc.sql` (النص الكامل مرفق في نفس الرسالة للمراجعة).
+2. حط `ADMIN_RPC_SECRET` على Production (قيمة مختلفة عن المعاينة).
+3. **التحقق بخطوتين إجباري قبل الاستخدام:** سجّل دخول → تبويب «الأمان» → ابدأ التسجيل → امسح السر في تطبيق مصادقة → أكّد بالكود → **احفظ أكواد الاسترجاع** (١٠ أكواد، كل واحد مرة واحدة).
+4. **خطة الاسترجاع:** التليفون ضاع؟ كود استرجاع في شاشة الدخول بدل الكود. الأكواد خلصت؟ الأدمن يعمل `delete from public.admin_mfa where user_id='<uuid>';` من SQL Editor ويسجّل من جديد.
+5. قايمة تحقق: دخول · عرض طلبات · فتح طلب · رد · تغيير حالة · إيصال · خروج.
+
+---
+
+## ٧) تنظيف بيانات الاختبار — بالـid `[تصحيح 8]`
 ```sql
-v_total := public.order_price(p_service_slug, p_addons);   -- السعر من القاعدة، p_total بيتجاهل
+select id, customer_name, created_at from public.orders_v2
+where customer_name = 'اختبار' order by created_at desc;   -- راجع القايمة بنفسك
+delete from public.orders_v2 where id in ('<id1>','<id2>'); -- بالـids اللي راجعتها
 ```
-**تراجع:** أعد لزق تعريف الدالة القديم من `functions-before.sql`.
+**ممنوع الحذف بالاسم أو بالموبايل في أمر واحد.** التراجع: استرجاع من CSV خطوة ٠.
 
 ---
 
-## ٣) الأعمدة الجديدة — إضافي أولًا، ومتوافق مع القديم  `[تصحيح 4]`
-الترتيب الآمن: **عمود جديد nullable → تعبئة → كود جديد بيقرا منه → الكود القديم يفضل شغال → بعدين نمنع/nullable تتقفل لو حبينا.**
-```sql
--- ٣.١ أعمدة جديدة فقط (بدون default إجباري، وبدون not null)
-alter table public.orders_v2 add column if not exists price_source text;          -- 'server' | 'legacy'
-alter table public.orders_v2 add column if not exists estimate_total numeric;     -- التقدير المبدئي وقت الإنشاء
-alter table public.orders_v2 add column if not exists price_book_version text;    -- وسم قايمة الأسعار المستخدمة
--- ٣.٢ تعبئة الصفوف القديمة
-update public.orders_v2 set price_source = coalesce(price_source,'legacy') where price_source is null;
-update public.orders_v2 set estimate_total = coalesce(estimate_total, total_price) where estimate_total is null;
--- ٣.٣ الطلبات الجديدة بس هي اللي بتتكتب فيها 'server' (من الدالة المعدلة)
-```
-**تراجع:** `alter table public.orders_v2 drop column if exists price_book_version;` … وهكذا لكل عمود. (الأعمدة الجديدة مش بتكسر أي كود قديم، فحذفها آمن.)
+## ٨) الاختبارات السبعة — النتيجة على المعاينة
+اتنفذت بـ`tests/security/check-orders.mjs` على مشروع المعاينة: السعر المتلاعب/الصفر/السالب خزّنوا سعر القاعدة · الخدمة والإضافة المجهولة اترفضوا ٤٠٠ · ١٢ طلب متوازي = ١٠ نجحوا و٢ اترفضوا · التوكن الغلط ٤٠٤. **٧/٧**.
 
 ---
 
-## ٤) الأسرار الجديدة — كلها Secret بقيم منفصلة للمعاينة والإنتاج  `[تصحيح 7]`
-| المتغير | النوع | فين | الاستخدام |
-|---|---|---|---|
-| `TURNSTILE_SECRET` | Secret | Cloudflare Pages (Preview + Production بقيم مختلفة) | التحقق من Turnstile في الـFunction |
-| `TOKEN_ENC_KEY` | Secret | Cloudflare Pages | تشفير توكنات الجلسات AES-GCM (32 بايت) |
-| `IP_SALT` | Secret | Cloudflare Pages | ملح تشفير IP في rate limit |
-| `ADMIN_RPC_SECRET` | Secret | Cloudflare Pages | السر الداخلي لمسارات الأدمن (موجود للمعاينة) |
-| `RESEND_API_KEY` | Secret | Cloudflare Pages | إشعارات الطلبات والرسائل على إيميل المالك |
-| `NOTIFY_TO` | متغير عادي | Cloudflare Pages | `mustafaamer686@gmail.com` (افتراضي في الكود) |
-| `SUPABASE_URL` / `SUPABASE_ANON_KEY` | Secret | Cloudflare Pages | نداء القاعدة من الـFunction |
-
-**قواعد:** قيمة مختلفة لكل بيئة · تدوير كل ٩٠ يوم · **ممنوع** أي واحد فيهم في الريبو أو في بناء الصفحات.
-**تراجع:** القيم القديمة تتحفظ في مدير أسرار خارجي قبل التدوير، وإرجاعها لحظي (تغيير المتغير + إعادة نشر).
-
----
-
-## ٥) ترتيب النشر الآمن لمسار الطلب  `[تصحيح 1]`
-1. انشر الـFunction **والصفحات في نفس النشر** (عشان مفيش لحظة الصفحة بتنادي مسار مش موجود).
-2. اتأكد إن الصفحة بتستخدم المسار الجديد: طلب تجريبي كامل من الواجهة.
-3. **بعدها بس** نسحب/نحذف النسخة القديمة من الدالة (خطوة ٢.٢).
-4. متسحبش `execute` من `anon` **أبدًا** — الـFunction بتنادي بمفتاح anon.
-
-**تراجع:** Cloudflare → Deployments → النشر السابق → **Rollback** (خطوة ٠.٣ سجّلت الـID)، + إعادة لزق تعريف الدالة القديم.
-
----
-
-## ٦) لوحة الأدمن على الإنتاج  `[تصحيح 8]`
-1. طبّق `db/admin-sessions.sql` بعدين `db/admin-orders-rpc.sql` (نفس ترتيب المعاينة).
-2. حط `ADMIN_RPC_SECRET` على تبويب **Production** في Cloudflare (قيمة مختلفة عن المعاينة)، وحط الـhash في `app_secrets` باسم `admin_rpc`.
-3. انشر، وبعدها **قايمة تحقق بعد النشر**:
-   - دخول من `/admin-v2` بحساب أدمن حقيقي → تظهر الطلبات.
-   - فتح طلب → تظهر الرسائل.
-   - رد واحد على **طلب تجريبي** → يظهر في `orders_v2_messages` و`order_events` بـ`actor`.
-   - تغيير حالة الطلب التجريبي → يترجع زي ما كان.
-   - خروج → الكوكي بتتمسح والرجوع لشاشة الدخول.
-4. **طلب تجريبي بـ`p_total = 1`**: اعمل طلب من الواجهة والمبلغ المعروض لازم يطلع سعر القاعدة، وبعدين **امسحه بالـid**:
-   ```sql
-   select id, total_price, estimate_total, price_source from public.orders_v2
-   where created_at > now() - interval '10 minutes' order by created_at desc limit 5;
-   -- راجع الـid بعينك، وبعدين:
-   delete from public.orders_v2 where id = '<الصق الـid>';
-   ```
-**تراجع:** Rollback للنشر السابق + `delete` للطلب التجريبي بالـid.
-
----
-
-## ٧) تنظيف بيانات الاختبار — بالـid، بعد CSV ومراجعة  `[تصحيح 6]`
-```sql
--- ٧.١ القايمة للمراجعة (متسجلش IDs قبل كده)
-select id, customer_name, phone, total_price, created_at
-from public.orders_v2
-where customer_name = 'اختبار' or phone in ('01099993055')
-order by created_at desc;
--- ٧.٢ بعد ما تراجعها بنفسك وتوافق، امسح بالـid صف صف:
-delete from public.orders_v2 where id in ('<id1>','<id2>');   -- بالـids اللي راجعتها
-```
-**ممنوع الحذف بالاسم أو بالموبايل في أمر واحد** — الاسم ممكن يتطابق مع عميل حقيقي.
-**تراجع:** استرجاع من CSV اللي اتصدّر في خطوة ٠ (الـCSV فيه الصفوف كاملة).
-
----
-
-## ٨) الاختبارات السبعة — النتيجة الفعلية على المعاينة  `[تصحيح 9]`
-اتنفذت دلوقتي على مشروع المعاينة `wmpdgigfbzqkdnlenshl` عبر `tests/security/check-orders.mjs` (نداء حقيقي بمفتاح publishable):
-
-| # | الاختبار | النتيجة | الدليل |
-|---|---|---|---|
-| ١ | `p_total = 1` متلاعب | **عدّى** | المخزّن = 12000 (سعر القاعدة) · HTTP 200 |
-| ٢ | سعر صفر | **عدّى** | المخزّن = 12000 |
-| ٣ | سعر سالب | **عدّى** | المخزّن = 12000 |
-| ٤ | خدمة مجهولة | **عدّى** | HTTP 400 · `22023 unknown_service` |
-| ٥ | إضافة مجهولة | **عدّى** | HTTP 400 · `22023 unknown_addon` |
-| ٦ | ١٢ طلب متوازي على حد ١٠/ساعة | **عدّى** | نجح 10 · اترفض 2 |
-| ٧ | توكن غلط | **عدّى** | HTTP 404 · `PT404 not_found` |
-
-**الخلاصة:** سلوك المعاينة **صح بالفعل** — السعر بيتحسب في القاعدة و`p_total` بيتجاهل. المطلوب على الإنتاج هو **نقل نفس السلوك** مع إضافة السر الداخلي كـparameter.
-
----
-
-## ٩) الـGitHub Action  `[تصحيح 10]`
-الملف جاهز عندك كنص (`.github/workflows/tests.yml`) وهتضيفه بإيدك من واجهة GitHub. **التوكن سايبه زي ما هو من غير صلاحية Workflows** — مش هتلمسه.
-
----
-
-## ١٠) قايمة تحقق نهائية بعد كل ده
+## ٩) قايمة تحقق نهائية
+- [ ] `anon_can_execute` = false للقديمة والدوال المساعدة، true للـv2 بس.
+- [ ] عدد دوال `api_order%` = ٢ أثناء الانتقال، وبعد الحذف = ١.
 - [ ] طلب تجريبي بـ`p_total=1` خزّن سعر القاعدة، واتمسح بالـid.
-- [ ] `select count(*) from pg_proc where proname like 'api_order_create%'` = 1.
-- [ ] `has_function_privilege('anon','public.api_order_create(<args>)','EXECUTE')` = true.
 - [ ] `price_book` مطابقة لقايمة الموقع.
-- [ ] لوحة الأدمن: دخول/عرض/رد/حالة/خروج — كله شغال.
-- [ ] CSV محفوظ + `functions-before.sql` محفوظ + Deployment ID مسجّل.
+- [ ] MFA مفعّل، وأكواد الاسترجاع محفوظة برة النظام.
+- [ ] CSV + `functions-before.sql` + Deployment ID محفوظين.
+- [ ] مفيش رقم موبايل ولا بيانات شخصية في الريبو.
