@@ -9,6 +9,7 @@ export type OrderEnv = {
   ORDER_RPC_SECRET: string;
   TURNSTILE_SECRET: string;
   IP_SALT: string;
+  ORDER_IP_LIMIT?: string;
   RESEND_API_KEY?: string;
   NOTIFY_TO?: string;
   NOTIFY_FROM?: string;
@@ -55,7 +56,8 @@ export async function onRequestPost(ctx: { request: Request; env: OrderEnv }) {
   const ipHash = await sha256(ip + env.IP_SALT);
   let ipAllowed = false;
   try {
-    ipAllowed = (await rpc(env as never, "rl_hit", { p_bucket: `ip:${ipHash}`, p_limit: 5, p_window_secs: 3600 }, { keyed: false })) === true;
+    const ipLimit = Number(env.ORDER_IP_LIMIT || 5) || 5;
+    ipAllowed = (await rpc(env as never, "rl_hit", { p_bucket: `ip:${ipHash}`, p_limit: ipLimit, p_window_secs: 3600 }, { keyed: false })) === true;
   } catch {
     return json(GENERIC, 503);
   }

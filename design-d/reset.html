@@ -26,7 +26,7 @@
         <a href="/pricing">الأسعار</a>
         <a href="/portfolio">أعمالنا</a>
         <a href="/pricing#faq">الأسئلة</a>
-        <a href="/contact">تواصل معنا</a><a href="/account">حسابي</a><a href="/account">حسابي</a>
+        <a href="/contact">تواصل معنا</a><a href="/account">حسابي</a>
         <a class="btn btn--primary nav__cta" href="https://wa.me/201101329027?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B3%D8%AD%D8%A7%D8%A8%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9" target="_blank" rel="noopener">كلمنا على واتساب</a>
       </nav>
       <a class="btn btn--primary btn--sm header__cta" href="https://wa.me/201101329027?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B3%D8%AD%D8%A7%D8%A8%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9" target="_blank" rel="noopener">كلمنا على واتساب</a>
@@ -50,7 +50,7 @@
       <button class="btn btn--primary" id="r-btn" type="submit">ابعت لينك الاسترجاع</button>
       <p class="form__hint" id="rStatus" aria-live="polite"></p>
     </form>
-    <form class="panel form" id="setForm" hidden novalidate>
+    <form class="panel form" id="setForm" style="display:none" novalidate>
       <label class="field"><span class="field__label">الباسورد الجديد *</span>
         <input class="field__input" id="n-pass" type="password" autocomplete="new-password" required></label>
       <button class="btn btn--primary" id="n-btn" type="submit">احفظ الباسورد</button>
@@ -82,6 +82,7 @@
           <a href="/pricing">الأسعار</a>
           <a href="/pricing#faq">الأسئلة الشائعة</a>
           <a href="/contact">تواصل معنا</a>
+          <a href="/account">حسابي</a>
         </nav>
       </div>
       <div>
@@ -131,7 +132,7 @@
   // لو جاي من لينك الإيميل، التوكن بيبقى في الـhash
   var h=location.hash||'';
   var mt=h.match(/access_token=([^&]+)/);
-  if(mt){ sf.hidden=false; rq.hidden=true; window.__recovery=decodeURIComponent(mt[1]); }
+  if(mt){ sf.style.display=''; rq.style.display='none'; window.__recovery=decodeURIComponent(mt[1]); }
   rq.addEventListener('submit',async function(e){
     e.preventDefault();
     var em=(document.getElementById('r-email').value||'').trim();

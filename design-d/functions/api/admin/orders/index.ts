@@ -1,4 +1,4 @@
-import { type Env, sameOrigin, rpc, sha256, readToken, json } from "./_lib.ts";
+import { type Env, sameOrigin, rpc, sha256, readToken, json } from "../_lib.ts";
 
 // GET /api/admin/orders — قائمة الطلبات. قراءة بس.
 // المتصفح مايشوفش توكن؛ الكوكي __Host- بتتحقق هنا، والنداء للقاعدة بسر داخلي.
