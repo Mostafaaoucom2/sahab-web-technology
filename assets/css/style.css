@@ -1619,3 +1619,5 @@ p.wa-note.orderbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;l
   .wa-float svg{width:26px;height:26px}
   .wa-float>*:not(svg){display:none}
 }
+
+@media (max-width:600px){.whero__extra{display:none}}
