@@ -23,9 +23,12 @@ if (args.includes("--check")) {
 }
 
 if (args.includes("--sync")) {
+  const fmt = (n) => Number(n).toLocaleString("en-US");
+  let n = 0;
+
+  // (أ) الخدمات
   const f = path.join(ROOT, "_src/data/services.json");
   const doc = JSON.parse(fs.readFileSync(f, "utf8"));
-  let n = 0;
   for (const s of doc.services) {
     const price = P.entries.find((e) => e.id === `price-${s.slug}`);
     const del = P.entries.find((e) => e.id === `delivery-${s.slug}`);
@@ -33,7 +36,63 @@ if (args.includes("--sync")) {
     if (del && del.value && s.delivery !== del.value) { s.delivery = del.value; n++; }
   }
   fs.writeFileSync(f, JSON.stringify(doc, null, 2) + "\n");
-  console.log(`promises: synced ${n} value(s) into _src/data/services.json`);
+
+  // (ب) أسعار الباقات في ملفات اللغة — بيستبدل أي رقم قديم برقم promises المعتمد
+  const LEGACY = { "pkg-starter": ["6,500", "6500"], "pkg-growth": ["12,000", "12000"], "pkg-pro": ["20,000", "20000"] };
+  for (const loc of ["_src/data/locales/ar.json", "data/locales/ar.json", "_src/data/locales/en.json", "data/locales/en.json"]) {
+    const lf = path.join(ROOT, loc);
+    if (!fs.existsSync(lf)) continue;
+    let txt = fs.readFileSync(lf, "utf8");
+    const before = txt;
+    for (const [id, olds] of Object.entries(LEGACY)) {
+      const e = P.entries.find((x) => x.id === id);
+      if (!e || e.value == null) continue;
+      const target = fmt(e.value);
+      for (const o of olds) {
+        if (o === target) continue;
+        txt = txt.split(o).join(target);
+      }
+    }
+    if (txt !== before) { fs.writeFileSync(lf, txt); n++; }
+  }
+
+  // (ج) seed لجدول price_book في القاعدة
+  const rows = P.entries.filter((e) => e.kind === "price" && e.value != null)
+    .map((e) => `  ('${e.id.startsWith("pkg-") ? "pkg" : "svc"}', '${e.id.replace(/^price-/, "")}', ${e.value})`)
+    .join(",\n");
+  const seed = `-- مولّد من data/promises.json — متعدّلوش بإيدك.\n-- يطبق على القاعدة بعد تأكيد الأرقام.\ninsert into public.price_book(kind, key, price) values\n${rows}\n  on conflict (kind, key) do update set price = excluded.price;\n`;
+  const seedPath = path.join(ROOT, "db/price_book-seed.sql");
+  const prev = fs.existsSync(seedPath) ? fs.readFileSync(seedPath, "utf8") : "";
+  if (prev !== seed) { fs.writeFileSync(seedPath, seed); n++; }
+
+  console.log(`promises: synced ${n} change(s) — services.json + locales + db/price_book-seed.sql`);
+  process.exit(0);
+}
+
+if (args.includes("--verify")) {
+  const bad = [];
+  const doc = JSON.parse(fs.readFileSync(path.join(ROOT, "_src/data/services.json"), "utf8"));
+  for (const s of doc.services) {
+    const price = P.entries.find((e) => e.id === `price-${s.slug}`);
+    const del = P.entries.find((e) => e.id === `delivery-${s.slug}`);
+    if (price && price.value != null && s.price !== price.value) bad.push(`services.json: ${s.slug} سعر ${s.price} ≠ ${price.value}`);
+    if (del && del.value && s.delivery !== del.value) bad.push(`services.json: ${s.slug} مدة "${s.delivery}" ≠ "${del.value}"`);
+  }
+  const seedPath = path.join(ROOT, "db/price_book-seed.sql");
+  if (!fs.existsSync(seedPath)) bad.push("db/price_book-seed.sql مش موجود — شغّل --sync");
+  else {
+    const seed = fs.readFileSync(seedPath, "utf8");
+    for (const e of P.entries.filter((x) => x.kind === "price" && x.value != null)) {
+      if (!seed.includes(String(e.value))) bad.push(`seed: ${e.id} قيمته ${e.value} مش في الملف`);
+    }
+  }
+  if (bad.length) {
+    console.error(`✗ ${bad.length} اختلاف بين promises.json والمصادر التانية:`);
+    for (const b of bad.slice(0, 10)) console.error("   - " + b);
+    console.error("   شغّل: node _src/build/promises.mjs --sync");
+    process.exit(1);
+  }
+  console.log(`✓ المصادر مطابقة لـ promises.json (${P.entries.length} بند)`);
   process.exit(0);
 }
 

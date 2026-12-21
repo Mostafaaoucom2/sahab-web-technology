@@ -8,7 +8,10 @@
       "ar": "5000 جنيه",
       "where": "صفحة الخدمة landing-page + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 5000,
+      "max": 5000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-landing-page",
@@ -26,7 +29,10 @@
       "ar": "9000 جنيه",
       "where": "صفحة الخدمة website-5-pages + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 9000,
+      "max": 9000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-website-5-pages",
@@ -44,7 +50,10 @@
       "ar": "12000 جنيه",
       "where": "صفحة الخدمة bilingual-website + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 12000,
+      "max": 12000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-bilingual-website",
@@ -62,7 +71,10 @@
       "ar": "19000 جنيه",
       "where": "صفحة الخدمة online-store + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 19000,
+      "max": 19000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-online-store",
@@ -80,7 +92,10 @@
       "ar": "500 جنيه",
       "where": "صفحة الخدمة website-fix + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 500,
+      "max": 500,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-website-fix",
@@ -98,7 +113,10 @@
       "ar": "800 جنيه",
       "where": "صفحة الخدمة speed-up + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 800,
+      "max": 800,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-speed-up",
@@ -116,7 +134,10 @@
       "ar": "700 جنيه",
       "where": "صفحة الخدمة hosting-migration + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 700,
+      "max": 700,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-hosting-migration",
@@ -134,7 +155,10 @@
       "ar": "2000 جنيه",
       "where": "صفحة الخدمة logo + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 2000,
+      "max": 2000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-logo",
@@ -152,7 +176,10 @@
       "ar": "2000 جنيه",
       "where": "صفحة الخدمة logo-identity + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 2000,
+      "max": 2000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-logo-identity",
@@ -170,7 +197,10 @@
       "ar": "1500 جنيه",
       "where": "صفحة الخدمة pdf-profile + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 1500,
+      "max": 1500,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-pdf-profile",
@@ -188,7 +218,10 @@
       "ar": "1500 جنيه",
       "where": "صفحة الخدمة social-10-designs + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 1500,
+      "max": 1500,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-social-10-designs",
@@ -206,7 +239,10 @@
       "ar": "50 جنيه",
       "where": "صفحة الخدمة photo-retouch + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 50,
+      "max": 50,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-photo-retouch",
@@ -224,7 +260,10 @@
       "ar": "450 جنيه",
       "where": "صفحة الخدمة reel-30s + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 450,
+      "max": 450,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-reel-30s",
@@ -242,7 +281,10 @@
       "ar": "3200 جنيه",
       "where": "صفحة الخدمة reels-8 + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 3200,
+      "max": 3200,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-reels-8",
@@ -260,7 +302,10 @@
       "ar": "2000 جنيه",
       "where": "صفحة الخدمة ad-30s + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 2000,
+      "max": 2000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-ad-30s",
@@ -278,7 +323,10 @@
       "ar": "500 جنيه",
       "where": "صفحة الخدمة video-editing + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 500,
+      "max": 500,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-video-editing",
@@ -296,7 +344,10 @@
       "ar": "4000 جنيه",
       "where": "صفحة الخدمة social-management + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 4000,
+      "max": 4000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-social-management",
@@ -314,7 +365,10 @@
       "ar": "2500 جنيه",
       "where": "صفحة الخدمة ads-management + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 2500,
+      "max": 2500,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-ads-management",
@@ -332,7 +386,10 @@
       "ar": "15000 جنيه",
       "where": "صفحة الخدمة company-8-10 + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 15000,
+      "max": 15000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-company-8-10",
@@ -350,7 +407,10 @@
       "ar": "6000 جنيه",
       "where": "صفحة الخدمة personal-portfolio + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 6000,
+      "max": 6000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-personal-portfolio",
@@ -368,7 +428,10 @@
       "ar": "4000 جنيه",
       "where": "صفحة الخدمة design-to-site + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 4000,
+      "max": 4000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-design-to-site",
@@ -386,7 +449,10 @@
       "ar": "25000 جنيه",
       "where": "صفحة الخدمة store-50-200 + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 25000,
+      "max": 25000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-store-50-200",
@@ -404,7 +470,10 @@
       "ar": "8000 جنيه",
       "where": "صفحة الخدمة booking-system + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 8000,
+      "max": 8000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-booking-system",
@@ -422,7 +491,10 @@
       "ar": "15000 جنيه",
       "where": "صفحة الخدمة crm-inventory + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 15000,
+      "max": 15000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-crm-inventory",
@@ -440,7 +512,10 @@
       "ar": "2000 جنيه",
       "where": "صفحة الخدمة google-business-profile + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 2000,
+      "max": 2000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-google-business-profile",
@@ -458,7 +533,10 @@
       "ar": "3500 جنيه",
       "where": "صفحة الخدمة seo-monthly + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 3500,
+      "max": 3500,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-seo-monthly",
@@ -476,7 +554,10 @@
       "ar": "1500 جنيه",
       "where": "صفحة الخدمة site-copywriting + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 1500,
+      "max": 1500,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-site-copywriting",
@@ -494,7 +575,10 @@
       "ar": "1500 جنيه",
       "where": "صفحة الخدمة social-page-setup + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 1500,
+      "max": 1500,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-social-page-setup",
@@ -512,7 +596,10 @@
       "ar": "2000 جنيه",
       "where": "صفحة الخدمة social-page-audit + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 2000,
+      "max": 2000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-social-page-audit",
@@ -530,7 +617,10 @@
       "ar": "1500 جنيه",
       "where": "صفحة الخدمة replies-monthly + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 1500,
+      "max": 1500,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-replies-monthly",
@@ -548,7 +638,10 @@
       "ar": "2000 جنيه",
       "where": "صفحة الخدمة excel-automation + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 2000,
+      "max": 2000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-excel-automation",
@@ -566,7 +659,10 @@
       "ar": "15000 جنيه",
       "where": "صفحة الخدمة mobile-web-app + الأسعار",
       "source": "data/promises.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 15000,
+      "max": 15000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "delivery-mobile-web-app",
@@ -584,7 +680,10 @@
       "ar": "الباقة الأساسية 6,500 جنيه",
       "where": "الرئيسية + الأسعار + الطلب",
       "source": "_src/data/locales/ar.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 6500,
+      "max": 6500,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "pkg-growth",
@@ -593,7 +692,10 @@
       "ar": "باقة النمو 12,000 جنيه",
       "where": "الرئيسية + الأسعار + الطلب",
       "source": "_src/data/locales/ar.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 12000,
+      "max": 12000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "pkg-pro",
@@ -602,7 +704,10 @@
       "ar": "الباقة الكاملة 20,000 جنيه",
       "where": "الرئيسية + الأسعار + الطلب",
       "source": "_src/data/locales/ar.json",
-      "confirmed": false
+      "confirmed": false,
+      "min": 20000,
+      "max": 20000,
+      "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
     },
     {
       "id": "deposit",
