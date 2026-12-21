@@ -66,3 +66,9 @@ revoke all on function public.order_price(text, text[]) from public, anon, authe
 -- drop function if exists public.price_of_addon(text);
 -- drop function if exists public.price_of_service(text);
 -- (price_book تفضل: مش بتغيّر سلوك أي حاجة لوحدها)
+
+-- أنواع مسموحة في دفتر الأسعار: الحزمة (bundle) كيان زي الخدمة بالظبط، بس سعرها أقل من مجموع أعضائها
+do $$ begin
+  alter table public.price_book
+    add constraint price_book_kind_chk check (kind in ('service', 'package', 'addon', 'bundle'));
+exception when duplicate_object then null; end $$;
