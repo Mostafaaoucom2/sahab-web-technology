@@ -31,9 +31,11 @@
 |---|---|---|
 | `SUPABASE_URL` | Text | رابط مشروع الإنتاج |
 | `SUPABASE_ANON_KEY` | Secret | مفتاح anon |
+| `SUPABASE_SERVICE_KEY` | Secret | **جديد** — مفتاح service_role. دوال الأدمن بقت مسحوبة من anon وبتحتاج المفتاح ده |
 | `ORDER_RPC_SECRET` | Secret | يتولد في القاعدة: `insert into app_config(key,value) values('order_rpc_secret', encode(gen_random_bytes(32),'hex')) on conflict (key) do update set value=excluded.value returning value;` |
 | `IP_SALT` | Secret | `encode(gen_random_bytes(32),'hex')` |
 | `TURNSTILE_SECRET` | Secret | من Cloudflare Turnstile |
+| `TURNSTILE_SITE_KEY` | Text | الـSite Key العام (بيتحط في الصفحات) |
 | `TOKEN_ENC_KEY` | Secret | ٣٢ بايت base64url |
 | `ADMIN_RPC_SECRET` | Secret | `encode(gen_random_bytes(32),'hex')` |
 | `RESEND_API_KEY` | Secret | اختياري |
