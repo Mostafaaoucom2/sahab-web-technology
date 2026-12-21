@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service agreement | Sahab Web Technology</title>
+<meta name="description" content="The service agreement signed with every order: scope, price, payment, revisions, cancellation, ownership and warranty.">
+<meta name="theme-color" content="#070B14">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://sahab-design-d.pages.dev/en/agreement">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="alternate" hreflang="ar" href="https://sahab-design-d.pages.dev/agreement">
+<link rel="alternate" hreflang="en" href="https://sahab-design-d.pages.dev/en/agreement">
+<link rel="alternate" hreflang="x-default" href="https://sahab-design-d.pages.dev/agreement">
+</head>
+<body id="top">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__revealSweep){var a=document.querySelectorAll('.reveal');for(var i=0;i<a.length;i++)a[i].classList.add('in');}},2000)</script>
+<header class="header" id="header">
+  <div class="wrap">
+    <div class="header__in">
+      <a class="brand" href="/en/" aria-label="Sahab — Sahab Web Technology">
+        <img class="brand__mark" src="/assets/logo-badge-128.png" alt="" width="52" height="52" decoding="async">
+        <span class="brand__text"><span class="brand__name">Sahab</span><span class="brand__sub" lang="en" dir="ltr">Sahab Web Technology</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/services">Services</a>
+        <a href="/en/pricing">Pricing</a>
+        <a href="/en/portfolio">Our work</a>
+        <a href="/en/pricing#faq">FAQ</a>
+        <a href="/en/contact">Contact us</a>
+        <a href="/en/account">My account</a>
+      <a class="lang-switch" href="/agreement" hreflang="ar" lang="ar" aria-label="Switch to Arabic">عربي</a>
+      </nav>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="pill">Agreement</span>
+      <h1 class="section__title">Agreement <span class="grad-text">service execution</span></h1>
+      <p class="section__lead">This is the version signed with every order. You sign it from the order tracking page after entering the order number and the last 4 digits of your WhatsApp number.</p>
+      <p class="form__hint" id="agVersion">Preparing the text…</p>
+    </div>
+    <article class="panel" id="agBody" aria-live="polite">
+      <p class="form__hint">Preparing the agreement text…</p>
+    </article>
+    <div class="done__actions" style="margin-top:18px">
+      <a class="btn btn--primary" href="/en/status">Go to the order tracking page</a>
+      <a class="btn btn--ghost" href="/en/terms">Terms of service</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__bottom">
+      <span>© 2026 Sahab Web Technology — all rights reserved.</span>
+      <span>Made with care in Egypt</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script>
+(function(){
+  fetch('/api/agreement').then(function(r){return r.json();}).then(function(d){
+    if(!d||!d.ok||!d.clauses){ document.getElementById('agBody').innerHTML='<p class="form__hint">We cannot show the agreement right now. Try refreshing the page.</p>'; return; }
+    document.getElementById('agVersion').textContent='Agreement version '+d.version;
+    var box=document.getElementById('agBody'); box.innerHTML='';
+    var h=document.createElement('h2'); h.className='done__title'; h.textContent=d.title; box.appendChild(h);
+    d.clauses.forEach(function(c,i){
+      var h3=document.createElement('h3'); h3.className='done__title'; h3.style.marginTop='18px'; h3.textContent=(i+1)+'. '+c.h;
+      var p=document.createElement('p'); p.className='section__lead'; p.style.margin='6px 0 0'; p.textContent=c.p;
+      box.appendChild(h3); box.appendChild(p);
+    });
+  }).catch(function(){ document.getElementById('agBody').innerHTML='<p class="form__hint">We cannot show the agreement right now. Try refreshing the page.</p>'; });
+})();
+</script>
+</body>
+</html>

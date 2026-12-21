@@ -28,6 +28,7 @@
         <a href="/pricing#faq">الأسئلة</a>
         <a href="/contact">تواصل معنا</a><a href="/account">حسابي</a>
         <a class="btn btn--primary nav__cta" href="https://wa.me/201101329027?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B3%D8%AD%D8%A7%D8%A8%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9" target="_blank" rel="noopener">كلمنا على واتساب</a>
+      <a class="lang-switch" href="/en/status" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
       </nav>
       <a class="btn btn--primary btn--sm header__cta" href="https://wa.me/201101329027?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B3%D8%AD%D8%A7%D8%A8%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9" target="_blank" rel="noopener">كلمنا على واتساب</a>
       <button class="burger" id="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav">
@@ -71,8 +72,51 @@
         </dl>
         <h3 class="done__title" style="margin-top:18px">رسايل الفريق</h3>
         <ul class="msg-list" id="r-msgs"><li class="msg-empty">مفيش رسايل لسه.</li></ul>
+        <div class="chat-send">
+          <label class="field">
+            <span class="field__label">ابعت رسالة للفريق</span>
+            <textarea class="field__input" id="m-body" rows="2" maxlength="2000" placeholder="اكتب رسالتك هنا…"></textarea>
+          </label>
+          <button class="btn btn--primary" id="m-btn" type="button">ابعت</button>
+          <p class="form__hint" id="m-msg" aria-live="polite"></p>
+        </div>
+        <div class="pay-block" id="payBox">
+          <h3 class="done__title" style="margin-top:18px">إيصال الدفع</h3>
+          <p class="form__hint" id="payState">لسه مفيش إيصال مرفوع.</p>
+          <div id="payForm">
+            <div class="field">
+              <span class="field__label">صورة أو PDF للإيصال (لحد 10 ميجا)</span>
+              <input id="p-file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" hidden>
+              <div class="filepick">
+                <button class="btn btn--ghost" id="p-choose" type="button">اختار ملف</button>
+                <span class="filepick__name" id="p-name">مفيش ملف مختار</span>
+              </div>
+            </div>
+            <button class="btn btn--primary" id="p-btn" type="button">ارفع الإيصال</button>
+            <p class="form__hint" id="p-msg" aria-live="polite"></p>
+          </div>
+        </div>
         <div class="done__actions">
           <a class="btn btn--ghost" href="https://wa.me/201101329027" target="_blank" rel="noopener">كلمنا على واتساب</a>
+        </div>
+        <div class="sign-block" id="signBox">
+          <h3 class="done__title" style="margin-top:18px">اتفاقية التنفيذ</h3>
+          <p class="form__hint" id="signState" aria-live="polite">بنتأكد من حالة التوقيع…</p>
+          <div id="signForm" hidden>
+            <label class="field">
+              <span class="field__label">اكتب اسمك الكامل كتوقيع *</span>
+              <input class="field__input" id="s-name" autocomplete="name" maxlength="80" placeholder="مثال: مصطفى أحمد">
+            </label>
+            <label class="form__hint" style="display:flex;gap:8px;align-items:flex-start;margin:10px 0">
+              <input type="checkbox" id="s-accept" style="margin-top:4px">
+              <span>أوافق على <a href="/agreement" target="_blank" rel="noopener">اتفاقية تنفيذ الخدمة</a> بنسختها الحالية، وبكتب اسمي كتوقيع إلكتروني.</span>
+            </label>
+            <button class="btn btn--primary" id="s-btn" type="button">أوافق وأوقّع</button>
+            <p class="form__hint" id="s-msg" aria-live="polite"></p>
+          </div>
+          <div class="done__actions" id="signDone" hidden>
+            <a class="btn btn--primary" id="pdf-link" href="#" target="_blank" rel="noopener">نزّل نسخة PDF موقّعة</a>
+          </div>
         </div>
       </div>
     </div>
@@ -149,6 +193,86 @@
   var LABELS={new:'طلب جديد',contacted:'تم التواصل',in_progress:'شغال عليه',done:'خلص',cancelled:'ملغي'};
   var PAY={awaiting_transfer:'مستني التحويل',review:'تحت المراجعة',paid:'مدفوع'};
   var NAMES={"landing-page": "صفحة هبوط", "website-5-pages": "موقع 5 صفحات", "bilingual-website": "موقع بلغتين", "online-store": "متجر لحد 50 منتج", "website-fix": "إصلاح موقع", "speed-up": "تحسين سرعة", "hosting-migration": "نقل استضافة", "logo": "لوجو", "logo-identity": "لوجو + هوية كاملة", "pdf-profile": "بروفايل PDF", "social-10-designs": "10 تصاميم سوشيال", "photo-retouch": "تحسين صور", "reel-30s": "ريل 30 ثانية", "reels-8": "8 ريلز", "ad-30s": "إعلان 30 ثانية", "video-editing": "مونتاج", "social-management": "إدارة سوشيال ميديا شهرية", "ads-management": "إدارة إعلانات ممولة", "company-8-10": "موقع شركة 8–10 صفحات", "personal-portfolio": "موقع شخصي / بورتفوليو", "design-to-site": "تحويل تصميم إلى موقع", "store-50-200": "متجر من 50 لـ200 منتج", "booking-system": "نظام حجز مواعيد", "crm-inventory": "نظام إدارة عملاء ومخزون", "google-business-profile": "تهيئة ملف جوجل التجاري", "seo-monthly": "تحسين محركات البحث (SEO)", "site-copywriting": "كتابة نصوص الموقع", "social-page-setup": "تجهيز صفحة سوشيال جديدة", "social-page-audit": "تدقيق وتحسين صفحة موجودة", "replies-monthly": "رد على الرسائل والتعليقات شهريًا", "excel-automation": "أتمتة إكسل وتقارير", "mobile-web-app": "تطبيق ويب للموبايل"};
+  var curNo='', curPl='';
+  function loadPay(d, no, pl){
+    var stt=document.getElementById('payState'), form=document.getElementById('payForm');
+    if(d.receipt_uploaded_at){
+      var when=new Date(d.receipt_uploaded_at).toLocaleString('ar-EG');
+      stt.textContent='تم رفع الإيصال في '+when+(d.payment_confirmed_at?' — الفريق أكّد استلام المبلغ.':' — مستني تأكيد الفريق.');
+      form.hidden=true;
+    } else { stt.textContent='لسه مفيش إيصال مرفوع. ارفع صورة التحويل عشان الفريق يأكد الدفع.'; form.hidden=false; }
+  }
+  var pf=document.getElementById('p-file'), pn=document.getElementById('p-name');
+  document.getElementById('p-choose').addEventListener('click',function(){ pf.click(); });
+  pf.addEventListener('change',function(){
+    if(pf.files&&pf.files[0]){
+      var kb=Math.round(pf.files[0].size/1024);
+      pn.textContent=pf.files[0].name+' — '+(kb>=1024?(Math.round(kb/1024))+' ميجا':kb+' كيلو');
+      pn.className='filepick__name has';
+    } else { pn.textContent='مفيش ملف مختار'; pn.className='filepick__name'; }
+  });
+  document.getElementById('p-btn').addEventListener('click',async function(){
+    var b=this, f=document.getElementById('p-file'), msg=document.getElementById('p-msg');
+    if(!f.files||!f.files[0]){ msg.textContent='اختار صورة الإيصال الأول.'; return; }
+    var fd=new FormData(); fd.append('no',curNo); fd.append('phone_last',curPl); fd.append('file',f.files[0]);
+    b.disabled=true; b.textContent='بنرفع…'; msg.textContent='';
+    var r=null;
+    try{ r=await fetch('/api/receipt',{method:'POST',body:fd}); }catch(e){}
+    var dd=r?await r.json().catch(function(){return null;}):null;
+    b.disabled=false; b.textContent='ارفع الإيصال';
+    if(dd&&dd.ok){ msg.textContent='اترفع — مستني تأكيد الفريق.'; document.getElementById('payState').textContent='تم رفع الإيصال في '+new Date(dd.uploaded_at||Date.now()).toLocaleString('ar-EG')+' — مستني تأكيد الفريق.'; document.getElementById('payForm').hidden=true; return; }
+    var errs={too_large:'الملف أكبر من 10 ميجا.',bad_type:'الملف مش صورة مدعومة (JPG/PNG/WebP) ولا PDF.',rate_limited:'محاولات كتير — جرّب بعد شوية.',not_found:'الطلب مش متطابق — راجع رقم الطلب وآخر ٤ أرقام.'};
+    msg.textContent=errs[(dd&&dd.error)||'']||'مش قادرين نرفع الملف. جرّب تاني.';
+  });
+  document.getElementById('m-btn').addEventListener('click',async function(){
+    var b=this, ta=document.getElementById('m-body'), msg=document.getElementById('m-msg'), txt=(ta.value||'').trim();
+    if(!txt){ msg.textContent='اكتب رسالتك الأول.'; return; }
+    b.disabled=true; b.textContent='بنبعت…'; msg.textContent='';
+    var r=null;
+    try{ r=await fetch('/api/message',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({no:curNo,phone_last:curPl,body:txt})}); }catch(e){}
+    var dd=r?await r.json().catch(function(){return null;}):null;
+    b.disabled=false; b.textContent='ابعت';
+    if(dd&&dd.ok){
+      ta.value=''; msg.textContent='اتبعتت — هنرد عليك هنا.';
+      var ul=document.getElementById('r-msgs'); if(ul.querySelector('.msg-empty')) ul.innerHTML='';
+      var li=document.createElement('li'); li.textContent='إنت: '+txt; ul.appendChild(li);
+      return;
+    }
+    msg.textContent=(dd&&dd.error==='rate_limited')?'محاولات كتير — جرّب بعد شوية.':'مش قادرين نبعت الرسالة. جرّب تاني.';
+  });
+  async function loadSignature(no, pl){
+    curNo=no; curPl=pl;
+    var stt=document.getElementById('signState'), form=document.getElementById('signForm'),
+        done=document.getElementById('signDone'), link=document.getElementById('pdf-link');
+    stt.textContent='بنتأكد من حالة التوقيع…';
+    form.hidden=true; done.hidden=true;
+    var r=null;
+    try{ r=await fetch('/api/sign?no='+encodeURIComponent(no)+'&phone_last='+encodeURIComponent(pl)); }catch(e){}
+    var d=r&&r.ok?await r.json().catch(function(){return null;}):null;
+    if(!d||!d.ok){ stt.textContent='مش قادرين نعرض حالة التوقيع دلوقتي — حدّث الصفحة.'; return; }
+    if(d.signed){
+      stt.textContent='اتوقعت باسم '+d.signer_name+' في '+new Date(d.signed_at).toLocaleString('ar-EG')+' — نسخة الاتفاقية '+d.version+'.';
+      link.href='/sign-pdf?no='+encodeURIComponent(no)+'&pl='+encodeURIComponent(pl);
+      done.hidden=false;
+    } else {
+      stt.textContent='لسه مفيش توقيع على الطلب ده. اكتب اسمك ووافق على الاتفاقية عشان تكمّل.';
+      form.hidden=false;
+    }
+  }
+  document.getElementById('s-btn').addEventListener('click',async function(){
+    var b=this, nm=(document.getElementById('s-name').value||'').trim(),
+        ok=document.getElementById('s-accept').checked, msg=document.getElementById('s-msg');
+    if(nm.length<3){ msg.textContent='اكتب اسمك الكامل (٣ حروف على الأقل).'; return; }
+    if(!ok){ msg.textContent='لازم توافق على الاتفاقية الأول.'; return; }
+    b.disabled=true; b.textContent='بنسجّل التوقيع…'; msg.textContent='';
+    var r=null;
+    try{ r=await fetch('/api/sign',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({no:curNo,phone_last:curPl,name:nm,accept:true})}); }catch(e){}
+    var d=r?await r.json().catch(function(){return null;}):null;
+    b.disabled=false; b.textContent='أوافق وأوقّع';
+    if(d&&d.ok){ loadSignature(curNo,curPl); return; }
+    msg.textContent=(d&&d.error==='rate_limited')?'محاولات كتير — جرّب بعد شوية.':'مش قادرين نسجّل التوقيع. راجع الاسم وجرّب تاني.';
+  });
   f.addEventListener('submit',async function(e){
     e.preventDefault();
     var no=(document.getElementById('t-no').value||'').trim();
@@ -177,6 +301,8 @@
       d.messages.forEach(function(m){ var li=document.createElement('li'); li.textContent=(m.sender==='team'?'الفريق: ':'إنت: ')+(m.body||''); ul.appendChild(li); });
     } else { ul.innerHTML='<li class="msg-empty">مفيش رسايل لسه.</li>'; }
     box.hidden=false; box.scrollIntoView({block:'center'});
+    loadSignature(no, pl);
+    loadPay(d, no, pl);
   });
 })();
 </script>

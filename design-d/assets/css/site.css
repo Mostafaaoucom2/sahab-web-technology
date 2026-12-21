@@ -773,3 +773,18 @@ h1,h2,h3,h4,h5,h6,.section__title,.eyebrow,.plan__tag,.card h3,.step h3,.brand__
 .admin-body{background:radial-gradient(1200px 600px at 80% -10%,rgba(124,58,237,.22),transparent 60%),#070B14}
 .adm-head{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
 .adm-head .done__title{margin:0;flex:1}
+
+/* مبدّل اللغة: لينك صغير في الهيدر بدل زرار */
+.lang-switch{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:42px;height:34px;padding:0 10px;border-radius:10px;
+  border:1px solid rgba(148,163,184,.35);color:inherit;font-size:13px;font-weight:700;
+  letter-spacing:.04em;text-decoration:none;line-height:1;white-space:nowrap
+}
+.lang-switch:hover,.lang-switch:focus-visible{border-color:rgba(148,163,184,.7);background:rgba(148,163,184,.12)}
+@media (max-width:640px){.lang-switch{min-width:38px;height:32px;padding:0 8px;font-size:12px}}
+
+/* اختيار ملف مخصص بدل عنصر المتصفح الافتراضي */
+.filepick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.filepick__name{font-size:14px;color:#94a3b8;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.filepick__name.has{color:#e2e8f0}

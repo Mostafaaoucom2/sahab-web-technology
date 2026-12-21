@@ -59,6 +59,38 @@
         <button class="btn btn--ghost btn--sm" id="a-logout" type="button">خروج</button>
       </div>
       <p class="form__hint" id="listStatus"></p>
+      <div id="orderDetail" class="panel" hidden style="margin-top:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <h3 class="done__title" id="d-title" style="margin:0">—</h3>
+          <button class="btn btn--ghost btn--sm" id="d-close" type="button">إغلاق</button>
+        </div>
+        <dl class="res__dl" style="margin-top:10px">
+          <div><dt>العميل</dt><dd id="d-name">—</dd></div>
+          <div><dt>الموبايل</dt><dd id="d-phone">—</dd></div>
+          <div><dt>الخدمة</dt><dd id="d-svc">—</dd></div>
+          <div><dt>الحالة</dt><dd id="d-status">—</dd></div>
+          <div><dt>الدفع</dt><dd id="d-pay">—</dd></div>
+          <div><dt>الإيصال</dt><dd id="d-receipt">—</dd></div>
+        </dl>
+        <h4 class="done__title" style="margin-top:14px">الرسايل</h4>
+        <ul class="msg-list" id="d-msgs"><li class="msg-empty">مفيش رسايل.</li></ul>
+        <label class="field" style="margin-top:10px">
+          <span class="field__label">رد على العميل</span>
+          <textarea class="field__input" id="d-reply" rows="2" maxlength="2000" placeholder="اكتب الرد…"></textarea>
+        </label>
+        <div class="done__actions" style="margin-top:10px">
+          <button class="btn btn--primary" id="d-send" type="button">ابعت الرد</button>
+          <button class="btn btn--ghost" id="d-confirm" type="button">أكّد استلام المبلغ</button>
+        </div>
+        <label class="field" style="margin-top:10px">
+          <span class="field__label">سبب الرفض (لو هترفض الإيصال)</span>
+          <input class="field__input" id="d-reason" maxlength="300" placeholder="مثال: المبلغ المحوّل أقل من المقدم المتفق عليه">
+        </label>
+        <div class="done__actions" style="margin-top:8px">
+          <button class="btn btn--ghost" id="d-reject" type="button">ارفض الإيصال</button>
+        </div>
+        <p class="form__hint" id="d-msg" aria-live="polite"></p>
+      </div>
       <ul class="orders" id="adminOrders"></ul>
     </div>
   </div>
@@ -124,7 +156,8 @@
       var sel='<select class="field__input st-select" data-id="'+(o.id||'')+'">';
       STATUSES.forEach(function(pair){ sel+='<option value="'+pair[0]+'"'+(o.status===pair[0]?' selected':'')+'>'+pair[1]+'</option>'; });
       sel+='</select>';
-      li.innerHTML='<span class="order-no">'+no+'</span><span class="order-svc">'+(o.service_name||o.service_slug||'—')+'</span>'+sel+'<span class="order-total">'+(o.estimate_total?Number(o.estimate_total).toLocaleString('en-US')+' جنيه':'—')+'</span>';
+      li.innerHTML='<span class="order-no">'+no+'</span><span class="order-svc">'+(o.service_name||o.service_slug||'—')+'</span>'+sel+'<span class="order-total">'+(o.estimate_total?Number(o.estimate_total).toLocaleString('en-US')+' جنيه':'—')+'</span>'+'<button class="btn btn--ghost btn--sm d-open" data-id="'+(o.id||'')+'" type="button">تفاصيل</button>';
+      li.querySelector('.d-open').addEventListener('click',function(){ openDetail(o.id); });
       lst.appendChild(li);
     });
     lst.querySelectorAll('.st-select').forEach(function(s2){
@@ -154,6 +187,64 @@
     var d=r?await r.json().catch(function(){return null;}):null;
     if(d&&d.ok){ eStatus.textContent='اتفعّلت. أكواد الاسترجاع: '+(d.recovery_codes||[]).join(' · '); document.getElementById('enrollBox').style.display='none'; panel.hidden=false; await load(); return; }
     eStatus.textContent='كود غلط — جرّب تاني.';
+  });
+  var curId=null;
+  async function openDetail(id){
+    if(!id) return;
+    curId=id;
+    var box=document.getElementById('orderDetail'), msg=document.getElementById('d-msg');
+    box.hidden=false; msg.textContent='بنجيب التفاصيل…';
+    var r=null;
+    try{ r=await fetch('/api/admin/orders/'+id,{headers:{'x-csrf':csrf()}}); }catch(e){}
+    var d=r&&r.ok?await r.json().catch(function(){return null;}):null;
+    if(!d||!d.ok||!d.order){ msg.textContent='مش قادرين نجيب تفاصيل الطلب.'; return; }
+    var o=d.order; msg.textContent='';
+    document.getElementById('d-title').textContent=o.no||('SAH-'+String(o.id||'').slice(0,6).toUpperCase());
+    document.getElementById('d-name').textContent=o.customer_name||'—';
+    document.getElementById('d-phone').textContent=o.phone||'—';
+    document.getElementById('d-svc').textContent=o.service_name||o.service_slug||'—';
+    document.getElementById('d-status').textContent=o.status||'—';
+    document.getElementById('d-pay').textContent=(o.pay_status||'—')+(o.paid_amount?(' · مدفوع '+Number(o.paid_amount).toLocaleString('en-US')):'');
+    var rec=document.getElementById('d-receipt');
+    if(o.receipt_uploaded_at){
+      rec.innerHTML='<a href="/api/admin/orders/'+id+'/receipt" target="_blank" rel="noopener">افتح الإيصال</a> · '+new Date(o.receipt_uploaded_at).toLocaleString('ar-EG');
+    } else { rec.textContent='مفيش إيصال مرفوع.'; }
+    var ul=document.getElementById('d-msgs'); ul.innerHTML='';
+    if(o.messages&&o.messages.length){
+      o.messages.forEach(function(m){ var li=document.createElement('li'); li.textContent=(m.sender==='admin'?'الفريق: ':'العميل: ')+(m.body||''); ul.appendChild(li); });
+    } else { ul.innerHTML='<li class="msg-empty">مفيش رسايل.</li>'; }
+    box.scrollIntoView({block:'nearest'});
+  }
+  document.getElementById('d-close').addEventListener('click',function(){ document.getElementById('orderDetail').hidden=true; curId=null; });
+  document.getElementById('d-send').addEventListener('click',async function(){
+    var b=this, ta=document.getElementById('d-reply'), msg=document.getElementById('d-msg'), txt=(ta.value||'').trim();
+    if(!curId||!txt){ msg.textContent='اكتب الرد الأول.'; return; }
+    b.disabled=true; b.textContent='بنبعت…';
+    var r=null;
+    try{ r=await fetch('/api/admin/orders/'+curId+'/reply',{method:'POST',headers:{'Content-Type':'application/json','x-csrf':csrf()},body:JSON.stringify({body:txt})}); }catch(e){}
+    b.disabled=false; b.textContent='ابعت الرد';
+    if(r&&r.ok){ ta.value=''; msg.textContent='اتبعت.'; openDetail(curId); } else { msg.textContent='مش قادرين نبعت الرد.'; }
+  });
+  document.getElementById('d-confirm').addEventListener('click',async function(){
+    if(!curId) return;
+    var msg=document.getElementById('d-msg'), b=this;
+    b.disabled=true; msg.textContent='بنسجّل التأكيد…';
+    var r=null;
+    try{ r=await fetch('/api/admin/orders/'+curId+'/confirm-payment',{method:'POST',headers:{'Content-Type':'application/json','x-csrf':csrf()},body:JSON.stringify({paid:Number(document.getElementById('d-pay').textContent.replace(/[^0-9]/g,''))||0})}); }catch(e){}
+    b.disabled=false;
+    msg.textContent=(r&&r.ok)?'اتسجّل تأكيد الدفع.':"مش قادرين نسجّل التأكيد.";
+    if(r&&r.ok){ openDetail(curId); load(); }
+  });
+  document.getElementById('d-reject').addEventListener('click',async function(){
+    if(!curId) return;
+    var b=this, msg=document.getElementById('d-msg'), rs=(document.getElementById('d-reason').value||'').trim();
+    if(rs.length<3){ msg.textContent='اكتب سبب الرفض (٣ حروف على الأقل).'; return; }
+    b.disabled=true; msg.textContent='بنرفض…';
+    var r=null;
+    try{ r=await fetch('/api/admin/orders/'+curId+'/reject-payment',{method:'POST',headers:{'Content-Type':'application/json','x-csrf':csrf()},body:JSON.stringify({reason:rs})}); }catch(e){}
+    b.disabled=false;
+    msg.textContent=(r&&r.ok)?'اترفض الإيصال والسبب اتسجل للعميل.':'مش قادرين نرفض الإيصال.';
+    if(r&&r.ok){ document.getElementById('d-reason').value=''; openDetail(curId); load(); }
   });
   document.getElementById('a-refresh').addEventListener('click',load);
   document.getElementById('a-logout').addEventListener('click',async function(){

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نسخة PDF موقّعة | سحاب ويب تكنولوجي</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070B14">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+  body{background:#0b1220}
+  .pdfwrap{max-width:860px;margin:24px auto;padding:0 16px}
+  .pdfbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  #doc{background:#fff;color:#101828;padding:34px 30px;border-radius:10px;font-family:"Cairo","Segoe UI",Tahoma,sans-serif;line-height:1.9;font-size:15px}
+  #doc h1{font-size:22px;margin:0 0 4px;color:#0b1220}
+  #doc .sub{color:#475467;font-size:13px;margin:0 0 18px}
+  #doc h2{font-size:15px;margin:16px 0 2px;color:#0b1220}
+  #doc p{margin:0 0 6px;color:#1d2939}
+  #doc .kv{width:100%;border-collapse:collapse;margin:6px 0 14px}
+  #doc .kv td{border:1px solid #e4e7ec;padding:7px 10px;font-size:14px}
+  #doc .kv td:first-child{background:#f9fafb;color:#475467;width:38%}
+  #doc .sig{margin-top:22px;border-top:1px dashed #98a2b3;padding-top:14px}
+  #doc .sig .nm{font-size:17px;font-weight:400;color:#0b1220}
+  #doc .small{font-size:12px;color:#667085;word-break:break-all}
+  @media print{body{background:#fff}.pdfbar{display:none}.pdfwrap{margin:0;padding:0}#doc{border-radius:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="pdfwrap">
+  <div class="pdfbar">
+    <button class="btn btn--primary" id="dl" type="button" disabled>نزّل PDF</button>
+    <button class="btn btn--ghost" id="pr" type="button">اطبع</button>
+    <a class="btn btn--ghost" href="/status">رجوع للتتبّع</a>
+  </div>
+  <p class="form__hint" id="msg" style="color:#cbd5e1">بنجهّز النسخة…</p>
+  <article id="doc" hidden></article>
+</div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), no=(q.get('no')||'').trim(), pl=(q.get('pl')||'').trim();
+  var msg=document.getElementById('msg'), doc=document.getElementById('doc'), dl=document.getElementById('dl');
+  if(!no||!/^[0-9]{4}$/.test(pl)){ msg.textContent='اللينك ناقص. ارجع لصفحة التتبّع وادخل رقم الطلب وآخر ٤ أرقام.'; return; }
+  var NAMES={"landing-page":"صفحة هبوط","website-5-pages":"موقع 5 صفحات","bilingual-website":"موقع بلغتين","online-store":"متجر لحد 50 منتج","website-fix":"إصلاح موقع","speed-up":"تحسين سرعة","hosting-migration":"نقل استضافة","logo":"لوجو","logo-identity":"لوجو + هوية كاملة","pdf-profile":"بروفايل PDF","social-10-designs":"10 تصاميم سوشيال","photo-retouch":"تحسين صور","reel-30s":"ريل 30 ثانية","reels-8":"8 ريلز","ad-30s":"إعلان 30 ثانية","video-editing":"مونتاج","social-management":"إدارة سوشيال ميديا شهرية","ads-management":"إدارة إعلانات ممولة","company-8-10":"موقع شركة 8–10 صفحات","personal-portfolio":"موقع شخصي / بورتفوليو","design-to-site":"تحويل تصميم إلى موقع","store-50-200":"متجر من 50 لـ200 منتج","booking-system":"نظام حجز مواعيد","crm-inventory":"نظام إدارة عملاء ومخزون","google-business-profile":"تهيئة ملف جوجل التجاري","seo-monthly":"تحسين محركات البحث (SEO)","site-copywriting":"كتابة نصوص الموقع","social-page-setup":"تجهيز صفحة سوشيال جديدة","social-page-audit":"تدقيق وتحسين صفحة موجودة","replies-monthly":"رد على الرسائل والتعليقات شهريًا","excel-automation":"أتمتة إكسل وتقارير","mobile-web-app":"تطبيق ويب للموبايل"};
+  function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function fmt(d){ try{ return new Date(d).toLocaleString('ar-EG',{dateStyle:'long',timeStyle:'short'}); }catch(e){ return String(d||''); } }
+  Promise.all([
+    fetch('/api/sign?no='+encodeURIComponent(no)+'&phone_last='+encodeURIComponent(pl)).then(function(r){return r.json();}),
+    fetch('/api/agreement').then(function(r){return r.json();})
+  ]).then(function(res){
+    var s=res[0], ag=res[1];
+    if(!s||!s.ok||!s.signed){ msg.textContent='الطلب ده لسه متوقّعش. سجّل توقيعك من صفحة التتبّع الأول.'; return; }
+    var rows='<tr><td>رقم الطلب</td><td><bdi dir="ltr">'+esc(no.toUpperCase())+'</bdi></td></tr>'
+      +'<tr><td>الخدمة</td><td>'+esc(NAMES[s.service_name]||s.service_name||'—')+'</td></tr>'
+      +'<tr><td>التقدير المبدئي</td><td>'+(s.estimate_total?Number(s.estimate_total).toLocaleString('en-US')+' جنيه':'—')+'</td></tr>'
+      +'<tr><td>تاريخ الطلب</td><td>'+esc(fmt(s.created_at))+'</td></tr>'
+      +'<tr><td>نسخة الاتفاقية</td><td><bdi dir="ltr">'+esc(s.version)+'</bdi></td></tr>';
+    var clauses=(ag&&ag.clauses?ag.clauses:[]).map(function(c,i){ return '<h2>'+(i+1)+'. '+esc(c.h)+'</h2><p>'+esc(c.p)+'</p>'; }).join('');
+    doc.innerHTML='<h1>'+esc(ag&&ag.title?ag.title:'اتفاقية تنفيذ خدمات — سحاب ويب تكنولوجي')+'</h1>'
+      +'<p class="sub">سحاب ويب تكنولوجي · واتساب ‎+20 110 132 9027</p>'
+      +'<table class="kv">'+rows+'</table>'
+      +clauses
+      +'<div class="sig"><h2 style="margin-top:0">توقيع العميل</h2>'
+      +'<p>الاسم: <span class="nm">'+esc(s.signer_name)+'</span></p>'
+      +'<p>وقت التوقيع: '+esc(fmt(s.signed_at))+'</p>'
+      +'<p class="small">بصمة الاتفاقية (SHA-256): '+esc(s.hash||(ag&&ag.hash)||'')+'</p>'
+      +'<p class="small">التوقيع الإلكتروني مسجّل باسم العميل ووقته وعنوان IP وقت التوقيع.</p></div>';
+    doc.hidden=false; msg.textContent='النسخة جاهزة — اضغط «نزّل PDF» أو اطبع.';
+    dl.disabled=false;
+    setTimeout(function(){ makePdf(false); }, 600);
+  }).catch(function(){ msg.textContent='مش قادرين نجهّز النسخة دلوقتي. حدّث الصفحة أو جرّب من صفحة التتبّع.'; });
+
+  function loadScript(src){ return new Promise(function(res,rej){ var s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
+  async function makePdf(download){
+    if(!window.html2canvas||!window.jspdf){ msg.textContent='بنجهّز أدوات الـPDF…'; await loadScript('/assets/js/vendor/html2canvas.min.js'); await loadScript('/assets/js/vendor/jspdf.umd.min.js'); }
+    try{
+      if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+      var canvas=await window.html2canvas(doc,{scale:2,backgroundColor:'#ffffff',logging:false,windowWidth:860});
+      var pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+      var pw=210, ph=297, iw=pw, ih=canvas.height*pw/canvas.width;
+      if(ih<=ph){ pdf.addImage(canvas.toDataURL('image/jpeg',0.92),'JPEG',0,0,iw,ih); }
+      else {
+        var pageH=Math.floor(canvas.width*ph/pw);
+        for(var y=0,page=0;y<canvas.height;y+=pageH,page++){
+          var c2=document.createElement('canvas'); c2.width=canvas.width; c2.height=Math.min(pageH,canvas.height-y);
+          c2.getContext('2d').drawImage(canvas,0,y,canvas.width,c2.height,0,0,canvas.width,c2.height);
+          if(page>0) pdf.addPage();
+          pdf.addImage(c2.toDataURL('image/jpeg',0.92),'JPEG',0,0,pw,c2.height*pw/canvas.width);
+        }
+      }
+      if(download) pdf.save((no.toUpperCase()||'SAH')+'-agreement.pdf');
+      else { window.__pdf=pdf; msg.textContent='النسخة جاهزة — اضغط «نزّل PDF» أو اطبع.'; }
+    }catch(e){ msg.textContent='تعذّر توليد الـPDF — استخدم زرار «اطبع» واختار «حفظ كـPDF».'; }
+  }
+  dl.addEventListener('click',function(){ if(window.__pdf){ window.__pdf.save((no.toUpperCase()||'SAH')+'-agreement.pdf'); } else { makePdf(true); } });
+  document.getElementById('pr').addEventListener('click',function(){ window.print(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اتفاقية تنفيذ الخدمة | سحاب ويب تكنولوجي</title>
+<meta name="description" content="نص اتفاقية تنفيذ الخدمة اللي بتتوقّع مع كل طلب: النطاق، السعر، الدفع، التعديلات، الإلغاء، الملكية والضمان.">
+<meta name="theme-color" content="#070B14">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://sahab-design-d.pages.dev/agreement">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body id="top">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__revealSweep){var a=document.querySelectorAll('.reveal');for(var i=0;i<a.length;i++)a[i].classList.add('in');}},2000)</script>
+<header class="header" id="header">
+  <div class="wrap">
+    <div class="header__in">
+      <a class="brand" href="/" aria-label="سحاب — Sahab Web Technology">
+        <img class="brand__mark" src="/assets/logo-badge-128.png" alt="" width="52" height="52" decoding="async">
+        <span class="brand__text"><span class="brand__name">سحاب</span><span class="brand__sub" lang="en" dir="ltr">Sahab Web Technology</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+        <a href="/">الرئيسية</a>
+        <a href="/services">خدماتنا</a>
+        <a href="/pricing">الأسعار</a>
+        <a href="/portfolio">أعمالنا</a>
+        <a href="/pricing#faq">الأسئلة</a>
+        <a href="/contact">تواصل معنا</a>
+        <a href="/account">حسابي</a>
+      <a class="lang-switch" href="/en/agreement" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      </nav>
+      <button class="burger" id="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="pill">الاتفاقية</span>
+      <h1 class="section__title">اتفاقية <span class="grad-text">تنفيذ الخدمة</span></h1>
+      <p class="section__lead">دي النسخة اللي بتتوقّع مع كل طلب. التوقيع بيتم من صفحة تتبّع الطلب بعد ما تدخل رقم الطلب وآخر ٤ أرقام من واتساب.</p>
+      <p class="form__hint" id="agVersion">بنجهّز النص…</p>
+    </div>
+    <article class="panel" id="agBody" aria-live="polite">
+      <p class="form__hint">بنجهّز نص الاتفاقية…</p>
+    </article>
+    <div class="done__actions" style="margin-top:18px">
+      <a class="btn btn--primary" href="/status">اروح لصفحة تتبّع الطلب</a>
+      <a class="btn btn--ghost" href="/terms">شروط الخدمة</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__bottom">
+      <span>© 2026 سحاب ويب تكنولوجي — كل الحقوق محفوظة.</span>
+      <span>اتعمل بعناية في مصر</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script>
+(function(){
+  fetch('/api/agreement').then(function(r){return r.json();}).then(function(d){
+    if(!d||!d.ok||!d.clauses){ document.getElementById('agBody').innerHTML='<p class="form__hint">مش قادرين نعرض الاتفاقية دلوقتي. جرّب تحديث الصفحة.</p>'; return; }
+    document.getElementById('agVersion').textContent='نسخة الاتفاقية '+d.version;
+    var box=document.getElementById('agBody'); box.innerHTML='';
+    var h=document.createElement('h2'); h.className='done__title'; h.textContent=d.title; box.appendChild(h);
+    d.clauses.forEach(function(c,i){
+      var h3=document.createElement('h3'); h3.className='done__title'; h3.style.marginTop='18px'; h3.textContent=(i+1)+'. '+c.h;
+      var p=document.createElement('p'); p.className='section__lead'; p.style.margin='6px 0 0'; p.textContent=c.p;
+      box.appendChild(h3); box.appendChild(p);
+    });
+  }).catch(function(){ document.getElementById('agBody').innerHTML='<p class="form__hint">مش قادرين نعرض الاتفاقية دلوقتي. جرّب تحديث الصفحة.</p>'; });
+})();
+</script>
+</body>
+</html>
