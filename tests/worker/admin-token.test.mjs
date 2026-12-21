@@ -54,6 +54,7 @@ function stub() {
     if (u.includes("/auth/v1/token")) return new Response(JSON.stringify({ access_token: "at", user: { id: "u-1" } }), { status: 200 });
     if (u.includes("v2_is_admin")) return new Response("true", { status: 200 });
     if (u.includes("admin_login_clear")) return new Response("{}", { status: 200 });
+    if (u.includes("admin_mfa_state")) return new Response(JSON.stringify({ enabled: false }), { status: 200 });
     if (u.includes("admin_session_create")) {
       captured = JSON.parse(opts.body);
       return new Response("{}", { status: 200 });

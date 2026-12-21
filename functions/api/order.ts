@@ -80,6 +80,7 @@ export async function onRequestPost(ctx: { request: Request; env: OrderEnv }) {
     const out = (await rpc(env as never, "api_order_create_secure", {
       p_secret: env.ORDER_RPC_SECRET, // السر الداخلي: الدالة بترفض أي نداء من غيره
       p_service_slug: service_slug,
+      p_service_name: service_slug,
       p_details: details,
       p_phone: phone,
       p_name: str(body.name).slice(0, MAX.name),
