@@ -1,117 +1,261 @@
-<!doctype html><html lang="ar" dir="rtl"><head>
-<script>document.documentElement.classList.add("js")</script>
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://challenges.cloudflare.com 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-9hTfN/eQ4y0ewG9+3rx99U17JG0Gi5WY9qBDYngiqRQ=' 'sha256-PxZOMpwv4waroZsG4PmB7lk523Fm4d3jS0Wy+5qm2DA=' 'sha256-Cid9SdAogoEJQ0W15Wt8W+aCAy8qtCkw5N1SC37bTWk=' 'sha256-thbfy4TlNrdaUU06JLYHhbLvfIEUG5o0tQPnQPHLshY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co wss://wmpdgigfbzqkdnlenshl.supabase.co; frame-src 'self' https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
-<script>try{if(localStorage.getItem("sahab-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
-<title>لوحة الطلبات | سحاب</title>
-<meta name="description" content="إدارة طلبات موقع سحاب.">
-<meta name="theme-color" content="#FAF4E9">
-<meta name="robots" content="noindex,follow">
-<meta property="og:type" content="website">
-<meta property="og:title" content="لوحة الطلبات | سحاب">
-<meta property="og:description" content="إدارة طلبات موقع سحاب.">
-<meta property="og:site_name" content="سحاب ويب تكنولوجي">
-<meta property="og:image" content="https://sahab-web-technology.pages.dev/assets/img/og.png">
-<meta property="og:image:secure_url" content="https://sahab-web-technology.pages.dev/assets/img/og.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="سحاب ويب تكنولوجي — مواقع ومتاجر وهويات بصرية">
-<meta property="og:locale" content="ar_EG">
-<meta property="og:locale:alternate" content="en_US">
-<meta property="og:url" content="https://sahab-web-technology.pages.dev/admin">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="لوحة الطلبات | سحاب">
-<meta name="twitter:description" content="إدارة طلبات موقع سحاب.">
-<meta name="twitter:image" content="https://sahab-web-technology.pages.dev/assets/img/og.png">
-<link rel="canonical" href="https://sahab-web-technology.pages.dev/admin">
-<link rel="alternate" hreflang="ar" href="https://sahab-web-technology.pages.dev/admin">
-<link rel="alternate" hreflang="en" href="https://sahab-web-technology.pages.dev/en/admin">
-<link rel="alternate" hreflang="x-default" href="https://sahab-web-technology.pages.dev/admin">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/almarai-ar-800.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
-<link rel="preload" href="assets/fonts/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
-<link rel="stylesheet" href="assets/fonts/almarai.css">
-<link rel="stylesheet" href="assets/fonts/tajawal.css">
-<link rel="stylesheet" href="assets/css/tokens.min.css?v=3345a870">
-<link rel="stylesheet" href="assets/css/style.min.css?v=323c723b">
-
-
+<title>لوحة الأدمن | سحاب</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070B14">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/assets/css/site.css">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-</head><body>
-<script>document.documentElement.classList.add("v2play")</script>
-<a class="skip" href="#main">تخطى للمحتوى</a>
-<header class="header"><div class="wrap header__in">
-<a class="brand" href=""><svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".45" stop-color="#AFB8C4"/><stop offset=".7" stop-color="#FFFFFF"/><stop offset="1" stop-color="#98A2B0"/></linearGradient></defs><circle cx="24" cy="24" r="23" fill="#0E1E36" stroke="rgba(255,255,255,.35)" stroke-width="1"/><circle cx="24" cy="24" r="18" fill="none" stroke="url(#cg)" stroke-width="2.4"/><text x="24" y="31.5" text-anchor="middle" font-family="Tajawal,system-ui,sans-serif" font-weight="700" font-size="21" fill="#FAF4E9">S</text></svg>
-<span class="brand__text"><span class="brand__name">سحاب</span><span class="brand__sub">Sahab Web Technology</span></span></a>
-<nav class="nav"><a href="">الرئيسية</a><a href="services">الخدمات</a><a href="prices">الأسعار</a><a href="order">اطلب</a></nav>
-<div class="header__acts">
-<a class="lang-btn" href="en/admin.html" hreflang="en" lang="en" title="بدّل اللغة للإنجليزي"><span class="lang-btn__full">English</span><span class="lang-btn__short">EN</span></a>
-<a class="cart-btn" id="acctBtn" href="account" aria-label="حسابي" title="حسابي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20c.9-3.6 3.9-5.6 7.5-5.6s6.6 2 7.5 5.6"/></svg></a>
-<a class="wa-btn" href="https://wa.me/201101329027" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب">واتساب</a>
-<a class="cart-btn" id="cartBtn" href="cart" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span class="cart-btn__n" id="cartCount">0</span></a>
-<button class="theme-toggle" id="themeToggle" type="button" aria-label="غيّر بين الوضع الغامق والفاتح" title="الوضع الفاتح / الغامق"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
-<a class="btn btn--coral btn--sm header__cta" href="https://wa.me/201101329027?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B3%D8%AD%D8%A7%D8%A8%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener noreferrer">اطلب على واتساب</a>
-<details class="header__menu"><summary aria-label="القائمة"><span class="menu-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width:20px;height:20px"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="menu-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width:20px;height:20px"><path d="M6 6l12 12M18 6L6 18"/></svg></span></summary>
-<div class="panel"><div class="panel__links"><a href="">الرئيسية</a><a href="services">الخدمات</a><a href="prices">الأسعار</a><a href="order">اطلب</a><a href="account">حسابي</a></div><a class="panel-wa" href="https://wa.me/201101329027?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B3%D8%AD%D8%A7%D8%A8%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener noreferrer">واتساب: <bdi>+20 110 132 9027</bdi></a><div class="panel__tools"><button class="theme-toggle theme-toggle--panel" id="themeTogglePanel" type="button"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><span>الوضع الفاتح / الغامق</span></button><a class="lang-btn lang-btn--panel" href="en/admin.html" hreflang="en" lang="en">English</a></div></div></details>
-</div>
-</div></header>
+</head>
+<body id="top" class="admin-body">
 <main id="main">
-<section class="v2hero v2hero--short">
-<div class="v2hero__fx" aria-hidden="true"><i class="b1" data-speed="0.07"></i><i class="b2" data-speed="0.13"></i></div>
-<div class="v2hero__veil" aria-hidden="true"><i style="--d:389"></i><i style="--d:321"></i><i style="--d:280"></i><i style="--d:280"></i><i style="--d:321"></i><i style="--d:389"></i><i style="--d:321"></i><i style="--d:233"></i><i style="--d:174"></i><i style="--d:174"></i><i style="--d:233"></i><i style="--d:321"></i><i style="--d:280"></i><i style="--d:174"></i><i style="--d:78"></i><i style="--d:78"></i><i style="--d:174"></i><i style="--d:280"></i><i style="--d:280"></i><i style="--d:174"></i><i style="--d:78"></i><i style="--d:78"></i><i style="--d:174"></i><i style="--d:280"></i><i style="--d:321"></i><i style="--d:233"></i><i style="--d:174"></i><i style="--d:174"></i><i style="--d:233"></i><i style="--d:321"></i><i style="--d:389"></i><i style="--d:321"></i><i style="--d:280"></i><i style="--d:280"></i><i style="--d:321"></i><i style="--d:389"></i></div>
-<div class="wrap v2hero__in"><div class="v2hero__mid"><span class="kicker">الإدارة</span><h1 class="huge lines"><span class="ln"><span style="--i:0">لوحة الطلبات.</span></span></h1><p class="lead v2hero__lead">كل طلب جاي من الموقع هنا: اسم العميل وإيميله وتليفونه والخدمة والرسالة والتاريخ — مع إشعار لحظي أول ما طلب جديد يوصل.</p></div></div>
-</section>
-<section class="section--tight"><div class="wrap">
-<div class="authguard" id="authGuard" hidden>
-  <div class="panel"><p>الصفحة دي للإدارة بس. لو إنت صاحب الموقع، سجّل دخول بحساب الأدمن.</p><div class="authdone__acts"><a class="btn btn--coral" href="login?next=admin">تسجيل الدخول</a></div></div>
-</div>
-<div id="adminBody" hidden>
-  <p id="liveAlert" role="status" aria-live="polite" hidden></p>
-  <div class="admhead"><h2 class="authh2">زوار الموقع</h2><span class="chip chip--green" id="gcStatus">GoatCounter</span></div>
-  <div id="analytics" class="anwrap"><p class="tiny muted">بنجيب الإحصائيات…</p></div>
-  <div class="statgrid" id="statGrid"><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div><div class="skel skel--stat"><i class="big"></i><i class="w60"></i></div></div>
-  <div class="admhead">
-    <h2 class="authh2">طلباتي</h2>
-    <div class="admhead__acts">
-      <select id="statusFilter" class="admselect"><option value="all">كل الحالات</option><option value="new">جديد</option><option value="contacted">اتكلمنا</option><option value="in_progress">شغال</option><option value="done">خلص</option><option value="cancelled">ملغي</option></select>
-      <label class="admdate"><span>من</span><input id="dateFrom" type="date" aria-label="من تاريخ"></label><label class="admdate"><span>إلى</span><input id="dateTo" type="date" aria-label="إلى تاريخ"></label>
-      <input id="orderSearch" class="admsearch" type="search" placeholder="دوّر باسم أو إيميل أو خدمة…">
-      <button class="btn btn--ghost btn--sm" type="button" id="csvBtn">تصدير CSV</button>
-      <button class="btn btn--ghost btn--sm" type="button" id="refreshBtn">تحديث</button>
+<section class="section" id="admin">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <span class="pill">لوحة التحكم</span>
+      <h2 class="section__title">لوحة <span class="grad-text">الأدمن</span></h2>
+      <p class="section__lead" id="admWho">تسجيل دخول بحساب الأدمن + كود المصادقة الثنائية.</p>
+    </div>
+
+    <div id="loginBox">
+      <form class="panel form narrow" id="adminLogin" novalidate>
+        <label class="field"><span class="field__label">الإيميل *</span>
+          <input class="field__input" id="a-email" type="email" autocomplete="username" required></label>
+        <label class="field"><span class="field__label">الباسورد *</span>
+          <input class="field__input" id="a-pass" type="password" autocomplete="current-password" required></label>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAG7KOlngP0ExYAJJ" data-theme="dark" style="margin:6px 0 2px"></div>
+        <button class="btn btn--primary" id="a-login" type="submit">دخول</button>
+        <p class="form__hint" id="aStatus" aria-live="polite"></p>
+      </form>
+      <form class="panel form narrow" id="mfaForm" hidden novalidate>
+        <label class="field"><span class="field__label">كود المصادقة الثنائية *</span>
+          <input class="field__input" id="a-code" inputmode="numeric" maxlength="10" autocomplete="one-time-code" required></label>
+        <button class="btn btn--primary" id="a-mfa" type="submit">تأكيد الكود</button>
+        <p class="form__hint" id="mfaStatus" aria-live="polite"></p>
+      </form>
+    </div>
+
+
+    <div class="panel form narrow" id="enrollBox" style="display:none">
+      <h3 class="done__title">فعّل المصادقة الثنائية الأول</h3>
+      <p class="form__hint">مسارات البيانات مقفولة لحد ما تفعّل الـMFA. اضغط «ابدأ التسجيل» وضيف السر في تطبيق المصادقة.</p>
+      <button class="btn btn--primary" id="e-start" type="button">ابدأ التسجيل</button>
+      <div id="e-step2" style="display:none;margin-top:14px">
+        <p class="form__hint">السر: <bdi dir="ltr" id="e-secret" style="font-weight:800"></bdi></p>
+        <label class="field"><span class="field__label">كود التطبيق *</span>
+          <input class="field__input" id="e-code" inputmode="numeric" maxlength="6"></label>
+        <button class="btn btn--primary" id="e-confirm" type="button">تأكيد</button>
+        <p class="form__hint" id="e-status"></p>
+      </div>
+    </div>
+
+    <div id="panel" hidden>
+      <div class="adm-head">
+        <h3 class="done__title">الطلبات</h3>
+        <button class="btn btn--ghost btn--sm" id="a-refresh" type="button">تحديث</button>
+        <button class="btn btn--ghost btn--sm" id="a-logout" type="button">خروج</button>
+      </div>
+      <p class="form__hint" id="listStatus"></p>
+      <div id="orderDetail" class="panel" hidden style="margin-top:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <h3 class="done__title" id="d-title" style="margin:0">—</h3>
+          <button class="btn btn--ghost btn--sm" id="d-close" type="button">إغلاق</button>
+        </div>
+        <dl class="res__dl" style="margin-top:10px">
+          <div><dt>العميل</dt><dd id="d-name">—</dd></div>
+          <div><dt>الموبايل</dt><dd id="d-phone">—</dd></div>
+          <div><dt>الخدمة</dt><dd id="d-svc">—</dd></div>
+          <div><dt>الحالة</dt><dd id="d-status">—</dd></div>
+          <div><dt>الدفع</dt><dd id="d-pay">—</dd></div>
+          <div><dt>الإيصال</dt><dd id="d-receipt">—</dd></div>
+        </dl>
+        <h4 class="done__title" style="margin-top:14px">الرسايل</h4>
+        <ul class="msg-list" id="d-msgs"><li class="msg-empty">مفيش رسايل.</li></ul>
+        <label class="field" style="margin-top:10px">
+          <span class="field__label">رد على العميل</span>
+          <textarea class="field__input" id="d-reply" rows="2" maxlength="2000" placeholder="اكتب الرد…"></textarea>
+        </label>
+        <div class="done__actions" style="margin-top:10px">
+          <button class="btn btn--primary" id="d-send" type="button">ابعت الرد</button>
+          <button class="btn btn--ghost" id="d-confirm" type="button">أكّد استلام المبلغ</button>
+        </div>
+        <label class="field" style="margin-top:10px">
+          <span class="field__label">سبب الرفض (لو هترفض الإيصال)</span>
+          <input class="field__input" id="d-reason" maxlength="300" placeholder="مثال: المبلغ المحوّل أقل من المقدم المتفق عليه">
+        </label>
+        <div class="done__actions" style="margin-top:8px">
+          <button class="btn btn--ghost" id="d-reject" type="button">ارفض الإيصال</button>
+        </div>
+        <p class="form__hint" id="d-msg" aria-live="polite"></p>
+      </div>
+      <ul class="orders" id="adminOrders"></ul>
     </div>
   </div>
-  <p class="tiny muted" id="adminNote"></p>
-  <div id="adminOrders" class="orders orders--admin"><div class="skel"><i class="w40"></i><i class="w80"></i><i class="w60"></i><i class="w30"></i></div><div class="skel"><i class="w40"></i><i class="w80"></i><i class="w60"></i><i class="w30"></i></div><div class="skel"><i class="w40"></i><i class="w80"></i><i class="w60"></i><i class="w30"></i></div></div>
+</section>
+</main>
 
-</div>
-</div></section></main>
-<footer class="footer"><div class="wrap">
-<div class="footer__grid">
-<div class="footer__brand"><svg class="brand__mark" style="width:44px;height:44px" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".45" stop-color="#AFB8C4"/><stop offset=".7" stop-color="#FFFFFF"/><stop offset="1" stop-color="#98A2B0"/></linearGradient></defs><circle cx="24" cy="24" r="23" fill="#0E1E36" stroke="rgba(255,255,255,.35)" stroke-width="1"/><circle cx="24" cy="24" r="18" fill="none" stroke="url(#cg)" stroke-width="2.4"/><text x="24" y="31.5" text-anchor="middle" font-family="Tajawal,system-ui,sans-serif" font-weight="700" font-size="21" fill="#FAF4E9">S</text></svg>
-<div class="brand__name" style="margin-top:10px">سحاب ويب تكنولوجي</div>
-<p>بنبني مواقع ومتاجر وهويات بصرية للشركات والمحلات والأفراد. شغل نظيف، موبايل أولاً، وكل ملفاتك تبقى ملكك.</p></div>
-<div><h3>الموقع</h3><div class="footer__links"><a href="">الرئيسية</a><a href="services">الخدمات</a><a href="prices">الأسعار</a><a href="order">اطلب</a><a href="faq">الأسئلة الشائعة</a><a href="terms">شروط الخدمة</a><a href="privacy">سياسة الخصوصية</a><a href="refund">سياسة الاسترداد</a><a href="cart">سلتي</a><a href="account">حسابي</a></div></div>
-<div><h3>تواصل</h3><div class="footer__links">
-<a href="https://wa.me/201101329027?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B3%D8%AD%D8%A7%D8%A8%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener noreferrer">واتساب: <bdi>+20 110 132 9027</bdi></a>
-<a href="https://wa.me/201101329027?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B3%D8%AD%D8%A7%D8%A8%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener noreferrer">اطلب خدمة</a>
-<span class="tiny muted">الأسعار بالجنيه المصري، وبنأكد السعر والمدة على واتساب قبل بدء الشغل.</span>
-</div></div>
-</div>
-<div class="footer__bottom"><span>© 2026 سحاب ويب تكنولوجي — كل الحقوق محفوظة.</span><span>اتعمل بعناية في مصر</span></div>
-</div></footer>
-<a class="wa-float" href="https://wa.me/201101329027?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B3%D8%AD%D8%A7%D8%A8%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener noreferrer" aria-label="اطلب على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.4 1.3-1.94 1.35-.54.05-1.03.24-3.5-.73-2.98-1.17-4.85-4.25-5-4.45-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.14 1.02-2.43.27-.29.58-.37.78-.37.2 0 .39.002.56.01.18.008.42-.068.66.5.24.57.83 2.02.9 2.17.07.15.12.32.02.51-.1.2-.34.5-.5.68-.16.18-.24.26-.11.5.13.24.6 1.03 1.29 1.66.88.82 1.62 1.07 1.86 1.19.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.6-.18 1.28Z"/></svg><span>اطلب على واتساب</span></a>
-<div class="actionbar actionbar--home"><a class="btn btn--wa" href="https://wa.me/201101329027?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B3%D8%AD%D8%A7%D8%A8%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.4 1.3-1.94 1.35-.54.05-1.03.24-3.5-.73-2.98-1.17-4.85-4.25-5-4.45-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.14 1.02-2.43.27-.29.58-.37.78-.37.2 0 .39.002.56.01.18.008.42-.068.66.5.24.57.83 2.02.9 2.17.07.15.12.32.02.51-.1.2-.34.5-.5.68-.16.18-.24.26-.11.5.13.24.6 1.03 1.29 1.66.88.82 1.62 1.07 1.86 1.19.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.6-.18 1.28Z"/></svg> اطلب على واتساب</a><a class="btn btn--ghost" href="services">الخدمات</a></div>
-<script>window.SAHAB_LANG="ar";window.SAHAB_I18N={"currency":"جنيه","from":"من ","addToCart":"أضف للسلة","added":"اتضافت ✓","decrease":"قلل","increase":"زوّد","remove":"شيل من السلة","noResults":"مفيش نتايج","countOne":"{n} خدمة","cartEmptyDoc":"السلة فاضية، فمفيش حاجة نعمل منها اتفاقية. اختار الخدمات الأول.","cartNoteFrom":"في خدمة سعرها بيبدأ من رقم، فالإجمالي النهائي بيتأكد على واتساب.","cartNoteFixed":"السعر تقدير مبدئي وبنأكده في الاتفاقية قبل بدء الشغل.","waGreeting":"السلام عليكم سحاب","cartWaIntro":"عايز أطلب:","cartWaTotal":"الإجمالي:","orderWaIntro":"عايز أطلب:","orderWaTime":"المدة المعلنة:","orderWaName":"الاسم:","orderWaWhen":"محتاج يخلص:","orderWaDetails":"التفاصيل:","needError":"اكتب احتياجك الأول عشان الطلب يبقى واضح","acceptLine":"الموافقة على شروط الخدمة: تمت — {name} — {stamp}","noName":"بدون اسم","btnOpened":"اتفتح واتساب — ابعت الرسالة هناك","btnDefault":"افتح واتساب وابعت الطلب","emailSubject":"طلب جديد من موقع سحاب — {service}","emailService":"الخدمة","emailPrice":"السعر","emailTime":"المدة","emailName":"الاسم","emailWhen":"محتاج يخلص","emailDetails":"التفاصيل","emailPhone":"رقم التواصل","emailPhoneVal":"على واتساب","gcOrder":"ضغط زرار الطلب على واتساب","gcAdd":"أضاف خدمة للسلة","docTitle":"اتفاقية تنفيذ خدمات","docDate":"التاريخ: {date} — رقم مرجعي: {ref}","docParties":"الأطراف","docProvider":"مقدم الخدمة:","docProviderVal":"سحاب ويب تكنولوجي — التواصل على واتساب:","docClient":"العميل:","docClientId":"الرقم القومي / السجل التجاري للعميل:","docClientAddr":"عنوان العميل:","docWriteOnSign":"(يتكتب عند التوقيع)","docServices":"الخدمات المتفق عليها","docColService":"الخدمة","docColQty":"الكمية","docColUnit":"سعر الوحدة","docColTotal":"الإجمالي","docColDelivery":"مدة التسليم","docAccount":"الحساب","docTotal":"الإجمالي","docDeposit":"المقدم (50%) قبل بدء الشغل","docBalance":"الباقي (50%) عند التسليم","docDeliveryTitle":"مدة التسليم","docDeliveryBody":"المدد المكتوبة في الجدول فوق هي المدد المتفق عليها لكل خدمة، وتبدأ من استلام المحتوى المطلوب من العميل (نصوص، صور، بيانات).","docEditsTitle":"التعديلات","docEditsBody":"تعديل واحد مجاني لكل خدمة بعد أول نسخة. أي تعديلات إضافية أو تغيير في الاتجاه بعد الاتفاق بيتكلف، والسعر بيتقال قبل التنفيذ.","docPayTitle":"الدفع","docPayBody":"فودافون كاش · إنستاباي · اتصالات كاش. الأسعار بالجنيه المصري. مفيش دفع أونلاين على الموقع.","docCancelTitle":"الإلغاء","docCancelBody":"لو ألغى العميل بعد بدء الشغل، بيتحسب الشغل اللي اتعمل لحد وقت الإلغاء، والمقدم بيتخصم منه.","docOwnTitle":"الملكية","docOwnBody":"الملفات والكود بيبقوا ملك العميل بعد سداد كامل المبلغ.","docFullTitle":"الشروط الكاملة","docFullBody":"الشروط المنشورة على صفحة «شروط الخدمة» في الموقع جزء من الاتفاقية دي.","docSignClient":"توقيع العميل","docSignUs":"عن سحاب ويب تكنولوجي","docSignDate":"التاريخ: ____ / ____ / ______","docHint":"لو الخدمة سعرها «من»، الإجمالي النهائي بيتأكد على واتساب قبل التوقيع.","waIntroPlain":"عايز أستفسر عن خدماتكم.","langOther":"en","orderWaPhone":"التليفون:","phoneError":"اكتب رقم موبايل صح (واتساب)","acceptNeeded":"لازم توافق على شروط الخدمة الأول عشان نكمّل.","docWarrantyTitle":"الضمان","docWarrantyBody":"ضمان 30 يوم بعد التسليم على عيوب الشغل في نطاق اللي اتسلّم. العيب في شغلنا إحنا بنصلحه مجانًا، ولو تعذّر الإصلاح بنرجّع اللي اتدفع عن الجزء اللي فيه العيب. الضمان مش بيغطي طلبات جديدة ولا إضافات ولا تغييرات في الاتجاه (دي بسعرها)، ولا تعديل حد تاني على الملفات بعد التسليم."};window.SAHAB_WA="201101329027";</script>
-<script src="assets/js/catalog.min.js?v=f07280f2" defer></script>
-<script src="assets/js/site.min.js?v=459af88e" defer></script>
-</body></html>
-<script>window.SAHAB_SUPABASE={"url":"https://toqxoobcldvwksmjotus.supabase.co","key":"sb_publishable_GE58Hh7bO_fU0qb2gfAHrw__u0EPD5e","gc":"https://sahab-web.goatcounter.com"};window.SAHAB_LANG="ar";</script>
-<link rel="stylesheet" href="assets/css/account.min.css?v=90ce4930">
-<script src="assets/js/vendor/supabase.js?v=b6c278535c" defer></script>
-<script src="assets/js/sahab-auth.js?v=b6c278535c" defer></script>
-<script src="assets/js/admin.js?v=b6c278535c" defer></script>
+<script src="/assets/js/site.js" defer></script>
+<script>
+(function(){
+  var st=document.getElementById('aStatus'), mst=document.getElementById('mfaStatus'),
+      loginBox=document.getElementById('loginBox'), mfaForm=document.getElementById('mfaForm'),
+      panel=document.getElementById('panel'), lst=document.getElementById('adminOrders'),
+      listStatus=document.getElementById('listStatus'), nonce=null;
+  var LABELS={new:'جديد',contacted:'تم التواصل',in_progress:'شغال عليه',done:'خلص',cancelled:'ملغي'};
+  function csrf(){ var m=document.cookie.match(/(?:^|;\s*)sah_csrf=([^;]+)/); return m?m[1]:''; }
+  document.getElementById('adminLogin').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var em=(document.getElementById('a-email').value||'').trim(), pw=document.getElementById('a-pass').value||'';
+    var tt=(document.querySelector('[name="cf-turnstile-response"]')||{}).value||'';
+    st.textContent='بندخل…';
+    var r=null;
+    try{ r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw,turnstile_token:tt})}); }catch(err){}
+    var d=r?await r.json().catch(function(){return null;}):null;
+    if(!d){ st.textContent='مش قادرين ندخل دلوقتي.'; return; }
+    if(d.mfa&&d.nonce){ nonce=d.nonce; loginBox.hidden=true; mfaForm.hidden=false; mst.textContent='اكتب كود التطبيق.'; return; }
+    if(d.ok){ st.textContent=''; openPanel(); return; }
+    st.textContent=(d.error==='rate_limited')?'محاولات كتير — استنى شوية.':'الإيميل أو الباسورد غلط.';
+  });
+  mfaForm.addEventListener('submit',async function(e){
+    e.preventDefault();
+    var code=(document.getElementById('a-code').value||'').trim();
+    mst.textContent='بنأكد…';
+    var r=null;
+    try{ r=await fetch('/api/admin/mfa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nonce:nonce,code:code})}); }catch(err){}
+    var d=r?await r.json().catch(function(){return null;}):null;
+    if(d&&d.ok){ mfaForm.hidden=true; openPanel(); return; }
+    mst.textContent='كود غلط أو منتهي.';
+  });
+  async function openPanel(){
+    loginBox.hidden=true; mfaForm.hidden=true; panel.hidden=false;
+    document.getElementById('admWho').textContent='مسجل دخول';
+    await load();
+  }
+  var STATUSES=[['new','جديد'],['contacted','تم التواصل'],['in_progress','شغال عليه'],['done','خلص'],['cancelled','ملغي']];
+  async function load(){
+    listStatus.textContent='بنجيب الطلبات…'; lst.innerHTML='';
+    var r=null;
+    try{ r=await fetch('/api/admin/orders',{headers:{'x-csrf':csrf()}}); }catch(e){}
+    if(!r){ listStatus.textContent='مش قادرين نوصل للطلبات.'; return; }
+    if(r.status===401){
+      var d0=await r.json().catch(function(){return null;});
+      if(d0&&d0.mfa_required){ panel.hidden=true; document.getElementById('enrollBox').style.display=''; return; }
+      listStatus.innerHTML='الجلسة انتهت. <a href="/admin">ادخل تاني</a>.'; return;
+    }
+    var d=await r.json().catch(function(){return null;});
+    var rows=(d&&(d.rows||d.orders||d.items))||[];
+    if(!rows.length){ listStatus.textContent='مفيش طلبات.'; return; }
+    listStatus.textContent='';
+    rows.forEach(function(o){
+      var li=document.createElement('li');
+      li.className='order-row';
+      var no=o.no||('SAH-'+String(o.id||'').slice(0,6).toUpperCase());
+      var sel='<select class="field__input st-select" data-id="'+(o.id||'')+'">';
+      STATUSES.forEach(function(pair){ sel+='<option value="'+pair[0]+'"'+(o.status===pair[0]?' selected':'')+'>'+pair[1]+'</option>'; });
+      sel+='</select>';
+      li.innerHTML='<span class="order-no">'+no+'</span><span class="order-svc">'+(o.service_name||o.service_slug||'—')+'</span>'+sel+'<span class="order-total">'+(o.estimate_total?Number(o.estimate_total).toLocaleString('en-US')+' جنيه':'—')+'</span>'+'<button class="btn btn--ghost btn--sm d-open" data-id="'+(o.id||'')+'" type="button">تفاصيل</button>';
+      li.querySelector('.d-open').addEventListener('click',function(){ openDetail(o.id); });
+      lst.appendChild(li);
+    });
+    lst.querySelectorAll('.st-select').forEach(function(s2){
+      s2.addEventListener('change',async function(){
+        var id=s2.getAttribute('data-id');
+        var r2=null;
+        try{ r2=await fetch('/api/admin/orders/'+id,{method:'PATCH',headers:{'Content-Type':'application/json','x-csrf':csrf()},body:JSON.stringify({status:s2.value})}); }catch(e){}
+        listStatus.textContent=(r2&&r2.ok)?'اتحدثت الحالة.':'مش قادرين نحدث الحالة.';
+      });
+    });
+  }
+  var eStart=document.getElementById('e-start'), eStep2=document.getElementById('e-step2'),
+      eSecret=document.getElementById('e-secret'), eCode=document.getElementById('e-code'),
+      eConfirm=document.getElementById('e-confirm'), eStatus=document.getElementById('e-status');
+  if(eStart) eStart.addEventListener('click',async function(){
+    eStatus.textContent='بنبدأ…';
+    var r=null;
+    try{ r=await fetch('/api/admin/mfa/enroll',{method:'POST',headers:{'Content-Type':'application/json','x-csrf':csrf()},body:'{}'}); }catch(e){}
+    var d=r?await r.json().catch(function(){return null;}):null;
+    if(!d||!d.secret){ eStatus.textContent='مش قادرين نبدأ التسجيل.'; return; }
+    eSecret.textContent=d.secret; eStep2.style.display=''; eStatus.textContent='ضيف السر في تطبيق المصادقة واكتب الكود.';
+  });
+  if(eConfirm) eConfirm.addEventListener('click',async function(){
+    var code=(eCode.value||'').trim();
+    var r=null;
+    try{ r=await fetch('/api/admin/mfa/enroll',{method:'PUT',headers:{'Content-Type':'application/json','x-csrf':csrf()},body:JSON.stringify({code:code})}); }catch(e){}
+    var d=r?await r.json().catch(function(){return null;}):null;
+    if(d&&d.ok){ eStatus.textContent='اتفعّلت. أكواد الاسترجاع: '+(d.recovery_codes||[]).join(' · '); document.getElementById('enrollBox').style.display='none'; panel.hidden=false; await load(); return; }
+    eStatus.textContent='كود غلط — جرّب تاني.';
+  });
+  var ST_LABELS={new:'جديد',contacted:'تم التواصل',deposit_paid:'تم دفع المقدم',in_progress:'جاري التنفيذ',done:'تم التسليم',delivered:'تم التسليم',cancelled:'ملغي'};
+  var PAY_LABELS={awaiting_transfer:'بانتظار التحويل',review:'قيد المراجعة',deposit_paid:'تم دفع المقدم',paid:'مدفوع بالكامل',refunded:'تم الاسترداد'};
+  function stLabel(v){ return ST_LABELS[v] || v || '—'; }
+  function payLabel(v){ return PAY_LABELS[v] || v || '—'; }
+  var curId=null;
+  async function openDetail(id){
+    if(!id) return;
+    curId=id;
+    var box=document.getElementById('orderDetail'), msg=document.getElementById('d-msg');
+    box.hidden=false; msg.textContent='بنجيب التفاصيل…';
+    var r=null;
+    try{ r=await fetch('/api/admin/orders/'+id,{headers:{'x-csrf':csrf()}}); }catch(e){}
+    var d=r&&r.ok?await r.json().catch(function(){return null;}):null;
+    if(!d||!d.ok||!d.order){ msg.textContent='مش قادرين نجيب تفاصيل الطلب.'; return; }
+    var o=d.order; msg.textContent='';
+    document.getElementById('d-title').textContent=o.no||('SAH-'+String(o.id||'').slice(0,6).toUpperCase());
+    document.getElementById('d-name').textContent=o.customer_name||'—';
+    document.getElementById('d-phone').textContent=o.phone||'—';
+    document.getElementById('d-svc').textContent=o.service_name||o.service_slug||'—';
+    document.getElementById('d-status').textContent=stLabel(o.status);
+    document.getElementById('d-pay').textContent=payLabel(o.pay_status)+(o.paid_amount?(' · مدفوع '+Number(o.paid_amount).toLocaleString('en-US')+' جنيه'):'');
+    var rec=document.getElementById('d-receipt');
+    if(o.receipt_uploaded_at){
+      rec.innerHTML='<a href="/api/admin/orders/'+id+'/receipt" target="_blank" rel="noopener">افتح الإيصال</a> · '+new Date(o.receipt_uploaded_at).toLocaleString('ar-EG');
+    } else { rec.textContent='مفيش إيصال مرفوع.'; }
+    var ul=document.getElementById('d-msgs'); ul.innerHTML='';
+    if(o.messages&&o.messages.length){
+      o.messages.forEach(function(m){ var li=document.createElement('li'); li.textContent=(m.sender==='admin'?'الفريق: ':'العميل: ')+(m.body||''); ul.appendChild(li); });
+    } else { ul.innerHTML='<li class="msg-empty">مفيش رسايل.</li>'; }
+    box.scrollIntoView({block:'nearest'});
+  }
+  document.getElementById('d-close').addEventListener('click',function(){ document.getElementById('orderDetail').hidden=true; curId=null; });
+  document.getElementById('d-send').addEventListener('click',async function(){
+    var b=this, ta=document.getElementById('d-reply'), msg=document.getElementById('d-msg'), txt=(ta.value||'').trim();
+    if(!curId||!txt){ msg.textContent='اكتب الرد الأول.'; return; }
+    b.disabled=true; b.textContent='بنبعت…';
+    var r=null;
+    try{ r=await fetch('/api/admin/orders/'+curId+'/reply',{method:'POST',headers:{'Content-Type':'application/json','x-csrf':csrf()},body:JSON.stringify({body:txt})}); }catch(e){}
+    b.disabled=false; b.textContent='ابعت الرد';
+    if(r&&r.ok){ ta.value=''; msg.textContent='اتبعت.'; openDetail(curId); } else { msg.textContent='مش قادرين نبعت الرد.'; }
+  });
+  document.getElementById('d-confirm').addEventListener('click',async function(){
+    if(!curId) return;
+    var msg=document.getElementById('d-msg'), b=this;
+    b.disabled=true; msg.textContent='بنسجّل التأكيد…';
+    var r=null;
+    try{ r=await fetch('/api/admin/orders/'+curId+'/confirm-payment',{method:'POST',headers:{'Content-Type':'application/json','x-csrf':csrf()},body:JSON.stringify({paid:Number(document.getElementById('d-pay').textContent.replace(/[^0-9]/g,''))||0})}); }catch(e){}
+    b.disabled=false;
+    msg.textContent=(r&&r.ok)?'اتسجّل تأكيد الدفع.':"مش قادرين نسجّل التأكيد.";
+    if(r&&r.ok){ openDetail(curId); load(); }
+  });
+  document.getElementById('d-reject').addEventListener('click',async function(){
+    if(!curId) return;
+    var b=this, msg=document.getElementById('d-msg'), rs=(document.getElementById('d-reason').value||'').trim();
+    if(rs.length<3){ msg.textContent='اكتب سبب الرفض (٣ حروف على الأقل).'; return; }
+    b.disabled=true; msg.textContent='بنرفض…';
+    var r=null;
+    try{ r=await fetch('/api/admin/orders/'+curId+'/reject-payment',{method:'POST',headers:{'Content-Type':'application/json','x-csrf':csrf()},body:JSON.stringify({reason:rs})}); }catch(e){}
+    b.disabled=false;
+    msg.textContent=(r&&r.ok)?'اترفض الإيصال والسبب اتسجل للعميل.':'مش قادرين نرفض الإيصال.';
+    if(r&&r.ok){ document.getElementById('d-reason').value=''; openDetail(curId); load(); }
+  });
+  document.getElementById('a-refresh').addEventListener('click',load);
+  document.getElementById('a-logout').addEventListener('click',async function(){
+    try{ await fetch('/api/admin/logout',{method:'POST',headers:{'x-csrf':csrf()}}); }catch(e){}
+    location.reload();
+  });
+})();
+</script>
+</body>
+</html>
