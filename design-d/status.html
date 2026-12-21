@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تتبّع طلبك | سحاب ويب تكنولوجي</title>
+<meta name="description" content="تابع حالة طلبك برقم الطلب وآخر ٤ أرقام من رقم واتساب.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070B14">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://sahab-design-d.pages.dev/status">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body id="top">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__revealSweep){var a=document.querySelectorAll('.reveal');for(var i=0;i<a.length;i++)a[i].classList.add('in');}},2000)</script>
+<header class="header" id="header">
+  <div class="wrap">
+    <div class="header__in">
+      <a class="brand" href="/" aria-label="سحاب — Sahab Web Technology">
+        <img class="brand__mark" src="assets/logo-badge-128.png" alt="" width="52" height="52" decoding="async">
+        <span class="brand__text"><span class="brand__name">سحاب</span><span class="brand__sub" lang="en" dir="ltr">Sahab Web Technology</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+        <a href="/" class="is-active">الرئيسية</a>
+        <a href="/services">خدماتنا</a>
+        <a href="/pricing">الأسعار</a>
+        <a href="/portfolio">أعمالنا</a>
+        <a href="/pricing#faq">الأسئلة</a>
+        <a href="/contact">تواصل معنا</a>
+        <a class="btn btn--primary nav__cta" href="https://wa.me/201101329027?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B3%D8%AD%D8%A7%D8%A8%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9" target="_blank" rel="noopener">كلمنا على واتساب</a>
+      </nav>
+      <a class="btn btn--primary btn--sm header__cta" href="https://wa.me/201101329027?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B3%D8%AD%D8%A7%D8%A8%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9" target="_blank" rel="noopener">كلمنا على واتساب</a>
+      <button class="burger" id="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header><main id="main">
+<section class="section" id="status">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <span class="pill">تتبّع</span>
+      <h2 class="section__title">تابع طلبك <span class="grad-text">برقم الطلب</span></h2>
+      <p class="section__lead">رقم الطلب زي SAH-43F90C، ومعاه آخر ٤ أرقام من رقم واتساب اللي طلبت بيه.</p>
+    </div>
+    <div class="status-grid">
+      <form class="panel form" id="trackForm" novalidate>
+        <label class="field">
+          <span class="field__label">رقم الطلب *</span>
+          <input class="field__input" id="t-no" placeholder="SAH-XXXXXX" autocomplete="off" required>
+          <span class="field__err" id="err-no" hidden>اكتب رقم الطلب زي ما وصلك.</span>
+        </label>
+        <label class="field">
+          <span class="field__label">آخر ٤ أرقام من واتساب *</span>
+          <input class="field__input" id="t-phone" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off" required>
+          <span class="field__err" id="err-phone" hidden>٤ أرقام.</span>
+        </label>
+        <button class="btn btn--primary" id="trackBtn" type="submit">اعرض حالة الطلب</button>
+        <p class="form__hint" id="trackStatus" aria-live="polite"></p>
+      </form>
+      <div class="panel" id="result" hidden>
+        <div class="res__head">
+          <span class="res__no" id="r-no">—</span>
+          <span class="res__badge" id="r-status">—</span>
+        </div>
+        <dl class="res__dl">
+          <div><dt>الخدمة</dt><dd id="r-service">—</dd></div>
+          <div><dt>تاريخ الطلب</dt><dd id="r-date">—</dd></div>
+          <div><dt>التقدير المبدئي</dt><dd id="r-total">—</dd></div>
+          <div><dt>حالة الدفع</dt><dd id="r-pay">—</dd></div>
+        </dl>
+        <h3 class="done__title" style="margin-top:18px">رسايل الفريق</h3>
+        <ul class="msg-list" id="r-msgs"><li class="msg-empty">مفيش رسايل لسه.</li></ul>
+        <div class="done__actions">
+          <a class="btn btn--ghost" href="https://wa.me/201101329027" target="_blank" rel="noopener">كلمنا على واتساب</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/" aria-label="سحاب — Sahab Web Technology">
+          <img class="brand__mark" src="assets/logo-badge-128.png" alt="" width="64" height="64" decoding="async">
+          <span class="brand__text"><span class="brand__name">سحاب</span><span class="brand__sub" lang="en" dir="ltr">Sahab Web Technology</span></span>
+        </a>
+        <p>بنبني مواقع ومتاجر وهويات بصرية للشركات والمحلات والأفراد. شغل نظيف، موبايل أولاً، وكل ملفاتك تبقى ملكك.</p>
+        <div class="socials">
+          <a href="https://wa.me/201101329027" aria-label="واتساب سحاب">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.1.2 2.1 3.3 5.2 4.5 2.6 1 3.1.8 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.4A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1112 20.2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer__h">الموقع</h3>
+        <nav class="footer__links" aria-label="روابط الفوتر">
+          <a href="/">الرئيسية</a>
+          <a href="/services">خدماتنا</a>
+          <a href="/pricing">الأسعار</a>
+          <a href="/pricing#faq">الأسئلة الشائعة</a>
+          <a href="/contact">تواصل معنا</a>
+        </nav>
+      </div>
+      <div>
+        <h3 class="footer__h">خدمات</h3>
+        <div class="footer__links">
+          <a href="https://sahab-design-d.pages.dev/services/landing-page" target="_blank" rel="noopener">صفحة هبوط</a>
+          <a href="https://sahab-design-d.pages.dev/services/website-5-pages" target="_blank" rel="noopener">موقع 5 صفحات</a>
+          <a href="https://sahab-design-d.pages.dev/services/online-store" target="_blank" rel="noopener">متجر لحد 50 منتج</a>
+          <a href="https://sahab-design-d.pages.dev/services/logo-identity" target="_blank" rel="noopener">لوجو + هوية كاملة</a>
+          <a href="https://sahab-design-d.pages.dev/services/reel-30s" target="_blank" rel="noopener">ريل 30 ثانية</a>
+          <a href="https://sahab-design-d.pages.dev/services/booking-system" target="_blank" rel="noopener">نظام حجز مواعيد</a>
+          <a href="https://sahab-design-d.pages.dev/services" target="_blank" rel="noopener">كل الخدمات (32)</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer__h">السياسات</h3>
+        <div class="footer__links">
+          <a href="https://sahab-design-d.pages.dev/terms" target="_blank" rel="noopener">شروط الخدمة</a>
+          <a href="https://sahab-design-d.pages.dev/refund" target="_blank" rel="noopener">سياسة الاسترداد</a>
+          <a href="https://sahab-design-d.pages.dev/agreement" target="_blank" rel="noopener">اتفاقية التنفيذ</a>
+          <a href="https://sahab-design-d.pages.dev/privacy" target="_blank" rel="noopener">سياسة الخصوصية</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer__h">تواصل</h3>
+        <div class="footer__links">
+          <a href="https://wa.me/201101329027">واتساب <bdi dir="ltr">@Desha_3093939</bdi></a>
+          <span>رد في نفس اليوم</span>
+          <span>فودافون كاش · إنستاباي · اتصالات كاش</span>
+          <span>الأسعار بالجنيه المصري</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 سحاب ويب تكنولوجي — كل الحقوق محفوظة.</span>
+      <span>اتعمل بعناية في مصر</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script>
+(function(){
+  var f=document.getElementById('trackForm'), st=document.getElementById('trackStatus'), box=document.getElementById('result'), btn=document.getElementById('trackBtn');
+  var LABELS={new:'طلب جديد',contacted:'تم التواصل',in_progress:'شغال عليه',done:'خلص',cancelled:'ملغي'};
+  var PAY={awaiting_transfer:'مستني التحويل',review:'تحت المراجعة',paid:'مدفوع'};
+  var NAMES={"landing-page": "صفحة هبوط", "website-5-pages": "موقع 5 صفحات", "bilingual-website": "موقع بلغتين", "online-store": "متجر لحد 50 منتج", "website-fix": "إصلاح موقع", "speed-up": "تحسين سرعة", "hosting-migration": "نقل استضافة", "logo": "لوجو", "logo-identity": "لوجو + هوية كاملة", "pdf-profile": "بروفايل PDF", "social-10-designs": "10 تصاميم سوشيال", "photo-retouch": "تحسين صور", "reel-30s": "ريل 30 ثانية", "reels-8": "8 ريلز", "ad-30s": "إعلان 30 ثانية", "video-editing": "مونتاج", "social-management": "إدارة سوشيال ميديا شهرية", "ads-management": "إدارة إعلانات ممولة", "company-8-10": "موقع شركة 8–10 صفحات", "personal-portfolio": "موقع شخصي / بورتفوليو", "design-to-site": "تحويل تصميم إلى موقع", "store-50-200": "متجر من 50 لـ200 منتج", "booking-system": "نظام حجز مواعيد", "crm-inventory": "نظام إدارة عملاء ومخزون", "google-business-profile": "تهيئة ملف جوجل التجاري", "seo-monthly": "تحسين محركات البحث (SEO)", "site-copywriting": "كتابة نصوص الموقع", "social-page-setup": "تجهيز صفحة سوشيال جديدة", "social-page-audit": "تدقيق وتحسين صفحة موجودة", "replies-monthly": "رد على الرسائل والتعليقات شهريًا", "excel-automation": "أتمتة إكسل وتقارير", "mobile-web-app": "تطبيق ويب للموبايل"};
+  f.addEventListener('submit',async function(e){
+    e.preventDefault();
+    var no=(document.getElementById('t-no').value||'').trim();
+    var pl=(document.getElementById('t-phone').value||'').replace(/\D/g,'');
+    document.getElementById('err-no').hidden=!!no;
+    document.getElementById('err-phone').hidden=/^[0-9]{4}$/.test(pl);
+    if(!no||!/^[0-9]{4}$/.test(pl)) return;
+    btn.disabled=true; btn.textContent='بندوّر…'; st.textContent='';
+    var r=null;
+    try{ r=await fetch('/api/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({no:no,phone_last:pl})}); }catch(e){}
+    var d=r&&r.ok?await r.json().catch(function(){return null;}):null;
+    btn.disabled=false; btn.textContent='اعرض حالة الطلب';
+    if(!d||!d.found){
+      box.hidden=true;
+      st.textContent=(d&&d.error==='rate_limited')?'محاولات كتير — جرّب بعد شوية.':'مفيش طلب بالرقم والبيانات دي. راجع الرقم أو كلمنا على واتساب.';
+      return;
+    }
+    document.getElementById('r-no').textContent=d.no;
+    document.getElementById('r-status').textContent=LABELS[d.status]||d.status;
+    document.getElementById('r-service').textContent=NAMES[d.service_name]||d.service_name||'—';
+    document.getElementById('r-date').textContent=d.created_at?new Date(d.created_at).toLocaleDateString('ar-EG'):'—';
+    document.getElementById('r-total').textContent=d.estimate_total?Number(d.estimate_total).toLocaleString('en-US')+' جنيه':'—';
+    document.getElementById('r-pay').textContent=PAY[d.pay_status]||d.pay_status;
+    var ul=document.getElementById('r-msgs'); ul.innerHTML='';
+    if(d.messages&&d.messages.length){
+      d.messages.forEach(function(m){ var li=document.createElement('li'); li.textContent=(m.sender==='team'?'الفريق: ':'إنت: ')+(m.body||''); ul.appendChild(li); });
+    } else { ul.innerHTML='<li class="msg-empty">مفيش رسايل لسه.</li>'; }
+    box.hidden=false; box.scrollIntoView({block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
