@@ -1611,3 +1611,10 @@ p.wa-note.orderbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;l
 
 /* نص لقارئ الشاشة فقط (تقرير الوصولية) */
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* زرار واتساب العائم على الموبايل: دايرة 56px بدل شريط عريض */
+@media (max-width:600px){
+  .wa-float{width:56px;height:56px;min-width:56px;padding:0;border-radius:50%;justify-content:center;gap:0;font-size:0}
+  .wa-float svg{width:26px;height:26px}
+  .wa-float>*:not(svg){display:none}
+}
