@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../assets/css/style.css">
 <style>
   .row--dep b{color:var(--coral-soft,var(--v2-coral));font-weight:800}
-  /* bar-fix: body transform في site.css بيخلي position:fixed يتحسب جوّه الصفحة */
+  /* bar-fix: body transform in site.css makes position:fixed compute inside the page */
   body{transform:none!important}
   body{background:var(--v2-page);color:var(--v2-text);font-family:Tajawal,system-ui,sans-serif}
   .v2{max-width:600px;margin:0 auto;padding:18px 16px 160px}
@@ -85,7 +85,7 @@
 <link rel="apple-touch-icon" href="../assets/img/favicon.svg">
 <link rel="stylesheet" href="../assets/css/theme-dark.css">
 <link rel="stylesheet" href="../assets/css/theme-light.css">
-<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-sVL6lWigzYkGtRQERg1cAYrmRQiuGr0Nm4LCvrtNVpI=' 'sha256-NXVSyeepKm6GVmbJoBO3s5nK9mNeOk/9jFjWPLtHyaA=' 'sha256-wnIyQy4B0CkOOhc64Qf3wqtqUw4/NCfJ8I7bHIyHm1I=' 'sha256-pPgL3wikqYYEyG/V+4jX3G+D5qHfxMovjA/QIi8hDrE=' 'sha256-pfhHvBI4YlnlttNkSd62QKMxCM54g4WOnLHb4M5F9VQ=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4=' 'sha256-+/3Iwt61tunwMvzjYWPDrQYc8mxX9dA3aGj971zyse0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co wss://wmpdgigfbzqkdnlenshl.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-sVL6lWigzYkGtRQERg1cAYrmRQiuGr0Nm4LCvrtNVpI=' 'sha256-NXVSyeepKm6GVmbJoBO3s5nK9mNeOk/9jFjWPLtHyaA=' 'sha256-wnIyQy4B0CkOOhc64Qf3wqtqUw4/NCfJ8I7bHIyHm1I=' 'sha256-0yCMJPyUUq1DkQ2cIMk9Kd7QLEzRmBDwmKKRc8MP9UI=' 'sha256-pfhHvBI4YlnlttNkSd62QKMxCM54g4WOnLHb4M5F9VQ=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4=' 'sha256-+/3Iwt61tunwMvzjYWPDrQYc8mxX9dA3aGj971zyse0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co wss://wmpdgigfbzqkdnlenshl.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="description" content="Order in a minute: pick a package, sign with your finger, send it. 50% upfront, the rest on delivery.">
 <link rel="canonical" href="https://review-phase-1.sahab-web-technology.pages.dev/en/quick-v2">
 <meta property="og:title" content="Order in a minute | Sahab">
@@ -174,12 +174,12 @@
 </div>
 
 <div class="bar" id="bar"><div class="bar__in">
-  <div><div class="bar__t">Estimate <span id="b-urg" style="color:var(--coral-soft)"></span></div><div class="bar__p" id="b-total">6,500 <small>EGP</small></div></div>
+  <div><div class="bar__t">Estimate <span id="b-urg" style="color:var(--coral-soft)"></span></div><div class="bar__p" id="b-total">— <small>EGP</small></div></div>
   <button class="btn btn--coral" id="submit" type="button">Confirm order</button>
 </div></div>
 
 <script>window.SAHAB_SUPABASE={"url":"https://wmpdgigfbzqkdnlenshl.supabase.co","key":"sb_publishable_ehSEvtYbe-Ks9pmqgLrQQg_KosfyqDZ"};</script>
-<script src="../assets/js/v2-config.js"></script>
+<script src="../assets/js/prices.generated.js"></script><script src="../assets/js/v2-config.js"></script>
 <script>/* English labels for this page */
 (function(){
   var P=window.SAHAB_PACKAGES||{};
@@ -293,7 +293,7 @@ Object.keys(P).forEach(function(k){if(en[k]){P[k].name=en[k][0];P[k].tag=en[k][1
       return fail('We could not save the order right now. Please try again.');
     }
     order=r.data;
-    // ورقة PDF بSignature (best effort)
+    // PDF sheet with signature (best effort)
     try{
       if(sigData){
         var blob=await (async function(){

@@ -1,0 +1,42 @@
+[
+ {
+  "id": "pkg-a1",
+  "ar": "رفع 50 منتج بالصور والأسعار",
+  "priceId": "addon-pkg-a1"
+ },
+ {
+  "id": "pkg-a2",
+  "ar": "ربط بوابة دفع إلكتروني",
+  "priceId": "addon-pkg-a2"
+ },
+ {
+  "id": "pkg-a3",
+  "ar": "ربط شركة شحن وتتبع الطلبات",
+  "priceId": "addon-pkg-a3"
+ },
+ {
+  "id": "pkg-a4",
+  "ar": "تصميم بانرات العروض الموسمية",
+  "priceId": "addon-pkg-a4"
+ },
+ {
+  "id": "pkg-a5",
+  "ar": "تقارير مبيعات شهرية",
+  "priceId": "addon-pkg-a5"
+ },
+ {
+  "id": "pkg-a6",
+  "ar": "تدريب فريقك على لوحة الإدارة",
+  "priceId": "addon-pkg-a6"
+ },
+ {
+  "id": "pkg-a7",
+  "ar": "تطبيق موبايل (PWA)",
+  "priceId": "addon-pkg-a7"
+ },
+ {
+  "id": "pkg-a8",
+  "ar": "نسخة إنجليزية كاملة",
+  "priceId": "addon-pkg-a8"
+ }
+]

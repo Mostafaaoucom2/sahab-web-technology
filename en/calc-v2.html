@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../assets/css/tokens.css">
 <link rel="stylesheet" href="../assets/css/style.css">
 <style>
-  /* bar-fix: body transform في site.css بيخلي position:fixed يتحسب جوّه الصفحة */
+  /* bar-fix: body transform in site.css makes position:fixed compute inside the page */
   body{transform:none!important}
   body{background:var(--v2-page);color:var(--v2-text);font-family:Tajawal,system-ui,sans-serif}
   .v2{max-width:600px;margin:0 auto;padding:18px 16px 160px}
@@ -69,7 +69,7 @@
 <link rel="apple-touch-icon" href="../assets/img/favicon.svg">
 <link rel="stylesheet" href="../assets/css/theme-dark.css">
 <link rel="stylesheet" href="../assets/css/theme-light.css">
-<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-NXVSyeepKm6GVmbJoBO3s5nK9mNeOk/9jFjWPLtHyaA=' 'sha256-/YUUoAcOdWByY7kW7mDuaNw/jReIPtSTn9MGS7pX7eI=' 'sha256-AXG6RmOXmXwpiSbUVaQFhT2ZT4gt407ofsIhNFIdwL4=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co wss://wmpdgigfbzqkdnlenshl.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<script>try{var t=localStorage.getItem("sahab-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script><style>.v2-theme{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--v2-tint-2);border:1px solid var(--v2-line);color:var(--v2-strong);cursor:pointer;padding:0;margin-inline-start:6px}.v2-theme:hover{background:var(--v2-tint-1)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-lE508/uwKXx+uV0mGZrmVF9pGB1kJEmvNlBCMPiDWak=' 'sha256-NXVSyeepKm6GVmbJoBO3s5nK9mNeOk/9jFjWPLtHyaA=' 'sha256-/YUUoAcOdWByY7kW7mDuaNw/jReIPtSTn9MGS7pX7eI=' 'sha256-hU/1axXOXNdLhJSJ4N9rlceAyekE5C+o4Pmf3qt58WY=' 'sha256-8Zb0Ve4DFAUx2XA8Nbkvjd47U4ZAxz14ZBtgTwbs9N4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co https://wmpdgigfbzqkdnlenshl.supabase.co wss://wmpdgigfbzqkdnlenshl.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="description" content="Get a quote in a second: pick a package and extras and see the estimate and the upfront amount before you order.">
 <link rel="canonical" href="https://review-phase-1.sahab-web-technology.pages.dev/en/calc-v2">
 <meta property="og:title" content="Get a quote in a second | Sahab Web Technology">
@@ -176,11 +176,11 @@
 </div>
 
 <div class="bar"><div class="bar__in">
-  <div><div class="bar__t">Estimate <span id="b-urg" style="color:var(--coral-soft)"></span></div><div class="bar__p" id="b-total">6,500 <small>EGP</small></div></div>
+  <div><div class="bar__t">Estimate <span id="b-urg" style="color:var(--coral-soft)"></span></div><div class="bar__p" id="b-total">— <small>EGP</small></div></div>
   <button class="btn btn--coral" id="goOrder" type="button">Order</button>
 </div></div>
 
-<script src="../assets/js/v2-config.js"></script>
+<script src="../assets/js/prices.generated.js"></script><script src="../assets/js/v2-config.js"></script>
 <script>/* English labels for this page */
 (function(){
   var P=window.SAHAB_PACKAGES||{};
@@ -235,26 +235,26 @@ Object.keys(P).forEach(function(k){if(en[k]){P[k].name=en[k][0];P[k].tag=en[k][1
     $('s-total').textContent=money(q.total)+' EGP';
     $('s-due').textContent='Delivery: '+q.days+' working days'+(urgent?' (rush)':' (standard)');
     $('b-total').innerHTML=money(q.total)+' <small>EGP</small>';
-    $('b-urg').textContent=urgent?'(مستعجل +30%)':'';
+    $('b-urg').textContent=urgent?'(rush +30%)':'';
   }
 
   // recommender
   $('recBtn').addEventListener('click',function(){
     var biz=$('q-biz').value, goal=$('q-goal').value, budget=$('q-budget').value;
-    if(!biz||!goal||!budget){ $('recOut').classList.add('on'); $('recName').textContent='ناقص سؤال'; $('recWhy').textContent='جاوب على التلاتة الأول عشان الترشيح يبقى مظبوط.'; $('recPick').style.display='none'; return; }
+    if(!biz||!goal||!budget){ $('recOut').classList.add('on'); $('recName').textContent='One answer missing'; $('recWhy').textContent='Answer the three questions first so the recommendation is accurate.'; $('recPick').style.display='none'; return; }
     recSlug=PR.pick({biz:biz,goal:goal,budget:budget});
     var p=P[recSlug], over=0;
     var budgetCap=budget==='low'?7000:budget==='mid'?15000:Infinity;
     if(p.price>budgetCap) over=p.price-budgetCap;
     var why='';
-    if(recSlug==='pkg-starter') why='Your budget لحد 7,000 وهدفك '+ (goal==='sell'?'البيع':'تجيب Contact') +' — صفحة هبوط واحدة بتحوّل الزائر لعميل، وده أسرع وأرخص بداية.';
-    else if(recSlug==='pkg-growth') why='موقع 5 صفحات بيغطي Services والأعمال والContact، وده اللي بيبني ثقة ويجيب طلبات في حدود Your budget.';
-    else why='شغلك '+(biz==='company'?'شركة محتاجة صفحات وتكاملات':'بيع أونلاين')+' وYour budget فوق 15,000 — متقدم فيه لوحة تحكم وتكاملات جاهزة من الأول.';
+    if(recSlug==='pkg-starter') why='Your budget is under 7,000 EGP and your goal is '+(goal==='sell'?'selling':'getting enquiries')+' — one landing page that turns visitors into customers, the fastest and cheapest start.';
+    else if(recSlug==='pkg-growth') why='A 5-page site covering Services, Work and Contact — the shape that builds trust and brings orders within your budget.';
+    else why='Your business is '+(biz==='company'?'a company that needs pages and integrations':'selling online')+' and your budget is above 15,000 EGP — Advanced includes a dashboard and ready integrations from day one.';
     $('recName').textContent=p.name+' — '+money(p.price)+' EGP';
     $('recWhy').textContent=why;
     var extra=[];
-    if(over>0) extra.push('Package دي أعلى من الميزانية اللي كتبتها بـ '+money(over)+' EGP.');
-    if(biz==='store'&&recSlug==='pkg-starter') extra.push('لو شغلك متجر ومحتاج بوابة دفع، النمو أنسب — '+money(P['pkg-growth'].price-6500)+' EGP زيادة عن البداية.');
+    if(over>0) extra.push('This package is '+money(over)+' EGP above the budget you entered.');
+    if(biz==='store'&&recSlug==='pkg-starter') extra.push('If your business is a store and you need a payment gateway, Growth fits better — '+money(P['pkg-growth'].price-P['pkg-starter'].price)+' EGP more than Starter.');
     $('recExtra').textContent=extra.join(' ');
     $('recPick').style.display='block';
     $('recOut').classList.add('on');

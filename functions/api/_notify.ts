@@ -31,7 +31,7 @@ export async function notifyOwner(env: NotifyEnv, subject: string, html: string)
 const esc = (s: unknown) =>
   String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-export function orderEmail(o: { token?: string; service?: string; name?: string; phone?: string; total?: number | null }) {
+export function orderEmail(o: { id?: string; service?: string; name?: string; phone?: string; total?: number | null }) {
   const subject = `طلب جديد — ${o.service || "خدمة"}`;
   const html = `
   <div dir="rtl" style="font-family:system-ui,sans-serif;line-height:1.8">
@@ -40,7 +40,7 @@ export function orderEmail(o: { token?: string; service?: string; name?: string;
     <p style="margin:0 0 4px"><b>العميل:</b> ${esc(o.name || "بدون اسم")}</p>
     <p style="margin:0 0 4px"><b>الموبايل:</b> <span dir="ltr">${esc(o.phone)}</span></p>
     <p style="margin:0 0 4px"><b>التقدير:</b> ${esc(o.total ?? "—")} جنيه</p>
-    <p style="margin:0"><b>لينك التتبع:</b> <a href="https://sahab-web-technology.pages.dev/status-v2?t=${esc(o.token)}">افتح الطلب</a></p>
+    <p style="margin:0"><b>الطلب في لوحة الأدمن:</b> <a href="https://sahab-web-technology.pages.dev/admin-v2?order=${esc(o.id)}">افتح الطلب</a></p>
   </div>`;
   return { subject, html };
 }

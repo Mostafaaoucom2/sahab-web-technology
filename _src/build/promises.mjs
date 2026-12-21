@@ -8,6 +8,9 @@ import path from "node:path";
 const ROOT = process.env.SAHAB_ROOT || "/downloads/sahab-site";
 const P = JSON.parse(fs.readFileSync(path.join(ROOT, "data/promises.json"), "utf8"));
 const args = process.argv.slice(2);
+const readJSON = (rel, fb) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8")); } catch (e) { return fb; } };
+const ADDONS = readJSON("data/addons.json", {});
+const PKG_ADDONS = readJSON("data/pkg-addons.json", []);
 
 // تحقق الحزم: كل الأعضاء موجودين، والسعر (لو محدد) أقل من مجموع الأعضاء
 export function validateBundles(P, servicePrices) {
@@ -26,6 +29,36 @@ export function validateBundles(P, servicePrices) {
   return bad;
 }
 
+// ملف الأسعار اللي الصفحات بتقراه — بيتولد من promises.json، ممنوع يتعدل بإيد
+export function pricesModule(P, addons, pkgAddons) {
+  const svc = {}, pkg = {}, addonPrices = {};
+  for (const e of P.entries.filter((x) => x.kind === "price")) {
+    const slug = e.id.replace(/^price-/, "");
+    svc[slug] = { value: e.value, min: e.min ?? e.value, max: e.max ?? e.value, confirmed: e.confirmed === true };
+  }
+  for (const e of P.entries.filter((x) => x.id.startsWith("pkg-"))) {
+    pkg[e.id] = { value: e.value, min: e.min ?? e.value, max: e.max ?? e.value, confirmed: e.confirmed === true };
+  }
+  for (const e of P.entries.filter((x) => x.kind === "price" && x.id.startsWith("addon-"))) {
+    addonPrices[e.id] = e.value;
+  }
+  // إضافات الخدمات: النصوص من data/addons.json والأسعار زي ما هي فيه (نفس المصدر)
+  const addonsOut = {};
+  for (const [slug, list] of Object.entries(addons || {})) {
+    addonsOut[slug] = list.map((a) => ({ id: a.id, ar: a.ar, en: a.en, price: a.price }));
+  }
+  const pkgAddonsOut = (pkgAddons || []).map((a) => ({ id: a.id, ar: a.ar, price: addonPrices[a.priceId] ?? null }));
+  const urgent = {
+    pct: (P.entries.find((e) => e.id === "urgent-pct") || {}).value,
+    normalDays: (P.entries.find((e) => e.id === "urgent-normal-days") || {}).value,
+    urgentDays: (P.entries.find((e) => e.id === "urgent-urgent-days") || {}).value,
+  };
+  const body = `// مولّد من data/promises.json + data/addons.json — متعدّلوش بإيدك. شغّل: node _src/build/promises.mjs --sync\n` +
+    `window.SAHAB_PRICES=${JSON.stringify({ services: svc, packages: pkg, addons: addonsOut, pkgAddons: pkgAddonsOut, urgent }, null, 0)};\n`;
+  return body;
+}
+const PRICES_PATH = path.join(ROOT, "assets/js/prices.generated.js");
+
 if (args.includes("--check")) {
   const open = P.entries.filter((e) => e.confirmed !== true);
   if (open.length) {
@@ -36,6 +69,27 @@ if (args.includes("--check")) {
     process.exit(1);
   }
   console.log(`✓ كل الأرقام والوعود مؤكدة (${P.entries.length})`);
+  process.exit(0);
+}
+
+if (args.includes("--seed-ranges")) {
+  const f = path.join(ROOT, "_src/data/services.json");
+  const doc = JSON.parse(fs.readFileSync(f, "utf8"));
+  let n = 0;
+  for (const svc of doc.services) {
+    const e = P.entries.find((x) => x.id === `price-${svc.slug}`);
+    if (!e) continue;
+    const min = svc.price, max = svc.priceMax || svc.price;
+    if (e.value !== min || e.min !== min || e.max !== max) {
+      e.value = min; e.min = min; e.max = max;
+      e.ar = max > min ? `${min} إلى ${max} جنيه` : `${min} جنيه`;
+      e.range_source = "_src/data/services.json (القيمة الحالية على الموقع، قبل قرار المستخدم)";
+      e.confirmed = false;
+      n++;
+    }
+  }
+  fs.writeFileSync(path.join(ROOT, "data/promises.json"), JSON.stringify(P, null, 2) + "\n");
+  console.log(`promises: seed-ranges — ${n} بند اتسجلوا بالقيم الحالية كغير مؤكدة`);
   process.exit(0);
 }
 
@@ -50,6 +104,11 @@ if (args.includes("--sync")) {
     const price = P.entries.find((e) => e.id === `price-${s.slug}`);
     const del = P.entries.find((e) => e.id === `delivery-${s.slug}`);
     if (price && price.value != null && s.price !== price.value) { s.price = price.value; n++; }
+    if (price && price.value != null) {
+      const max = price.max ?? price.value;
+      if (max > price.value) { if (s.priceMax !== max) { s.priceMax = max; n++; } }
+      else if ("priceMax" in s) { delete s.priceMax; n++; }
+    }
     if (del && del.value && s.delivery !== del.value) { s.delivery = del.value; n++; }
   }
   fs.writeFileSync(f, JSON.stringify(doc, null, 2) + "\n");
@@ -84,7 +143,12 @@ if (args.includes("--sync")) {
   const prev = fs.existsSync(seedPath) ? fs.readFileSync(seedPath, "utf8") : "";
   if (prev !== seed) { fs.writeFileSync(seedPath, seed); n++; }
 
-  console.log(`promises: synced ${n} change(s) — services.json + locales + db/price_book-seed.sql`);
+  // ملف الأسعار للواجهة
+  const mod = pricesModule(P, ADDONS, PKG_ADDONS);
+  const prevMod = fs.existsSync(PRICES_PATH) ? fs.readFileSync(PRICES_PATH, "utf8") : "";
+  if (prevMod !== mod) { fs.writeFileSync(PRICES_PATH, mod); n++; }
+
+  console.log(`promises: synced ${n} change(s) — services.json + locales + db/price_book-seed.sql + assets/js/prices.generated.js`);
   process.exit(0);
 }
 
@@ -95,6 +159,12 @@ if (args.includes("--verify")) {
     const price = P.entries.find((e) => e.id === `price-${s.slug}`);
     const del = P.entries.find((e) => e.id === `delivery-${s.slug}`);
     if (price && price.value != null && s.price !== price.value) bad.push(`services.json: ${s.slug} سعر ${s.price} ≠ ${price.value}`);
+    if (price && price.value != null) {
+      const max = price.max ?? price.value;
+      const want = max > price.value ? max : undefined;
+      const got = s.priceMax;
+      if (want !== got) bad.push(`services.json: ${s.slug} priceMax ${got ?? "مفيش"} ≠ ${want ?? "مفيش"} (نطاق promises ${price.min ?? price.value}–${max})`);
+    }
     if (del && del.value && s.delivery !== del.value) bad.push(`services.json: ${s.slug} مدة "${s.delivery}" ≠ "${del.value}"`);
   }
   const seedPath = path.join(ROOT, "db/price_book-seed.sql");
@@ -105,6 +175,27 @@ if (args.includes("--verify")) {
       if (!seed.includes(String(e.value))) bad.push(`seed: ${e.id} قيمته ${e.value} مش في الملف`);
     }
   }
+  // ملف الأسعار المولّد لازم يطابق promises.json حرفيًا
+  const want = pricesModule(P, ADDONS, PKG_ADDONS);
+  const got = fs.existsSync(PRICES_PATH) ? fs.readFileSync(PRICES_PATH, "utf8") : "";
+  if (got !== want) bad.push("assets/js/prices.generated.js مش مطابق — شغّل --sync");
+
+  // ممنوع سعر مكتوب بإيد في صفحات الحاسبة أو إعدادات الباقات
+  const NO_HAND = [
+    ["assets/js/v2-config.js", /"price":\s*\d+/g],
+    ["calc-v2.html", /\b6500\b|6,500/g],
+    ["quick-v2.html", /\b6500\b|6,500/g],
+    ["en/calc-v2.html", /\b6500\b|6,500/g],
+    ["en/quick-v2.html", /\b6500\b|6,500/g],
+  ];
+  for (const [rel, re] of NO_HAND) {
+    const fp = path.join(ROOT, rel);
+    if (!fs.existsSync(fp)) continue;
+    const t = fs.readFileSync(fp, "utf8");
+    const hits = t.match(re);
+    if (hits) bad.push(`${rel}: فيه سعر مكتوب بإيد (${[...new Set(hits)].slice(0, 3).join(", ")}) — لازم يقرأ من prices.generated.js`);
+  }
+
   const svcPrices = Object.fromEntries(doc.services.map((x) => [x.slug, x.price]));
   bad.push(...validateBundles(P, svcPrices));
 

@@ -78,6 +78,7 @@ export async function onRequestPost(ctx: { request: Request; env: OrderEnv }) {
   // ملاحظة: العميل مبيبعتش أي إجمالي، وأي رقم بيجي في الجسم بيتجاهل تمامًا.
   try {
     const out = (await rpc(env as never, "api_order_create_secure", {
+      p_secret: env.ORDER_RPC_SECRET, // السر الداخلي: الدالة بترفض أي نداء من غيره
       p_service_slug: service_slug,
       p_details: details,
       p_phone: phone,
@@ -92,7 +93,7 @@ export async function onRequestPost(ctx: { request: Request; env: OrderEnv }) {
     // إشعار المالك — fail-soft: نتيجته مش بتغيّر رد الطلب أبدًا
     try {
       const mail = orderEmail({
-        token: out.token,
+        id: out.id, // التوكن الخام مبيتبعتش في إيميل — اللينك بيفتح اللوحة بالمعرّف
         service: service_slug,
         name: str(body.name),
         phone,
@@ -101,6 +102,7 @@ export async function onRequestPost(ctx: { request: Request; env: OrderEnv }) {
       await notifyOwner(env, mail.subject, mail.html);
     } catch { /* متجاهل عمدًا */ }
 
+    // التوكن الخام بيرجع للعميل هنا مرة واحدة بس؛ القاعدة مخزنة sha256 بتاعه ومش بترجّعه تاني
     return json({ token: out.token, estimate_total: out.estimate_total ?? null }, 200);
   } catch {
     return json(GENERIC, 502);

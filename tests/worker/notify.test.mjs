@@ -40,9 +40,9 @@ stub({}, true);
 check("شبكة وقعت → false مش استثناء", (await notifyOwner({ RESEND_API_KEY: "re_x" }, "s", "h")) === false);
 
 // قوالب
-const oe = orderEmail({ token: "abc-123", service: "متجر", name: "أحمد <x>", phone: "01000000000", total: 12000 });
+const oe = orderEmail({ id: "ord-123", service: "متجر", name: "أحمد <x>", phone: "01000000000", total: 12000 });
 check("قالب الطلب فيه الخدمة والاسم مهروب", oe.html.includes("متجر") && oe.html.includes("أحمد &lt;x&gt;") && !oe.html.includes("<x>"));
-check("قالب الطلب فيه لينك التتبع", oe.html.includes("status-v2?t=abc-123"));
+check("قالب الطلب فيه لينك لوحة الأدمن", oe.html.includes("admin-v2?order=ord-123") && !oe.html.includes("?t="));
 const me = messageEmail({ orderNo: "B38714", body: "تم الشغل", from: "الأدمن" });
 check("قالب الرسالة فيه رقم الطلب والنص", me.subject.includes("B38714") && me.html.includes("تم الشغل"));
 

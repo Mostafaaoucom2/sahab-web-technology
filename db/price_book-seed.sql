@@ -35,5 +35,13 @@ insert into public.price_book(kind, key, price) values
   ('svc', 'mobile-web-app', 15000),
   ('pkg', 'pkg-starter', 6500),
   ('pkg', 'pkg-growth', 12000),
-  ('pkg', 'pkg-pro', 20000)
+  ('pkg', 'pkg-pro', 20000),
+  ('svc', 'addon-pkg-a1', 3750),
+  ('svc', 'addon-pkg-a2', 6500),
+  ('svc', 'addon-pkg-a3', 5500),
+  ('svc', 'addon-pkg-a4', 2250),
+  ('svc', 'addon-pkg-a5', 2000),
+  ('svc', 'addon-pkg-a6', 2750),
+  ('svc', 'addon-pkg-a7', 7500),
+  ('svc', 'addon-pkg-a8', 5500)
   on conflict (kind, key) do update set price = excluded.price;
