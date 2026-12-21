@@ -1,4 +1,4 @@
-import { type Env, sameOrigin, rpc, sha256, createSession, signNonce, json } from "./_lib.ts";
+import { type Env, sameOrigin, rpc, rpcError, sha256, createSession, signNonce, json } from "./_lib.ts";
 
 // الدخول: يتحقق من إيميل/باسورد عند Supabase، يتأكد إنه أدمن، يعمل جلسة بتوكن عشوائي ٣٢ بايت،
 // ويحط الكوكي first-party. التوكن الخام بيتحط في الكوكي بس؛ القاعدة بتشوف الـhash فقط.
@@ -13,7 +13,16 @@ async function turnstileOk(env: Env, token: string, ip: string) {
   return j.success === true;
 }
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+export const onRequestPost: PagesFunction<Env> = async (ctx) => {
+  try {
+    return await handle(ctx);
+  } catch (e: any) {
+    // احتياطي أخير: أي استثناء غير متوقع بيرجع JSON مفهوم، مش صفحة خطأ
+    return json({ error: "server", detail: String(e?.message || e).slice(0, 160) }, 500);
+  }
+};
+
+const handle = async ({ request, env }: { request: Request; env: Env }) => {
   if (!sameOrigin(request)) return json({ error: "bad_origin" }, 403);
   const { email, password, turnstile_token } = await request.json().catch(() => ({}));
   if (!email || !password) return json({ error: "missing" }, 400);
@@ -22,6 +31,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   const bucket = await sha256(`${email}|${request.headers.get("CF-Connecting-IP") || "?"}`);
   const rate = await rpc(env, "admin_login_check", { p_bucket: bucket });
+  const rateErr = rpcError(rate);
+  if (rateErr) return json({ error: "rpc_failed", ...rateErr }, 500);
   if (!rate.allowed) return json({ error: "rate_limited" }, 429);
 
   const auth = await fetch(`${env.SUPABASE_URL}/auth/v1/token?grant_type=password`, {
@@ -46,7 +57,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   await rpc(env, "admin_login_clear", { p_bucket: bucket }).catch(() => {});
 
   // لو الـMFA مفعّل: مفيش جلسة هنا. بنرجع تحدي موقّع قصير العمر، والجلسة بتتعمل بعد الكود بس.
-  const mfa = await rpc(env, "admin_mfa_state", { p_user: user.id }).catch(() => null);
+  // fail-closed: لو حالة الـMFA مش معروفة، مفيش جلسة (مش بنعدّي كأنها متقفلة)
+  const mfa = await rpc(env, "admin_mfa_state", { p_user: user.id });
+  const mfaErr = rpcError(mfa);
+  if (mfaErr) return json({ error: "rpc_failed", ...mfaErr }, 500);
   if (mfa && mfa.enabled) {
     return json({ ok: false, mfa: true, nonce: await signNonce(env, user.id) }, 200);
   }

@@ -8,8 +8,9 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const token = await readToken(request, env);
   if (!token) return json({ ok: false }, 401);
 
-  const s = await rpc(env, "admin_session_check", { p_token_hash: await sha256(token) });
-  if (!s.ok) return json({ ok: false }, 401);
+  // الجلسة لازم تكون حساب مفعّل عليه MFA — غير كده الصفحة بتعرض شاشة التسجيل
+  const s = await rpc(env, "admin_session_check_mfa", { p_token_hash: await sha256(token) });
+  if (!s.ok) return json({ ok: false, mfa_required: s && s.mfa_required === true }, 401);
 
   // قراءة محمية كمان بالـCSRF: نفس التوكن اللي الصفحة بتبعته مع أي نداء
   const given = request.headers.get("x-csrf") || "";

@@ -133,6 +133,18 @@
     return r.json();
   }).then(function(d){
     if(!d) return;
+    if(!d.ok&&d.error==='email_unconfirmed'){
+      st.innerHTML='<b>أكد بريدك الأول.</b> الطلبات بتتربط بالإيميل، وبنعرضها بعد ما تأكد إنه بتاعك. <button class="btn btn--ghost" id="resendBtn" type="button">ابعت لينك التأكيد تاني</button><span id="resendMsg"></span>';
+      var rb=document.getElementById('resendBtn');
+      rb.addEventListener('click',async function(){
+        rb.disabled=true; var msg=document.getElementById('resendMsg');
+        try{ var rr=await fetch('/api/resend-confirm',{method:'POST',headers:{Authorization:'Bearer '+tk}}); var dd=await rr.json();
+          msg.textContent=(dd&&dd.ok)?' بعتناه — بص على بريدك.':' مش قادرين نبعت دلوقتي.'; }
+        catch(e){ msg.textContent=' مش قادرين نبعت دلوقتي.'; }
+        rb.disabled=false;
+      });
+      return;
+    }
     if(!d.ok){ st.textContent='مش قادرين نجيب طلباتك دلوقتي.'; return; }
     if(!d.orders||!d.orders.length){ st.innerHTML='مفيش طلبات على الإيميل ده. <a href="/order">اطلب خدمتك</a>.'; return; }
     st.textContent='';

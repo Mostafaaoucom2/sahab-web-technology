@@ -38,6 +38,20 @@
       </form>
     </div>
 
+
+    <div class="panel form narrow" id="enrollBox" style="display:none">
+      <h3 class="done__title">فعّل المصادقة الثنائية الأول</h3>
+      <p class="form__hint">مسارات البيانات مقفولة لحد ما تفعّل الـMFA. اضغط «ابدأ التسجيل» وضيف السر في تطبيق المصادقة.</p>
+      <button class="btn btn--primary" id="e-start" type="button">ابدأ التسجيل</button>
+      <div id="e-step2" style="display:none;margin-top:14px">
+        <p class="form__hint">السر: <bdi dir="ltr" id="e-secret" style="font-weight:800"></bdi></p>
+        <label class="field"><span class="field__label">كود التطبيق *</span>
+          <input class="field__input" id="e-code" inputmode="numeric" maxlength="6"></label>
+        <button class="btn btn--primary" id="e-confirm" type="button">تأكيد</button>
+        <p class="form__hint" id="e-status"></p>
+      </div>
+    </div>
+
     <div id="panel" hidden>
       <div class="adm-head">
         <h3 class="done__title">الطلبات</h3>
@@ -88,23 +102,59 @@
     document.getElementById('admWho').textContent='مسجل دخول';
     await load();
   }
+  var STATUSES=[['new','جديد'],['contacted','تم التواصل'],['in_progress','شغال عليه'],['done','خلص'],['cancelled','ملغي']];
   async function load(){
     listStatus.textContent='بنجيب الطلبات…'; lst.innerHTML='';
     var r=null;
     try{ r=await fetch('/api/admin/orders',{headers:{'x-csrf':csrf()}}); }catch(e){}
-    if(!r||r.status===401){ listStatus.innerHTML='الجلسة انتهت. <a href="/admin">ادخل تاني</a>.'; return; }
+    if(!r){ listStatus.textContent='مش قادرين نوصل للطلبات.'; return; }
+    if(r.status===401){
+      var d0=await r.json().catch(function(){return null;});
+      if(d0&&d0.mfa_required){ panel.hidden=true; document.getElementById('enrollBox').style.display=''; return; }
+      listStatus.innerHTML='الجلسة انتهت. <a href="/admin">ادخل تاني</a>.'; return;
+    }
     var d=await r.json().catch(function(){return null;});
-    var rows=(d&&(d.orders||d.items))||[];
+    var rows=(d&&(d.rows||d.orders||d.items))||[];
     if(!rows.length){ listStatus.textContent='مفيش طلبات.'; return; }
     listStatus.textContent='';
     rows.forEach(function(o){
       var li=document.createElement('li');
       li.className='order-row';
       var no=o.no||('SAH-'+String(o.id||'').slice(0,6).toUpperCase());
-      li.innerHTML='<span class="order-no">'+no+'</span><span class="order-svc">'+(o.service_name||o.service_slug||'—')+'</span><span class="order-badge">'+(LABELS[o.status]||o.status||'')+'</span><span class="order-total">'+(o.estimate_total?Number(o.estimate_total).toLocaleString('en-US')+' جنيه':'—')+'</span>';
+      var sel='<select class="field__input st-select" data-id="'+(o.id||'')+'">';
+      STATUSES.forEach(function(pair){ sel+='<option value="'+pair[0]+'"'+(o.status===pair[0]?' selected':'')+'>'+pair[1]+'</option>'; });
+      sel+='</select>';
+      li.innerHTML='<span class="order-no">'+no+'</span><span class="order-svc">'+(o.service_name||o.service_slug||'—')+'</span>'+sel+'<span class="order-total">'+(o.estimate_total?Number(o.estimate_total).toLocaleString('en-US')+' جنيه':'—')+'</span>';
       lst.appendChild(li);
     });
+    lst.querySelectorAll('.st-select').forEach(function(s2){
+      s2.addEventListener('change',async function(){
+        var id=s2.getAttribute('data-id');
+        var r2=null;
+        try{ r2=await fetch('/api/admin/orders/'+id,{method:'PATCH',headers:{'Content-Type':'application/json','x-csrf':csrf()},body:JSON.stringify({status:s2.value})}); }catch(e){}
+        listStatus.textContent=(r2&&r2.ok)?'اتحدثت الحالة.':'مش قادرين نحدث الحالة.';
+      });
+    });
   }
+  var eStart=document.getElementById('e-start'), eStep2=document.getElementById('e-step2'),
+      eSecret=document.getElementById('e-secret'), eCode=document.getElementById('e-code'),
+      eConfirm=document.getElementById('e-confirm'), eStatus=document.getElementById('e-status');
+  if(eStart) eStart.addEventListener('click',async function(){
+    eStatus.textContent='بنبدأ…';
+    var r=null;
+    try{ r=await fetch('/api/admin/mfa/enroll',{method:'POST',headers:{'Content-Type':'application/json','x-csrf':csrf()},body:'{}'}); }catch(e){}
+    var d=r?await r.json().catch(function(){return null;}):null;
+    if(!d||!d.secret){ eStatus.textContent='مش قادرين نبدأ التسجيل.'; return; }
+    eSecret.textContent=d.secret; eStep2.style.display=''; eStatus.textContent='ضيف السر في تطبيق المصادقة واكتب الكود.';
+  });
+  if(eConfirm) eConfirm.addEventListener('click',async function(){
+    var code=(eCode.value||'').trim();
+    var r=null;
+    try{ r=await fetch('/api/admin/mfa/enroll',{method:'PUT',headers:{'Content-Type':'application/json','x-csrf':csrf()},body:JSON.stringify({code:code})}); }catch(e){}
+    var d=r?await r.json().catch(function(){return null;}):null;
+    if(d&&d.ok){ eStatus.textContent='اتفعّلت. أكواد الاسترجاع: '+(d.recovery_codes||[]).join(' · '); document.getElementById('enrollBox').style.display='none'; panel.hidden=false; await load(); return; }
+    eStatus.textContent='كود غلط — جرّب تاني.';
+  });
   document.getElementById('a-refresh').addEventListener('click',load);
   document.getElementById('a-logout').addEventListener('click',async function(){
     try{ await fetch('/api/admin/logout',{method:'POST',headers:{'x-csrf':csrf()}}); }catch(e){}

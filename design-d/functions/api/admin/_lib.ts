@@ -7,6 +7,9 @@ export const hex = (buf: ArrayBuffer) =>
 export const sha256 = async (s: string) => hex(await crypto.subtle.digest("SHA-256", enc.encode(s)));
 export const rand = (n = 32) => hex(crypto.getRandomValues(new Uint8Array(n)).buffer);
 
+export type RpcErr = { fn: string; status: number; detail: string };
+export const rpcError = (res: any): RpcErr | null => (res && res.__rpc_error ? res.__rpc_error : null);
+
 export async function rpc(env: Env, fn: string, args: Record<string, unknown>, opts: { keyed?: boolean } = {}) {
   // p_key_hash بيتحط بس لدوال الأدمن اللي بتقبله — أي دالة تانية بتاخد معاملاتها زي ما هي
   const keyed = opts.keyed !== false;
@@ -21,7 +24,15 @@ export async function rpc(env: Env, fn: string, args: Record<string, unknown>, o
     },
     body: JSON.stringify(keyed ? { p_key_hash: await sha256(env.ADMIN_RPC_SECRET), ...args } : args),
   });
-  if (!r.ok) throw new Error(`rpc ${fn} ${r.status}`);
+  // أي فشل بيرجع JSON فيه __rpc_error بدل ما يرمي استثناء (مفيش صفحة خطأ Cloudflare للمستخدم)
+  if (!r.ok) {
+    let detail = "";
+    try {
+      const j: any = await r.json();
+      detail = j?.message || j?.hint || j?.code || "";
+    } catch { /* مش JSON */ }
+    return { __rpc_error: { fn, status: r.status, detail: String(detail).slice(0, 160) } };
+  }
   return r.json();
 }
 
