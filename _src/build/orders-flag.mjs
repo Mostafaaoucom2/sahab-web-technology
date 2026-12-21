@@ -19,12 +19,12 @@ const PAGES = ["order.html", "order-v2.html", "cart.html", "quick-v2.html", "sta
   "order-detail.html", "order-print.html",
   "en/order.html", "en/cart.html", "en/quick-v2.html", "en/status-v2.html",
   "en/order-detail.html", "en/order-print.html"];
-const STUB = (up) => `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow"><title>الطلب على واتساب — سحاب</title>
+const STUB = (up, en) => `<!doctype html><html lang="${en ? "en" : "ar"}" dir="${en ? "ltr" : "rtl"}"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow"><title>${en ? "Order on WhatsApp — Sahab" : "الطلب على واتساب — سحاب"}</title>
 <meta http-equiv="refresh" content="0;url=${up}"><link rel="canonical" href="${up}"></head>
 <body style="font-family:system-ui;padding:40px;text-align:center">
-<p>الطلب في النسخة دي على واتساب مباشرة.</p>
-<p><a href="${up}">الرجوع للرئيسية</a> · <a href="${WA}">واتساب</a></p>
+<p>${en ? "Orders on this version go straight to WhatsApp." : "الطلب في النسخة دي على واتساب مباشرة."}</p>
+<p><a href="${up}">${en ? "Back to home" : "الرجوع للرئيسية"}</a> · <a href="${WA}">WhatsApp</a></p>
 <script>location.replace("${up}")</script></body></html>`;
 
 // الملفات الأصلية عايشة دايمًا في _src/pages — البناء هو اللي بيقرر يعرضها ولا يحط ستَب
@@ -36,7 +36,7 @@ for (const rel of PAGES) {
   } else {
     const up = rel.startsWith("en/") ? "../" : "";
     fs.mkdirSync(path.dirname(dst), { recursive: true });
-    fs.writeFileSync(dst, STUB(up || "./"));
+    fs.writeFileSync(dst, STUB(up || "./", rel.startsWith("en/")));
     written++;
   }
 }
