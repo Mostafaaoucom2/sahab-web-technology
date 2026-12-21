@@ -82,5 +82,19 @@ for (const page of PAGES) {
   await c.send("Page.close").catch(() => {});
 }
 chrome.kill();
+// بوابة الأرقام والوعود: أي رقم/وعد لسه "غير مؤكد" في data/promises.json بيوقف النشر.
+try {
+  const { spawnSync } = await import("node:child_process");
+  const r = spawnSync(process.execPath, ["./_src/build/promises.mjs", "--check"], { encoding: "utf8" });
+  if (r.status !== 0) {
+    fails.push("أرقام ووعود غير مؤكدة (docs/PROMISES.md) — " + (r.stderr || "").trim().split("\n")[0]);
+    process.stderr.write(r.stderr || "");
+  } else {
+    console.log("ok   promises — كل الأرقام والوعود مؤكدة");
+  }
+} catch (e) {
+  fails.push("تعذّر تشغيل فحص الوعود: " + e.message);
+}
+
 if (fails.length) { console.error("\nBLOCKED:\n" + fails.map(f => " - " + f).join("\n")); process.exit(1); }
 console.log("\npre-deploy checks passed (" + PAGES.length + " pages)");
