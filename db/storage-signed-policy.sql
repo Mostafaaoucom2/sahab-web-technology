@@ -25,3 +25,12 @@ with check (
 );
 
 -- مفيش policy للـselect/update/delete لـanon: القراءة محمية بالكامل.
+
+-- سياسة الرفع للإيصالات: نفس المنطق (مسار مربوط بتوكن طلب موجود)
+drop policy if exists v2_files_guest_upload on storage.objects;
+drop policy if exists receipts_anon_insert on storage.objects;
+create policy receipts_anon_insert on storage.objects for insert to anon, authenticated
+with check (
+  bucket_id = 'receipts'
+  and public.v2_upload_allowed(storage.objects.name)
+);
