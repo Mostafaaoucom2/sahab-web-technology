@@ -10,10 +10,7 @@ drop policy if exists signed_anon_insert on storage.objects;
 create policy signed_anon_insert on storage.objects for insert to anon, authenticated
 with check (
   bucket_id = 'signed'
-  and exists (
-    select 1 from public.orders_v2 o
-     where o.path_prefix = split_part(storage.objects.name, '/', 1)
-  )
+  and public.v2_token_exists(storage.objects.name)
 );
 
 -- مفيش policy للـselect/update/delete لـanon: القراءة محمية بالكامل.
