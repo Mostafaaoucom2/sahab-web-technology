@@ -308,7 +308,7 @@ function homePage(c) {
   const n = SERVICES.length;
   const body = `
 <section class="whero" id="hero">
-<div class="whero__stage" aria-hidden="true"><canvas id="heroShader"></canvas></div>
+<!-- اتجاه ج: اتشال الـWebGL (كان بيعمل التوهج الأخضر) -->
 <div class="whero__vig" aria-hidden="true"></div>
 <div class="whero__fade" aria-hidden="true"></div>
 <div class="whero__grain" aria-hidden="true"></div>
@@ -324,7 +324,7 @@ function homePage(c) {
 }).join("")}</div>
 <div class="v2hero__foot"><span>${T.home.sameDay}</span></div>
 </div>
-<script src="${c.a("assets/js/hero-shader.js")}?v=${ASSET_V}" defer></script>
+
 </section>
 
 <section class="homeband"><div class="wrap"><div class="stats reveal">

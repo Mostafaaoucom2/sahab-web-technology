@@ -1316,7 +1316,7 @@ body{animation:pageIn .4s ease both}
  font-size:clamp(33px,6.4vw,104px);line-height:1.04;letter-spacing:-.012em;color:var(--c-f7f6ee);
  margin:0;text-shadow:0 30px 80px var(--rg-0-0-0-a620);text-wrap:balance}
 .whero h1 .ln{display:block}
-.whero h1 .accent{color:var(--c-7be7d0)}
+.whero h1 .accent{color:var(--coral-soft)}   /* اتجاه ج: كورال بدل التركواز */
 .whero__lead{margin:clamp(14px,2.2vw,24px) auto 0;max-width:46ch;
  font-size:clamp(13.5px,1.25vw,16.5px);line-height:1.85;color:var(--rg-242-240-230-a680)}
 .whero__actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:clamp(16px,2.4vw,26px)}
