@@ -1,0 +1,14 @@
+# مفيش أي ملف داخلي يتنشر على الموقع
+db/
+docs/
+tests/
+_src/
+data/
+functions/
+node_modules/
+.github/
+*.md
+*.sql
+*.json
+*.mjs
+.wrangler/

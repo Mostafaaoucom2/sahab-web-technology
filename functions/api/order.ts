@@ -55,7 +55,7 @@ export async function onRequestPost(ctx: { request: Request; env: OrderEnv }) {
   const ipHash = await sha256(ip + env.IP_SALT);
   let ipAllowed = false;
   try {
-    ipAllowed = (await rpc(env as never, "rl_hit", { p_bucket: `ip:${ipHash}`, p_limit: 5, p_window_secs: 3600 })) === true;
+    ipAllowed = (await rpc(env as never, "rl_hit", { p_bucket: `ip:${ipHash}`, p_limit: 5, p_window_secs: 3600 }, { keyed: false })) === true;
   } catch {
     return json(GENERIC, 503);
   }
@@ -87,7 +87,7 @@ export async function onRequestPost(ctx: { request: Request; env: OrderEnv }) {
       p_deadline: str(body.deadline).slice(0, MAX.deadline),
       p_addons: addons,
       p_urgent: body.urgent === true,
-    })) as { token?: string; estimate_total?: number };
+    }, { keyed: false })) as { token?: string; estimate_total?: number };
     if (!out || !out.token) return json(GENERIC, 502);
 
     // إشعار المالك — fail-soft: نتيجته مش بتغيّر رد الطلب أبدًا

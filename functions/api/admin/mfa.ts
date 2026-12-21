@@ -18,6 +18,12 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const code = String(body.code || "").trim();
   if (!code) return json({ error: "missing_code" }, 400);
 
+  // حد محاولات على الكود: ٦ محاولات لكل مستخدم+IP في ١٥ دقيقة. مفيش تخمين للأكواد.
+  const ip = request.headers.get("CF-Connecting-IP") || "?";
+  const bucket = await sha256(`mfa|${userId}|${ip}`);
+  const gate = await rpc(env, "rl_hit", { p_bucket: bucket, p_limit: 6, p_window_secs: 900 }, { keyed: false }).catch(() => null);
+  if (gate === false) return json({ error: "rate_limited" }, 429);
+
   const row = await rpc(env, "admin_mfa_secret", { p_user: userId }).catch(() => null);
   if (!row || !row.secret_enc || row.confirmed !== true) return json({ error: "mfa_not_ready" }, 409);
 
