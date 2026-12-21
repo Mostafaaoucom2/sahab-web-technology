@@ -1,6 +1,7 @@
 // POST /api/order — إنشاء طلب. التصميم في db/ORDER-ENDPOINT-DESIGN.md.
 // المتصفح مايشوفش أي مفتاح قاعدة، والسعر النهائي بيتحسب في السيرفر.
 import { json, sameOrigin, sha256, rpc } from "./admin/_lib";
+import { notifyOwner, orderEmail } from "./_notify";
 
 export type OrderEnv = {
   SUPABASE_URL: string;
@@ -8,6 +9,9 @@ export type OrderEnv = {
   ORDER_RPC_SECRET: string;
   TURNSTILE_SECRET: string;
   IP_SALT: string;
+  RESEND_API_KEY?: string;
+  NOTIFY_TO?: string;
+  NOTIFY_FROM?: string;
 };
 
 const GENERIC = { error: "request_rejected" }; // نفس الرد لكل رفض: مفيش تفاصيل بتساعد المهاجم
@@ -84,6 +88,19 @@ export async function onRequestPost(ctx: { request: Request; env: OrderEnv }) {
       p_urgent: body.urgent === true,
     })) as { token?: string; estimate_total?: number };
     if (!out || !out.token) return json(GENERIC, 502);
+
+    // إشعار المالك — fail-soft: نتيجته مش بتغيّر رد الطلب أبدًا
+    try {
+      const mail = orderEmail({
+        token: out.token,
+        service: service_slug,
+        name: str(body.name),
+        phone,
+        total: out.estimate_total ?? null,
+      });
+      await notifyOwner(env, mail.subject, mail.html);
+    } catch { /* متجاهل عمدًا */ }
+
     return json({ token: out.token, estimate_total: out.estimate_total ?? null }, 200);
   } catch {
     return json(GENERIC, 502);

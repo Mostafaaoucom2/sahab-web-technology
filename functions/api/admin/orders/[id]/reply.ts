@@ -1,5 +1,6 @@
 import { type Env, json } from "../../_lib.ts";
 import { guard, UUID } from "./_guard.ts";
+import { notifyOwner, messageEmail } from "../../../_notify.ts";
 
 // POST /api/admin/orders/:id/reply — رد الأدمن على رسائل العميل. بيتسجل في order_events.
 export const onRequestPost: PagesFunction<Env, "id"> = async ({ request, env, params }) => {
@@ -20,6 +21,10 @@ export const onRequestPost: PagesFunction<Env, "id"> = async ({ request, env, pa
 
   try {
     const out = await rpcCall(env, id, text, g.session.user_id);
+    try {
+      const mail = messageEmail({ orderNo: id.slice(0, 6).toUpperCase(), body: text, from: "الأدمن" });
+      await notifyOwner(env as never, mail.subject, mail.html);
+    } catch { /* fail-soft */ }
     return json({ ok: true, message: out }, 200);
   } catch {
     return json({ error: "upstream" }, 502);

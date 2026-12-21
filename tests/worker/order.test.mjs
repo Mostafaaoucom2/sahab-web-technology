@@ -6,11 +6,13 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 // Node محتاج امتداد صريح في الـimport، وCloudflare مش محتاجه. بنعمل نسخة مؤقتة للاختبار.
 const src = fs.readFileSync(path.join(ROOT, "functions/api/order.ts"), "utf8")
-  .replace('from "./admin/_lib"', 'from "./admin/_lib.ts"');
+  .replace('from "./admin/_lib"', 'from "./admin/_lib.ts"')
+  .replace('from "./_notify"', 'from "./_notify.ts"');
 const tmpDir = path.join(ROOT, "functions/api", ".tmp-test");
 fs.mkdirSync(path.join(tmpDir, "admin"), { recursive: true });
 fs.writeFileSync(path.join(tmpDir, "order.ts"), src);
 fs.copyFileSync(path.join(ROOT, "functions/api/admin/_lib.ts"), path.join(tmpDir, "admin/_lib.ts"));
+fs.copyFileSync(path.join(ROOT, "functions/api/_notify.ts"), path.join(tmpDir, "_notify.ts"));
 const { onRequestPost, onRequest } = await import(path.join(tmpDir, "order.ts"));
 
 const env = { SUPABASE_URL: "https://example.supabase.co", SUPABASE_ANON_KEY: "k", ORDER_RPC_SECRET: "s", TURNSTILE_SECRET: "t", IP_SALT: "salt" };

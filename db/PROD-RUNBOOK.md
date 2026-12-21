@@ -138,6 +138,8 @@ update public.orders_v2 set estimate_total = coalesce(estimate_total, total_pric
 | `TOKEN_ENC_KEY` | Secret | Cloudflare Pages | تشفير توكنات الجلسات AES-GCM (32 بايت) |
 | `IP_SALT` | Secret | Cloudflare Pages | ملح تشفير IP في rate limit |
 | `ADMIN_RPC_SECRET` | Secret | Cloudflare Pages | السر الداخلي لمسارات الأدمن (موجود للمعاينة) |
+| `RESEND_API_KEY` | Secret | Cloudflare Pages | إشعارات الطلبات والرسائل على إيميل المالك |
+| `NOTIFY_TO` | متغير عادي | Cloudflare Pages | `mustafaamer686@gmail.com` (افتراضي في الكود) |
 | `SUPABASE_URL` / `SUPABASE_ANON_KEY` | Secret | Cloudflare Pages | نداء القاعدة من الـFunction |
 
 **قواعد:** قيمة مختلفة لكل بيئة · تدوير كل ٩٠ يوم · **ممنوع** أي واحد فيهم في الريبو أو في بناء الصفحات.
