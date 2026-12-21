@@ -120,6 +120,10 @@
           <span>محتاجه مستعجل</span>
         </label>
         <div class="cf-turnstile" data-sitekey="0x4AAAAAAG7KOlngP0ExYAJJ" data-theme="dark" style="margin:6px 0 2px"></div>
+        <div id="ttWarn" hidden style="margin:0 0 4px">
+          <p class="form__hint" id="ttMsg" style="margin:0 0 8px"></p>
+          <button class="btn btn--ghost btn--sm" id="ttRetry" type="button">حاول تاني</button>
+        </div>
         <button class="btn btn--primary" id="submit" type="submit">أرسل الطلب</button>
         <p class="form__hint" id="formStatus" aria-live="polite">لو حصلت مشكلة، <a href="https://wa.me/201101329027" target="_blank" rel="noopener">كلمنا على واتساب</a> على طول.</p>
       </form>
@@ -227,6 +231,7 @@
     if(!name||!/^01[0125][0-9]{8}$/.test(digits)||details.length<10){ st.textContent='راجع الخانات المعلّمة فوق.'; return; }
     sending=true; btn.disabled=true; btn.textContent='بنحفظ طلبك…';
     var tt=(document.querySelector('[name="cf-turnstile-response"]')||{}).value||'';
+    if(!tt){ sending=false; btn.disabled=false; btn.textContent='أرسل الطلب'; st.textContent='لازم تخلص التحقق الأمني الأول — اضغط «حاول تاني» فوق.'; var w=document.getElementById('ttWarn'); if(w) w.hidden=false; return; }
     var body={service_slug:val('f-service'),details:details,name:name,phone:phone,email:val('f-email'),
               deadline:val('f-deadline'),urgent:document.getElementById('f-urgent').checked,turnstile_token:tt,addons:[]};
     var resp=null;
@@ -243,6 +248,28 @@
     document.getElementById('doneTotal').textContent=data.estimate_total?('التقدير المبدئي: '+Number(data.estimate_total).toLocaleString('en-US')+' جنيه — بنأكده في الاتفاقية.'):'';
     f.hidden=true; done.hidden=false; done.scrollIntoView({block:'center'});
   });
+  /* لو ويدجت التحقق اتأخر أو اتحجب: رسالة وزرار إعادة محاولة بدل زرار ميت */
+  var ttWarn=document.getElementById('ttWarn'), ttMsg=document.getElementById('ttMsg'),
+      ttRetry=document.getElementById('ttRetry'), ttTimer=null;
+  function ttToken(){ var el=document.querySelector('[name="cf-turnstile-response"]'); return el&&el.value?el.value:''; }
+  function ttCheck(){ if(ttToken()){ if(ttWarn) ttWarn.hidden=true; return; } if(ttMsg) ttMsg.textContent='التحقق الأمني مش راضي يتحمّل. اضغط «حاول تاني».'; if(ttWarn) ttWarn.hidden=false; }
+  function ttWatch(){ clearTimeout(ttTimer); ttTimer=setTimeout(ttCheck,8000); }
+  function ttLoad(){
+    if(window.turnstile) return;
+    var sc=document.createElement('script');
+    sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    sc.async=true;
+    sc.onload=function(){ try{ window.turnstile.render('.cf-turnstile',{sitekey:'0x4AAAAAAG7KOlngP0ExYAJJ',theme:'dark'}); }catch(e){} };
+    document.head.appendChild(sc);
+  }
+  if(ttRetry){
+    ttRetry.addEventListener('click',function(){
+      if(ttWarn) ttWarn.hidden=true; if(ttMsg) ttMsg.textContent='';
+      try{ if(window.turnstile&&window.turnstile.reset) window.turnstile.reset(); }catch(e){}
+      ttLoad(); ttWatch();
+    });
+    ttWatch();
+  }
 })();
 </script>
 </body>

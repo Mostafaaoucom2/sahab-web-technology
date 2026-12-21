@@ -27,16 +27,20 @@
         <label class="field"><span class="field__label">الباسورد *</span>
           <input class="field__input" id="a-pass" type="password" autocomplete="current-password" required></label>
         <div class="cf-turnstile" data-sitekey="0x4AAAAAAG7KOlngP0ExYAJJ" data-theme="dark" style="margin:6px 0 2px"></div>
+        <div id="ttWarn" hidden style="margin:0 0 4px">
+          <p class="form__hint" id="ttMsg" style="margin:0 0 8px"></p>
+          <button class="btn btn--ghost btn--sm" id="ttRetry" type="button">حاول تاني</button>
+        </div>
         <button class="btn btn--primary" id="a-login" type="submit">دخول</button>
         <p class="form__hint" id="aStatus" aria-live="polite"></p>
       </form>
-      <form class="panel form narrow" id="mfaForm" hidden novalidate>
+    </div>
+    <form class="panel form narrow" id="mfaForm" hidden novalidate>
         <label class="field"><span class="field__label">كود المصادقة الثنائية *</span>
           <input class="field__input" id="a-code" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="10" autocomplete="one-time-code" required></label>
         <button class="btn btn--primary" id="a-mfa" type="submit">تأكيد الكود</button>
         <p class="form__hint" id="mfaStatus" aria-live="polite"></p>
-      </form>
-    </div>
+    </form>
 
 
     <div class="panel form narrow" id="enrollBox" style="display:none">
@@ -106,10 +110,39 @@
       listStatus=document.getElementById('listStatus'), nonce=null;
   var LABELS={new:'جديد',contacted:'تم التواصل',in_progress:'شغال عليه',done:'خلص',cancelled:'ملغي'};
   function csrf(){ var m=document.cookie.match(/(?:^|;\s*)sah_csrf=([^;]+)/); return m?m[1]:''; }
+
+  /* التحقق الأمني: الفورم ظاهر دايمًا، ولو الويدجت اتأخر أو اتحجب بنعرض رسالة وزرار إعادة محاولة */
+  var ttWarn=document.getElementById('ttWarn'), ttMsg=document.getElementById('ttMsg'),
+      ttRetry=document.getElementById('ttRetry'), ttTimer=null;
+  function ttToken(){ var el=document.querySelector('[name="cf-turnstile-response"]'); return el&&el.value?el.value:''; }
+  function ttCheck(){
+    if(ttToken()){ ttWarn.hidden=true; return; }
+    ttMsg.textContent='التحقق الأمني مش راضي يتحمّل. اضغط «حاول تاني».';
+    ttWarn.hidden=false;
+  }
+  function ttWatch(){ clearTimeout(ttTimer); ttTimer=setTimeout(ttCheck,8000); }
+  function ttLoad(){
+    if(window.turnstile) return;
+    var sc=document.createElement('script');
+    sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    sc.async=true;
+    sc.onload=function(){ try{ window.turnstile.render('.cf-turnstile',{sitekey:'0x4AAAAAAG7KOlngP0ExYAJJ',theme:'dark'}); }catch(e){} };
+    document.head.appendChild(sc);
+  }
+  if(ttRetry){
+    ttRetry.addEventListener('click',function(){
+      ttWarn.hidden=true; ttMsg.textContent='';
+      try{ if(window.turnstile&&window.turnstile.reset) window.turnstile.reset(); }catch(e){}
+      ttLoad();
+      ttWatch();
+    });
+    ttWatch();
+  }
   document.getElementById('adminLogin').addEventListener('submit',async function(e){
     e.preventDefault();
     var em=(document.getElementById('a-email').value||'').trim(), pw=document.getElementById('a-pass').value||'';
     var tt=(document.querySelector('[name="cf-turnstile-response"]')||{}).value||'';
+    if(!tt){ st.textContent='لازم تخلص التحقق الأمني الأول — اضغط «حاول تاني» فوق.'; if(ttWarn) ttWarn.hidden=false; return; }
     st.textContent='بندخل…';
     var r=null;
     try{ r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw,turnstile_token:tt})}); }catch(err){}
