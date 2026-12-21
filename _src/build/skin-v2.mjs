@@ -36,6 +36,8 @@ let n = 0;
 for (const f of PAGES) {
   const p = path.join(ROOT, f);
   let s = fs.readFileSync(p, "utf8");
+  // الصفحة دي بتتسكّن مرة واحدة: العلامات بتتشال في minify فالتكرار بيضيف نسخة زيادة كل بناء
+  if (s.includes('<main id="main">') && s.includes("assets/js/site.min.js")) { n++; continue; }
   s = s.replace(new RegExp("\\n?" + START + "[\\s\\S]*?" + END, "g"), "");
   let h = header.replace('href="' + f + '"', 'href="' + f + '" aria-current="page"');
   const shell = "\n" + START + "\n" + h + "\n<main id=\"main\">\n" + END + "\n";

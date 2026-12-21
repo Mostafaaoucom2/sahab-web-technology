@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import { BRAND, HOME_SERVICES, CATS_EN, UNITS_EN } from "./data.mjs";
 import { authPages } from "./auth.mjs";
 
@@ -24,13 +25,16 @@ const SERVICES = DATA.services;
 const HAS_OFFERS = (() => { try { const o = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "offers.json"), "utf8")); return !!(o.offers && o.offers.length); } catch (e) { return false; } })();
 const EN_SVC = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "services.en.json"), "utf8")).en;
 const LANGS = ["ar", "en"];
+// نسخة الأصول = هاش المحتوى (مش وقت التعديل)، عشان البناء يطلع زي نفسه كل مرة
 const ASSET_V = (() => {
   try {
-    const css = ["style.css", "account.css"].map((f) => fs.statSync(path.join(ROOT, "assets", "css", f)).mtimeMs);
+    const h = crypto.createHash("sha1");
+    const add = (f) => h.update(f.replace(ROOT, "")).update(fs.readFileSync(f));
+    const cssDir = path.join(ROOT, "assets", "css");
+    for (const f of fs.readdirSync(cssDir).filter((f) => f.endsWith(".css")).sort()) add(path.join(cssDir, f));
     const jsDir = path.join(ROOT, "assets", "js");
-    const js = fs.readdirSync(jsDir).filter((f) => f.endsWith(".js"))
-      .map((f) => fs.statSync(path.join(jsDir, f)).mtimeMs);
-    return String(Math.floor(Math.max(...css, ...js) / 1000));
+    for (const f of fs.readdirSync(jsDir).filter((f) => f.endsWith(".js")).sort()) add(path.join(jsDir, f));
+    return h.digest("hex").slice(0, 10);
   } catch (e) { return "1"; }
 })();
 const T_ = {};
