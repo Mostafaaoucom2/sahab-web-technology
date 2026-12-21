@@ -1,5 +1,5 @@
 // مشترك بين دوال الأدمن. التوكن والسر مبيظهروش في المتصفح ولا في اللوج.
-export type Env = { SUPABASE_URL: string; SUPABASE_ANON_KEY: string; ADMIN_RPC_SECRET: string; TOKEN_ENC_KEY?: string; TURNSTILE_SECRET?: string };
+export type Env = { SUPABASE_URL: string; SUPABASE_ANON_KEY: string; SUPABASE_SERVICE_KEY?: string; ADMIN_RPC_SECRET: string; TOKEN_ENC_KEY?: string; TURNSTILE_SECRET?: string };
 
 const enc = new TextEncoder();
 export const hex = (buf: ArrayBuffer) =>
@@ -10,11 +10,13 @@ export const rand = (n = 32) => hex(crypto.getRandomValues(new Uint8Array(n)).bu
 export async function rpc(env: Env, fn: string, args: Record<string, unknown>, opts: { keyed?: boolean } = {}) {
   // p_key_hash بيتحط بس لدوال الأدمن اللي بتقبله — أي دالة تانية بتاخد معاملاتها زي ما هي
   const keyed = opts.keyed !== false;
+  // دوال الأدمن بتحتاج مفتاح service_role (مش متاح للعميل) — anon مسحوب منها في القاعدة
+  const key = keyed && env.SUPABASE_SERVICE_KEY ? env.SUPABASE_SERVICE_KEY : env.SUPABASE_ANON_KEY;
   const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/${fn}`, {
     method: "POST",
     headers: {
-      apikey: env.SUPABASE_ANON_KEY,
-      Authorization: `Bearer ${env.SUPABASE_ANON_KEY}`,
+      apikey: key,
+      Authorization: `Bearer ${key}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify(keyed ? { p_key_hash: await sha256(env.ADMIN_RPC_SECRET), ...args } : args),
