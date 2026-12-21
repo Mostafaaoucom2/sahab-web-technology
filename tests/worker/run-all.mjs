@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
-const files = ["order.test.mjs", "admin-orders.test.mjs", "admin-order-get.test.mjs", "admin-stats.test.mjs", "admin-receipt.test.mjs", "admin-token.test.mjs", "admin-totp.test.mjs", "admin-mfa.test.mjs", "admin-mfa-enroll.test.mjs", "notify.test.mjs", "promises.test.mjs", "prices.test.mjs", "bundles.test.mjs"];
+const files = ["order.test.mjs", "admin-orders.test.mjs", "admin-order-get.test.mjs", "admin-stats.test.mjs", "admin-receipt.test.mjs", "admin-token.test.mjs", "admin-totp.test.mjs", "admin-login.test.mjs", "admin-mfa.test.mjs", "admin-mfa-enroll.test.mjs", "notify.test.mjs", "promises.test.mjs", "prices.test.mjs", "bundles.test.mjs"];
 let failed = 0;
 for (const f of files) {
   const r = spawnSync(process.execPath, ["--experimental-strip-types", path.join(dir, f)], { encoding: "utf8" });
