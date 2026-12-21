@@ -1,8 +1,26 @@
 // Pre-deploy gate. Checks the built pages in a real browser before anything is pushed.
 // Usage: node build/predeploy.mjs   (exit code 1 = do not deploy)
 import { spawn } from "node:child_process";
+import fs from "node:fs";
 const ROOT = process.env.SAHAB_ROOT || "/downloads/sahab-site";
 const PAGES = (process.env.CHECK || "index,services,prices,offers,order,cart,faq,terms,privacy,refund,agreement,login,account,admin,404").split(",");
+// اختبارات e2e على المعاينة: فشلها بيوقف النشر. مفيش تخطي صامت —
+// لو Playwright أو المتصفح مش متاح، البوابة بتفشل وتقول السبب.
+{
+  const { spawnSync } = await import("node:child_process");
+  const fsMod = await import("node:fs");
+  const url = process.env.SAHAB_URL || "https://design-c.sahab-web-technology.pages.dev";
+  const dir = ROOT + "/tests/e2e";
+  if (!fsMod.existsSync(dir + "/node_modules/@playwright/test")) {
+    console.error("✗ e2e: Playwright مش متثبت في tests/e2e — شغّل npm i مرة واحدة. البوابة مش هتتخطى.");
+    process.exit(1);
+  }
+  console.log("→ e2e على " + url);
+  const r = spawnSync("npx", ["playwright", "test"], { cwd: dir, encoding: "utf8", env: { ...process.env, SAHAB_URL: url } });
+  process.stdout.write(r.stdout || "");
+  if (r.status !== 0) { process.stderr.write(r.stderr || ""); console.error("✗ اختبارات e2e فشلت — النشر متوقف"); process.exit(1); }
+}
+
 const PORT = 9411;
 const chrome = spawn("/usr/bin/google-chrome", ["--headless=new","--no-sandbox","--hide-scrollbars","--disable-dev-shm-usage",
   "--enable-unsafe-swiftshader","--use-gl=angle","--use-angle=swiftshader",
@@ -19,6 +37,22 @@ const ver = await waitPort();
 {const { spawnSync } = await import("node:child_process");
  const r = spawnSync(process.execPath, [ROOT + "/_src/build/check-phones.mjs"], { cwd: ROOT, encoding: "utf8" });
  process.stdout.write(r.stdout || ""); if (r.status !== 0) { process.stderr.write(r.stderr || ""); console.error("✗ فحص الأرقام فشل — البناء متوقف"); process.exit(1); }}
+
+// اختبارات e2e على المعاينة: فشلها بيوقف النشر. مفيش تخطي صامت —
+// لو Playwright أو المتصفح مش متاح، البوابة بتفشل وتقول السبب.
+{
+  const { spawnSync } = await import("node:child_process");
+  const url = process.env.SAHAB_URL || "https://design-c.sahab-web-technology.pages.dev";
+  const dir = ROOT + "/tests/e2e";
+  if (!fs.existsSync(dir + "/node_modules/@playwright/test")) {
+    console.error("✗ e2e: Playwright مش متثبت في tests/e2e — شغّل npm i مرة واحدة. البوابة مش هتتخطى.");
+    process.exit(1);
+  }
+  console.log("→ e2e على " + url);
+  const r = spawnSync("npx", ["playwright", "test"], { cwd: dir, encoding: "utf8", env: { ...process.env, SAHAB_URL: url } });
+  process.stdout.write(r.stdout || "");
+  if (r.status !== 0) { process.stderr.write(r.stderr || ""); console.error("✗ اختبارات e2e فشلت — النشر متوقف"); process.exit(1); }
+}
 
 // فحص الروابط: ممنوع أي أثر لـ github.io في صفحة مبنية، والكانونيكال لازم يطابق نطاق البناء
 {const fs = await import("node:fs"); const path = await import("node:path");
