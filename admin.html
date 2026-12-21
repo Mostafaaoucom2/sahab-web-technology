@@ -127,7 +127,7 @@
     try{ r=await fetch('/api/admin/mfa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nonce:nonce,code:code})}); }catch(err){}
     var d=r?await r.json().catch(function(){return null;}):null;
     if(d&&d.ok){ mfaForm.hidden=true; openPanel(); return; }
-    mst.textContent='كود غلط أو منتهي.';
+    mst.textContent=(d&&d.error==='rate_limited')?'محاولات كتير — استنى ربع ساعة وجرب تاني.':(d&&d.error==='bad_nonce')?'الجلسة خلصت — اضغط «دخول» تاني بالباسورد وبعدها حط الكود.':'كود غلط أو منتهي.';
   });
   async function openPanel(){
     loginBox.hidden=true; mfaForm.hidden=true; panel.hidden=false;

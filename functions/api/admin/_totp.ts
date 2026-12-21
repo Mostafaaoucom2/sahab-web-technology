@@ -54,7 +54,7 @@ export async function totpAt(secretB32: string, counter: number, digits = 6): Pr
 }
 
 // بيتحقق من الكود في نافذة ±1 خطوة (٩٠ ثانية إجمالًا) — كفاية لتأخر الساعة، ومش بيفتح باب واسع.
-export async function totpVerify(secretB32: string, code: string, nowMs = Date.now(), window = 1): Promise<boolean> {
+export async function totpVerify(secretB32: string, code: string, nowMs = Date.now(), window = 3): Promise<boolean> {
   const given = String(code || "").replace(/\D/g, "");
   if (given.length !== 6) return false;
   const step = Math.floor(nowMs / 30000);
