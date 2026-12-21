@@ -133,7 +133,7 @@
   var SB_URL='https://wmpdgigfbzqkdnlenshl.supabase.co', SB_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndtcGRnaWdmYnpxa2RubGVuc2hsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2NzgxMTgsImV4cCI6MjExMzI1NDExOH0.j0yHk9ZGaQlnzbEdkAC9lQ8jAKqxuFAw28vLfzAsN4c';
   var rq=document.getElementById('reqForm'), sf=document.getElementById('setForm'),
       rs=document.getElementById('rStatus'), ns=document.getElementById('nStatus');
-  // لو جاي من لينك الإيميل، التوكن بيبقى في الـhash
+  // arriving from the email link: the token is in the hash
   var h=location.hash||'';
   var mt=h.match(/access_token=([^&]+)/);
   if(mt){ sf.style.display=''; rq.style.display='none'; window.__recovery=decodeURIComponent(mt[1]); }
