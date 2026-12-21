@@ -205,6 +205,7 @@ return p}};
 </script>
 <script data-goatcounter="https://sahab-web.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`}
 ${o.jsonld ? `<script type="application/ld+json">${JSON.stringify({ ...o.jsonld, inLanguage: c.htmlLang })}</script>` : ""}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head><body>
 <script>document.documentElement.classList.add("v2play")</script>
 <a class="skip" href="#main">${T.header.skip}</a>
@@ -566,6 +567,8 @@ ${band2(c, `<span class="kicker">${T.order.kicker}</span><h1 class="huge lines">
 <div class="field" style="margin-top:16px"><label for="name">${T.order.nameLabel} <span>${T.order.optional}</span></label><input id="name" type="text" placeholder="${T.order.namePlaceholder}" autocomplete="name"></div>
 <div class="field" style="margin-top:16px"><label for="phone">${T.order.phoneLabel} <span>${T.order.required}</span></label><input id="phone" type="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel" inputmode="tel" required></div>
 <div class="field" style="margin-top:16px"><label for="when">${T.order.whenLabel} <span>${T.order.optional}</span></label><input id="when" type="text" placeholder="${T.order.whenPlaceholder}"></div>
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAG60vPAjrV4LG89S" data-theme="auto" style="margin:4px 0 2px"></div>
+<p class="tiny muted" id="tsNote" role="status" aria-live="polite" style="margin:0 0 6px">${c.lang === "ar" ? "تحقق سريع من إنك مش بوت" : "Quick bot check"}</p>
 <p class="wa-note">${T.order.waNote}</p>
 <button class="btn btn--wa btn--block" type="submit" style="margin-top:20px" data-gate="accept" aria-disabled="true">${WAICON} ${T.order.submit}</button>
 <label class="accept" for="acceptTerms"><input type="checkbox" id="acceptTerms"><span>${fill(T.order.accept, { terms: c.p("terms.html") })}</span></label>
