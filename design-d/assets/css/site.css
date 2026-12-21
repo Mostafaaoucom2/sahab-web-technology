@@ -788,3 +788,7 @@ h1,h2,h3,h4,h5,h6,.section__title,.eyebrow,.plan__tag,.card h3,.step h3,.brand__
 .filepick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .filepick__name{font-size:14px;color:#94a3b8;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .filepick__name.has{color:#e2e8f0}
+
+/* الهيدر الإنجليزي: العناوين أطول من العربي فبتمدد سطرين — نخليها سطر واحد */
+.nav a{white-space:nowrap}
+@media (min-width:1100px) and (max-width:1440px){.nav{gap:14px}.nav a{font-size:14px}}
