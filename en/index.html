@@ -1,216 +1,446 @@
-<!doctype html><html lang="en" dir="ltr"><head>
-<script>document.documentElement.classList.add("js")</script>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<script>try{if(localStorage.getItem("sah_theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-9hTfN/eQ4y0ewG9+3rx99U17JG0Gi5WY9qBDYngiqRQ=' 'sha256-XaSH1cxDisCuyyJo7DNbjq0k9XIbbwEX/VB0qwb+8KY=' 'sha256-9wqDsMG9mGeyjVyZB2gxYq4sq06rFK+p+LMBJs8gQvw=' 'sha256-N1ZvYXGh49gLmPSERvO5WycYxOW7p2l3QcESTJB7Rrg=' 'sha256-Z33q0sqHixrz+Ck4W7XhKuIyZo2YIGRxRfcgaGtbA0I=' 'sha256-CbDAVUzOaLIAsHOAx6nsl1VK2TUqM09nuJ+aRcdvhos='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toqxoobcldvwksmjotus.supabase.co; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://sahab-web.goatcounter.com https://toqxoobcldvwksmjotus.supabase.co wss://toqxoobcldvwksmjotus.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
-<script>try{if(localStorage.getItem("sahab-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
-<title>Sahab Web Technology — websites, stores and visual identities</title>
-<meta name="description" content="Sahab Web Technology: websites, online stores and visual identities in Arabic. 32 services at a published price, ordered over WhatsApp.">
-<meta name="theme-color" content="#FAF4E9">
-
+<title>Website and online store design in Egypt | Sahab Web Technology</title>
+<meta name="description" content="Websites, stores and brand identities in Arabic. services at published prices with clear delivery times, an agreement before we start, and the code and files are yours.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="var(--ink-950)">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/favicon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo-badge-176.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sahab Web Technology — websites, stores and visual identities">
-<meta property="og:description" content="Sahab Web Technology: websites, online stores and visual identities in Arabic. 32 services at a published price, ordered over WhatsApp.">
 <meta property="og:site_name" content="Sahab Web Technology">
-<meta property="og:image" content="https://mostafaaoucom2.github.io/sahab-web-technology/assets/img/og.png">
-<meta property="og:image:secure_url" content="https://mostafaaoucom2.github.io/sahab-web-technology/assets/img/og.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sahab Web Technology — websites, stores and brand identities">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ar_EG">
-<meta property="og:url" content="https://mostafaaoucom2.github.io/sahab-web-technology/en/">
+<meta property="og:title" content="Website and online store design in Egypt | Sahab Web Technology">
+<meta property="og:description" content="Websites, stores and brand identities in Arabic. services at published prices with clear delivery times, an agreement before we start, and the code and files are yours.">
+<meta property="og:url" content="https://sahab-design-d.pages.dev/">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:image" content="https://sahab-design-d.pages.dev/assets/og-1200x630.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sahab Web Technology — websites, stores and visual identities">
-<meta name="twitter:description" content="Sahab Web Technology: websites, online stores and visual identities in Arabic. 32 services at a published price, ordered over WhatsApp.">
-<meta name="twitter:image" content="https://mostafaaoucom2.github.io/sahab-web-technology/assets/img/og.png">
-<link rel="canonical" href="https://mostafaaoucom2.github.io/sahab-web-technology/en/">
-<link rel="alternate" hreflang="ar" href="https://mostafaaoucom2.github.io/sahab-web-technology/">
-<link rel="alternate" hreflang="en" href="https://mostafaaoucom2.github.io/sahab-web-technology/en/">
-<link rel="alternate" hreflang="x-default" href="https://mostafaaoucom2.github.io/sahab-web-technology/">
-<link rel="manifest" href="../manifest.webmanifest">
-<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
-<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/almarai-ar-800.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
-<link rel="preload" href="../assets/fonts/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
-<link rel="stylesheet" href="../assets/fonts/almarai.css">
-<link rel="stylesheet" href="../assets/fonts/tajawal.css">
-<link rel="stylesheet" href="../assets/css/tokens.min.css?v=96ca3f1f">
-<link rel="stylesheet" href="../assets/css/style.min.css?v=f39dac68">
-<script>
-window.goatcounter={path:function(p){try{
-if(localStorage.getItem('sahab-nostats')==='1')return null;
-if(/[?&]nostats=1(&|$)/.test(location.search)){localStorage.setItem('sahab-nostats','1');return null}
-for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
-if(k&&k.indexOf('sb-')===0&&k.indexOf('-auth-token')>0){
-var j=null;try{j=JSON.parse(localStorage.getItem(k))}catch(e){}
-var tok=j&&(j.access_token||j);if(typeof tok!=='string')continue;
-var b=tok.split('.')[1];if(!b)continue;
-b=b.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
-var pl=null;try{pl=JSON.parse(atob(b))}catch(e){}
-if(pl&&pl.email==='mustafaamer686@gmail.com')return null}}
-}catch(e){}
-return p}};
+<meta name="twitter:title" content="Website and online store design in Egypt | Sahab Web Technology">
+<meta name="twitter:description" content="Websites, stores and brand identities in Arabic. services at published prices with clear delivery times, an agreement before we start, and the code and files are yours.">
+<link rel="canonical" href="https://sahab-design-d.pages.dev/en/">
+<link rel="preload" href="/assets/fonts/cairo-900-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css?v=1">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ProfessionalService",
+   "@id": "https://sahab-design-d.pages.dev/#org",
+   "name": "Sahab Web Technology",
+   "alternateName": "Sahab Web Technology",
+   "url": "https://sahab-design-d.pages.dev/",
+   "logo": "https://sahab-design-d.pages.dev/assets/logo-badge-264.png",
+   "image": "https://sahab-design-d.pages.dev/assets/og-1200x630.jpg",
+   "description": "Sahab Web Technology: websites, online stores and brand identities in Arabic, services at published prices with clear delivery times.",
+   "areaServed": {
+    "@type": "Country",
+    "name": "Egypt"
+   },
+   "priceRange": "450 - 25000 EGP",
+   "currenciesAccepted": "EGP",
+   "paymentAccepted": "Vodafone Cash, InstaPay, Etisalat Cash",
+   "knowsLanguage": [
+    "ar",
+    "en"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sahab-design-d.pages.dev/#website",
+   "url": "https://sahab-design-d.pages.dev/",
+   "name": "Sahab Web Technology",
+   "inLanguage": "ar-EG",
+   "publisher": {
+    "@id": "https://sahab-design-d.pages.dev/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "Landing page",
+   "description": "One page that explains your service and turns visitors into requests.",
+   "serviceType": "Landing page",
+   "provider": {
+    "@id": "https://sahab-design-d.pages.dev/#org"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Egypt"
+   },
+   "url": "https://sahab-design-d.pages.dev/services/landing-page",
+   "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "EGP",
+    "lowPrice": 5000,
+    "highPrice": 6500
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "5-page website",
+   "description": "A complete introduction site: who you are, what you do, and how to reach you.",
+   "serviceType": "5-page website",
+   "provider": {
+    "@id": "https://sahab-design-d.pages.dev/#org"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Egypt"
+   },
+   "url": "https://sahab-design-d.pages.dev/services/website-5-pages",
+   "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "EGP",
+    "lowPrice": 9000,
+    "highPrice": 12000
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "Online store up to 50 products",
+   "description": "A store that sells and handles orders from one dashboard.",
+   "serviceType": "Online store up to 50 products",
+   "provider": {
+    "@id": "https://sahab-design-d.pages.dev/#org"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Egypt"
+   },
+   "url": "https://sahab-design-d.pages.dev/services/online-store",
+   "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "EGP",
+    "lowPrice": 19000,
+    "highPrice": 25000
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "Logo + full identity",
+   "description": "Logo, colours, fonts and templates, all in one consistent style.",
+   "serviceType": "Logo + full identity",
+   "provider": {
+    "@id": "https://sahab-design-d.pages.dev/#org"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Egypt"
+   },
+   "url": "https://sahab-design-d.pages.dev/services/logo-identity",
+   "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "EGP",
+    "lowPrice": 2000,
+    "highPrice": 3500
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "30-second reel",
+   "description": "A reel with a natural Egyptian voice and captions synced to the speech.",
+   "serviceType": "30-second reel",
+   "provider": {
+    "@id": "https://sahab-design-d.pages.dev/#org"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Egypt"
+   },
+   "url": "https://sahab-design-d.pages.dev/services/reel-30s",
+   "offers": {
+    "@type": "Offer",
+    "priceCurrency": "EGP",
+    "price": 450
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "Appointment booking system",
+   "description": "A page where clients book their slot, and the system blocks double bookings.",
+   "serviceType": "Appointment booking system",
+   "provider": {
+    "@id": "https://sahab-design-d.pages.dev/#org"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Egypt"
+   },
+   "url": "https://sahab-design-d.pages.dev/services/booking-system",
+   "offers": {
+    "@type": "Offer",
+    "priceCurrency": "EGP",
+    "price": 8000
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sahab-design-d.pages.dev/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How does payment work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "There is no online payment on the site. 50% deposit before work starts and the rest on delivery. You pay on WhatsApp with Vodafone Cash, InstaPay or Etisalat Cash, and all prices are in Egyptian pounds."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long does delivery take?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Every service has its timeline on its page and in the agreement. The count starts the day we agree and receive the content we need from you."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many revisions do I get?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "One free revision per service after the first version. Extra revisions or a change of direction after we agree cost money, and the price is quoted before any work is done."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who owns the files after delivery?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You do. The code, source files and images are handed to you after the full amount is paid."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there support and warranty after delivery?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Defects in our own work are covered by a 30-day warranty and fixed free, with a same-day reply on WhatsApp."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
-<script data-goatcounter="https://sahab-web.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Sahab Web Technology","alternateName":"سحاب ويب تكنولوجي","url":"https://mostafaaoucom2.github.io/sahab-web-technology/en/","image":"https://mostafaaoucom2.github.io/sahab-web-technology/assets/img/og.png","description":"Sahab Web Technology: websites, online stores, visual identities and technical support in Arabic.","areaServed":{"@type":"Country","name":"EG"},"priceRange":"EGP 50 - 35000","sameAs":["https://wa.me/201101329027"],"inLanguage":"en"}</script>
-</head><body>
-<div class="ld" id="ld" aria-hidden="true"><span class="ld__w"><i>S</i><i>a</i><i>h</i><i>a</i><i>b</i></span></div>
-<script>
-(function(){var r=document.documentElement,ld=document.getElementById('ld'),first=false;
-try{first=!sessionStorage.getItem('sahab.session');sessionStorage.setItem('sahab.session','1')}catch(e){first=false}
-function done(){r.classList.add('v2play');if(ld&&ld.parentNode)ld.parentNode.removeChild(ld)}
-if(!ld||!first||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){if(ld&&ld.parentNode)ld.parentNode.removeChild(ld);done();return}
-ld.classList.add('on');setTimeout(function(){ld.classList.add('off')},540);setTimeout(done,770);setTimeout(done,1800)})();
-</script>
-<a class="skip" href="#main">Skip to content</a>
-<header class="header"><div class="wrap header__in">
-<a class="brand" href="index.html" aria-label="Sahab Web Technology"><svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".45" stop-color="#AFB8C4"/><stop offset=".7" stop-color="#FFFFFF"/><stop offset="1" stop-color="#98A2B0"/></linearGradient></defs><circle cx="24" cy="24" r="23" fill="#0E1E36" stroke="rgba(255,255,255,.35)" stroke-width="1"/><circle cx="24" cy="24" r="18" fill="none" stroke="url(#cg)" stroke-width="2.4"/><text x="24" y="31.5" text-anchor="middle" font-family="Tajawal,system-ui,sans-serif" font-weight="700" font-size="21" fill="#FAF4E9">S</text></svg>
-<span class="brand__text"><span class="brand__name">سحاب</span><span class="brand__sub">Sahab Web Technology</span></span></a>
-<nav class="nav"><a href="index.html" aria-current="page">Home</a><a href="services.html">Services</a><a href="prices.html">Prices</a><a href="order.html">Order</a></nav>
-<div class="header__acts">
-<a class="lang-btn" href="../index.html" hreflang="ar" lang="ar" aria-label="Switch the site to Arabic" title="Switch the site to Arabic"><span class="lang-btn__full">العربي</span><span class="lang-btn__short">ع</span></a>
-<a class="cart-btn" id="acctBtn" href="account.html" aria-label="My account" title="My account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20c.9-3.6 3.9-5.6 7.5-5.6s6.6 2 7.5 5.6"/></svg></a>
-<a class="cart-btn" id="cartBtn" href="cart.html" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span class="cart-btn__n" id="cartCount">0</span></a>
-<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between dark and light mode" title="Light / dark mode"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
-<a class="btn btn--coral btn--sm header__cta" href="https://wa.me/201101329027?text=Hello%20Sahab%2C%0AI%20would%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
-<details class="header__menu"><summary aria-label="Menu"><span class="menu-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width:20px;height:20px"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="menu-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width:20px;height:20px"><path d="M6 6l12 12M18 6L6 18"/></svg></span></summary>
-<div class="panel"><div class="panel__links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="prices.html">Prices</a><a href="order.html">Order</a><a href="account.html">My account</a></div><a class="panel-wa" href="https://wa.me/201101329027?text=Hello%20Sahab%2C%0AI%20would%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener noreferrer">WhatsApp: <bdi>@Desha_3093939</bdi></a><div class="panel__tools"><button class="theme-toggle theme-toggle--panel" id="themeTogglePanel" type="button"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><span>Light / dark mode</span></button><a class="lang-btn lang-btn--panel" href="../index.html" hreflang="ar" lang="ar">العربي</a></div></div></details>
-</div>
-</div></header>
+<link rel="alternate" hreflang="ar" href="https://sahab-design-d.pages.dev/">
+<link rel="alternate" hreflang="en" href="https://sahab-design-d.pages.dev/en/">
+<link rel="alternate" hreflang="x-default" href="https://sahab-design-d.pages.dev/">
+<link rel="stylesheet" href="/assets/css/theme.css?v=2">
+<link rel="stylesheet" href="/assets/css/ds.css?v=16">
+</head>
+<body id="top">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__revealSweep){var a=document.querySelectorAll('.reveal');for(var i=0;i<a.length;i++)a[i].classList.add('in');}},2000)</script>
+<header class="header" id="header">
+  <div class="wrap">
+    <div class="header__in">
+      <a class="brand logo" href="/en/" aria-label="Sahab — Sahab Web Technology">
+        <img class="logo__mark" src="/assets/logo-badge-128.png" alt="" width="52" height="52" decoding="async">
+        <span class="logo__text"><span class="logo__name">Sahab</span><span class="logo__sub" lang="en" dir="ltr">Sahab Web Technology</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a href="/en/" class="is-active">Home</a>
+        <a href="/en/services">Services</a>
+        <a href="/en/pricing">Pricing</a>
+        <a href="/en/portfolio">Our work</a>
+        <a href="/en/pricing#faq">FAQ</a>
+        <a href="/en/contact">Contact us</a>
+      </nav>
+<div class="hd-tools">
+        <a class="hd-tool" id="hdAccount" href="/en/account">Log in</a>
+        <a class="hd-tool hd-lang" id="hdLang" href="/" hreflang="ar" lang="ar" aria-label="Switch to Arabic">ع</a>
+        <button class="hd-ico" id="hdTheme" type="button" aria-label="Light mode" aria-pressed="false"><svg class="i-sun ico" aria-hidden="true"><use href="/assets/img/icons.svg#i-sun"></use></svg><svg class="i-moon ico" aria-hidden="true"><use href="/assets/img/icons.svg#i-moon"></use></svg></button>
+      </div>
+            <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <svg class="ico" aria-hidden="true"><use href="/assets/img/icons.svg#i-menu"></use></svg>
+      </button>
+    </div>
+  </div>
+</header>
 <main id="main">
-<section class="whero" id="hero">
-<div class="whero__stage" aria-hidden="true"><canvas id="heroShader"></canvas></div>
-<div class="whero__vig" aria-hidden="true"></div>
-<div class="whero__fade" aria-hidden="true"></div>
-<div class="whero__grain" aria-hidden="true"></div>
-<div class="whero__in">
-<h1 class="huge lines"><span class="ln"><span style="--i:0">Get your store</span></span><span class="ln"><span style="--i:1">or site online</span></span><span class="ln"><span style="--i:2"><span class="accent">with no surprises</span></span></span><span class="ln"><span style="--i:3">in the price.</span></span></h1>
-<p class="lead whero__lead">32 services with published prices, a written agreement before we start, and the files and code are yours after the final payment.</p>
-<div class="whero__actions"><a class="btn btn--coral" href="calc-v2.html">احسب سعرك في ثانية</a><a class="btn btn--ghost" href="quick-v2.html">اطلب في دقيقة <svg class="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a><a class="btn btn--ghost" href="order.html">Order your service</a><a class="btn btn--ghost" href="services.html">See services and prices <svg class="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a></div>
-<div class="v2hero__cards"><a class="v2c" style="--i:0" href="services.html"><b>Websites & build</b><span>From one page to a full site</span></a><a class="v2c" style="--i:1" href="services.html"><b>Stores & systems</b><span>Sell and manage in one place</span></a><a class="v2c" style="--i:2" href="services.html"><b>Identity & design</b><span>A look that stays in the head</span></a></div>
-<div class="v2hero__foot"><span>Reply the same day</span></div>
-</div>
-<script src="../assets/js/hero-shader.js?v=1797668732" defer></script>
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <span class="eyebrow"><span class="dot"></span>A technology studio — websites · stores · brand identity</span>
+      <h1>We design websites and online stores <span class="grad-text">with no price surprises</span></h1>
+      <p class="hero__lead">services at published prices with clear delivery times, an agreement before we start, and the code and files become yours after the final payment. Write what you need on WhatsApp and we reply the same day.</p>
+      <div class="hero__acts">
+        <a class="btn btn--primary" href="https://wa.me/201101329027?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B3%D8%AD%D8%A7%D8%A8%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9" target="_blank" rel="noopener">Chat on WhatsApp
+          <svg class="ico" aria-hidden="true"><use href="/assets/img/icons.svg#i-x4"></use></svg>
+        </a>
+        <a class="btn btn--ghost" href="/services">See our services and their prices</a>
+      </div>
+    </div>
+
+    <div class="mock">
+      <div class="mock__halo"></div>
+      <div class="laptop">
+        <div class="laptop__frame">
+          <div class="laptop__screen">
+            <img src="/assets/screen-desktop.webp" alt="The Sahab site inside a laptop frame" width="1440" height="900" fetchpriority="high" decoding="async">
+          </div>
+        </div>
+        <div class="laptop__base"></div>
+      </div>
+      <span class="hero__badgewrap">
+        <img class="hero__badge" src="/assets/logo-badge.webp" alt="" width="132" height="132" decoding="async" fetchpriority="high">
+        <i class="hero__sheen" aria-hidden="true"></i>
+      </span>
+      <div class="phone">
+        <div class="phone__screen">
+          <span class="phone__notch"></span>
+          <img src="/assets/screen-mobile.webp" alt="The Sahab site on mobile" width="320" height="692" decoding="async">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="hero__feats reveal">
+      <span class="feat"><svg class="ico" aria-hidden="true"><use href="/assets/img/icons.svg#i-x20"></use></svg>Prices published before the work</span>
+      <span class="feat"><svg class="ico" aria-hidden="true"><use href="/assets/img/icons.svg#i-x21"></use></svg>The code and files are yours</span>
+      <span class="feat"><svg class="ico" aria-hidden="true"><use href="/assets/img/icons.svg#i-x22"></use></svg>Same-day reply</span>
+    </div>
+  </div>
+</section>
+<section class="stats" aria-label="Sahab numbers">
+  <div class="wrap">
+    <div class="stats__box reveal" id="statsBox">
+      <div class="stat"><div class="stat__n">Signed</div><div class="stat__t">agreement before work starts</div></div>
+      <div class="stat"><div class="stat__n">Yours</div><div class="stat__t">code and files after the last payment</div></div>
+      <div class="stat"><div class="stat__n">Listed</div><div class="stat__t">every service has a published price</div></div>
+      <div class="stat"><div class="stat__n">Written</div><div class="stat__t">price and timeline before you approve</div></div>
+    </div>
+  </div>
 </section>
 
-<section class="homeband"><div class="wrap"><div class="stats reveal">
-<div><b>32</b><span>services at a published price</span></div>
-<div><b>Same day</b><span>Reply to any question</span></div>
-<div><b>Yours</b><span>Files and code after delivery</span></div>
+<div class="marq" aria-hidden="true">
+  <div class="marq__row"><span lang="en" dir="ltr">React</span><span lang="en" dir="ltr">Next.js</span><span lang="en" dir="ltr">Tailwind</span><span lang="en" dir="ltr">Node</span><span lang="en" dir="ltr">Supabase</span><span lang="en" dir="ltr">WordPress</span><span lang="en" dir="ltr">Flutter</span><span lang="en" dir="ltr">Figma</span><span lang="en" dir="ltr">React</span><span lang="en" dir="ltr">Next.js</span><span lang="en" dir="ltr">Tailwind</span><span lang="en" dir="ltr">Node</span><span lang="en" dir="ltr">Supabase</span><span lang="en" dir="ltr">WordPress</span><span lang="en" dir="ltr">Flutter</span><span lang="en" dir="ltr">Figma</span></div>
 </div>
-<ul class="trustrow reveal">
-<li class="trustrow--link"><a href="agreement.html">Agreement before we start</a></li>
-<li>Vodafone Cash · InstaPay · Etisalat Cash</li>
-<li>No online payment</li>
-</ul>
-</div></section>
-
-<section class="section section--teal"><div class="wrap">
-<div class="home-head reveal"><div><span class="kicker">Services</span><h2 class="h2">Our most requested services</h2></div></div>
-<div class="chips reveal" id="homeChips" role="group" aria-label="Filter by type">
-<button type="button" class="chip chip--filter is-on" data-cat="all">All</button>
-<button type="button" class="chip chip--filter" data-cat="web">Websites & build</button><button type="button" class="chip chip--filter" data-cat="store">Stores & systems</button><button type="button" class="chip chip--filter" data-cat="care">Hosting & maintenance</button><button type="button" class="chip chip--filter" data-cat="brand">Identity & design</button><button type="button" class="chip chip--filter" data-cat="video">Video & social</button>
-</div>
-<div class="bento reveal" id="homeGrid" style="margin-top:18px"><div class="card" data-cat="web" data-search="Landing page One page that explains your service and pushes the visitor to order. Websites & build A design built on your own identity, not a template Mobile and desktop versions Order button or a form that reaches WhatsApp Fast loading and basic search-engine setup Full code and files, yours to keep">
-<span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="15" rx="2.5"/><path d="M3 9h18M7 6.5h.01"/></svg></span>
-<h3><a href="services/landing-page.html">Landing page</a></h3>
-<p>One page that explains your service and pushes the visitor to order.</p><ul class="bento__inc"><li>A design built on your own identity, not a template</li><li>Mobile and desktop versions</li><li>Order button or a form that reaches WhatsApp</li><li>Fast loading and basic search-engine setup</li></ul>
-<div class="card__foot"><span class="price">5,000–6,500 EGP</span>
-<div class="card__acts"><a class="card__go" href="services/landing-page.html">Details <svg class="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a>
-<button class="add" type="button" data-add="landing-page" aria-label="Add to cart Landing page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span>Add to cart</span></button></div></div><span class="card__delivery">Delivery: 3-5 days</span>
-</div><div class="card" data-cat="web" data-search="5-page website A complete profile site: who you are, what you do, and how to reach you. Websites & build 5 pages: home, about, services, work, contact Fully Arabic RTL design Image gallery and contact form WhatsApp and social links Code and files handed over">
-<span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="15" rx="2.5"/><path d="M3 9h18M7 6.5h.01"/></svg></span>
-<h3><a href="services/website-5-pages.html">5-page website</a></h3>
-<p>A complete profile site: who you are, what you do, and how to reach you.</p>
-<div class="card__foot"><span class="price">9,000–12,000 EGP</span>
-<div class="card__acts"><a class="card__go" href="services/website-5-pages.html">Details <svg class="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a>
-<button class="add" type="button" data-add="website-5-pages" aria-label="Add to cart 5-page website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span>Add to cart</span></button></div></div><span class="card__delivery">Delivery: 7-10 days</span>
-</div><div class="card" data-cat="store" data-search="Online store up to 50 products A store that sells and manages orders from one dashboard. Stores & systems Product page, cart and checkout Dashboard for products, orders and stock Up to 50 products with categories and photos Orders arrive on WhatsApp or a form A 30-minute training session on running the store">
-<span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1 11H5L4 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
-<h3><a href="services/online-store.html">Online store up to 50 products</a></h3>
-<p>A store that sells and manages orders from one dashboard.</p>
-<div class="card__foot"><span class="price">19,000–25,000 EGP</span>
-<div class="card__acts"><a class="card__go" href="services/online-store.html">Details <svg class="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a>
-<button class="add" type="button" data-add="online-store" aria-label="Add to cart Online store up to 50 products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span>Add to cart</span></button></div></div><span class="card__delivery">Delivery: 15-20 days</span>
-</div><div class="card" data-cat="brand" data-search="Logo and full identity Logo, colours, type and templates, all in one voice. Identity & design A complete logo in every format Official colours and typefaces Business card, letterhead and basic print Ready-made social templates A PDF identity guide">
-<span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></span>
-<h3><a href="services/logo-identity.html">Logo and full identity</a></h3>
-<p>Logo, colours, type and templates, all in one voice.</p>
-<div class="card__foot"><span class="price">2,000–3,500 EGP</span>
-<div class="card__acts"><a class="card__go" href="services/logo-identity.html">Details <svg class="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a>
-<button class="add" type="button" data-add="logo-identity" aria-label="Add to cart Logo and full identity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span>Add to cart</span></button></div></div><span class="card__delivery">Delivery: 10-14 days</span>
-</div><div class="card" data-cat="video" data-search="30-second reel A reel with a natural Egyptian voice-over and captions in sync. Video & social Script and an Egyptian voice-over Editing at 1080x1920 Captions synced to the audio Suitable music The file ready to publish">
-<span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5v-5Z"/></svg></span>
-<h3><a href="services/reel-30s.html">30-second reel</a></h3>
-<p>A reel with a natural Egyptian voice-over and captions in sync.</p>
-<div class="card__foot"><span class="price">450 EGP</span>
-<div class="card__acts"><a class="card__go" href="services/reel-30s.html">Details <svg class="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a>
-<button class="add" type="button" data-add="reel-30s" aria-label="Add to cart 30-second reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span>Add to cart</span></button></div></div><span class="card__delivery">Delivery: 2-3 days</span>
-</div><div class="card" data-cat="care" data-search="Website repair Site down, broken, or pages that won't open? We get it working again. Hosting & maintenance A full review of the site Fixing the visible errors Fixing broken links and images A report of what was fixed and what still needs work">
-<span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></span>
-<h3><a href="services/website-fix.html">Website repair</a></h3>
-<p>Site down, broken, or pages that won't open? We get it working again.</p>
-<div class="card__foot"><span class="price">500 EGP</span>
-<div class="card__acts"><a class="card__go" href="services/website-fix.html">Details <svg class="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a>
-<button class="add" type="button" data-add="website-fix" aria-label="Add to cart Website repair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span>Add to cart</span></button></div></div><span class="card__delivery">Delivery: 1-3 days</span>
-</div><div class="card" data-cat="brand" data-search="Logo A simple mark that sticks, and works at any size. Identity & design 3 design directions to choose from Final version plus two rounds of edits 4 file formats: SVG, EPS, transparent PNG and PDF A version for small sizes and avatars Open files that are yours">
-<span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></span>
-<h3><a href="services/logo.html">Logo</a></h3>
-<p>A simple mark that sticks, and works at any size.</p>
-<div class="card__foot"><span class="price">2,000–2,500 EGP</span>
-<div class="card__acts"><a class="card__go" href="services/logo.html">Details <svg class="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a>
-<button class="add" type="button" data-add="logo" aria-label="Add to cart Logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span>Add to cart</span></button></div></div><span class="card__delivery">Delivery: 3-5 days</span>
-</div><div class="card bento__wide" data-cat="brand" data-search="10 social designs Ten posts in one consistent look, ready to publish. Identity & design 10 designs at 1080x1080 One consistent style Ready text for each post The open files">
-<span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></span>
-<h3><a href="services/social-10-designs.html">10 social designs</a></h3>
-<p>Ten posts in one consistent look, ready to publish.</p><ul class="bento__inc"><li>10 designs at 1080x1080</li><li>One consistent style</li><li>Ready text for each post</li><li>The open files</li></ul>
-<div class="card__foot"><span class="price">1,500 EGP</span>
-<div class="card__acts"><a class="card__go" href="services/social-10-designs.html">Details <svg class="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a>
-<button class="add" type="button" data-add="social-10-designs" aria-label="Add to cart 10 social designs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span>Add to cart</span></button></div></div><span class="card__delivery">Delivery: 5-7 days</span>
-</div><a class="bento__all" href="services.html"><span class="bento__all-t">See all 32</span><span class="bento__all-a" aria-hidden="true"><svg class="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span></a></div>
-</div></section>
-
-<section class="section section--sand"><div class="wrap">
-<div class="home-head reveal"><div><span class="kicker">How we work</span><h2 class="h2">Four steps from order to delivery</h2></div></div>
-<div class="psteps reveal" style="margin-top:22px"><div class="pstep reveal"><div class="pstep__top"><span class="pstep__n">1</span><h3>Order and send the details</h3></div><p>Pick the service, send what you need on WhatsApp, and include your text or images up front.</p></div><div class="pstep reveal"><div class="pstep__top"><span class="pstep__n">2</span><h3>We agree and write the agreement</h3></div><p>We confirm the price and the timeline, and write a delivery agreement signed by both sides before work starts.</p></div><div class="pstep reveal"><div class="pstep__top"><span class="pstep__n">3</span><h3>We build and hand over the first version</h3></div><p>You see the first version and send your notes.</p></div><div class="pstep reveal"><div class="pstep__top"><span class="pstep__n">4</span><h3>One free revision, then final delivery</h3></div><p>One free revision, then the code, files and images are yours.</p></div></div>
-</div></section>
-
-
-
-
-<section class="section"><div class="wrap"><div class="band reveal"><div class="band__glow"></div>
-<span class="chip chip--offer">Launch pricing</span>
-<h2>Launch prices are live right now.</h2>
-<p>The price you see is the price you pay. We lock it on WhatsApp before the work starts, together with the delivery time.</p>
-<a class="btn btn--coral" href="https://wa.me/201101329027?text=Hello%20Sahab%2C%0AI%20would%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.4 1.3-1.94 1.35-.54.05-1.03.24-3.5-.73-2.98-1.17-4.85-4.25-5-4.45-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.14 1.02-2.43.27-.29.58-.37.78-.37.2 0 .39.002.56.01.18.008.42-.068.66.5.24.57.83 2.02.9 2.17.07.15.12.32.02.51-.1.2-.34.5-.5.68-.16.18-.24.26-.11.5.13.24.6 1.03 1.29 1.66.88.82 1.62 1.07 1.86 1.19.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.6-.18 1.28Z"/></svg> Order on WhatsApp</a>
-<ul class="band__list"><li>32 services at a published price</li><li>Same-day reply</li><li>The code and files are yours</li></ul>
-</div></div></section>
-
-<section class="section"><div class="wrap">
-<div class="home-head reveal"><div><span class="kicker">Questions</span><h2 class="h2">What people ask most</h2></div>
-<a class="btn btn--ghost btn--sm" href="faq.html">All questions <svg class="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a></div>
-<div class="faq2 reveal" style="margin-top:22px"><div class="faq  reveal"><details><summary>How does payment work?</summary><p>There is no online payment on the site. 50% up front before we start, the rest on delivery. You pay over WhatsApp with Vodafone Cash, InstaPay or Etisalat Cash, and every price is in Egyptian pounds.</p></details><details><summary>Is the price on the site final?</summary><p>The published price covers the base service. If the work needs extra pages or features, we give you the number before we start, and nothing is added without your approval.</p></details><details><summary>How long does delivery take?</summary><p>Every service shows its delivery time on its page and in the agreement. The count starts the day we agree and receive the content we need from you (text, images, data). If anything slips on our side we tell you before the deadline.</p></details><details><summary>How many revisions do I get?</summary><p>One free revision per service after the first version. Extra edits, or a change of direction after we agree, are priced, and you hear the number before we start.</p></details><details><summary>Who owns the files after delivery?</summary><p>You do. The code, the open files and the images are handed over once the full amount is paid, and you can edit them or move them to anyone.</p></details><details><summary>Domain, hosting and email?</summary><p>A separate service at 1,000 EGP a year, delivered in one to two days. We set up the domain, hosting and email in your business name, and the price is annual and renews each year.</p></details></div><div class="faq  reveal"><details><summary>What do you need from me to start?</summary><p>Your text (service names, prices, the wording you want on the site), your work photos or logo if you have them, and your contact details. If something is missing we tell you exactly what we need before the clock starts.</p></details><details><summary>What if I don't like the result?</summary><p>You see the first version and give your notes, and you have one free revision. If the direction itself changes after we agree, we settle the new price before any work; if you stop, the work done up to that point is charged.</p></details><details><summary>Is there support after delivery?</summary><p>We hand over work that is tested and running, and we stay reachable on WhatsApp if something breaks, with a same-day reply. Any fix or change after delivery is priced before we start: a site fix is 500 EGP, a speed-up is 800 EGP.</p></details><details><summary>Why does it cost this much?</summary><p>The price covers a design built on your own brand rather than a ready template, a mobile and a desktop version, fast loading, and the code and files becoming yours. Every price is published on the site, and any extra is agreed before we start.</p></details><details><summary>Is there an agreement or contract?</summary><p>Yes. Before we start we write a delivery agreement with the services, the price, the timeline and the payment method, signed by both sides, and the terms published on the terms page are part of it.</p></details></div></div>
-</div></section><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does payment work?","acceptedAnswer":{"@type":"Answer","text":"There is no online payment on the site. 50% up front before we start, the rest on delivery. You pay over WhatsApp with Vodafone Cash, InstaPay or Etisalat Cash, and every price is in Egyptian pounds."}},{"@type":"Question","name":"Is the price on the site final?","acceptedAnswer":{"@type":"Answer","text":"The published price covers the base service. If the work needs extra pages or features, we give you the number before we start, and nothing is added without your approval."}},{"@type":"Question","name":"How long does delivery take?","acceptedAnswer":{"@type":"Answer","text":"Every service shows its delivery time on its page and in the agreement. The count starts the day we agree and receive the content we need from you (text, images, data). If anything slips on our side we tell you before the deadline."}},{"@type":"Question","name":"How many revisions do I get?","acceptedAnswer":{"@type":"Answer","text":"One free revision per service after the first version. Extra edits, or a change of direction after we agree, are priced, and you hear the number before we start."}},{"@type":"Question","name":"Who owns the files after delivery?","acceptedAnswer":{"@type":"Answer","text":"You do. The code, the open files and the images are handed over once the full amount is paid, and you can edit them or move them to anyone."}},{"@type":"Question","name":"Domain, hosting and email?","acceptedAnswer":{"@type":"Answer","text":"A separate service at 1,000 EGP a year, delivered in one to two days. We set up the domain, hosting and email in your business name, and the price is annual and renews each year."}},{"@type":"Question","name":"What do you need from me to start?","acceptedAnswer":{"@type":"Answer","text":"Your text (service names, prices, the wording you want on the site), your work photos or logo if you have them, and your contact details. If something is missing we tell you exactly what we need before the clock starts."}},{"@type":"Question","name":"What if I don't like the result?","acceptedAnswer":{"@type":"Answer","text":"You see the first version and give your notes, and you have one free revision. If the direction itself changes after we agree, we settle the new price before any work; if you stop, the work done up to that point is charged."}},{"@type":"Question","name":"Is there support after delivery?","acceptedAnswer":{"@type":"Answer","text":"We hand over work that is tested and running, and we stay reachable on WhatsApp if something breaks, with a same-day reply. Any fix or change after delivery is priced before we start: a site fix is 500 EGP, a speed-up is 800 EGP."}},{"@type":"Question","name":"Why does it cost this much?","acceptedAnswer":{"@type":"Answer","text":"The price covers a design built on your own brand rather than a ready template, a mobile and a desktop version, fast loading, and the code and files becoming yours. Every price is published on the site, and any extra is agreed before we start."}},{"@type":"Question","name":"Is there an agreement or contract?","acceptedAnswer":{"@type":"Answer","text":"Yes. Before we start we write a delivery agreement with the services, the price, the timeline and the payment method, signed by both sides, and the terms published on the terms page are part of it."}}]}</script></main>
-<footer class="footer"><div class="wrap">
-<div class="footer__grid">
-<div class="footer__brand"><svg class="brand__mark" style="width:44px;height:44px" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".45" stop-color="#AFB8C4"/><stop offset=".7" stop-color="#FFFFFF"/><stop offset="1" stop-color="#98A2B0"/></linearGradient></defs><circle cx="24" cy="24" r="23" fill="#0E1E36" stroke="rgba(255,255,255,.35)" stroke-width="1"/><circle cx="24" cy="24" r="18" fill="none" stroke="url(#cg)" stroke-width="2.4"/><text x="24" y="31.5" text-anchor="middle" font-family="Tajawal,system-ui,sans-serif" font-weight="700" font-size="21" fill="#FAF4E9">S</text></svg>
-<div class="brand__name" style="margin-top:10px">Sahab Web Technology</div>
-<p>We build websites, online stores and visual identities for companies, shops and individuals. Clean work, mobile first, and every file stays yours.</p></div>
-<div><h4>Site</h4><div class="footer__links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="prices.html">Prices</a><a href="order.html">Order</a><a href="faq.html">FAQ</a><a href="terms.html">Terms of service</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refund Policy</a><a href="cart.html">My cart</a><a href="account.html">My account</a></div></div>
-<div><h4>Contact</h4><div class="footer__links">
-<a href="https://wa.me/201101329027?text=Hello%20Sahab%2C%0AI%20would%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener noreferrer">WhatsApp: <bdi>@Desha_3093939</bdi></a>
-<a href="https://wa.me/201101329027?text=Hello%20Sahab%2C%0AI%20would%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener noreferrer">Order a service</a>
-<span class="tiny muted">Prices are in Egyptian pounds. We confirm the price and the delivery time on WhatsApp before any work starts.</span>
-</div></div>
-</div>
-<div class="footer__bottom"><span>© 2026 Sahab Web Technology — All rights reserved.</span><span>Made carefully in Egypt</span></div>
-</div></footer>
-<a class="wa-float" href="https://wa.me/201101329027?text=Hello%20Sahab%2C%0AI%20would%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.4 1.3-1.94 1.35-.54.05-1.03.24-3.5-.73-2.98-1.17-4.85-4.25-5-4.45-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.14 1.02-2.43.27-.29.58-.37.78-.37.2 0 .39.002.56.01.18.008.42-.068.66.5.24.57.83 2.02.9 2.17.07.15.12.32.02.51-.1.2-.34.5-.5.68-.16.18-.24.26-.11.5.13.24.6 1.03 1.29 1.66.88.82 1.62 1.07 1.86 1.19.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.6-.18 1.28Z"/></svg><span>Order on WhatsApp</span></a>
-<div class="actionbar actionbar--home"><a class="btn btn--wa" href="https://wa.me/201101329027?text=Hello%20Sahab%2C%0AI%20would%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.4 1.3-1.94 1.35-.54.05-1.03.24-3.5-.73-2.98-1.17-4.85-4.25-5-4.45-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.14 1.02-2.43.27-.29.58-.37.78-.37.2 0 .39.002.56.01.18.008.42-.068.66.5.24.57.83 2.02.9 2.17.07.15.12.32.02.51-.1.2-.34.5-.5.68-.16.18-.24.26-.11.5.13.24.6 1.03 1.29 1.66.88.82 1.62 1.07 1.86 1.19.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.6-.18 1.28Z"/></svg> Order on WhatsApp</a><a class="btn btn--ghost" href="services.html">Services</a></div>
-<script>window.SAHAB_LANG="en";window.SAHAB_I18N={"currency":"EGP","from":"from ","addToCart":"Add to cart","added":"Added ✓","decrease":"Decrease","increase":"Increase","remove":"Remove from cart","noResults":"No results","countOne":"{n} services","cartEmptyDoc":"The cart is empty, so there is nothing to build an agreement from. Pick the services first.","cartNoteFrom":"One service is priced from a starting figure, so the final total is confirmed on WhatsApp.","cartNoteFixed":"The final price is locked on WhatsApp before the work starts.","waGreeting":"Hello Sahab,","cartWaIntro":"I want to order:","cartWaTotal":"Total:","orderWaIntro":"I want to order:","orderWaTime":"Published delivery:","orderWaName":"Name:","orderWaWhen":"Needed by:","orderWaDetails":"Details:","needError":"Describe what you need first, so the order is clear","acceptLine":"Terms of service accepted — {name} — {stamp}","noName":"no name given","btnOpened":"WhatsApp is open — send the message there","btnDefault":"Open WhatsApp and send the order","emailSubject":"New order from the Sahab site — {service}","emailService":"Service","emailPrice":"Price","emailTime":"Timing","emailName":"Name","emailWhen":"Needed by","emailDetails":"Details","emailPhone":"Contact","emailPhoneVal":"on WhatsApp","gcOrder":"Tapped the WhatsApp order button","gcAdd":"Added a service to the cart","docTitle":"Service agreement","docDate":"Date: {date} — Reference: {ref}","docParties":"The parties","docProvider":"Provider:","docProviderVal":"Sahab Web Technology, reachable on WhatsApp:","docClient":"Client:","docClientId":"Client national ID / commercial register:","docClientAddr":"Client address:","docWriteOnSign":"(filled in at signing)","docServices":"Services agreed","docColService":"Service","docColQty":"Qty","docColUnit":"Unit price","docColTotal":"Total","docColDelivery":"Delivery","docAccount":"The account","docTotal":"Total","docDeposit":"Deposit (50%) before work starts","docBalance":"Balance (50%) on delivery","docDeliveryTitle":"Delivery time","docDeliveryBody":"The times in the table above are the agreed delivery time for each service, counted from the moment we receive the content we need from the client (text, images, data).","docEditsTitle":"Revisions","docEditsBody":"One free revision per service after the first version. Further revisions, or a change of direction after we agree, cost extra, and the price is given before the work is done.","docPayTitle":"Payment","docPayBody":"Vodafone Cash · InstaPay · Etisalat Cash. Prices in Egyptian pounds. There is no online payment on the site.","docCancelTitle":"Cancellation","docCancelBody":"If the client cancels after work has started, the work done up to that point is charged and deducted from the deposit.","docOwnTitle":"Ownership","docOwnBody":"The files and the code belong to the client once the full amount is paid.","docFullTitle":"Full terms","docFullBody":"The terms published on the site's terms of service page form part of this agreement.","docSignClient":"Client signature","docSignUs":"For Sahab Web Technology","docSignDate":"Date: ____ / ____ / ______","docHint":"If a service is priced from a starting figure, the final total is confirmed on WhatsApp before signing.","waIntroPlain":"I would like to ask about your services.","langOther":"ar","orderWaPhone":"Phone:","phoneError":"Enter a valid mobile number (WhatsApp)","acceptNeeded":"Please accept the terms of service first.","docWarrantyTitle":"Warranty","docWarrantyBody":"30-day warranty after delivery on defects in the work delivered. Defects in our own work are fixed free of charge, and where a fix is not possible we refund what was paid for the defective part. The warranty does not cover new requests, additions or changes of direction (quoted separately), nor edits by anyone else to the files after delivery."};window.SAHAB_WA="201101329027";</script>
-<script src="../assets/js/catalog.min.js?v=f07280f2" defer></script>
-<script src="../assets/js/site.min.js?v=1bd0ad7d" defer></script>
-</body></html>
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <span class="eyebrow">How we work</span>
+      <h2 class="section__title">4 steps <span class="grad-text">from request to delivery</span></h2>
+      <p class="section__lead">From the first message until the files are on your account, with no hidden line in the invoice.</p>
+    </div>
+    <div class="steps" role="list">
+      <span class="steps__line" aria-hidden="true"></span>
+      <div class="step reveal" role="listitem"><span class="step__n">01</span><div class="step__body"><h3>Request and send the details</h3><p>Pick the service, send what you need on WhatsApp, and include any text or images you already have.</p></div></div>
+      <div class="step reveal" role="listitem"><span class="step__n">02</span><div class="step__body"><h3>We agree and write the agreement</h3><p>We confirm the price and timeline, and write a service agreement signed by both sides before work starts.</p></div></div>
+      <div class="step reveal" role="listitem"><span class="step__n">03</span><div class="step__body"><h3>You see the first version</h3><p>You review the work and give your notes, with one free revision included.</p></div></div>
+      <div class="step reveal" role="listitem"><span class="step__n">04</span><div class="step__body"><h3>Final delivery</h3><p>You receive the code, files and images, and they all become yours after the final payment.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="guarantees">
+  <div class="wrap">
+    <div class="section__head center reveal">
+      <span class="eyebrow">Written guarantees</span>
+      <h2 class="section__title">what we promise you <span class="grad-text">written and open to read</span></h2>
+      <p class="section__lead">The terms, the refund policy and the agreement are published on the site, and you can read them before paying anything.</p>
+    </div>
+    <div class="cards gcards">
+      <a class="card reveal" href="https://sahab-design-d.pages.dev/terms" target="_blank" rel="noopener">
+        <span class="card__icon"><svg class="ico" aria-hidden="true"><use href="/assets/img/icons.svg#i-x23"></use></svg></span>
+        <h3>Terms of service</h3>
+        <p>Price, payment, timeline, revisions and ownership — every clause is written down.</p>
+        <div class="card__meta"><span class="card__go">Read the terms</span></div>
+      </a>
+      <a class="card reveal" href="https://sahab-design-d.pages.dev/refund" target="_blank" rel="noopener">
+        <span class="card__icon"><svg class="ico" aria-hidden="true"><use href="/assets/img/icons.svg#i-x24"></use></svg></span>
+        <h3>Refund policy</h3>
+        <p>If you cancel before we start, the deposit is refunded in full. After we start, only the work done is charged.</p>
+        <div class="card__meta"><span class="card__go">Read the policy</span></div>
+      </a>
+      <a class="card reveal" href="https://sahab-design-d.pages.dev/agreement" target="_blank" rel="noopener">
+        <span class="card__icon"><svg class="ico" aria-hidden="true"><use href="/assets/img/icons.svg#i-x25"></use></svg></span>
+        <h3>Service agreement</h3>
+        <p>Written and signed by both sides before the first step of the work.</p>
+        <div class="card__meta"><span class="card__go">See the template</span></div>
+      </a>
+      <a class="card reveal" href="https://sahab-design-d.pages.dev/privacy" target="_blank" rel="noopener">
+        <span class="card__icon"><svg class="ico" aria-hidden="true"><use href="/assets/img/icons.svg#i-x26"></use></svg></span>
+        <h3>Privacy</h3>
+        <p>Where your data goes and what we keep.</p>
+        <div class="card__meta"><span class="card__go">Read the policy</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand logo" href="/en/" aria-label="Sahab — Sahab Web Technology">
+          <img class="logo__mark" src="/assets/logo-badge-128.png" alt="" width="64" height="64" decoding="async">
+          <span class="logo__text"><span class="logo__name">Sahab</span><span class="logo__sub" lang="en" dir="ltr">Sahab Web Technology</span></span>
+        </a>
+        <p>We build websites, online stores and brand identities for companies, shops and individuals. Clean work, mobile first, and every file is yours.</p>
+        <div class="socials">
+          <a href="https://wa.me/201101329027" aria-label="Sahab WhatsApp">
+            <svg class="ico" aria-hidden="true"><use href="/assets/img/icons.svg#i-x4"></use></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer__h">Site</h3>
+        <nav class="footer__links" aria-label="Footer links">
+          <a href="/en/">Home</a>
+          <a href="/en/services">Services</a>
+          <a href="/en/pricing">Pricing</a>
+          <a href="/en/pricing#faq">FAQ</a>
+          <a href="/en/contact">Contact us</a>
+          <a href="/en/account">My account</a>
+        </nav>
+      </div>
+      <div>
+        <h3 class="footer__h">Services</h3>
+        <div class="footer__links">
+          <a href="https://sahab-design-d.pages.dev/services/landing-page" target="_blank" rel="noopener">Landing page</a>
+          <a href="https://sahab-design-d.pages.dev/services/website-5-pages" target="_blank" rel="noopener">5-page website</a>
+          <a href="https://sahab-design-d.pages.dev/services/online-store" target="_blank" rel="noopener">Online store up to 50 products</a>
+          <a href="https://sahab-design-d.pages.dev/services/logo-identity" target="_blank" rel="noopener">Logo + full identity</a>
+          <a href="https://sahab-design-d.pages.dev/services/reel-30s" target="_blank" rel="noopener">30-second reel</a>
+          <a href="https://sahab-design-d.pages.dev/services/booking-system" target="_blank" rel="noopener">Appointment booking system</a>
+          <a href="https://sahab-design-d.pages.dev/services" target="_blank" rel="noopener">All services</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer__h">Policies</h3>
+        <div class="footer__links">
+          <a href="https://sahab-design-d.pages.dev/terms" target="_blank" rel="noopener">Terms of service</a>
+          <a href="https://sahab-design-d.pages.dev/refund" target="_blank" rel="noopener">Refund policy</a>
+          <a href="https://sahab-design-d.pages.dev/agreement" target="_blank" rel="noopener">Service agreement</a>
+          <a href="https://sahab-design-d.pages.dev/privacy" target="_blank" rel="noopener">Privacy policy</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer__h">Contact</h3>
+        <div class="footer__links">
+          <a href="https://wa.me/201101329027">WhatsApp <bdi dir="ltr">01101329027</bdi></a>
+          <a href="mailto:mustafaamer686@gmail.com" dir="ltr">mustafaamer686@gmail.com</a>
+          <span>Shubra El Kheima, Qalyubia</span>
+          <span>10am–6pm · same-day reply</span>
+          <span>Vodafone Cash · InstaPay · Etisalat Cash</span>
+          <span>Prices in Egyptian pounds</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Sahab Web Technology — all rights reserved.</span>
+      <span>Made with care in Egypt</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/ui-shell.js?v=2" defer></script>
+<script src="/assets/js/consent.js" defer></script>
+</body>
+</html>
