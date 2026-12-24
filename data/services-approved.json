@@ -4,7 +4,7 @@
  "services": [
   {
    "slug": "ad-30s",
-   "name": "إعلان 30 ثانية",
+   "name": "إعلان ٣٠ ثانية",
    "price_ar": "2000 جنيه",
    "duration_ar": "من 5 إلى 7 أيام",
    "monthly": false,
@@ -40,7 +40,7 @@
   },
   {
    "slug": "company-8-10",
-   "name": "موقع شركة 8–10 صفحات",
+   "name": "موقع شركة ٨–١٠ صفحات",
    "price_ar": "15000 إلى 20000 جنيه",
    "duration_ar": "من 12 إلى 18 يوم",
    "monthly": false,
@@ -130,7 +130,7 @@
   },
   {
    "slug": "online-store",
-   "name": "متجر لحد 50 منتج",
+   "name": "متجر لحد ٥٠ منتج",
    "price_ar": "19000 إلى 25000 جنيه",
    "duration_ar": "من 15 إلى 20 يوم",
    "monthly": false,
@@ -166,7 +166,7 @@
   },
   {
    "slug": "reel-30s",
-   "name": "ريل 30 ثانية",
+   "name": "ريل ٣٠ ثانية",
    "price_ar": "450 جنيه",
    "duration_ar": "من 2 إلى 3 أيام",
    "monthly": false,
@@ -175,7 +175,7 @@
   },
   {
    "slug": "reels-8",
-   "name": "8 ريلز",
+   "name": "٨ ريلز",
    "price_ar": "3200 جنيه",
    "duration_ar": "من 10 إلى 14 يوم",
    "monthly": false,
@@ -211,7 +211,7 @@
   },
   {
    "slug": "social-10-designs",
-   "name": "10 تصاميم سوشيال",
+   "name": "١٠ تصاميم سوشيال",
    "price_ar": "1500 جنيه",
    "duration_ar": "من 5 إلى 7 أيام",
    "monthly": false,
@@ -256,7 +256,7 @@
   },
   {
    "slug": "store-50-200",
-   "name": "متجر من 50 لـ200 منتج",
+   "name": "متجر من ٥٠ لـ٢٠٠ منتج",
    "price_ar": "25000 إلى 35000 جنيه",
    "duration_ar": "من 20 إلى 28 يوم",
    "monthly": false,
@@ -274,7 +274,7 @@
   },
   {
    "slug": "website-5-pages",
-   "name": "موقع 5 صفحات",
+   "name": "موقع ٥ صفحات",
    "price_ar": "9000 إلى 12000 جنيه",
    "duration_ar": "من 7 إلى 10 أيام",
    "monthly": false,

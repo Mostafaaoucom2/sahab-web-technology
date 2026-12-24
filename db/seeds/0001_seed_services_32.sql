@@ -41,11 +41,11 @@ on conflict (kind, key) do update set price = excluded.price;
 
 -- ٢) service_meta: العنوان والمدة والملاحظات
 insert into public.service_meta(slug, visible, sort, delivery_days, title_ar, delivery_text, note) values
-  ('ad-30s', true, 1, null, 'إعلان 30 ثانية', 'من 5 إلى 7 أيام', null),
+  ('ad-30s', true, 1, null, 'إعلان ٣٠ ثانية', 'من 5 إلى 7 أيام', null),
   ('ads-management', true, 2, null, 'إدارة إعلانات ممولة', 'شهر كامل', 'ميزانية الإعلان منفصلة عن أجر الإدارة · اشتراك شهري'),
   ('bilingual-website', true, 3, null, 'موقع بلغتين', 'من 12 إلى 15 يوم', null),
   ('booking-system', true, 4, null, 'نظام حجز مواعيد', 'من 10 إلى 14 يوم', null),
-  ('company-8-10', true, 5, null, 'موقع شركة 8–10 صفحات', 'من 12 إلى 18 يوم', null),
+  ('company-8-10', true, 5, null, 'موقع شركة ٨–١٠ صفحات', 'من 12 إلى 18 يوم', null),
   ('crm-inventory', true, 6, null, 'نظام إدارة عملاء ومخزون', 'من 18 إلى 25 يوم', null),
   ('design-to-site', true, 7, null, 'تحويل تصميم إلى موقع', 'من 5 إلى 8 أيام', null),
   ('excel-automation', true, 8, null, 'أتمتة إكسل وتقارير', 'من 5 إلى 8 أيام', null),
@@ -55,23 +55,23 @@ insert into public.service_meta(slug, visible, sort, delivery_days, title_ar, de
   ('logo-identity', true, 12, null, 'لوجو + هوية كاملة', 'من 10 إلى 14 يوم', null),
   ('logo', true, 13, null, 'لوجو', 'من 3 إلى 5 أيام', null),
   ('mobile-web-app', true, 14, null, 'تطبيق ويب للموبايل', 'من 15 إلى 20 يوم', null),
-  ('online-store', true, 15, null, 'متجر لحد 50 منتج', 'من 15 إلى 20 يوم', null),
+  ('online-store', true, 15, null, 'متجر لحد ٥٠ منتج', 'من 15 إلى 20 يوم', null),
   ('pdf-profile', true, 16, null, 'بروفايل PDF', 'من 4 إلى 6 أيام', null),
   ('personal-portfolio', true, 17, null, 'موقع شخصي / بورتفوليو', 'من 5 إلى 7 أيام', null),
   ('photo-retouch', true, 18, null, 'تحسين صور', '24 ساعة لكل 20 صورة', 'الوحدة: ٥٠ جنيه للصورة — لحد ٢٠ صورة في ٢٤ ساعة'),
-  ('reel-30s', true, 19, null, 'ريل 30 ثانية', 'من 2 إلى 3 أيام', null),
-  ('reels-8', true, 20, null, '8 ريلز', 'من 10 إلى 14 يوم', null),
+  ('reel-30s', true, 19, null, 'ريل ٣٠ ثانية', 'من 2 إلى 3 أيام', null),
+  ('reels-8', true, 20, null, '٨ ريلز', 'من 10 إلى 14 يوم', null),
   ('replies-monthly', true, 21, null, 'رد على الرسائل والتعليقات شهريًا', 'شغل شهري', 'اشتراك شهري'),
   ('seo-monthly', true, 22, null, 'تحسين محركات البحث (SEO)', 'شغل شهري، أول تقرير بعد 30 يوم', 'اشتراك شهري'),
   ('site-copywriting', true, 23, null, 'كتابة نصوص الموقع', 'من 4 إلى 6 أيام', null),
-  ('social-10-designs', true, 24, null, '10 تصاميم سوشيال', 'من 5 إلى 7 أيام', null),
+  ('social-10-designs', true, 24, null, '١٠ تصاميم سوشيال', 'من 5 إلى 7 أيام', null),
   ('social-management', true, 25, null, 'إدارة سوشيال ميديا شهرية', 'شهر كامل', 'اشتراك شهري'),
   ('social-page-audit', true, 26, null, 'تدقيق وتحسين صفحة موجودة', 'من 4 إلى 6 أيام', null),
   ('social-page-setup', true, 27, null, 'تجهيز صفحة سوشيال جديدة', 'من 3 إلى 5 أيام', null),
   ('speed-up', true, 28, null, 'تحسين سرعة', 'من 2 إلى 3 أيام', null),
-  ('store-50-200', true, 29, null, 'متجر من 50 لـ200 منتج', 'من 20 إلى 28 يوم', null),
+  ('store-50-200', true, 29, null, 'متجر من ٥٠ لـ٢٠٠ منتج', 'من 20 إلى 28 يوم', null),
   ('video-editing', true, 30, null, 'مونتاج', 'من 2 إلى 4 أيام', null),
-  ('website-5-pages', true, 31, null, 'موقع 5 صفحات', 'من 7 إلى 10 أيام', null),
+  ('website-5-pages', true, 31, null, 'موقع ٥ صفحات', 'من 7 إلى 10 أيام', null),
   ('website-fix', true, 32, null, 'إصلاح موقع', 'من 1 إلى 3 أيام', null)
 on conflict (slug) do update set visible = excluded.visible, sort = excluded.sort, title_ar = excluded.title_ar, delivery_text = excluded.delivery_text, note = excluded.note;
 
