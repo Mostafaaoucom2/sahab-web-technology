@@ -17,17 +17,6 @@
 <link rel="canonical" href="https://sahab-design-d.pages.dev/en/order">
 <link rel="stylesheet" href="/assets/css/tokens.css?v=1">
 <link rel="stylesheet" href="/assets/css/site.css">
-<script>
-/* مفاتيح Turnstile: مفتاح الاختبار الرسمي على أي معاينة، والمفتاح الحقيقي على هوست الإنتاج بس */
-(function(){
-  var PROD="sahab-design-d.pages.dev";
-  var TEST="1x00000000000000000000AA", REAL="0x4AAAAAAG7KOlngP0ExYAJJ";
-  var key=(location.hostname===PROD)?REAL:TEST;
-  window.sahTurnstileKey=key;
-  var w=document.querySelector('.cf-turnstile');
-  if(w){w.setAttribute('data-sitekey',key);}
-})();
-</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <link rel="alternate" hreflang="ar" href="https://sahab-design-d.pages.dev/order">
 <link rel="alternate" hreflang="en" href="https://sahab-design-d.pages.dev/en/order">
@@ -139,7 +128,16 @@
           <input type="checkbox" id="f-urgent">
           <span>I need it urgently</span>
         </label>
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAAG7KOlngP0ExYAJJ" data-sitekey-prod="0x4AAAAAAG7KOlngP0ExYAJJ" data-theme="dark" style="margin:6px 0 2px"></div>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAG7KOlngP0ExYAJJ" data-theme="dark" style="margin:6px 0 2px"></div>
+<script>
+(function(){
+  var PROD="sahab-design-d.pages.dev";
+  var key=(location.hostname===PROD)?"0x4AAAAAAG7KOlngP0ExYAJJ":"1x00000000000000000000AA";
+  window.sahTurnstileKey=key;
+  var w=document.querySelector('.cf-turnstile');
+  if(w){w.setAttribute('data-sitekey',key);}
+})();
+</script>
         <button class="btn btn--primary" id="submit" type="submit">Send the request</button>
         <p class="form__hint" id="formStatus" aria-live="polite">If anything goes wrong, <a href="https://wa.me/201101329027" target="_blank" rel="noopener">Chat on WhatsApp</a> right away.</p>
       </form>
