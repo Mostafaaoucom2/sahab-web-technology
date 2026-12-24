@@ -1,10 +1,22 @@
 User-agent: *
 Allow: /
+
+# صفحات داخلية أو خاصة — مش للفهرسة
 Disallow: /admin
 Disallow: /api/
 Disallow: /account
 Disallow: /login
 Disallow: /signup
 Disallow: /reset
+Disallow: /status
+Disallow: /thank-you
+Disallow: /sign-pdf
+Disallow: /addons-proposal
+Disallow: /en/account
+Disallow: /en/login
+Disallow: /en/signup
+Disallow: /en/reset
+Disallow: /en/status
 
+# بيتغير لنطاق الشركة يوم ما الدومين يتشترى
 Sitemap: https://sahab-design-d.pages.dev/sitemap.xml

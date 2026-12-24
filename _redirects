@@ -13,9 +13,6 @@
 /quick-v2.html   /order              301
 /cart            /order              301
 /cart.html       /order              301
-/signup          /account            301
-/login           /account            301
-/reset           /account            301
 
 # أيقونة المتصفح الافتراضية
 /favicon.ico     /assets/favicon-32.png   200
