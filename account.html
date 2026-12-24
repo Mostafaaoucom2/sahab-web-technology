@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<script>try{if(localStorage.getItem("sah_theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسابي وطلباتي | سحاب ويب تكنولوجي</title>
+<meta name="description" content="كل طلباتك وحالتها في مكان واحد، من حسابك في سحاب.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="var(--ink-950)">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="/account">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=1">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/dd.css?v=20261223c">
+<link rel="alternate" hreflang="ar" href="/account"><link rel="alternate" hreflang="en" href="/en/account"><link rel="alternate" hreflang="x-default" href="/account">
+<link rel="stylesheet" href="/assets/css/theme.css?v=2">
+<link rel="stylesheet" href="/assets/css/ds.css?v=16">
+<meta property="og:image" content="https://sahab-design-d.pages.dev/assets/og-1200x630.jpg">
+<meta property="og:url" content="https://sahab-design-d.pages.dev/account">
+</head>
+<body id="top">
+<a class="skip" href="#main">تخطى للمحتوى</a>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__revealSweep){var a=document.querySelectorAll('.reveal');for(var i=0;i<a.length;i++)a[i].classList.add('in');}},2000)</script>
+<header class="header" id="header">
+  <div class="wrap">
+    <div class="header__in">
+      <a class="brand logo" href="/" aria-label="سحاب — Sahab Web Technology">
+        <img class="logo__mark" src="/assets/logo-badge-128.png" alt="" width="52" height="52" decoding="async">
+        <span class="logo__text"><span class="logo__name">سحاب</span><span class="logo__sub" lang="en" dir="ltr">Sahab Web Technology</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+        <a href="/services">الخدمات</a>
+        <a href="/pricing">الأسعار</a>
+        <a href="/portfolio">أعمالنا</a>
+        <a href="/about">عن الشركة</a>
+        <a href="/pricing#faq">الأسئلة</a>
+        <a href="/contact">تواصل</a>
+      </nav>
+<div class="hd-tools">
+        <a class="hd-tool hd-lang" id="hdLang" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a>
+        <button class="hd-ico" id="hdTheme" type="button" aria-label="الوضع الفاتح" aria-pressed="false"><svg class="i-sun ico" aria-hidden="true"><use href="/assets/img/icons.svg#i-sun"></use></svg><svg class="i-moon ico" aria-hidden="true"><use href="/assets/img/icons.svg#i-moon"></use></svg></button>
+      </div>
+            <button class="burger" id="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav">
+        <svg class="ico" aria-hidden="true"><use href="/assets/img/icons.svg#i-menu"></use></svg>
+      </button>
+    </div>
+  </div>
+</header><main id="main">
+<section class="section" id="account">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <span class="pill">حسابك</span>
+      <h1 class="section__title">طلباتك <span class="grad-text">وحالتها</span></h1>
+      <p class="section__lead" id="who">—</p>
+    </div>
+    <div id="accBox">
+      <p class="form__hint" id="accStatus">بنجيب طلباتك…</p>
+      <ul class="orders" id="ordersList"></ul>
+    </div>
+    <div class="done__actions" id="accActions" hidden>
+      <a class="btn btn--primary" href="/order">اطلب خدمة جديدة</a>
+      <button class="btn btn--ghost" id="logout" type="button">اخرج من الحساب</button>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand logo" href="/" aria-label="سحاب — Sahab Web Technology">
+          <img class="logo__mark" src="/assets/logo-badge-128.png" alt="" width="64" height="64" decoding="async">
+          <span class="logo__text"><span class="logo__name">سحاب</span><span class="logo__sub" lang="en" dir="ltr">Sahab Web Technology</span></span>
+        </a>
+        <p>بنبني مواقع ومتاجر وهويات بصرية للشركات والمحلات والأفراد. شغل نظيف، موبايل أولاً، وكل ملفاتك تبقى ملكك.</p>
+        <div class="socials">
+          <a href="https://wa.me/201101329027" aria-label="واتساب سحاب">
+            <svg class="ico" aria-hidden="true"><use href="/assets/img/icons.svg#i-x4"></use></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer__h">الموقع</h3>
+        <nav class="footer__links" aria-label="روابط الفوتر">
+          <a href="/">الرئيسية</a>
+          <a href="/about">عن الشركة</a>
+          <a href="/sla">اتفاقية الخدمة</a>
+          <a href="/services">خدماتنا</a>
+          <a href="/pricing">الأسعار</a>
+          <a href="/pricing#faq">الأسئلة الشائعة</a>
+          <a href="/contact">تواصل معنا</a>
+          <a href="/help">مركز المساعدة</a>
+          </nav>
+      </div>
+      <div>
+        <h3 class="footer__h">خدمات</h3>
+        <div class="footer__links">
+          <a href="/services/landing-page" target="_blank" rel="noopener">صفحة هبوط</a>
+          <a href="/services/website-5-pages" target="_blank" rel="noopener">موقع ٥ صفحات</a>
+          <a href="/services/online-store" target="_blank" rel="noopener">متجر لحد ٥٠ منتج</a>
+          <a href="/services/logo-identity" target="_blank" rel="noopener">لوجو + هوية كاملة</a>
+          <a href="/services/reel-30s" target="_blank" rel="noopener">ريل ٣٠ ثانية</a>
+          <a href="/services/booking-system" target="_blank" rel="noopener">نظام حجز مواعيد</a>
+          <a href="/services" target="_blank" rel="noopener">كل الخدمات</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer__h">السياسات</h3>
+        <div class="footer__links">
+          <a href="/terms" target="_blank" rel="noopener">شروط الخدمة</a>
+          <a href="/refund" target="_blank" rel="noopener">سياسة الاسترداد</a>
+          <a href="/agreement" target="_blank" rel="noopener">اتفاقية التنفيذ</a>
+          <a href="/privacy" target="_blank" rel="noopener">سياسة الخصوصية</a>
+          <a href="/security">الأمان والخصوصية</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer__h">تواصل</h3>
+        <div class="footer__links">
+          <a href="https://wa.me/201101329027">واتساب <span class="ltr" dir="ltr">01101329027</span></a>
+          <a href="/contact">صفحة التواصل</a>
+          <span>شبرا الخيمة، القليوبية</span>
+          <span>من ١٠ ص لـ٦ م · الرد في نفس اليوم</span>
+          <span>فودافون كاش · إنستاباي · اتصالات كاش</span>
+          <span>الأسعار بالجنيه المصري</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© ٢٠٢٦ سحاب ويب تكنولوجي — كل الحقوق محفوظة.</span>
+      <span>اتعمل بعناية في مصر</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script><script>
+(function(){
+  var tk=null; try{ tk=localStorage.getItem('sah_token'); }catch(e){}
+  var st=document.getElementById('accStatus'), list=document.getElementById('ordersList');
+  if(!tk){ document.getElementById('who').textContent=''; st.innerHTML='لازم تدخل الأول. <a href="/login">ادخل من هنا</a>.'; return; }
+  document.getElementById('accActions').hidden=false;
+  document.getElementById('who').textContent=(localStorage.getItem('sah_email')||'');
+  document.getElementById('logout').addEventListener('click',function(){ try{localStorage.clear();}catch(e){} location.href='/'; });
+  var LABELS={new:'جديد',contacted:'تم التواصل',deposit_paid:'تم دفع المقدم',in_progress:'جاري التنفيذ',done:'تم التسليم',delivered:'تم التسليم',cancelled:'ملغي'};
+  var NAMES={"landing-page": "صفحة هبوط", "website-5-pages": "موقع ٥ صفحات", "bilingual-website": "موقع بلغتين", "online-store": "متجر لحد ٥٠ منتج", "website-fix": "إصلاح موقع", "speed-up": "تحسين سرعة", "hosting-migration": "نقل استضافة", "logo": "لوجو", "logo-identity": "لوجو + هوية كاملة", "pdf-profile": "بروفايل PDF", "social-10-designs": "١٠ تصاميم سوشيال", "photo-retouch": "تحسين صور", "reel-30s": "ريل ٣٠ ثانية", "reels-8": "٨ ريلز", "ad-30s": "إعلان ٣٠ ثانية", "video-editing": "مونتاج", "social-management": "إدارة سوشيال ميديا شهرية", "ads-management": "إدارة إعلانات ممولة", "company-8-10": "موقع شركة ٨–١٠ صفحات", "personal-portfolio": "موقع شخصي / بورتفوليو", "design-to-site": "تحويل تصميم إلى موقع", "store-50-200": "متجر من ٥٠ لـ٢٠٠ منتج", "booking-system": "نظام حجز مواعيد", "crm-inventory": "نظام إدارة عملاء ومخزون", "google-business-profile": "تهيئة ملف جوجل التجاري", "seo-monthly": "تحسين محركات البحث (SEO)", "site-copywriting": "كتابة نصوص الموقع", "social-page-setup": "تجهيز صفحة سوشيال جديدة", "social-page-audit": "تدقيق وتحسين صفحة موجودة", "replies-monthly": "رد على الرسائل والتعليقات شهريًا", "excel-automation": "أتمتة إكسل وتقارير", "mobile-web-app": "تطبيق ويب للموبايل", "fawry-payment": "الدفع في فروع فوري", "payment-links": "روابط دفع جاهزة", "auto-invoices": "فواتير إلكترونية تلقائية", "order-review-before-pay": "مراجعة الطلب قبل الدفع", "e-contract-signature": "توقيع العقد إلكترونياً", "price-with-vat-toggle": "عرض الأسعار مع الضريبة أو من غيرها", "cash-on-delivery": "الدفع عند الاستلام", "inventory-sync": "مزامنة المخزون", "product-variants": "منتجات بمقاسات وألوان", "product-compare": "مقارنة بين منتجين", "product-reviews": "تقييم المنتجات", "back-in-stock-alert": "تنبيه لما المنتج يتوفر", "related-products": "منتجات مكملة", "abandoned-cart-recovery": "تذكير بالسلة المتروكة", "product-filters": "فلاتر للمنتجات", "popular-sorting": "ترتيب القائمة حسب بحث الزبائن", "shipping-label-print": "طباعة بوليصة الشحن من لوحة التحكم", "sample-request": "طلب عينة أو تجربة قبل الشراء", "ai-product-descriptions": "وصف منتجات بالذكاء الاصطناعي", "product-photo-bg-removal": "تنظيف خلفية صور المنتجات تلقائياً", "bulk-product-import": "رفع المنتجات من ملف إكسل", "kitchen-display": "شاشة للمطبخ بالطلبات الجديدة", "testimonials": "آراء العملاء", "live-chat": "شات مباشر مع الدعم", "canned-replies": "ردود جاهزة", "help-center": "مركز مساعدة بالشرح المصور", "service-rating": "تقييم الخدمة بعد التعامل", "faq-chatbot": "بوت ذكي يرد على الأسئلة المتكررة", "phone-verification": "تأكيد رقم الموبايل المصري", "ssl-certificate": "شهادة أمان للموقع", "security-updates": "تحديثات أمان منتظمة", "spam-protection": "حماية من الهجوم والرسايل المزعجة", "uptime-alert": "تنبيه لو الموقع وقع", "monthly-maintenance": "خطة صيانة شهرية", "two-factor-auth": "دخول آمن بخطوتين", "digital-document-seal": "ختم رقمي للمستندات", "otp-login": "تسجيل دخول برمز على الموبايل", "social-login": "تسجيل دخول بجوجل أو فيسبوك", "cdn-image-delivery": "توصيل الصور من أقرب سيرفر", "business-email": "إيميل باسم الشركة", "server-space-monitoring": "مراقبة مساحة السيرفر", "version-upgrades": "ترقية الإصدارات والبرامج المستخدمة", "page-caching": "تخزين مؤقت للصفحات الثقيلة", "cookie-consent": "إشعار الكوكيز وموافقة الزبون", "account-deletion": "حذف الحساب وبياناته بضغطة", "data-encryption": "تشفير البيانات الحساسة", "audit-log": "سجل بكل تغيير في الموقع", "failed-login-alerts": "تنبيه لمحاولات الدخول الغلط", "content-rights": "حقوق الصور والمحتوى موثقة", "stable-hosting": "استضافة مستقرة وسريعة", "domain-registration": "تسجيل الدومين وتجديده", "penetration-test": "اختبار اختراق دوري", "thank-you-page": "صفحة شكر بعد الدفع", "share-buttons": "زر مشاركة على السوشيال", "accordion-sections": "أقسام قابلة للطي", "responsive-typography": "حجم كتابة يكبر ويصغر حسب الشاشة", "disabled-button-state": "شكل مختلف للزرار المعطل", "announcement-bar": "شريط إعلان فوق الصفحة", "custom-error-page": "صفحة خطأ مرتبة", "subtle-scroll-reveal": "ظهور خفيف للعناصر", "card-hover-lift": "كارت بيرتفع لما الماوس يقرب", "animated-counters": "عداد أرقام", "page-transitions": "انتقال هادئ بين الصفحات", "slow-motion-background": "خلفية بحركة بطيئة", "button-press-feedback": "زرار بيتحرك لما يتضغط", "typewriter-text": "نص يتكتب حرف حرف", "reduced-motion-support": "الحركات تقف لو الجهاز بيطلب هدوء", "numeric-keypad-input": "نموذج بلوحة الكيبورد الصح", "sticky-mobile-cta": "زرار دعوة ثابت تحت الشاشة", "mobile-thumbnails": "نسخ صور مصغرة للموبايل", "home-screen-icon": "أيقونة الموقع على الشاشة الرئيسية", "fullscreen-mobile-search": "بحث يملا الشاشة على الموبايل", "breadcrumbs": "مسار يوضح مكان الزائر", "search-autocomplete": "بحث يقترح كلمات وهو بيكتب", "back-to-top": "زرار العودة لفوق", "inline-field-errors": "رسالة خطأ جنب الحقل", "no-results-suggestions": "صفحة بحث بلا نتايج تقترح بديل", "scroll-position-restore": "حفظ مكان الزائر في الصفحة الطويلة", "content-tabs": "تبويبات للكلام الطويل", "single-cta-wording": "زرار دعوة واحد يتكرر بكلام واحد", "trust-badge-near-cta": "تقييم جنب زرار الطلب", "single-step-form": "نموذج من خطوة واحدة", "before-after-slider": "مقارنة قبل وبعد", "short-checkout-path": "أقل عدد خطوات من الزيارة للطلب", "delayed-cta-reveal": "زرار يظهر بعد ما الزائر يفهم الفكرة", "text-contrast": "تباين نص واضح على كل الخلفيات", "skip-to-content": "رابط تخطي للمحتوى بالكيبورد", "image-alt-text": "وصف للصور للبرامج اللي بتقرا الصفحة", "keyboard-navigation": "تنقل بالكيبورد بترتيب منطقي", "font-size-control": "تكبير الكتابة من الموقع", "descriptive-links": "روابط بتقول وظيفتها", "icon-labels": "أيقونة ليها كلام بديل", "button-state-not-color-only": "حالة الزرار مش باللون وبس", "staging-preview-link": "نسخة تجريبية على رابط خاص", "price-calculator": "حاسبة سعر تقريبية للزبون", "package-builder": "بناء الباقة بالاختيار", "sms-confirmation": "رسائل SMS للتأكيد", "newsletter-signup": "تسجيل في النشرة البريدية", "blog-section": "مدونة لجذب الزوار", "google-search-ads": "إعلانات البحث في جوجل", "hero-video": "فيديو تعريفي في الرئيسية", "personalized-offers": "عروض على مقاس اهتمامات الزبون", "custom-offer-links": "عرض خاص لكل عميل برابط", "ad-copywriting": "نصوص إعلانات مكتوبة للحملات", "service-infographic": "إنفوجرافيك يشرح الخدمة", "pdf-catalog": "كتالوج PDF للتحميل", "qr-code": "QR كود للموقع", "review-stars-schema": "نجوم التقييم في نتائج جوجل", "search-console-report": "تقرير ظهور الموقع في جوجل", "digital-business-card": "بطاقة تعريف رقمية تتحفظ في التليفون", "press-kit": "ملف صحفي للتواصل مع الإعلام", "local-service-pages": "صفحات لكل منطقة أو مدينة تخدمها", "ads-tracking": "تتبع الإعلانات على فيسبوك وتيك توك", "click-tracking": "متابعة الضغطات على الأزرار", "monthly-report": "تقرير شهري بالأرقام", "customer-journey": "مسار الزائر حتى الشراء", "ad-profit-measurement": "قياس الإعلان المربح", "heatmap": "خريطة لحركة الصفحة", "ab-test-headline": "تجربة نسختين من العنوان", "site-health-score": "مؤشر صحة الموقع", "weekly-report": "تقرير أسبوعي تلقائي", "demand-forecast": "توقع الطلب الجاي للعميل", "self-service-cms": "تحديث المحتوى بنفسه", "customer-profiles": "ملف لكل عميل بتفضيلاته", "multi-step-quote-form": "نموذج «اطلب عرض سعر» متعدد الخطوات", "quote-tracking": "تتبع عروض الأسعار المرسلة", "staff-permissions": "صلاحيات مختلفة لكل موظف", "team-tasks": "نظام مهام داخلي", "time-tracking": "تتبع وقت الشغل على المشاريع", "message-to-order": "تحويل الرسالة لطلب", "crm-sync": "تسجيل العملاء في نظام المتابعة", "auto-welcome-message": "رسالة ترحيب تلقائية", "team-order-notification": "إشعار عند كل طلب", "auto-social-posting": "نشر تلقائي على السوشيال", "quote-follow-up-reminder": "تذكير بعرض ما اتردش عليه", "inbox-auto-sorting": "فرز الرسايل الواردة تلقائياً", "late-order-alert": "تنبيه لما الطلب يتأخر عن ميعاده", "auto-follow-up": "متابعة تلقائية لو العميل ما ردش", "message-auto-translate": "ترجمة الرسايل الواردة تلقائياً", "accounting-integration": "ربط بالمحاسبة", "whatsapp-integration": "ربط الواتساب بالنظام", "consultation-booking": "نموذج حجز لجلسة استشارة", "qr-table-ordering": "طلب من الترابيزة بالـQR", "patient-client-records": "ملف إلكتروني لكل مريض أو عميل", "business-card-design": "كارت زيارة بنفس شكل الموقع", "letterhead-invoice-design": "ورق مراسلات وفاتورة بالهوية", "brand-pattern": "نمط زخرفي مستوحى من النشاط", "icon-set": "مجموعة أيقونات بسمك واحد", "branded-deck-template": "قالب عرض تقديمي للشركة بالهوية", "social-profile-kit": "بروفايل السوشيال بشكل واحد", "logo-small-size-test": "اختبار الشعار على الأيقونات الصغيرة", "colorblind-check": "اختبار الألوان لعمى الألوان", "gradient-background": "خلفية بتدرج هادئ", "social-image-sizes": "صور للسوشيال بالمقاسات الصح", "design-rationale": "شرح للقرارات التصميمية", "360-tour": "جولة 360 داخل المكان", "product-photography": "تصوير منتجات احترافي", "section-library": "مكتبة أقسام جاهزة", "media-library": "مكتبة فيديوهات وصوتيات", "card-grid-layout": "شبكة كروت للمقالات والمنتجات", "work-slider": "سلايدر صور للأعمال بالسحب", "3d-product-card": "كارت منتج بميلان ثلاثي الأبعاد", "article-filtering": "تصفية المقالات حسب الموضوع", "restaurant-template": "قالب موقع مطعم بالمنيو", "clinic-template": "قالب عيادة أو مركز طبي", "real-estate-template": "قالب مشروع عقاري", "course-template": "قالب كورس تعليمي", "law-firm-template": "قالب مكتب محاماة أو استشارات", "artist-template": "قالب فنان أو مصور", "event-template": "قالب حفل أو فرح", "app-download-template": "قالب تطبيق تحميل", "charity-template": "قالب مؤسسة خيرية", "school-template": "قالب مدرسة أو حضانة", "property-search": "بحث عقارات بالسعر والمنطقة", "student-enrollment-form": "استمارة تسجيل للطلاب مع رفع الأوراق", "coming-soon-page": "صفحة قريباً قبل إطلاق المنتج", "shared-account-across-app": "نفس الحساب على الموقع والتطبيق", "native-mobile-app": "تطبيق موبايل منفصل على جوجل بلاي وآبل ستور"};
+  fetch('/api/my-orders',{headers:{Authorization:'Bearer '+tk}}).then(function(r){
+    if(r.status===401){ st.innerHTML='الجلسة انتهت. <a href="/login">ادخل تاني</a>.'; return null; }
+    return r.json();
+  }).then(function(d){
+    if(!d) return;
+    if(!d.ok&&d.error==='email_unconfirmed'){
+      st.innerHTML='<b>أكّد إيميلك الأول.</b> الطلبات مربوطة بإيميلك، وبنعرضها لما تأكده إنه بتاعك. <button class="btn btn--ghost" id="resendBtn" type="button">ابعت رابط التأكيد تاني</button><span id="resendMsg"></span>';
+      var rb=document.getElementById('resendBtn');
+      rb.addEventListener('click',async function(){
+        rb.disabled=true; var msg=document.getElementById('resendMsg');
+        try{ var rr=await fetch('/api/resend-confirm',{method:'POST',headers:{Authorization:'Bearer '+tk}}); var dd=await rr.json();
+          msg.textContent=(dd&&dd.ok)?' اتبعت — بص في الإنبوكس.':' مش قادرين نبعت دلوقتي.'; }
+        catch(e){ msg.textContent=' مش قادرين نبعت دلوقتي.'; }
+        rb.disabled=false;
+      });
+      return;
+    }
+    if(!d.ok){ st.textContent='مش قادرين نجيب طلباتك دلوقتي.'; return; }
+    if(!d.orders||!d.orders.length){ st.innerHTML='مفيش طلبات على الإيميل ده. <a href="/order">اطلب خدمتك</a>.'; return; }
+    st.textContent='';
+    d.orders.forEach(function(o){
+      var li=document.createElement('li');
+      li.className='order-row';
+      li.innerHTML='<span class="order-no">'+o.no+'</span><span class="order-svc">'+(NAMES[o.service_slug]||o.service_slug||'—')+'</span><span class="order-badge">'+(LABELS[o.status]||o.status)+'</span><span class="order-total">'+(o.estimate_total?Number(o.estimate_total).toLocaleString('en-US').replace(/,/g,'٬').replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x];})+' جنيه':'—')+'</span><a class="order-link" href="/status?no='+encodeURIComponent(o.no)+'">تابع</a>';
+      list.appendChild(li);
+    });
+  }).catch(function(){ st.textContent='مش قادرين نجيب طلباتك دلوقتي.'; });
+})();
+</script>
+<script src="/assets/js/ui-shell.js?v=2" defer></script>
+<script>
+(function(){var n=new URLSearchParams(location.search).get('no'); if(!n) return;
+ var i=document.querySelector('input[name="no"],#no,#f-no'); if(i&&!i.value){i.value=n; i.dispatchEvent(new Event('input',{bubbles:true}));}})();
+</script>
+<script src="/assets/js/consent.js" defer></script>
+</body>
+</html>
