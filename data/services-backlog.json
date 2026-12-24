@@ -1,0 +1,892 @@
+{
+ "generated": "2026-12-24",
+ "note": "خدمات غير معتمدة — مش في البيلد وممنوعة من الفهرسة",
+ "count": 177,
+ "services": [
+  {
+   "slug": "360-tour",
+   "title": "جولة 360 داخل المكان",
+   "approved": false
+  },
+  {
+   "slug": "3d-product-card",
+   "title": "كارت منتج بميلان ثلاثي الأبعاد",
+   "approved": false
+  },
+  {
+   "slug": "ab-test-headline",
+   "title": "تجربة نسختين من العنوان",
+   "approved": false
+  },
+  {
+   "slug": "abandoned-cart-recovery",
+   "title": "تذكير بالسلة المتروكة",
+   "approved": false
+  },
+  {
+   "slug": "accordion-sections",
+   "title": "أقسام قابلة للطي",
+   "approved": false
+  },
+  {
+   "slug": "account-deletion",
+   "title": "حذف الحساب وبياناته بضغطة",
+   "approved": false
+  },
+  {
+   "slug": "accounting-integration",
+   "title": "ربط بالمحاسبة",
+   "approved": false
+  },
+  {
+   "slug": "ad-copywriting",
+   "title": "نصوص إعلانات مكتوبة للحملات",
+   "approved": false
+  },
+  {
+   "slug": "ad-profit-measurement",
+   "title": "قياس الإعلان المربح",
+   "approved": false
+  },
+  {
+   "slug": "ads-tracking",
+   "title": "تتبع الإعلانات على فيسبوك وتيك توك",
+   "approved": false
+  },
+  {
+   "slug": "ai-product-descriptions",
+   "title": "وصف منتجات بالذكاء الاصطناعي",
+   "approved": false
+  },
+  {
+   "slug": "animated-counters",
+   "title": "عداد أرقام",
+   "approved": false
+  },
+  {
+   "slug": "announcement-bar",
+   "title": "شريط إعلان فوق الصفحة",
+   "approved": false
+  },
+  {
+   "slug": "app-download-template",
+   "title": "قالب تطبيق تحميل",
+   "approved": false
+  },
+  {
+   "slug": "article-filtering",
+   "title": "تصفية المقالات حسب الموضوع",
+   "approved": false
+  },
+  {
+   "slug": "artist-template",
+   "title": "قالب فنان أو مصور",
+   "approved": false
+  },
+  {
+   "slug": "audit-log",
+   "title": "سجل بكل تغيير في الموقع",
+   "approved": false
+  },
+  {
+   "slug": "auto-follow-up",
+   "title": "متابعة تلقائية لو العميل ما ردش",
+   "approved": false
+  },
+  {
+   "slug": "auto-invoices",
+   "title": "فواتير إلكترونية تلقائية",
+   "approved": false
+  },
+  {
+   "slug": "auto-social-posting",
+   "title": "نشر تلقائي على السوشيال",
+   "approved": false
+  },
+  {
+   "slug": "auto-welcome-message",
+   "title": "رسالة ترحيب تلقائية",
+   "approved": false
+  },
+  {
+   "slug": "back-in-stock-alert",
+   "title": "تنبيه لما المنتج يتوفر",
+   "approved": false
+  },
+  {
+   "slug": "back-to-top",
+   "title": "زرار العودة لفوق",
+   "approved": false
+  },
+  {
+   "slug": "before-after-slider",
+   "title": "مقارنة قبل وبعد",
+   "approved": false
+  },
+  {
+   "slug": "brand-pattern",
+   "title": "نمط زخرفي مستوحى من النشاط",
+   "approved": false
+  },
+  {
+   "slug": "branded-deck-template",
+   "title": "قالب عرض تقديمي للشركة بالهوية",
+   "approved": false
+  },
+  {
+   "slug": "breadcrumbs",
+   "title": "مسار يوضح مكان الزائر",
+   "approved": false
+  },
+  {
+   "slug": "bulk-product-import",
+   "title": "رفع المنتجات من ملف إكسل",
+   "approved": false
+  },
+  {
+   "slug": "business-card-design",
+   "title": "كارت زيارة بنفس شكل الموقع",
+   "approved": false
+  },
+  {
+   "slug": "business-email",
+   "title": "إيميل باسم الشركة",
+   "approved": false
+  },
+  {
+   "slug": "button-press-feedback",
+   "title": "زرار بيتحرك لما يتضغط",
+   "approved": false
+  },
+  {
+   "slug": "button-state-not-color-only",
+   "title": "حالة الزرار مش باللون وبس",
+   "approved": false
+  },
+  {
+   "slug": "canned-replies",
+   "title": "ردود جاهزة",
+   "approved": false
+  },
+  {
+   "slug": "card-grid-layout",
+   "title": "شبكة كروت للمقالات والمنتجات",
+   "approved": false
+  },
+  {
+   "slug": "card-hover-lift",
+   "title": "كارت بيرتفع لما الماوس يقرب",
+   "approved": false
+  },
+  {
+   "slug": "cash-on-delivery",
+   "title": "الدفع عند الاستلام",
+   "approved": false
+  },
+  {
+   "slug": "cdn-image-delivery",
+   "title": "توصيل الصور من أقرب سيرفر",
+   "approved": false
+  },
+  {
+   "slug": "charity-template",
+   "title": "قالب مؤسسة خيرية",
+   "approved": false
+  },
+  {
+   "slug": "click-tracking",
+   "title": "متابعة الضغطات على الأزرار",
+   "approved": false
+  },
+  {
+   "slug": "clinic-template",
+   "title": "قالب عيادة أو مركز طبي",
+   "approved": false
+  },
+  {
+   "slug": "colorblind-check",
+   "title": "اختبار الألوان لعمى الألوان",
+   "approved": false
+  },
+  {
+   "slug": "coming-soon-page",
+   "title": "صفحة قريباً قبل إطلاق المنتج",
+   "approved": false
+  },
+  {
+   "slug": "consultation-booking",
+   "title": "نموذج حجز لجلسة استشارة",
+   "approved": false
+  },
+  {
+   "slug": "content-rights",
+   "title": "حقوق الصور والمحتوى موثقة",
+   "approved": false
+  },
+  {
+   "slug": "content-tabs",
+   "title": "تبويبات للكلام الطويل",
+   "approved": false
+  },
+  {
+   "slug": "cookie-consent",
+   "title": "إشعار الكوكيز وموافقة الزبون",
+   "approved": false
+  },
+  {
+   "slug": "course-template",
+   "title": "قالب كورس تعليمي",
+   "approved": false
+  },
+  {
+   "slug": "crm-sync",
+   "title": "تسجيل العملاء في نظام المتابعة",
+   "approved": false
+  },
+  {
+   "slug": "custom-error-page",
+   "title": "صفحة خطأ مرتبة",
+   "approved": false
+  },
+  {
+   "slug": "custom-offer-links",
+   "title": "عرض خاص لكل عميل برابط",
+   "approved": false
+  },
+  {
+   "slug": "customer-journey",
+   "title": "مسار الزائر حتى الشراء",
+   "approved": false
+  },
+  {
+   "slug": "customer-profiles",
+   "title": "ملف لكل عميل بتفضيلاته",
+   "approved": false
+  },
+  {
+   "slug": "data-encryption",
+   "title": "تشفير البيانات الحساسة",
+   "approved": false
+  },
+  {
+   "slug": "delayed-cta-reveal",
+   "title": "زرار يظهر بعد ما الزائر يفهم الفكرة",
+   "approved": false
+  },
+  {
+   "slug": "demand-forecast",
+   "title": "توقع الطلب الجاي للعميل",
+   "approved": false
+  },
+  {
+   "slug": "descriptive-links",
+   "title": "روابط بتقول وظيفتها",
+   "approved": false
+  },
+  {
+   "slug": "design-rationale",
+   "title": "شرح للقرارات التصميمية",
+   "approved": false
+  },
+  {
+   "slug": "digital-business-card",
+   "title": "بطاقة تعريف رقمية تتحفظ في التليفون",
+   "approved": false
+  },
+  {
+   "slug": "digital-document-seal",
+   "title": "ختم رقمي للمستندات",
+   "approved": false
+  },
+  {
+   "slug": "disabled-button-state",
+   "title": "شكل مختلف للزرار المعطل",
+   "approved": false
+  },
+  {
+   "slug": "domain-registration",
+   "title": "تسجيل الدومين وتجديده",
+   "approved": false
+  },
+  {
+   "slug": "e-contract-signature",
+   "title": "توقيع العقد إلكترونياً",
+   "approved": false
+  },
+  {
+   "slug": "event-template",
+   "title": "قالب حفل أو فرح",
+   "approved": false
+  },
+  {
+   "slug": "failed-login-alerts",
+   "title": "تنبيه لمحاولات الدخول الغلط",
+   "approved": false
+  },
+  {
+   "slug": "faq-chatbot",
+   "title": "بوت ذكي يرد على الأسئلة المتكررة",
+   "approved": false
+  },
+  {
+   "slug": "fawry-payment",
+   "title": "الدفع في فروع فوري",
+   "approved": false
+  },
+  {
+   "slug": "font-size-control",
+   "title": "تكبير الكتابة من الموقع",
+   "approved": false
+  },
+  {
+   "slug": "fullscreen-mobile-search",
+   "title": "بحث يملا الشاشة على الموبايل",
+   "approved": false
+  },
+  {
+   "slug": "google-search-ads",
+   "title": "إعلانات البحث في جوجل",
+   "approved": false
+  },
+  {
+   "slug": "gradient-background",
+   "title": "خلفية بتدرج هادئ",
+   "approved": false
+  },
+  {
+   "slug": "heatmap",
+   "title": "خريطة لحركة الصفحة",
+   "approved": false
+  },
+  {
+   "slug": "help-center",
+   "title": "مركز مساعدة بالشرح المصور",
+   "approved": false
+  },
+  {
+   "slug": "hero-video",
+   "title": "فيديو تعريفي في الرئيسية",
+   "approved": false
+  },
+  {
+   "slug": "home-screen-icon",
+   "title": "أيقونة الموقع على الشاشة الرئيسية",
+   "approved": false
+  },
+  {
+   "slug": "icon-labels",
+   "title": "أيقونة ليها كلام بديل",
+   "approved": false
+  },
+  {
+   "slug": "icon-set",
+   "title": "مجموعة أيقونات بسمك واحد",
+   "approved": false
+  },
+  {
+   "slug": "image-alt-text",
+   "title": "وصف للصور للبرامج اللي بتقرا الصفحة",
+   "approved": false
+  },
+  {
+   "slug": "inbox-auto-sorting",
+   "title": "فرز الرسايل الواردة تلقائياً",
+   "approved": false
+  },
+  {
+   "slug": "inline-field-errors",
+   "title": "رسالة خطأ جنب الحقل",
+   "approved": false
+  },
+  {
+   "slug": "inventory-sync",
+   "title": "مزامنة المخزون",
+   "approved": false
+  },
+  {
+   "slug": "keyboard-navigation",
+   "title": "تنقل بالكيبورد بترتيب منطقي",
+   "approved": false
+  },
+  {
+   "slug": "kitchen-display",
+   "title": "شاشة للمطبخ بالطلبات الجديدة",
+   "approved": false
+  },
+  {
+   "slug": "late-order-alert",
+   "title": "تنبيه لما الطلب يتأخر عن ميعاده",
+   "approved": false
+  },
+  {
+   "slug": "law-firm-template",
+   "title": "قالب مكتب محاماة أو استشارات",
+   "approved": false
+  },
+  {
+   "slug": "letterhead-invoice-design",
+   "title": "ورق مراسلات وفاتورة بالهوية",
+   "approved": false
+  },
+  {
+   "slug": "live-chat",
+   "title": "شات مباشر مع الدعم",
+   "approved": false
+  },
+  {
+   "slug": "local-service-pages",
+   "title": "صفحات لكل منطقة أو مدينة تخدمها",
+   "approved": false
+  },
+  {
+   "slug": "logo-small-size-test",
+   "title": "اختبار الشعار على الأيقونات الصغيرة",
+   "approved": false
+  },
+  {
+   "slug": "media-library",
+   "title": "مكتبة فيديوهات وصوتيات",
+   "approved": false
+  },
+  {
+   "slug": "message-auto-translate",
+   "title": "ترجمة الرسايل الواردة تلقائياً",
+   "approved": false
+  },
+  {
+   "slug": "message-to-order",
+   "title": "تحويل الرسالة لطلب",
+   "approved": false
+  },
+  {
+   "slug": "mobile-thumbnails",
+   "title": "نسخ صور مصغرة للموبايل",
+   "approved": false
+  },
+  {
+   "slug": "monthly-maintenance",
+   "title": "خطة صيانة شهرية",
+   "approved": false
+  },
+  {
+   "slug": "monthly-report",
+   "title": "تقرير شهري بالأرقام",
+   "approved": false
+  },
+  {
+   "slug": "multi-step-quote-form",
+   "title": "نموذج «اطلب عرض سعر» متعدد الخطوات",
+   "approved": false
+  },
+  {
+   "slug": "native-mobile-app",
+   "title": "تطبيق موبايل منفصل على جوجل بلاي وآبل ستور",
+   "approved": false
+  },
+  {
+   "slug": "newsletter-signup",
+   "title": "تسجيل في النشرة البريدية",
+   "approved": false
+  },
+  {
+   "slug": "no-results-suggestions",
+   "title": "صفحة بحث بلا نتايج تقترح بديل",
+   "approved": false
+  },
+  {
+   "slug": "numeric-keypad-input",
+   "title": "نموذج بلوحة الكيبورد الصح",
+   "approved": false
+  },
+  {
+   "slug": "order-review-before-pay",
+   "title": "مراجعة الطلب قبل الدفع",
+   "approved": false
+  },
+  {
+   "slug": "otp-login",
+   "title": "تسجيل دخول برمز على الموبايل",
+   "approved": false
+  },
+  {
+   "slug": "package-builder",
+   "title": "بناء الباقة بالاختيار",
+   "approved": false
+  },
+  {
+   "slug": "page-caching",
+   "title": "تخزين مؤقت للصفحات الثقيلة",
+   "approved": false
+  },
+  {
+   "slug": "page-transitions",
+   "title": "انتقال هادئ بين الصفحات",
+   "approved": false
+  },
+  {
+   "slug": "patient-client-records",
+   "title": "ملف إلكتروني لكل مريض أو عميل",
+   "approved": false
+  },
+  {
+   "slug": "payment-links",
+   "title": "روابط دفع جاهزة",
+   "approved": false
+  },
+  {
+   "slug": "pdf-catalog",
+   "title": "كتالوج PDF للتحميل",
+   "approved": false
+  },
+  {
+   "slug": "penetration-test",
+   "title": "اختبار اختراق دوري",
+   "approved": false
+  },
+  {
+   "slug": "personalized-offers",
+   "title": "عروض على مقاس اهتمامات الزبون",
+   "approved": false
+  },
+  {
+   "slug": "phone-verification",
+   "title": "تأكيد رقم الموبايل المصري",
+   "approved": false
+  },
+  {
+   "slug": "popular-sorting",
+   "title": "ترتيب القائمة حسب بحث الزبائن",
+   "approved": false
+  },
+  {
+   "slug": "press-kit",
+   "title": "ملف صحفي للتواصل مع الإعلام",
+   "approved": false
+  },
+  {
+   "slug": "price-calculator",
+   "title": "حاسبة سعر تقريبية للزبون",
+   "approved": false
+  },
+  {
+   "slug": "price-with-vat-toggle",
+   "title": "عرض الأسعار مع الضريبة أو من غيرها",
+   "approved": false
+  },
+  {
+   "slug": "product-compare",
+   "title": "مقارنة بين منتجين",
+   "approved": false
+  },
+  {
+   "slug": "product-filters",
+   "title": "فلاتر للمنتجات",
+   "approved": false
+  },
+  {
+   "slug": "product-photo-bg-removal",
+   "title": "تنظيف خلفية صور المنتجات تلقائياً",
+   "approved": false
+  },
+  {
+   "slug": "product-photography",
+   "title": "تصوير منتجات احترافي",
+   "approved": false
+  },
+  {
+   "slug": "product-reviews",
+   "title": "تقييم المنتجات",
+   "approved": false
+  },
+  {
+   "slug": "product-variants",
+   "title": "منتجات بمقاسات وألوان",
+   "approved": false
+  },
+  {
+   "slug": "property-search",
+   "title": "بحث عقارات بالسعر والمنطقة",
+   "approved": false
+  },
+  {
+   "slug": "qr-code",
+   "title": "QR كود للموقع",
+   "approved": false
+  },
+  {
+   "slug": "qr-table-ordering",
+   "title": "طلب من الترابيزة بالـQR",
+   "approved": false
+  },
+  {
+   "slug": "quote-follow-up-reminder",
+   "title": "تذكير بعرض ما اتردش عليه",
+   "approved": false
+  },
+  {
+   "slug": "quote-tracking",
+   "title": "تتبع عروض الأسعار المرسلة",
+   "approved": false
+  },
+  {
+   "slug": "real-estate-template",
+   "title": "قالب مشروع عقاري",
+   "approved": false
+  },
+  {
+   "slug": "reduced-motion-support",
+   "title": "الحركات تقف لو الجهاز بيطلب هدوء",
+   "approved": false
+  },
+  {
+   "slug": "related-products",
+   "title": "منتجات مكملة",
+   "approved": false
+  },
+  {
+   "slug": "responsive-typography",
+   "title": "حجم كتابة يكبر ويصغر حسب الشاشة",
+   "approved": false
+  },
+  {
+   "slug": "restaurant-template",
+   "title": "قالب موقع مطعم بالمنيو",
+   "approved": false
+  },
+  {
+   "slug": "review-stars-schema",
+   "title": "نجوم التقييم في نتائج جوجل",
+   "approved": false
+  },
+  {
+   "slug": "sample-request",
+   "title": "طلب عينة أو تجربة قبل الشراء",
+   "approved": false
+  },
+  {
+   "slug": "school-template",
+   "title": "قالب مدرسة أو حضانة",
+   "approved": false
+  },
+  {
+   "slug": "scroll-position-restore",
+   "title": "حفظ مكان الزائر في الصفحة الطويلة",
+   "approved": false
+  },
+  {
+   "slug": "search-autocomplete",
+   "title": "بحث يقترح كلمات وهو بيكتب",
+   "approved": false
+  },
+  {
+   "slug": "search-console-report",
+   "title": "تقرير ظهور الموقع في جوجل",
+   "approved": false
+  },
+  {
+   "slug": "section-library",
+   "title": "مكتبة أقسام جاهزة",
+   "approved": false
+  },
+  {
+   "slug": "security-updates",
+   "title": "تحديثات أمان منتظمة",
+   "approved": false
+  },
+  {
+   "slug": "self-service-cms",
+   "title": "تحديث المحتوى بنفسه",
+   "approved": false
+  },
+  {
+   "slug": "server-space-monitoring",
+   "title": "مراقبة مساحة السيرفر",
+   "approved": false
+  },
+  {
+   "slug": "service-infographic",
+   "title": "إنفوجرافيك يشرح الخدمة",
+   "approved": false
+  },
+  {
+   "slug": "service-rating",
+   "title": "تقييم الخدمة بعد التعامل",
+   "approved": false
+  },
+  {
+   "slug": "share-buttons",
+   "title": "زر مشاركة على السوشيال",
+   "approved": false
+  },
+  {
+   "slug": "shared-account-across-app",
+   "title": "نفس الحساب على الموقع والتطبيق",
+   "approved": false
+  },
+  {
+   "slug": "shipping-label-print",
+   "title": "طباعة بوليصة الشحن من لوحة التحكم",
+   "approved": false
+  },
+  {
+   "slug": "short-checkout-path",
+   "title": "أقل عدد خطوات من الزيارة للطلب",
+   "approved": false
+  },
+  {
+   "slug": "single-cta-wording",
+   "title": "زرار دعوة واحد يتكرر بكلام واحد",
+   "approved": false
+  },
+  {
+   "slug": "single-step-form",
+   "title": "نموذج من خطوة واحدة",
+   "approved": false
+  },
+  {
+   "slug": "site-health-score",
+   "title": "مؤشر صحة الموقع",
+   "approved": false
+  },
+  {
+   "slug": "skip-to-content",
+   "title": "رابط تخطي للمحتوى بالكيبورد",
+   "approved": false
+  },
+  {
+   "slug": "slow-motion-background",
+   "title": "خلفية بحركة بطيئة",
+   "approved": false
+  },
+  {
+   "slug": "sms-confirmation",
+   "title": "رسائل SMS للتأكيد",
+   "approved": false
+  },
+  {
+   "slug": "social-image-sizes",
+   "title": "صور للسوشيال بالمقاسات الصح",
+   "approved": false
+  },
+  {
+   "slug": "social-login",
+   "title": "تسجيل دخول بجوجل أو فيسبوك",
+   "approved": false
+  },
+  {
+   "slug": "social-profile-kit",
+   "title": "بروفايل السوشيال بشكل واحد",
+   "approved": false
+  },
+  {
+   "slug": "spam-protection",
+   "title": "حماية من الهجوم والرسايل المزعجة",
+   "approved": false
+  },
+  {
+   "slug": "ssl-certificate",
+   "title": "شهادة أمان للموقع",
+   "approved": false
+  },
+  {
+   "slug": "stable-hosting",
+   "title": "استضافة مستقرة وسريعة",
+   "approved": false
+  },
+  {
+   "slug": "staff-permissions",
+   "title": "صلاحيات مختلفة لكل موظف",
+   "approved": false
+  },
+  {
+   "slug": "staging-preview-link",
+   "title": "نسخة تجريبية على رابط خاص",
+   "approved": false
+  },
+  {
+   "slug": "sticky-mobile-cta",
+   "title": "زرار دعوة ثابت تحت الشاشة",
+   "approved": false
+  },
+  {
+   "slug": "student-enrollment-form",
+   "title": "استمارة تسجيل للطلاب مع رفع الأوراق",
+   "approved": false
+  },
+  {
+   "slug": "subtle-scroll-reveal",
+   "title": "ظهور خفيف للعناصر",
+   "approved": false
+  },
+  {
+   "slug": "team-order-notification",
+   "title": "إشعار عند كل طلب",
+   "approved": false
+  },
+  {
+   "slug": "team-tasks",
+   "title": "نظام مهام داخلي",
+   "approved": false
+  },
+  {
+   "slug": "testimonials",
+   "title": "آراء العملاء",
+   "approved": false
+  },
+  {
+   "slug": "text-contrast",
+   "title": "تباين نص واضح على كل الخلفيات",
+   "approved": false
+  },
+  {
+   "slug": "thank-you-page",
+   "title": "صفحة شكر بعد الدفع",
+   "approved": false
+  },
+  {
+   "slug": "time-tracking",
+   "title": "تتبع وقت الشغل على المشاريع",
+   "approved": false
+  },
+  {
+   "slug": "trust-badge-near-cta",
+   "title": "تقييم جنب زرار الطلب",
+   "approved": false
+  },
+  {
+   "slug": "two-factor-auth",
+   "title": "دخول آمن بخطوتين",
+   "approved": false
+  },
+  {
+   "slug": "typewriter-text",
+   "title": "نص يتكتب حرف حرف",
+   "approved": false
+  },
+  {
+   "slug": "uptime-alert",
+   "title": "تنبيه لو الموقع وقع",
+   "approved": false
+  },
+  {
+   "slug": "version-upgrades",
+   "title": "ترقية الإصدارات والبرامج المستخدمة",
+   "approved": false
+  },
+  {
+   "slug": "weekly-report",
+   "title": "تقرير أسبوعي تلقائي",
+   "approved": false
+  },
+  {
+   "slug": "whatsapp-integration",
+   "title": "ربط الواتساب بالنظام",
+   "approved": false
+  },
+  {
+   "slug": "work-slider",
+   "title": "سلايدر صور للأعمال بالسحب",
+   "approved": false
+  }
+ ]
+}

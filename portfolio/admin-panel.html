@@ -3,15 +3,16 @@
 <head>
 <script>try{if(localStorage.getItem("sah_theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دراسة حالة: لوحة إدارة سحاب — ١١ قسم و٢٧ نقطة API | سحاب ويب تكنولوجي</title>
-<meta name="description" content="لوحة إدارة موقع سحاب: ١١ قسم، ٢٧ نقطة API، صلاحيات وMFA، نسخ احتياطي يومي، وسجل نشاط لكل تعديل.">
+<meta name="description" content="لوحة إدارة موقع سحاب: ١١ قسم، ٢٧ نقطة API، صلاحيات وMFA، وسجل نشاط لكل تعديل.">
 <meta name="theme-color" content="var(--navy)">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="canonical" href="https://sahab-design-d.pages.dev/portfolio/admin-panel">
 <meta property="og:type" content="website">
 <meta property="og:title" content="دراسة حالة: لوحة إدارة سحاب — ١١ قسم و٢٧ نقطة API | سحاب ويب تكنولوجي">
-<meta property="og:description" content="لوحة إدارة موقع سحاب: ١١ قسم، ٢٧ نقطة API، صلاحيات وMFA، نسخ احتياطي يومي، وسجل نشاط لكل تعديل.">
+<meta property="og:description" content="لوحة إدارة موقع سحاب: ١١ قسم، ٢٧ نقطة API، صلاحيات وMFA، وسجل نشاط لكل تعديل.">
 <meta property="og:url" content="https://sahab-design-d.pages.dev/portfolio/admin-panel">
 <meta property="og:image" content="https://sahab-design-d.pages.dev/assets/og-1200x630.jpg">
 <link rel="preload" href="/assets/fonts/cairo-900-arabic.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,13 +37,10 @@
         <a href="/pricing">الأسعار</a>
         <a href="/portfolio">أعمالنا</a>
         <a href="/about">عن الشركة</a>
-        <a href="/careers">الوظايف</a>
         <a href="/pricing#faq">الأسئلة</a>
         <a href="/contact">تواصل</a>
       </nav>
 <div class="hd-tools">
-        <a class="hd-tool" id="hdAccount" href="/account">تسجيل الدخول</a>
-        <a class="hd-tool hd-tool--cta" href="/signup">إنشاء حساب</a>
         <a class="hd-tool hd-lang" id="hdLang" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a>
         <button class="hd-ico" id="hdTheme" type="button" aria-label="الوضع الفاتح" aria-pressed="false"><svg class="i-sun ico" aria-hidden="true"><use href="/assets/img/icons.svg#i-sun"></use></svg><svg class="i-moon ico" aria-hidden="true"><use href="/assets/img/icons.svg#i-moon"></use></svg></button>
       </div>
@@ -72,7 +70,7 @@
 <section class="dd-sec dd-sec--tight">
   <div class="wrap">
     <div class="grid2">
-      <div class="tile"><h3>اللي عملناه</h3><ul class="cs-list"><li>إدارة الطلبات وحالتها وتتبّعها من شاشة واحدة.</li><li>تعديل الأسعار والخدمات من غير كود، مع تسجيل مين عدّل وإمتى.</li><li>إدارة المحتوى: الرئيسية، الأعمال، الأسئلة الشائعة، وآراء العملاء.</li><li>تقارير: آخر الطلبات، الأرباح، المصروفات، والكوبونات.</li><li>سيكيوريتي: تحقق بخطوتين، جلسات مفتوحة، ومحاولات دخول.</li><li>نسخ احتياطي يومي تلقائي لقاعدة البيانات.</li></ul></div>
+      <div class="tile"><h3>اللي عملناه</h3><ul class="cs-list"><li>إدارة الطلبات وحالتها وتتبّعها من شاشة واحدة.</li><li>تعديل الأسعار والخدمات من غير كود، مع تسجيل مين عدّل وإمتى.</li><li>إدارة المحتوى: الرئيسية، الأعمال، الأسئلة الشائعة، وآراء العملاء.</li><li>تقارير: آخر الطلبات، الأرباح، المصروفات، والكوبونات.</li><li>سيكيوريتي: تحقق بخطوتين، جلسات مفتوحة، ومحاولات دخول.</li><li>نسخ احتياطي تلقائي لقاعدة البيانات.</li></ul></div>
       <div class="tile"><h3>النتيجة</h3><ul class="cs-list"><li>تغيير سعر خدمة بياخد ثواني بدل ما يفتح ملف كود.</li><li>كل تعديل له أثر: مين عمله وإمتى، فمفيش «مين غيّر ده؟».</li><li>البيانات ليها نسخة احتياطية يومية، فمفيش خوف من فقدان الطلبات.</li></ul></div>
     </div>
   </div>
@@ -101,8 +99,7 @@
       <div>
         <h3 class="footer__h">الموقع</h3>
         <nav class="footer__links" aria-label="روابط الفوتر">
-          <a href="/">الرئيسية</a><a href="/about">عن الشركة</a><a href="/careers">الوظايف</a><a href="/services">الخدمات</a><a href="/pricing">الأسعار</a><a href="/portfolio">أعمالنا</a><a href="/contact">تواصل</a><a href="/account">حسابي</a>
-        </nav>
+          <a href="/">الرئيسية</a><a href="/about">عن الشركة</a><a href="/services">الخدمات</a><a href="/pricing">الأسعار</a><a href="/portfolio">أعمالنا</a><a href="/contact">تواصل</a></nav>
       </div>
       <div>
         <h3 class="footer__h">السياسات</h3>
@@ -114,9 +111,9 @@
         <h3 class="footer__h">تواصل</h3>
         <div class="footer__links">
           <a href="https://wa.me/201101329027">واتساب <span class="ltr" dir="ltr">01101329027</span></a>
-          <a href="mailto:mustafaamer686@gmail.com" dir="ltr" style="unicode-bidi:plaintext">mustafaamer686@gmail.com</a>
+          <a href="/contact">صفحة التواصل</a>
           <span>شبرا الخيمة، القليوبية</span>
-          <span>من ١٠ ص لـ٦ م · الدعم ٢٤/٧</span>
+          <span>من ١٠ ص لـ٦ م · الدعم من ١٠ ص إلى ٦ م، السبت للخميس</span>
         </div>
       </div>
     </div>

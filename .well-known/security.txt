@@ -1,5 +1,4 @@
 Contact: https://wa.me/201101329027
-Contact: mailto:mustafaamer686@gmail.com
 Expires: 2027-12-31T23:59:00.000Z
 Preferred-Languages: ar, en
 Canonical: https://sahab-design-d.pages.dev/.well-known/security.txt

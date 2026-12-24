@@ -72,7 +72,9 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
 
   // بيئة المعاينة (أي *.pages.dev غير الدومين الأساسي) للقراءة فقط — ممنوع تكتب في قاعدة الإنتاج
   const host = url.hostname.toLowerCase();
-  const isPreviewHost = /\.pages\.dev$/.test(host) && host !== "sahab-design-d.pages.dev";
+  const PROD_HOSTS = ["sahab-design-d.pages.dev"];
+  const isProdHost = PROD_HOSTS.includes(host);
+  const isPreviewHost = !isProdHost;
   if (isPreviewHost && !["GET", "HEAD", "OPTIONS"].includes(request.method)) {
     return new Response(JSON.stringify({ ok: false, error: "preview_read_only" }), {
       status: 403,
@@ -106,7 +108,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
         const body = await res.text();
         return new Response(body, { status: 404, headers: new Headers({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }) });
       }
-      const known = new Set(["/","/services","/pricing","/portfolio","/contact","/order","/status","/blog","/login","/signup","/reset","/account","/admin","/agreement","/sign-pdf","/en","/en/services","/en/pricing","/en/portfolio","/en/contact","/en/order","/en/status","/en/login","/en/signup","/en/reset","/en/account","/en/agreement","/robots.txt","/sitemap.xml","/404.html","/terms","/privacy","/refund","/about","/careers","/sla","/addons-proposal","/thank-you","/reviews","/demos","/demos/landing","/demos/site","/demos/store","/security","/help","/team","/.well-known/security.txt"]);
+      const known = new Set(["/","/services","/pricing","/portfolio","/contact","/order","/status","/admin","/agreement","/sign-pdf","/en","/en/services","/en/pricing","/en/portfolio","/en/contact","/en/order","/en/status","/en/login","/en/signup","/en/reset","/en/account","/en/agreement","/robots.txt","/sitemap.xml","/404.html","/terms","/privacy","/refund","/about","/sla","/addons-proposal","/thank-you","/demos","/demos/landing","/demos/site","/demos/store","/security","/help","/.well-known/security.txt"]);
       const isFile = /\.[a-z0-9]{2,5}$/i.test(p);
       const isServicePage = /^\/(en\/)?services\/[a-z0-9-]+$/.test(p);
       const isCaseStudy = /^\/portfolio\/[a-z0-9-]+$/.test(p);
@@ -140,6 +142,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
     h.set("Cross-Origin-Opener-Policy", "same-origin");
     h.set("Cross-Origin-Resource-Policy", "same-origin");
     h.set("X-Permitted-Cross-Domain-Policies", "none");
+    if (isPreviewHost) h.set("X-Robots-Tag", "noindex, nofollow");
     h.set("Content-Security-Policy-Report-Only",
       "default-src 'self'; " +
       "img-src 'self' data:; " +
