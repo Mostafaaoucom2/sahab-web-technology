@@ -18,6 +18,17 @@
 <link rel="canonical" href="https://sahab-design-d.pages.dev/order">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/dd.css?v=20261223c">
+<script>
+/* مفاتيح Turnstile: مفتاح الاختبار الرسمي على أي معاينة، والمفتاح الحقيقي على هوست الإنتاج بس */
+(function(){
+  var PROD="sahab-design-d.pages.dev";
+  var TEST="1x00000000000000000000AA", REAL="0x4AAAAAAG7KOlngP0ExYAJJ";
+  var key=(location.hostname===PROD)?REAL:TEST;
+  window.sahTurnstileKey=key;
+  var w=document.querySelector('.cf-turnstile');
+  if(w){w.setAttribute('data-sitekey',key);}
+})();
+</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <link rel="alternate" hreflang="ar" href="https://sahab-design-d.pages.dev/order"><link rel="alternate" hreflang="en" href="https://sahab-design-d.pages.dev/en/order"><link rel="alternate" hreflang="x-default" href="https://sahab-design-d.pages.dev/order">
 <link rel="stylesheet" href="/assets/css/theme.css?v=2">
@@ -365,7 +376,7 @@
           <input type="checkbox" id="f-urgent">
           <span>محتاجه مستعجل</span>
         </label>
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAAG7KOlngP0ExYAJJ" data-theme="dark" style="margin:6px 0 2px"></div>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAG7KOlngP0ExYAJJ" data-sitekey-prod="0x4AAAAAAG7KOlngP0ExYAJJ" data-theme="dark" style="margin:6px 0 2px"></div>
         <div id="ttWarn" hidden style="margin:0 0 4px">
           <p class="form__hint" id="ttMsg" style="margin:0 0 8px"></p>
           <button class="btn btn--ghost btn--sm" id="ttRetry" type="button">حاول تاني</button>

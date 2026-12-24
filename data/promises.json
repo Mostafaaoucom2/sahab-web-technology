@@ -185,7 +185,8 @@
    "min": 2000,
    "max": 3500,
    "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
-   "range_source": "_src/data/services.json (القيمة الحالية على الموقع، قبل قرار المستخدم)"
+   "range_source": "_src/data/services.json (القيمة الحالية على الموقع، قبل قرار المستخدم)",
+   "note": "يبدأ بنفس سعر بداية اللوجو (٢٠٠٠) — مطابق لـprice-logo"
   },
   {
    "id": "delivery-logo-identity",
@@ -248,7 +249,8 @@
    "confirmed": true,
    "min": 50,
    "max": 50,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
+   "note": "الوحدة: ٥٠ جنيه للصورة، لحد ٢٠ صورة في ٢٤ ساعة"
   },
   {
    "id": "delivery-photo-retouch",
@@ -353,7 +355,8 @@
    "confirmed": true,
    "min": 4000,
    "max": 4000,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
+   "note": "اشتراك شهري — /شهر"
   },
   {
    "id": "delivery-social-management",
@@ -374,7 +377,8 @@
    "confirmed": true,
    "min": 2500,
    "max": 2500,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
+   "note": "أجر الإدارة فقط — ميزانية الإعلان منفصلة وتدفع للشبكة"
   },
   {
    "id": "delivery-ads-management",
@@ -544,7 +548,8 @@
    "confirmed": true,
    "min": 3500,
    "max": 3500,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
+   "note": "اشتراك شهري — /شهر"
   },
   {
    "id": "delivery-seo-monthly",
@@ -628,7 +633,8 @@
    "confirmed": true,
    "min": 1500,
    "max": 1500,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
+   "note": "اشتراك شهري — /شهر"
   },
   {
    "id": "delivery-replies-monthly",

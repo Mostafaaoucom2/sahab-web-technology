@@ -1,0 +1,66 @@
+-- =====================================================================
+-- 0001_prod_baseline_rollback.sql — تراجع الهجرة
+-- ترتيب عكسي. نفّذ القسم اللي محتاجه بس.
+-- =====================================================================
+
+-- ١) دروب الدوال اللي الهجرة أنشأتها
+-- ملاحظة: الدوال اللي ليها باراميترز لازم تتكتب بتوقيعها. القايمة الكاملة من الاستعلام ده:
+--   select p.oid::regprocedure from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' order by 1;
+-- drop function if exists public.admin_guard(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_login_check(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_login_clear(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_login_fail(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_mfa_confirm(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_mfa_enroll(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_mfa_secret(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_mfa_state(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_mfa_use_recovery(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_order_confirm_payment(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_order_events(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_order_get(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_order_reply(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_order_update(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_orders_list(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_receipt_get(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_receipt_set(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_session_check(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_session_check_mfa(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_session_create(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_session_revoke(); -- راجع التوقيع الأول
+-- drop function if exists public.admin_stats(); -- راجع التوقيع الأول
+-- drop function if exists public.api_admin_confirm_payment(); -- راجع التوقيع الأول
+-- drop function if exists public.api_admin_orders(); -- راجع التوقيع الأول
+-- drop function if exists public.api_order_create(); -- راجع التوقيع الأول
+-- drop function if exists public.api_order_create_secure(); -- راجع التوقيع الأول
+-- drop function if exists public.api_order_get(); -- راجع التوقيع الأول
+-- drop function if exists public.api_order_message(); -- راجع التوقيع الأول
+-- drop function if exists public.api_order_pdf(); -- راجع التوقيع الأول
+-- drop function if exists public.api_order_receipt(); -- راجع التوقيع الأول
+-- drop function if exists public.customer_is_blocked(); -- راجع التوقيع الأول
+-- drop function if exists public.handle_new_user(); -- راجع التوقيع الأول
+-- drop function if exists public.order_price(); -- راجع التوقيع الأول
+-- drop function if exists public.price_of_addon(); -- راجع التوقيع الأول
+-- drop function if exists public.price_of_service(); -- راجع التوقيع الأول
+-- drop function if exists public.public_prices(); -- راجع التوقيع الأول
+-- drop function if exists public.rl_hit(); -- راجع التوقيع الأول
+-- drop function if exists public.touch_updated_at(); -- راجع التوقيع الأول
+-- drop function if exists public.v(); -- راجع التوقيع الأول
+
+-- ٢) دروب الجداول اللي الهجرة أنشأتها (بعد النسخ الاحتياطي)
+-- drop table if exists public.admin_login_attempts cascade;
+-- drop table if exists public.admin_mfa cascade;
+-- drop table if exists public.admin_sessions cascade;
+-- drop table if exists public.app_config cascade;
+-- drop table if exists public.app_secrets cascade;
+-- drop table if exists public.customer_meta cascade;
+-- drop table if exists public.db_functions_backup_ cascade;
+-- drop table if exists public.order_events cascade;
+-- drop table if exists public.order_rate cascade;
+-- drop table if exists public.order_receipts cascade;
+-- drop table if exists public.orders_v cascade;
+-- drop table if exists public.price_book cascade;
+-- drop table if exists public.profiles cascade;
+-- drop table if exists public.service_meta cascade;
+
+-- ٣) تراجع خطوة ١٥ (لو محتاج ترجّع المفاتيح):
+-- update public.price_book set kind='svc' where kind='service';
