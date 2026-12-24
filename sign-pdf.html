@@ -37,6 +37,7 @@
 <meta property="og:url" content="https://sahab-design-d.pages.dev/sign-pdf">
 </head>
 <body>
+<a class="skip" href="#main">تخطى للمحتوى</a>
 <div class="pdfwrap">
   <div class="pdfbar">
     <button class="btn btn--primary" id="dl" type="button" disabled>نزّل PDF</button>
@@ -66,7 +67,8 @@
       +'<tr><td>تاريخ الطلب</td><td>'+esc(fmt(s.created_at))+'</td></tr>'
       +'<tr><td>نسخة الاتفاقية</td><td><bdi dir="ltr">'+esc(s.version)+'</bdi></td></tr>';
     var clauses=(ag&&ag.clauses?ag.clauses:[]).map(function(c,i){ return '<h2>'+(i+1)+'. '+esc(c.h)+'</h2><p>'+esc(c.p)+'</p>'; }).join('');
-    doc.innerHTML='<h1>'+esc(ag&&ag.title?ag.title:'اتفاقية تنفيذ خدمات — سحاب ويب تكنولوجي')+'</h1>'
+    doc.innerHTML='<span id="main" tabindex="-1"></span>
+<h1>'+esc(ag&&ag.title?ag.title:'اتفاقية تنفيذ خدمات — سحاب ويب تكنولوجي')+'</h1>'
       +'<p class="sub">سحاب ويب تكنولوجي · واتساب ‎+20 110 132 9027</p>'
       +'<table class="kv">'+rows+'</table>'
       +clauses

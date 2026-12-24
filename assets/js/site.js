@@ -32,16 +32,6 @@ var TESTIMONIALS = [
   if(secs.some(Boolean)){ window.addEventListener('scroll',spy,{passive:true}); spy(); }
   else { navLinks.forEach(function(a){ a.classList.remove('is-active'); }); }
 
-  var burger=document.getElementById('burger'), nav=document.getElementById('nav');
-  if(burger&&nav){
-    burger.addEventListener('click',function(){
-      var open=nav.classList.toggle('is-open');
-      burger.setAttribute('aria-expanded',open?'true':'false');
-    });
-    nav.addEventListener('click',function(e){
-      if(e.target.tagName==='A'){nav.classList.remove('is-open');burger.setAttribute('aria-expanded','false');}
-    });
-  }
 
   var items=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
@@ -250,8 +240,10 @@ var TESTIMONIALS = [
     var setOpen=function(open){
       nav.classList.toggle('is-open',open);
       burger.setAttribute('aria-expanded',open?'true':'false');
+      burger.setAttribute('aria-label',open?'قفل القائمة':'فتح القائمة');
       document.body.classList.toggle('nav-open',open);
       scrim.hidden=!open;
+      if(!open && document.activeElement && nav.contains(document.activeElement)) burger.focus();
     };
     burger.addEventListener('click',function(){ setOpen(!nav.classList.contains('is-open')); });
     scrim.addEventListener('click',function(){ setOpen(false); });

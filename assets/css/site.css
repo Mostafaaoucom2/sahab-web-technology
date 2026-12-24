@@ -687,7 +687,7 @@ html{scroll-padding-top:calc(110px + var(--announce-h,0px))}
   .brand__mark{width:44px;height:44px}
   .brand__sub{display:none}
   .brand__name{font-size:.95rem}
-  .burger{width:40px;height:40px;flex:0 0 auto}
+  .burger{width:44px;height:44px;flex:0 0 auto}
 }
 
 /* ================= a11y (WCAG AA) ================= */
