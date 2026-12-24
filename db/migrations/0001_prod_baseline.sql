@@ -2,11 +2,11 @@
 -- 0001_prod_baseline.sql — هجرة الإنتاج (toqxoobcldvwksmjotus)
 -- الغرض: كل الجداول والدوال والأعمدة اللي الكود محتاجها، بمفتاح price_book = 'service'.
 -- الحالة: **ملف نصي — المستخدم هو اللي ينفذه.** مفيش تنفيذ آلي.
--- الترتيب إجباري: ١ → ١٥. كل خطوة ليها تحقق وتراجع في 0001_prod_baseline_rollback.sql.
+-- الترتيب إجباري: ١ → ١٦. كل خطوة ليها تحقق وتراجع في 0001_prod_baseline_rollback.sql.
 -- =====================================================================
 
 -- خطوات خطرة (اقراها قبل التنفيذ):
---  • ١٥: بيعدّل مفاتيح price_book من 'svc' لـ'service'. خد نسخة من الجدول قبله:
+--  • ١٦: بيعدّل مفاتيح price_book من 'svc' لـ'service'. خد نسخة من الجدول قبله:
 --        create table price_book_backup_20261224 as select * from price_book;
 --  • ١٢/١٤: بينشئوا جداول جديدة — مش بيلمسوا موجود.
 --  • أي create policy في الملفات الأصلية مش idempotent؛ الحل: القسم اللي تحت بيدروبها الأول.
@@ -1993,7 +1993,11 @@ $$;
 revoke all on function public.customer_is_blocked(text,text) from public;
 grant execute on function public.customer_is_blocked(text,text) to anon, authenticated;
 
--- ===== خطوة ١٥: توحيد مفتاح price_book على 'service' =====
+-- ===== خطوة ١٥: نسخة احتياطية إلزامية قبل تعديل price_book =====
+create table if not exists price_book_backup_20261224 as select * from price_book;
+-- تحقق: select count(*) from price_book_backup_20261224;  (لازم يساوي count(*) من price_book)
+
+-- ===== خطوة ١٦: توحيد مفتاح price_book على 'service' =====
 -- الإنتاج فيه 'svc' — الكود بيقرا 'service'. لو فيه نفس المفتاح في الاتنين، الأقدم بيتشال.
 update public.price_book p set kind = 'service'
  where p.kind = 'svc'

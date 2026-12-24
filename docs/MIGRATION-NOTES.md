@@ -1,15 +1,15 @@
 # ملاحظات هجرة الإنتاج 0001 (مراجعة سطر بسطر — أهم النقاط)
 
 الملفات:
-- `db/migrations/0001_prod_baseline.sql` — الهجرة (١٥ خطوة، ~١٠٦ كيلو بايت).
+- `db/migrations/0001_prod_baseline.sql` — الهجرة (١٦ خطوة، ~١٠٦ كيلو بايت).
 - `db/migrations/0001_prod_baseline_rollback.sql` — التراجع.
 - `db/seeds/gen_services_seed.py` — مولّد seed الـ٣٢ (متكومّت).
 - `db/seeds/0001_seed_services_32.sql` — الناتج.
 
 ## الخطوات الخطرة
-1. **خطوة ١٥ (تعديل price_book من `svc` لـ`service`)** — الخطوة الوحيدة اللي بتعدّل بيانات موجودة.
+1. **خطوة ١٦ (تعديل price_book من `svc` لـ`service`)** — الخطوة الوحيدة اللي بتعدّل بيانات موجودة.
    - بتعمل `update` للمفاتيح اللي مش متعارضة، و`delete` للمفاتيح المكررة اللي ليها نسخة `service`.
-   - **لازم نسخة قبلها:** `create table price_book_backup_20261224 as select * from price_book;`
+   - **النسخة بقت خطوة إلزامية جوه الهجرة (خطوة ١٥):** `create table if not exists price_book_backup_20261224 as select * from price_book;`
    - التراجع: `update price_book set kind='svc' where kind='service';` (أو رجّع من النسخة).
 2. **دروب السياسات في أول الملف** — بيدروب ٥ سياسات (orders_v2 ×٢، profiles ×٢، service_meta) ويعيد إنشاءها. لو أي واحدة منهم مش موجودة، `if exists` بيمنع الخطأ.
 3. **خطوة ١٢/١٤** — بينشئوا `service_meta` و`customer_meta` (مش بيلمسوا موجود).

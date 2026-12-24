@@ -62,5 +62,12 @@
 -- drop table if exists public.profiles cascade;
 -- drop table if exists public.service_meta cascade;
 
--- ٣) تراجع خطوة ١٥ (لو محتاج ترجّع المفاتيح):
+-- ٣) تراجع خطوة ١٦ (لو محتاج ترجّع المفاتيح):
 -- update public.price_book set kind='svc' where kind='service';
+--
+-- ٤) النسخة الاحتياطية اللي عملتها خطوة ١٥ (سيبها لحد ما تتأكد، بعدها):
+-- drop table if exists public.price_book_backup_20261224;
+--
+-- ٥) استرجاع كامل من النسخة لو خطوة ١٦ باظت:
+-- delete from public.price_book where kind='service';
+-- insert into public.price_book(kind,key,price) select kind,key,price from public.price_book_backup_20261224;
