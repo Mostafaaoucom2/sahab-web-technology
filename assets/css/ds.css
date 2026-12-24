@@ -355,3 +355,16 @@ main > section:first-of-type:not(.phero)::after{inset:0 !important;height:100% !
 .faq2 details[open] summary::after{content:'−'}
 .faq2 p{margin:var(--sp-3) 0 0;color:var(--text-2);font-size:var(--fs-4);line-height:var(--lh-body)}
 .faq2 a{color:var(--brand-600);text-decoration:underline}
+
+/* ===== تباين (WCAG AA): نصوص بنفسجية غامقة على خلفية غامقة كانت ٢٫٦–٢٫٨:١ ===== */
+:root:not([data-theme="light"]) .cmptbl__note a,
+:root:not([data-theme="light"]) .calc__row--total b,
+:root:not([data-theme="light"]) .thanks__no,
+:root:not([data-theme="light"]) .svc-share a,
+:root:not([data-theme="light"]) .svc-share button,
+:root:not([data-theme="light"]) .consent__txt a,
+:root:not([data-theme="light"]) .faq2 a,
+:root:not([data-theme="light"]) .faq2 summary::after,
+:root:not([data-theme="light"]) .stagebar li.is-done{color:var(--brand-300)}
+:root:not([data-theme="light"]) .svc-share a:hover,
+:root:not([data-theme="light"]) .svc-share button:hover{color:var(--brand-200);border-color:var(--brand-300)}
