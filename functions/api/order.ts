@@ -76,6 +76,13 @@ export async function onRequestPost(ctx: { request: Request; env: OrderEnv }) {
         .filter((id) => id && id.length <= 60)
     : [];
 
+  // ٤.٤) موافقة الشروط: لازم تيجي من الفورم، والقيمة بتتخزن مع الطلب
+  if (body.terms_accepted !== true) return json(GENERIC, 400);
+  const termsVersion = str(body.terms_version).slice(0, 20) || "unknown";
+  const termsAt = str(body.terms_accepted_at).slice(0, 40) || new Date().toISOString();
+  const detailsWithConsent =
+    details + `\n\n[موافقة الشروط ${termsVersion} — ${termsAt}]`;
+
   // ٤.٥) عميل محظور؟ (customer_meta.blocked) — fail-soft: لو الفحص وقع، الطلب بيكمّل
   const emailIn = str(body.email).slice(0, MAX.email);
   if (emailIn || phone) {
@@ -91,7 +98,7 @@ export async function onRequestPost(ctx: { request: Request; env: OrderEnv }) {
     const out = (await rpc(env as never, "api_order_create_secure", {
       p_secret: env.ORDER_RPC_SECRET, // السر الداخلي: الدالة بترفض أي نداء من غيره
       p_service_slug: service_slug,
-      p_details: details,
+      p_details: detailsWithConsent,
       p_phone: phone,
       p_name: str(body.name).slice(0, MAX.name),
       p_email: str(body.email).slice(0, MAX.email),

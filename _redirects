@@ -1,0 +1,21 @@
+# تحويلات المسارات القديمة — Cloudflare Pages
+# المسارات دي مالهاش ملف في الريبو، فبترجع 404 من غير السطور دي.
+
+/prices          /pricing            301
+/prices.html     /pricing            301
+/status-v2       /status             301
+/status-v2.html  /status             301
+/admin-v2        /admin              301
+/admin-v2.html   /admin              301
+/calc-v2         /pricing#calc       301
+/calc-v2.html    /pricing#calc       301
+/quick-v2        /order              301
+/quick-v2.html   /order              301
+/cart            /order              301
+/cart.html       /order              301
+/signup          /account            301
+/login           /account            301
+/reset           /account            301
+
+# أيقونة المتصفح الافتراضية
+/favicon.ico     /assets/favicon-32.png   200

@@ -160,14 +160,27 @@
   }
 })();
 
-  // تسجيل الزيارة (بما فيها UTM) من المتصفح
+  // تسجيل الزيارة (بما فيها UTM) — بس بعد ما الزائر يوافق على «تمام» في إشعار الكوكيز.
+  // مفيش أي طلب بيتشحن قبل كده، و«الضروري بس» معناه مفيش تتبع.
   (function(){
-    try{
-      var q=new URLSearchParams(location.search);
-      var body={path:location.pathname,ref:document.referrer||'',
-        utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||''};
-      var payload=JSON.stringify(body);
-      if(navigator.sendBeacon){ navigator.sendBeacon('/api/track', new Blob([payload],{type:'application/json'})); }
-      else { fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:true}).catch(function(){}); }
-    }catch(e){}
+    var KEY='sah_consent_v1';
+    function choice(){
+      try{ var v=JSON.parse(localStorage.getItem(KEY)||'null'); return v&&v.choice?v.choice:''; }catch(e){ return ''; }
+    }
+    function send(){
+      if(choice()!=='all') return;
+      try{
+        var q=new URLSearchParams(location.search);
+        var body={path:location.pathname,ref:document.referrer||'',
+          utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||''};
+        var payload=JSON.stringify(body);
+        if(navigator.sendBeacon){ navigator.sendBeacon('/api/track', new Blob([payload],{type:'application/json'})); }
+        else { fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:true}).catch(function(){}); }
+      }catch(e){}
+    }
+    send(); // لو وافق قبل كده في نفس المتصفح
+    document.addEventListener('click',function(e){
+      var b=e.target.closest('[data-consent]');
+      if(b && b.getAttribute('data-consent')==='all') setTimeout(send,0);
+    });
   })();

@@ -13,7 +13,8 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', 'إشعار الكوكيز');
     box.innerHTML =
-      '<p class="consent__txt">بنستخدم تخزين محلي ضروري بس (الوضع الفاتح/الغامق، ولغة الواجهة). مفيش كوكيز تتبع ولا إعلانات. ' +
+      '<p class="consent__txt">بنستخدم تخزين محلي ضروري بس (الوضع الفاتح/الغامق، ولغة الواجهة) — من غير أي كوكيز. ' +
+      'لو دوست «تمام» بنسجل كمان زيارة مجهولة (الصفحة ومصدر الوصول) عشان نعرف إيه اللي بيفيد. مفيش إعلانات ولا بيع بيانات. ' +
       'التفاصيل في <a href="/privacy#cookies">سياسة الخصوصية</a>.</p>' +
       '<div class="consent__actions">' +
       '<button type="button" class="btn btn--primary btn--sm" data-consent="all">تمام</button>' +
