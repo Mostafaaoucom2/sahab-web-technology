@@ -32,7 +32,7 @@
         var price = map[op.getAttribute('data-pk')];
         if (typeof price !== 'number') return;
         var label = op.getAttribute('data-label') || op.textContent.replace(/\s*—.*$/, '');
-        op.textContent = label + ' — من ' + fmt(price) + ' جنيه';
+        op.textContent = label + ' — ' + fmt(price) + ' جنيه';
       });
     })
     .catch(function () { /* القيم الثابتة هي الاحتياطي */ });

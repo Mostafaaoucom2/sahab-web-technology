@@ -1,294 +1,294 @@
 {
- "generated": "2026-12-24",
- "count": 32,
- "services": [
-  {
-   "slug": "ad-30s",
-   "name": "إعلان ٣٠ ثانية",
-   "price_ar": "2000 جنيه",
-   "duration_ar": "من 5 إلى 7 أيام",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "ads-management",
-   "name": "إدارة إعلانات ممولة",
-   "price_ar": "2500 جنيه",
-   "duration_ar": "شهر كامل",
-   "monthly": true,
-   "note": "ميزانية الإعلان منفصلة عن أجر الإدارة",
-   "price_confirmed": true
-  },
-  {
-   "slug": "bilingual-website",
-   "name": "موقع بلغتين",
-   "price_ar": "12000 إلى 16000 جنيه",
-   "duration_ar": "من 12 إلى 15 يوم",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "booking-system",
-   "name": "نظام حجز مواعيد",
-   "price_ar": "8000 جنيه",
-   "duration_ar": "من 10 إلى 14 يوم",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "company-8-10",
-   "name": "موقع شركة ٨–١٠ صفحات",
-   "price_ar": "15000 إلى 20000 جنيه",
-   "duration_ar": "من 12 إلى 18 يوم",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "crm-inventory",
-   "name": "نظام إدارة عملاء ومخزون",
-   "price_ar": "15000 جنيه",
-   "duration_ar": "من 18 إلى 25 يوم",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "design-to-site",
-   "name": "تحويل تصميم إلى موقع",
-   "price_ar": "4000 جنيه",
-   "duration_ar": "من 5 إلى 8 أيام",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "excel-automation",
-   "name": "أتمتة إكسل وتقارير",
-   "price_ar": "2000 جنيه",
-   "duration_ar": "من 5 إلى 8 أيام",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "google-business-profile",
-   "name": "تهيئة ملف جوجل التجاري",
-   "price_ar": "2000 جنيه",
-   "duration_ar": "من 3 إلى 5 أيام",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "hosting-migration",
-   "name": "نقل استضافة",
-   "price_ar": "700 جنيه",
-   "duration_ar": "من 1 إلى 2 يوم",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "landing-page",
-   "name": "صفحة هبوط",
-   "price_ar": "5000 إلى 6500 جنيه",
-   "duration_ar": "من 3 إلى 5 أيام",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "logo-identity",
-   "name": "لوجو + هوية كاملة",
-   "price_ar": "2000 إلى 3500 جنيه",
-   "duration_ar": "من 10 إلى 14 يوم",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "logo",
-   "name": "لوجو",
-   "price_ar": "2000 إلى 2500 جنيه",
-   "duration_ar": "من 3 إلى 5 أيام",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "mobile-web-app",
-   "name": "تطبيق ويب للموبايل",
-   "price_ar": "15000 إلى 25000 جنيه",
-   "duration_ar": "من 15 إلى 20 يوم",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "online-store",
-   "name": "متجر لحد ٥٠ منتج",
-   "price_ar": "19000 إلى 25000 جنيه",
-   "duration_ar": "من 15 إلى 20 يوم",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "pdf-profile",
-   "name": "بروفايل PDF",
-   "price_ar": "1500 جنيه",
-   "duration_ar": "من 4 إلى 6 أيام",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "personal-portfolio",
-   "name": "موقع شخصي / بورتفوليو",
-   "price_ar": "6000 جنيه",
-   "duration_ar": "من 5 إلى 7 أيام",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "photo-retouch",
-   "name": "تحسين صور",
-   "price_ar": "50 جنيه",
-   "duration_ar": "24 ساعة لكل 20 صورة",
-   "monthly": false,
-   "note": "الوحدة: ٥٠ جنيه للصورة — لحد ٢٠ صورة في ٢٤ ساعة",
-   "price_confirmed": true
-  },
-  {
-   "slug": "reel-30s",
-   "name": "ريل ٣٠ ثانية",
-   "price_ar": "450 جنيه",
-   "duration_ar": "من 2 إلى 3 أيام",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "reels-8",
-   "name": "٨ ريلز",
-   "price_ar": "3200 جنيه",
-   "duration_ar": "من 10 إلى 14 يوم",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "replies-monthly",
-   "name": "رد على الرسائل والتعليقات شهريًا",
-   "price_ar": "1500 جنيه",
-   "duration_ar": "شغل شهري",
-   "monthly": true,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "seo-monthly",
-   "name": "تحسين محركات البحث (SEO)",
-   "price_ar": "3500 جنيه",
-   "duration_ar": "شغل شهري، أول تقرير بعد 30 يوم",
-   "monthly": true,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "site-copywriting",
-   "name": "كتابة نصوص الموقع",
-   "price_ar": "1500 جنيه",
-   "duration_ar": "من 4 إلى 6 أيام",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "social-10-designs",
-   "name": "١٠ تصاميم سوشيال",
-   "price_ar": "1500 جنيه",
-   "duration_ar": "من 5 إلى 7 أيام",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "social-management",
-   "name": "إدارة سوشيال ميديا شهرية",
-   "price_ar": "4000 جنيه",
-   "duration_ar": "شهر كامل",
-   "monthly": true,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "social-page-audit",
-   "name": "تدقيق وتحسين صفحة موجودة",
-   "price_ar": "2000 جنيه",
-   "duration_ar": "من 4 إلى 6 أيام",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "social-page-setup",
-   "name": "تجهيز صفحة سوشيال جديدة",
-   "price_ar": "1500 جنيه",
-   "duration_ar": "من 3 إلى 5 أيام",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "speed-up",
-   "name": "تحسين سرعة",
-   "price_ar": "800 جنيه",
-   "duration_ar": "من 2 إلى 3 أيام",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "store-50-200",
-   "name": "متجر من ٥٠ لـ٢٠٠ منتج",
-   "price_ar": "25000 إلى 35000 جنيه",
-   "duration_ar": "من 20 إلى 28 يوم",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "video-editing",
-   "name": "مونتاج",
-   "price_ar": "500 جنيه",
-   "duration_ar": "من 2 إلى 4 أيام",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "website-5-pages",
-   "name": "موقع ٥ صفحات",
-   "price_ar": "9000 إلى 12000 جنيه",
-   "duration_ar": "من 7 إلى 10 أيام",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  },
-  {
-   "slug": "website-fix",
-   "name": "إصلاح موقع",
-   "price_ar": "500 جنيه",
-   "duration_ar": "من 1 إلى 3 أيام",
-   "monthly": false,
-   "note": "",
-   "price_confirmed": true
-  }
- ]
+  "generated": "2026-12-24",
+  "count": 32,
+  "services": [
+    {
+      "slug": "ad-30s",
+      "name": "إعلان ٣٠ ثانية",
+      "price_ar": "3000 جنيه",
+      "duration_ar": "من 5 إلى 7 أيام",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "ads-management",
+      "name": "إدارة إعلانات ممولة",
+      "price_ar": "3500 جنيه",
+      "duration_ar": "شهر كامل",
+      "monthly": true,
+      "note": "ميزانية الإعلان منفصلة عن أجر الإدارة",
+      "price_confirmed": true
+    },
+    {
+      "slug": "bilingual-website",
+      "name": "موقع بلغتين",
+      "price_ar": "20000 جنيه",
+      "duration_ar": "من 12 إلى 15 يوم",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "booking-system",
+      "name": "نظام حجز مواعيد",
+      "price_ar": "17000 جنيه",
+      "duration_ar": "من 10 إلى 14 يوم",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "company-8-10",
+      "name": "موقع شركة ٨–١٠ صفحات",
+      "price_ar": "18000 جنيه",
+      "duration_ar": "من 12 إلى 18 يوم",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "crm-inventory",
+      "name": "نظام إدارة عملاء ومخزون",
+      "price_ar": "30000 جنيه",
+      "duration_ar": "من 18 إلى 25 يوم",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "design-to-site",
+      "name": "تحويل تصميم إلى موقع",
+      "price_ar": "4500 جنيه",
+      "duration_ar": "من 5 إلى 8 أيام",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "excel-automation",
+      "name": "أتمتة إكسل وتقارير",
+      "price_ar": "3000 جنيه",
+      "duration_ar": "من 5 إلى 8 أيام",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "google-business-profile",
+      "name": "تهيئة ملف جوجل التجاري",
+      "price_ar": "2500 جنيه",
+      "duration_ar": "من 3 إلى 5 أيام",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "hosting-migration",
+      "name": "نقل استضافة",
+      "price_ar": "1200 جنيه",
+      "duration_ar": "من 1 إلى 2 يوم",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "landing-page",
+      "name": "صفحة هبوط",
+      "price_ar": "6500 جنيه",
+      "duration_ar": "من 3 إلى 5 أيام",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "logo-identity",
+      "name": "لوجو + هوية كاملة",
+      "price_ar": "6500 جنيه",
+      "duration_ar": "من 10 إلى 14 يوم",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "logo",
+      "name": "لوجو",
+      "price_ar": "3000 جنيه",
+      "duration_ar": "من 3 إلى 5 أيام",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "mobile-web-app",
+      "name": "تطبيق ويب للموبايل",
+      "price_ar": "30000 جنيه",
+      "duration_ar": "من 15 إلى 20 يوم",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "online-store",
+      "name": "متجر لحد ٥٠ منتج",
+      "price_ar": "20000 جنيه",
+      "duration_ar": "من 15 إلى 20 يوم",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "pdf-profile",
+      "name": "بروفايل PDF",
+      "price_ar": "3000 جنيه",
+      "duration_ar": "من 4 إلى 6 أيام",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "personal-portfolio",
+      "name": "موقع شخصي / بورتفوليو",
+      "price_ar": "7000 جنيه",
+      "duration_ar": "من 5 إلى 7 أيام",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "photo-retouch",
+      "name": "تحسين صور",
+      "price_ar": "75 جنيه",
+      "duration_ar": "24 ساعة لكل 20 صورة",
+      "monthly": false,
+      "note": "الوحدة: ٥٠ جنيه للصورة — لحد ٢٠ صورة في ٢٤ ساعة",
+      "price_confirmed": true
+    },
+    {
+      "slug": "reel-30s",
+      "name": "ريل ٣٠ ثانية",
+      "price_ar": "600 جنيه",
+      "duration_ar": "من 2 إلى 3 أيام",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "reels-8",
+      "name": "٨ ريلز",
+      "price_ar": "4000 جنيه",
+      "duration_ar": "من 10 إلى 14 يوم",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "replies-monthly",
+      "name": "رد على الرسائل والتعليقات شهريًا",
+      "price_ar": "2000 جنيه",
+      "duration_ar": "شغل شهري",
+      "monthly": true,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "seo-monthly",
+      "name": "تحسين محركات البحث (SEO)",
+      "price_ar": "6000 جنيه",
+      "duration_ar": "شغل شهري، أول تقرير بعد 30 يوم",
+      "monthly": true,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "site-copywriting",
+      "name": "كتابة نصوص الموقع",
+      "price_ar": "2500 جنيه",
+      "duration_ar": "من 4 إلى 6 أيام",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "social-10-designs",
+      "name": "١٠ تصاميم سوشيال",
+      "price_ar": "1500 جنيه",
+      "duration_ar": "من 5 إلى 7 أيام",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "social-management",
+      "name": "إدارة سوشيال ميديا شهرية",
+      "price_ar": "5000 جنيه",
+      "duration_ar": "شهر كامل",
+      "monthly": true,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "social-page-audit",
+      "name": "تدقيق وتحسين صفحة موجودة",
+      "price_ar": "2000 جنيه",
+      "duration_ar": "من 4 إلى 6 أيام",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "social-page-setup",
+      "name": "تجهيز صفحة سوشيال جديدة",
+      "price_ar": "1500 جنيه",
+      "duration_ar": "من 3 إلى 5 أيام",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "speed-up",
+      "name": "تحسين سرعة",
+      "price_ar": "2000 جنيه",
+      "duration_ar": "من 2 إلى 3 أيام",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "store-50-200",
+      "name": "متجر من ٥٠ لـ٢٠٠ منتج",
+      "price_ar": "35000 جنيه",
+      "duration_ar": "من 20 إلى 28 يوم",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "video-editing",
+      "name": "مونتاج",
+      "price_ar": "700 جنيه",
+      "duration_ar": "من 2 إلى 4 أيام",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "website-5-pages",
+      "name": "موقع ٥ صفحات",
+      "price_ar": "12000 جنيه",
+      "duration_ar": "من 7 إلى 10 أيام",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    },
+    {
+      "slug": "website-fix",
+      "name": "إصلاح موقع",
+      "price_ar": "1200 جنيه",
+      "duration_ar": "من 1 إلى 3 أيام",
+      "monthly": false,
+      "note": "",
+      "price_confirmed": true
+    }
+  ]
 }
