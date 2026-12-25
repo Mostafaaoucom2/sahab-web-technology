@@ -1,18 +1,15 @@
 {
- "_readme": "المصدر الوحيد لكل رقم ووعد في الموقع. أي رقم هنا لازم يتأكد (confirmed=true) قبل أي نشر. البناء بيفشل لو فيه سطر مش متأكد.",
+ "_readme": "المصدر الوحيد لكل رقم ووعد في الموقع. أي رقم هنا لازم يتأكد (confirmed=true) قبل أي نشر. البناء بيفشل لو فيه سطر مش متأكد.\n\nتحديث ٢٥ ديسمبر ٢٠٢٦: أسعار الخدمات والبنود بقت رقم واحد (0002 للـ٣٢ خدمة والـ٣ باقات، 0003 للإضافات وبنود الكتالوج)، فكل أسعار الخدمات هنا اتحدّثت واتعلّمت غير مؤكدة لحد ما المالك يأكدها بنفسه.",
  "entries": [
   {
    "id": "price-landing-page",
    "kind": "price",
-   "value": 5000,
-   "ar": "5000 إلى 6500 جنيه",
+   "value": 6500,
+   "ar": "6500 جنيه",
    "where": "صفحة الخدمة landing-page + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 5000,
-   "max": 6500,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
-   "range_source": "_src/data/services.json (القيمة الحالية على الموقع، قبل قرار المستخدم)"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-landing-page",
@@ -26,15 +23,12 @@
   {
    "id": "price-website-5-pages",
    "kind": "price",
-   "value": 9000,
-   "ar": "9000 إلى 12000 جنيه",
+   "value": 12000,
+   "ar": "12000 جنيه",
    "where": "صفحة الخدمة website-5-pages + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 9000,
-   "max": 12000,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
-   "range_source": "_src/data/services.json (القيمة الحالية على الموقع، قبل قرار المستخدم)"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-website-5-pages",
@@ -48,15 +42,12 @@
   {
    "id": "price-bilingual-website",
    "kind": "price",
-   "value": 12000,
-   "ar": "12000 إلى 16000 جنيه",
+   "value": 20000,
+   "ar": "20000 جنيه",
    "where": "صفحة الخدمة bilingual-website + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 12000,
-   "max": 16000,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
-   "range_source": "_src/data/services.json (القيمة الحالية على الموقع، قبل قرار المستخدم)"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-bilingual-website",
@@ -70,15 +61,12 @@
   {
    "id": "price-online-store",
    "kind": "price",
-   "value": 19000,
-   "ar": "19000 إلى 25000 جنيه",
+   "value": 20000,
+   "ar": "20000 جنيه",
    "where": "صفحة الخدمة online-store + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 19000,
-   "max": 25000,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
-   "range_source": "_src/data/services.json (القيمة الحالية على الموقع، قبل قرار المستخدم)"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-online-store",
@@ -92,14 +80,12 @@
   {
    "id": "price-website-fix",
    "kind": "price",
-   "value": 500,
-   "ar": "500 جنيه",
+   "value": 1200,
+   "ar": "1200 جنيه",
    "where": "صفحة الخدمة website-fix + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 500,
-   "max": 500,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-website-fix",
@@ -113,14 +99,12 @@
   {
    "id": "price-speed-up",
    "kind": "price",
-   "value": 800,
-   "ar": "800 جنيه",
+   "value": 2000,
+   "ar": "2000 جنيه",
    "where": "صفحة الخدمة speed-up + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 800,
-   "max": 800,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-speed-up",
@@ -134,14 +118,12 @@
   {
    "id": "price-hosting-migration",
    "kind": "price",
-   "value": 700,
-   "ar": "700 جنيه",
+   "value": 1200,
+   "ar": "1200 جنيه",
    "where": "صفحة الخدمة hosting-migration + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 700,
-   "max": 700,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-hosting-migration",
@@ -155,15 +137,12 @@
   {
    "id": "price-logo",
    "kind": "price",
-   "value": 2000,
-   "ar": "2000 إلى 2500 جنيه",
+   "value": 3000,
+   "ar": "3000 جنيه",
    "where": "صفحة الخدمة logo + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 2000,
-   "max": 2500,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
-   "range_source": "_src/data/services.json (القيمة الحالية على الموقع، قبل قرار المستخدم)"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-logo",
@@ -177,16 +156,12 @@
   {
    "id": "price-logo-identity",
    "kind": "price",
-   "value": 2000,
-   "ar": "2000 إلى 3500 جنيه",
+   "value": 6500,
+   "ar": "6500 جنيه",
    "where": "صفحة الخدمة logo-identity + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 2000,
-   "max": 3500,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
-   "range_source": "_src/data/services.json (القيمة الحالية على الموقع، قبل قرار المستخدم)",
-   "note": "يبدأ بنفس سعر بداية اللوجو (٢٠٠٠) — مطابق لـprice-logo"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-logo-identity",
@@ -200,14 +175,12 @@
   {
    "id": "price-pdf-profile",
    "kind": "price",
-   "value": 1500,
-   "ar": "1500 جنيه",
+   "value": 3000,
+   "ar": "3000 جنيه",
    "where": "صفحة الخدمة pdf-profile + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 1500,
-   "max": 1500,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-pdf-profile",
@@ -225,10 +198,8 @@
    "ar": "1500 جنيه",
    "where": "صفحة الخدمة social-10-designs + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 1500,
-   "max": 1500,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-social-10-designs",
@@ -242,15 +213,12 @@
   {
    "id": "price-photo-retouch",
    "kind": "price",
-   "value": 50,
-   "ar": "50 جنيه",
+   "value": 75,
+   "ar": "75 جنيه",
    "where": "صفحة الخدمة photo-retouch + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 50,
-   "max": 50,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
-   "note": "الوحدة: ٥٠ جنيه للصورة، لحد ٢٠ صورة في ٢٤ ساعة"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-photo-retouch",
@@ -264,14 +232,12 @@
   {
    "id": "price-reel-30s",
    "kind": "price",
-   "value": 450,
-   "ar": "450 جنيه",
+   "value": 600,
+   "ar": "600 جنيه",
    "where": "صفحة الخدمة reel-30s + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 450,
-   "max": 450,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-reel-30s",
@@ -285,14 +251,12 @@
   {
    "id": "price-reels-8",
    "kind": "price",
-   "value": 3200,
-   "ar": "3200 جنيه",
+   "value": 4000,
+   "ar": "4000 جنيه",
    "where": "صفحة الخدمة reels-8 + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 3200,
-   "max": 3200,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-reels-8",
@@ -306,14 +270,12 @@
   {
    "id": "price-ad-30s",
    "kind": "price",
-   "value": 2000,
-   "ar": "2000 جنيه",
+   "value": 3000,
+   "ar": "3000 جنيه",
    "where": "صفحة الخدمة ad-30s + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 2000,
-   "max": 2000,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-ad-30s",
@@ -327,14 +289,12 @@
   {
    "id": "price-video-editing",
    "kind": "price",
-   "value": 500,
-   "ar": "500 جنيه",
+   "value": 700,
+   "ar": "700 جنيه",
    "where": "صفحة الخدمة video-editing + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 500,
-   "max": 500,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-video-editing",
@@ -348,15 +308,12 @@
   {
    "id": "price-social-management",
    "kind": "price",
-   "value": 4000,
-   "ar": "4000 جنيه",
+   "value": 5000,
+   "ar": "5000 جنيه",
    "where": "صفحة الخدمة social-management + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 4000,
-   "max": 4000,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
-   "note": "اشتراك شهري — /شهر"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-social-management",
@@ -370,15 +327,12 @@
   {
    "id": "price-ads-management",
    "kind": "price",
-   "value": 2500,
-   "ar": "2500 جنيه",
+   "value": 3500,
+   "ar": "3500 جنيه",
    "where": "صفحة الخدمة ads-management + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 2500,
-   "max": 2500,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
-   "note": "أجر الإدارة فقط — ميزانية الإعلان منفصلة وتدفع للشبكة"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-ads-management",
@@ -392,15 +346,12 @@
   {
    "id": "price-company-8-10",
    "kind": "price",
-   "value": 15000,
-   "ar": "15000 إلى 20000 جنيه",
+   "value": 18000,
+   "ar": "18000 جنيه",
    "where": "صفحة الخدمة company-8-10 + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 15000,
-   "max": 20000,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
-   "range_source": "_src/data/services.json (القيمة الحالية على الموقع، قبل قرار المستخدم)"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-company-8-10",
@@ -414,14 +365,12 @@
   {
    "id": "price-personal-portfolio",
    "kind": "price",
-   "value": 6000,
-   "ar": "6000 جنيه",
+   "value": 7000,
+   "ar": "7000 جنيه",
    "where": "صفحة الخدمة personal-portfolio + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 6000,
-   "max": 6000,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-personal-portfolio",
@@ -435,14 +384,12 @@
   {
    "id": "price-design-to-site",
    "kind": "price",
-   "value": 4000,
-   "ar": "4000 جنيه",
+   "value": 4500,
+   "ar": "4500 جنيه",
    "where": "صفحة الخدمة design-to-site + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 4000,
-   "max": 4000,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-design-to-site",
@@ -456,15 +403,12 @@
   {
    "id": "price-store-50-200",
    "kind": "price",
-   "value": 25000,
-   "ar": "25000 إلى 35000 جنيه",
+   "value": 35000,
+   "ar": "35000 جنيه",
    "where": "صفحة الخدمة store-50-200 + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 25000,
-   "max": 35000,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
-   "range_source": "_src/data/services.json (القيمة الحالية على الموقع، قبل قرار المستخدم)"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-store-50-200",
@@ -478,14 +422,12 @@
   {
    "id": "price-booking-system",
    "kind": "price",
-   "value": 8000,
-   "ar": "8000 جنيه",
+   "value": 17000,
+   "ar": "17000 جنيه",
    "where": "صفحة الخدمة booking-system + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 8000,
-   "max": 8000,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-booking-system",
@@ -499,14 +441,12 @@
   {
    "id": "price-crm-inventory",
    "kind": "price",
-   "value": 15000,
-   "ar": "15000 جنيه",
+   "value": 30000,
+   "ar": "30000 جنيه",
    "where": "صفحة الخدمة crm-inventory + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 15000,
-   "max": 15000,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-crm-inventory",
@@ -520,14 +460,12 @@
   {
    "id": "price-google-business-profile",
    "kind": "price",
-   "value": 2000,
-   "ar": "2000 جنيه",
+   "value": 2500,
+   "ar": "2500 جنيه",
    "where": "صفحة الخدمة google-business-profile + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 2000,
-   "max": 2000,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-google-business-profile",
@@ -541,15 +479,12 @@
   {
    "id": "price-seo-monthly",
    "kind": "price",
-   "value": 3500,
-   "ar": "3500 جنيه",
+   "value": 6000,
+   "ar": "6000 جنيه",
    "where": "صفحة الخدمة seo-monthly + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 3500,
-   "max": 3500,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
-   "note": "اشتراك شهري — /شهر"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-seo-monthly",
@@ -563,14 +498,12 @@
   {
    "id": "price-site-copywriting",
    "kind": "price",
-   "value": 1500,
-   "ar": "1500 جنيه",
+   "value": 2500,
+   "ar": "2500 جنيه",
    "where": "صفحة الخدمة site-copywriting + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 1500,
-   "max": 1500,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-site-copywriting",
@@ -588,10 +521,8 @@
    "ar": "1500 جنيه",
    "where": "صفحة الخدمة social-page-setup + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 1500,
-   "max": 1500,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-social-page-setup",
@@ -609,10 +540,8 @@
    "ar": "2000 جنيه",
    "where": "صفحة الخدمة social-page-audit + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 2000,
-   "max": 2000,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-social-page-audit",
@@ -626,15 +555,12 @@
   {
    "id": "price-replies-monthly",
    "kind": "price",
-   "value": 1500,
-   "ar": "1500 جنيه",
+   "value": 2000,
+   "ar": "2000 جنيه",
    "where": "صفحة الخدمة replies-monthly + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 1500,
-   "max": 1500,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
-   "note": "اشتراك شهري — /شهر"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-replies-monthly",
@@ -648,14 +574,12 @@
   {
    "id": "price-excel-automation",
    "kind": "price",
-   "value": 2000,
-   "ar": "2000 جنيه",
+   "value": 3000,
+   "ar": "3000 جنيه",
    "where": "صفحة الخدمة excel-automation + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 2000,
-   "max": 2000,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-excel-automation",
@@ -669,15 +593,12 @@
   {
    "id": "price-mobile-web-app",
    "kind": "price",
-   "value": 15000,
-   "ar": "15000 إلى 25000 جنيه",
+   "value": 30000,
+   "ar": "30000 جنيه",
    "where": "صفحة الخدمة mobile-web-app + الأسعار",
    "source": "data/promises.json",
-   "confirmed": true,
-   "min": 15000,
-   "max": 25000,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
-   "range_source": "_src/data/services.json (القيمة الحالية على الموقع، قبل قرار المستخدم)"
+   "confirmed": false,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "delivery-mobile-web-app",
@@ -692,40 +613,34 @@
    "id": "pkg-starter",
    "kind": "price",
    "value": 6500,
-   "ar": "الباقة الأساسية 6,500 جنيه",
+   "ar": "6500 جنيه",
    "where": "الرئيسية + الأسعار + الطلب",
    "source": "_src/data/locales/ar.json",
    "confirmed": false,
-   "min": 6500,
-   "max": 6500,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
-   "removed": true
+   "removed": true,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "pkg-growth",
    "kind": "price",
    "value": 12000,
-   "ar": "باقة النمو 12,000 جنيه",
+   "ar": "12000 جنيه",
    "where": "الرئيسية + الأسعار + الطلب",
    "source": "_src/data/locales/ar.json",
    "confirmed": false,
-   "min": 12000,
-   "max": 12000,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
-   "removed": true
+   "removed": true,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "pkg-pro",
    "kind": "price",
    "value": 20000,
-   "ar": "الباقة الكاملة 20,000 جنيه",
+   "ar": "20000 جنيه",
    "where": "الرئيسية + الأسعار + الطلب",
    "source": "_src/data/locales/ar.json",
    "confirmed": false,
-   "min": 20000,
-   "max": 20000,
-   "range_note": "سعر واحد معلن — لو المالك حدد نطاق، بيتغير min/max هنا",
-   "removed": true
+   "removed": true,
+   "note": "سعر واحد من ملف أسعار ٢٤ ديسمبر ٢٠٢٦ — مستني تأكيد المالك."
   },
   {
    "id": "deposit",
@@ -930,7 +845,8 @@
    "source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
    "range_source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
    "confirmed": false,
-   "not_launch": true
+   "not_launch": true,
+   "note": "مستني تأكيد المالك."
   },
   {
    "id": "addon-pkg-a2",
@@ -943,7 +859,8 @@
    "source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
    "range_source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
    "confirmed": false,
-   "not_launch": true
+   "not_launch": true,
+   "note": "مستني تأكيد المالك."
   },
   {
    "id": "addon-pkg-a3",
@@ -956,7 +873,8 @@
    "source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
    "range_source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
    "confirmed": false,
-   "not_launch": true
+   "not_launch": true,
+   "note": "مستني تأكيد المالك."
   },
   {
    "id": "addon-pkg-a4",
@@ -969,7 +887,8 @@
    "source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
    "range_source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
    "confirmed": false,
-   "not_launch": true
+   "not_launch": true,
+   "note": "مستني تأكيد المالك."
   },
   {
    "id": "addon-pkg-a5",
@@ -982,7 +901,8 @@
    "source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
    "range_source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
    "confirmed": false,
-   "not_launch": true
+   "not_launch": true,
+   "note": "مستني تأكيد المالك."
   },
   {
    "id": "addon-pkg-a6",
@@ -995,7 +915,8 @@
    "source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
    "range_source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
    "confirmed": false,
-   "not_launch": true
+   "not_launch": true,
+   "note": "مستني تأكيد المالك."
   },
   {
    "id": "addon-pkg-a7",
@@ -1008,7 +929,8 @@
    "source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
    "range_source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
    "confirmed": false,
-   "not_launch": true
+   "not_launch": true,
+   "note": "مستني تأكيد المالك."
   },
   {
    "id": "addon-pkg-a8",
@@ -1021,7 +943,8 @@
    "source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
    "range_source": "assets/js/v2-config.js (القيمة الحالية على الموقع، قبل قرار المستخدم)",
    "confirmed": false,
-   "not_launch": true
+   "not_launch": true,
+   "note": "مستني تأكيد المالك."
   },
   {
    "id": "urgent-pct",

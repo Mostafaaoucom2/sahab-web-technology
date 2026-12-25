@@ -224,13 +224,15 @@
     if(!slug) return;
     fetch('/api/addons?service='+encodeURIComponent(slug)).then(function(r){return r.json();}).then(function(d){
       addons=(d&&d.ok&&d.addons)?d.addons:[];
+      list.innerHTML='';   /* نداءين متزامنين لنفس الخدمة ميعملوش تكرار */
       if(!addons.length) return;
       var names=addonNames[slug]||[];
+      var nameById=(window.SAH_ADDON_NAMES&&window.SAH_ADDON_NAMES[slug])||{};
       box.hidden=false;
       addons.forEach(function(a,i){
         var l=document.createElement('label'); l.className='calc__addon';
         var cb=document.createElement('input'); cb.type='checkbox'; cb.value=a.id;
-        var nm=document.createElement('span'); nm.textContent=names[i]||('إضافة '+(i+1));
+        var nm=document.createElement('span'); nm.textContent=nameById[a.id]||names[i]||('إضافة '+(i+1));
         var pr=document.createElement('b'); pr.textContent=ar(a.price)+' جنيه';
         l.appendChild(cb); l.appendChild(nm); l.appendChild(pr);
         cb.addEventListener('change',upd);

@@ -619,11 +619,13 @@
     addHint.textContent='بنجيب الإضافات…';
     fetch('/api/addons?service='+encodeURIComponent(slug)).then(function(r){return r.json();}).then(function(d){
       var names=(window.SAH_ADDONS&&window.SAH_ADDONS[slug])||[];
+      var nameById=(window.SAH_ADDON_NAMES&&window.SAH_ADDON_NAMES[slug])||{};
       addonsData=(d&&d.ok&&d.addons)?d.addons:[];
+      addList.innerHTML=''; addSum.hidden=true;   /* نداءين متزامنين لنفس الخدمة ميعملوش تكرار */
       if(!addonsData.length){ addHint.textContent='مفيش إضافات معلنة للخدمة دي — لو محتاج حاجة زيادة اكتبها في تفاصيل المشروع.'; return; }
       addHint.textContent='اختار اللي تحبه، والسعر بيتحسب على طول.';
       addonsData.forEach(function(a,i){
-        var name=names[i]||('إضافة '+(i+1));
+        var name=nameById[a.id]||names[i]||('إضافة '+(i+1));
         var row=document.createElement('label'); row.className='addons__row';
         row.innerHTML='<input type="checkbox" value="'+a.id+'"><span class="addons__name">'+name+'</span><span class="addons__price">'+arNum(a.price)+' جنيه</span>';
         row.querySelector('input').addEventListener('change',renderSum);
