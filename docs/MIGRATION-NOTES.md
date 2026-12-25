@@ -29,3 +29,24 @@ select * from public_prices();                              -- 32 سعر
 select proname from pg_proc p join pg_namespace n on n.oid=p.pronamespace
  where n.nspname='public' and proname in ('public_prices','customer_is_blocked','admin_session_check','api_order_create_secure');
 ```
+
+
+---
+
+# 0003 — أسعار الإضافات وبنود الكتالوج (٢٥ ديسمبر ٢٠٢٦)
+
+الملفات:
+- `db/migrations/0003_price_book_addons_and_catalog.sql` — ٢٢٩ إضافة + ١١٣ بند كتالوج بسعر واحد.
+- `db/migrations/0003_price_book_addons_and_catalog_rollback.sql` — التراجع.
+
+- المصدر: ملف أسعار ٢٤ ديسمبر (`اسعار-سحاب-كل-الخدمات.md`). **الأرقام لسه محتاجة تأكيد المالك** — ملف الأسعار نفسه مكتوب فيه «العرض اللي محتاج موافقتك»، و٩٥ بند من الـ١١٣ تقدير مش سعر سوق منشور.
+- 0002 غطّى الـ٣٢ خدمة والـ٣ باقات بس. 0003 بيكمّل: الإضافات (kind='addon') وبنود الكتالوج اللي كانت صفوفها في price_book بسعر فاضي (١٧٨ صف، منهم ١١٣ بيتسعّروا هنا).
+- أسعار الـ٣٢ خدمة في ملف الأسعار مطابقة حرفيًا لـ0002 (اتأكدت برمجيًا) — 0003 مش بيلمسها.
+- بيتشغّل مرتين بأمان (upsert على `(kind, key)`)، وبيعمل نسخة احتياطية `price_book_backup_20261225` قبل أي تعديل.
+- التراجع بيرجّع كل سعر من النسخة الاحتياطية ويشيل أي صف جديد.
+- تحقق: `select kind, count(*) from price_book group by 1;` → service = ٢١٠، package = ٣، addon = ٢٢٩.
+
+## قبل التشغيل — حاجتين لازم يتقفلوا
+
+1. **المشروع:** المالك قال في ٢٤ ديسمبر إن الإنتاج `toqxoobcldvwksmjotus`، لكن الموقع المنشور بيقرا `wmpdgigfbzqkdnlenshl` (اتأكدت من `public_prices` و`/api/pricebook`: نفس الـ٢١٠ خدمة ونفس الأرقام). لازم يتحدد المشروع الصح قبل التشغيل.
+2. **أسماء الإضافات:** الأسعار مربوطة بالمعرّف (`landing-page-1`…)، والموقع بيعرض الأسماء من `assets/js/addons.js` **بالترتيب** مش بالمعرّف. في ٣ خدمات القايمتين مختلفين في النوع (photo-retouch، google-business-profile، excel-automation) — مثال: `excel-automation-7` بيتسعّر ٨٠٠٠ جنيه واسمه في `data/addons.json` «تطبيق موبايل (PWA)»، بينما الموقع بيعرض عليه «تصدير PDF تلقائي». لازم قايمة أسماء واحدة معتمدة قبل ما الأرقام تظهر للناس.
